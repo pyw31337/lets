@@ -1,16 +1,16 @@
 {
   "schema": "lets_observability_validation_v1",
-  "generated_at": "2026-11-29T02:21:32.382412+00:00",
+  "generated_at": "2026-11-29T10:39:51.737880+00:00",
   "services": [
     {
       "service_id": "news",
       "url": "https://raw.githubusercontent.com/pyw31337/news/data/observability/latest.json",
       "status": "degraded",
-      "observed_at": "2026-11-29T01:37:34+00:00",
-      "run_id": "46204142445",
+      "observed_at": "2026-11-29T07:53:47+00:00",
+      "run_id": "46216708218",
       "counts": {
         "issues": 10,
-        "sources": 185,
+        "sources": 200,
         "entities": 36,
         "global_issues": 12,
         "quality_issues": 10
@@ -22,11 +22,22 @@
       "service_id": "art",
       "url": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-11-29T01:55:39.164817+00:00",
-      "run_id": "art-20261129T015539Z",
+      "observed_at": "2026-11-29T10:01:47.925602+00:00",
+      "run_id": "art-20261129T100147Z",
       "counts": {
-        "records": 2650,
-        "increment": 0
+        "records": 12208,
+        "increment": 10,
+        "by_source": {
+          "eco": 7865,
+          "curated": 34,
+          "cma": 1275,
+          "aic": 738,
+          "met": 2296
+        },
+        "images_on_r2": 0,
+        "with_voice_audio": 0,
+        "with_wikipedia": 0,
+        "with_videos": 838
       },
       "collect": "success",
       "quality": "success"
@@ -60,27 +71,27 @@
     {
       "service_id": "people",
       "url": "https://raw.githubusercontent.com/pyw31337/people/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-11-29T00:57:44.639434+00:00",
-      "run_id": "people-20261129T005744Z",
+      "status": "degraded",
+      "observed_at": "2026-11-29T09:43:26.916078+00:00",
+      "run_id": "people-20261129T094326Z",
       "counts": {
-        "records": 102774,
+        "records": 103816,
         "politicians": 50,
         "medical_professionals": 156,
         "with_photo": 3498,
         "alumni_clusters": 1637,
         "regional_clusters": 9236,
-        "increment": 0
+        "increment": 239
       },
-      "collect": "success",
-      "quality": "success"
+      "collect": "partial",
+      "quality": "observed"
     },
     {
       "service_id": "cctv",
       "url": "https://raw.githubusercontent.com/pyw31337/cctv/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-11-28T20:34:09.658111+00:00",
-      "run_id": "cctv-20261128T203409Z",
+      "observed_at": "2026-11-29T07:56:47.537432+00:00",
+      "run_id": "cctv-20261129T075647Z",
       "counts": {
         "records": 18293
       },
@@ -91,8 +102,8 @@
       "service_id": "meat",
       "url": "https://raw.githubusercontent.com/pyw31337/meat/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-11-28T18:39:23.981619+00:00",
-      "run_id": "meat-20261128T183923Z",
+      "observed_at": "2026-11-29T06:58:02.432099+00:00",
+      "run_id": "meat-20261129T065802Z",
       "counts": {
         "records": 703,
         "unique_records": 703,
@@ -224,7 +235,7 @@
       "quality": "success"
     }
   ],
-  "observed": 15,
+  "observed": 14,
   "not_configured": 0,
-  "degraded": 1
+  "degraded": 2
 }
