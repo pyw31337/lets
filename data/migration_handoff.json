@@ -2,8 +2,8 @@
   "schema": "lets.imac-m1-handoff.v1",
   "generated_at": "2026-11-26T06:10:00+09:00",
   "title": "맥미니 → 아이맥 M1 인계 센터",
-  "deadline": "2026-12-31",
-  "deadline_note": "회사 재직 마지막 달. 이후 회사 맥미니는 초기화·반납될 수 있으므로 인계물은 12월 안에 모두 집으로 옮겨야 합니다.",
+  "deadline": null,
+  "deadline_note": "12월 말 인계 목표. 실제 정리일은 반납일 확정과 iMac 단독 검증 이후입니다.",
   "source": {
     "machine": "회사 Mac mini (M2)",
     "hostname": "bag-yeong-uui-Macmini.local",
@@ -431,76 +431,75 @@
   },
   "phases": [
     {
-      "id": "d-15",
-      "when": "12월 중순까지 (회사)",
-      "title": "번들 새로 만들기",
-      "detail": "맥미니에서 migrate export를 실행해 launchd 전체 재스캔·시크릿 이름 목록·런타임 크기를 최신으로 갱신하고, calendar 백업(비밀값 포함)과 함께 외장 SSD에 담습니다.",
-      "cmds": [
-        "cd ~/Developer/lets && git pull",
-        "bash scripts/migrate_to_imac_m1.sh export --ssd /Volumes/IMAC_MIGRATION",
-        "zsh ~/Developer/calendar/tools/mac-automation/backup.sh --with-secrets"
-      ]
+      "id": "parallel",
+      "when": "병행 운영 중",
+      "title": "두 Mac에 작업 범위 지정",
+      "detail": "분할 수집은 범위가 겹치지 않도록 합니다. 결과는 원천 ID 또는 파일 해시로 대조하고, 같은 운영 원장에는 한 기기만 씁니다.",
+      "cmds": []
     },
     {
-      "id": "d-5",
-      "when": "퇴사 1주 전",
-      "title": "아이맥에서 가져오기",
-      "detail": "SSD를 집으로 가져가 import를 실행합니다. 저장소 클론·런타임 복사·launchd 경로 치환·등록까지 자동으로 하고, 실패한 작업만 따로 보고합니다.",
-      "cmds": [
-        "git clone https://github.com/pyw31337/lets.git ~/Developer/lets",
-        "bash ~/Developer/lets/scripts/migrate_to_imac_m1.sh import --ssd /Volumes/IMAC_MIGRATION",
-        "bash ~/Developer/lets/scripts/migrate_to_imac_m1.sh verify"
-      ]
+      "id": "storage",
+      "when": "개인 외장하드 연결 후",
+      "title": "백업 증분 반영과 실제 저장 확인",
+      "detail": "회사 외장하드 백업과 Mac mini 내부 작업 상태를 대조합니다. 집 iMac이 개인 외장하드에 새 결과를 저장하는지 확인합니다.",
+      "cmds": []
     },
     {
-      "id": "d-4",
-      "when": "가져온 직후",
-      "title": "비밀값 채우기",
-      "detail": "이름만 넘어왔습니다. 값은 이 화면이 아니라 키체인·local.env·GitHub에 직접 넣습니다. 채운 뒤 verify를 다시 돌려 심박 산출물 두 개가 갱신되는지 봅니다.",
-      "cmds": [
-        "bash ~/Developer/lets/scripts/migrate_to_imac_m1.sh secrets",
-        "gh auth login && gh auth setup-git"
-      ]
+      "id": "solo",
+      "when": "반납일 확정 후",
+      "title": "iMac 단독 운영 검증",
+      "detail": "Mac mini의 예약을 잠시 멈추고 iMac에서 전체 범위를 수집·분석합니다. 저장과 필요한 발행까지 확인합니다.",
+      "cmds": []
     },
     {
-      "id": "d-1",
-      "when": "첫 성공 확인 후",
-      "title": "맥미니 작업 내리기",
-      "detail": "아이맥에서 두 심박 산출물이 한 번 이상 갱신된 것을 확인한 뒤, 같은 날 맥미니 launchd를 내립니다. 두 기기가 동시에 news data 브랜치에 push하면 충돌이 납니다.",
-      "cmds": [
-        "bash scripts/migrate_to_imac_m1.sh retire --yes   # 맥미니에서"
-      ]
-    },
-    {
-      "id": "d-0",
-      "when": "마지막 근무일",
-      "title": "반납 정리",
-      "detail": "gh 로그아웃, 키체인 항목 삭제, .env·SSH 키 삭제, SSD 사본 암호화 확인, 회사 계정 로그아웃. 맥미니에는 비밀값이 남지 않게 합니다.",
-      "cmds": [
-        "gh auth logout",
-        "bash scripts/migrate_to_imac_m1.sh retire --final"
-      ]
+      "id": "return",
+      "when": "단독 검증 완료 후",
+      "title": "회사 장비 정리",
+      "detail": "최종 백업과 이관을 확인하고 회사 장비의 데이터와 로컬 자동화 설정을 반납 절차에 맞춰 정리합니다.",
+      "cmds": []
     }
   ],
   "checklist": [
-    { "id": "c1", "group": "준비", "text": "아이맥 M1에서 macOS 버전·메모리·여유 공간 확인 (60GB 이상 필요)" },
-    { "id": "c2", "group": "준비", "text": "Xcode Command Line Tools 설치 (Vision·Swift 판독기 재컴파일)" },
-    { "id": "c3", "group": "준비", "text": "Homebrew·Node 22 이상·Python3·gh·Ollama 설치" },
-    { "id": "c4", "group": "준비", "text": "128GB 이상 외장 SSD 준비(APFS·암호화)" },
-    { "id": "c5", "group": "내보내기", "text": "맥미니에서 migrate export 실행 → launchd 전체 재스캔 결과 확인" },
-    { "id": "c6", "group": "내보내기", "text": "calendar backup.sh --with-secrets 실행 (모여라·컬처플로우·CCTV 설정)" },
-    { "id": "c7", "group": "내보내기", "text": "newsboard-local 55G + .letscamp + Application Support 2종 SSD 복사" },
-    { "id": "c8", "group": "내보내기", "text": "SSD의 secret-keys-only.txt 로 실제 시크릿 이름 확정(값은 파일에 없음)" },
-    { "id": "c9", "group": "가져오기", "text": "아이맥에서 migrate import 완료 · 실패 작업 0건 확인" },
-    { "id": "c10", "group": "가져오기", "text": "pmset 적용(sleep 0) 후 재부팅해도 launchd가 살아나는지 확인" },
-    { "id": "c11", "group": "가져오기", "text": "gh auth login · SSH 별칭 github-newsboard 키 등록" },
-    { "id": "c12", "group": "가져오기", "text": "local.env·.letscamp/env·~/.limery/env 값 채우기" },
-    { "id": "c13", "group": "검증", "text": "newsboard-journalists·analyze 1회 수동 실행 성공" },
-    { "id": "c14", "group": "검증", "text": "reporters_local.json·overlay/latest.json 심박 2개가 아이맥 실행 후 갱신됨" },
-    { "id": "c15", "group": "검증", "text": "camp nightshift --dry-run · CCTV 상태 · 라임리 09:35 로그 확인" },
-    { "id": "c16", "group": "정리", "text": "맥미니 launchd 전부 bootout (retire)" },
-    { "id": "c17", "group": "정리", "text": "맥미니 gh 로그아웃·키체인·.env·SSH 키 삭제" },
-    { "id": "c18", "group": "정리", "text": "SSD 사본 암호화 확인 후 보관, 아이맥 FileVault 켜기" }
+    {
+      "id": "storage",
+      "group": "저장",
+      "text": "개인 외장하드에서 검증한 백업과 작업 상태를 확인"
+    },
+    {
+      "id": "local",
+      "group": "저장",
+      "text": "Mac mini 내부에만 있는 개발 자료와 미반영 변경분을 백업"
+    },
+    {
+      "id": "write",
+      "group": "저장",
+      "text": "iMac의 새 수집·분석 결과가 개인 외장하드에 저장됨"
+    },
+    {
+      "id": "partition",
+      "group": "병행",
+      "text": "데이터 원천별 범위와 운영 원장 쓰기 담당을 확인"
+    },
+    {
+      "id": "online",
+      "group": "독립 운영",
+      "text": "iMac에서 뉴스보드·CCTV·네이버 캘린더의 독립 수집을 확인"
+    },
+    {
+      "id": "all-ids",
+      "group": "독립 운영",
+      "text": "Mac mini 예약을 멈춘 후 iMac에서 홀수·짝수 전체를 확인"
+    },
+    {
+      "id": "publish",
+      "group": "독립 운영",
+      "text": "iMac의 결과 저장과 필요한 발행을 실제 실행으로 확인"
+    },
+    {
+      "id": "retire",
+      "group": "반납",
+      "text": "반납일 확정 및 단독 실행 확인 후 회사 장비 정리"
+    }
   ],
   "risks": [
     {
