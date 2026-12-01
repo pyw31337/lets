@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="회사 Mac mini에서 집 아이맥 M1으로 로컬 자동화 13개·런타임 61.4GB·시크릿을 옮기는 인계 센터">
+<meta name="description" content="두 Mac 병행 운영, 개발 자료 백업, iMac 단독 전환의 확인 상태와 순서">
 <title>아이맥 M1 인계 센터 · Let's 허브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -269,14 +269,15 @@
     <h1>아이맥 M1 인계 센터</h1>
     <div class="route"><span class="m">Mac mini M2</span><span>→</span><span class="m">iMac M1</span></div>
     <span class="spacer"></span>
-    <span class="dday" id="dday">D-…</span>
+    <span class="dday">반납일 확정 대기</span>
   </div>
 </div>
 
 <nav class="secnav">
   <div class="wrap">
     <a href="#summary">요약</a>
-    <a href="#jobs">작업 13</a>
+    <a href="#operations">운영 현황</a>
+    <a href="#jobs">기존 인벤토리</a>
     <a href="#runtime">런타임</a>
     <a href="#repos">저장소</a>
     <a href="#secrets">시크릿</a>
@@ -291,15 +292,14 @@
 <main class="wrap">
 
   <header class="hero" id="summary">
-    <div class="eyebrow">Handoff · 2026.12</div>
-    <h2>맥미니에서 돌던 것들을,<br>집 아이맥에서 그대로 이어서</h2>
+    <div class="eyebrow">2026-12-01 KST 확인</div>
+    <h2>두 Mac 병행 운영과 iMac 단독 전환</h2>
     <p class="lead">
-      클라우드(GitHub Actions·Cloudflare·Supabase·R2)는 손대지 않아도 됩니다. 실제로 옮겨야 하는 것은
-      맥미니에서만 도는 <strong>로컬 작업 13개</strong>와 그 런타임 <strong>61.4GB</strong>, 그리고 그 작업들이 쓰는
-      <strong>비밀값의 이름과 위치</strong>입니다. 값은 이 화면에 없습니다.
+      집 iMac에서 병행 작업을 시작했습니다. 개인 외장하드로 운영 저장을 전환하고 iMac의 단독 가동을 확인한 뒤 회사 장비를 정리합니다.
     </p>
     <div class="route-lg" id="routeLg"></div>
 
+    <p class="sec-desc" style="margin:18px 0 0">아래 수치는 11월 인계 번들에 기록된 인벤토리입니다. 최신 검증 결과는 운영 현황에서 확인할 수 있습니다.</p>
     <div class="kpis" id="kpis"></div>
 
     <div class="progress-row">
@@ -309,8 +309,23 @@
     </div>
   </header>
 
+  <section id="operations">
+    <div class="sec-head"><h3>운영 현황</h3><span class="n">2026-12-01 확인</span></div>
+    <table class="stack">
+      <thead><tr><th scope="col">작업</th><th scope="col">현재 상태</th><th scope="col">남은 확인</th></tr></thead>
+      <tbody>
+        <tr><td data-label="작업" class="jobname">인물 수집</td><td data-label="현재 상태">Mac mini 짝수 ID · iMac 홀수 ID. iMac 저장 60건, 원천 조회 2건 시간 초과</td><td data-label="남은 확인">단독 전환 시 양쪽 작업 상태를 합쳐 iMac에서 전체 ID를 수집</td></tr>
+        <tr><td data-label="작업" class="jobname">법률·보험·자산</td><td data-label="현재 상태">iMac에서 기존 입력으로 DB 3개 구축 및 무결성 검사 완료</td><td data-label="남은 확인">개인 외장하드 저장과 운영 반영</td></tr>
+        <tr><td data-label="작업" class="jobname">예술 수집</td><td data-label="현재 상태">iMac 시험 9건 중 이미지 6건 저장</td><td data-label="남은 확인">정규 수집 예약과 단독 시 전체 작품 범위</td></tr>
+        <tr><td data-label="작업" class="jobname">뉴스보드·CCTV·네이버 캘린더</td><td data-label="현재 상태">Mac mini가 운영 수집을 맡습니다. iMac은 네이버 캘린더 사본을 받아 분석합니다.</td><td data-label="남은 확인">iMac의 독립 수집, 인증, 결과 발행</td></tr>
+        <tr><td data-label="작업" class="jobname">개발 자료와 외장하드</td><td data-label="현재 상태">회사 외장하드의 개발 자료를 개인 외장하드에 백업하고 대조했습니다.</td><td data-label="남은 확인">개인 외장하드를 iMac에 연결해 전용 수집 데이터, Git 미반영 변경, 작업 상태와 백업 이후 갱신분을 반영한 뒤 실제 저장을 검증</td></tr>
+      </tbody>
+    </table>
+    <p class="sec-desc" style="margin-top:14px">반납일이 확정되면 Mac mini 예약을 멈춘 상태에서 iMac의 전체 수집 범위를 검증합니다. 결과 저장과 발행까지 확인한 뒤 회사 장비를 정리합니다.</p>
+  </section>
+
   <section id="jobs">
-    <div class="sec-head"><h3>이전할 로컬 작업</h3><span class="n" id="jobCount"></span></div>
+    <div class="sec-head"><h3>11월 번들에 담긴 작업</h3><span class="n" id="jobCount"></span></div>
     <p class="sec-desc">
       2026-11-25 맥미니에서 실제로 내보낸 <span class="mono">bundle/launchagents</span> 13개입니다.
       crontab은 0건이었습니다. ‘이전 방식’이 <span class="tag installer">재설치</span>인 작업은 각 저장소의 설치 스크립트가 더 정확하고,
@@ -353,8 +368,8 @@
   </section>
 
   <section id="files">
-    <div class="sec-head"><h3>스크립트·패키지</h3><span class="n">복사해서 그대로 실행</span></div>
-    <p class="sec-desc">한 파일 <span class="mono">migrate_to_imac_m1.sh</span>가 양쪽 기기에서 export·import·verify·secrets·retire를 담당합니다. 아래는 내려받아 실행할 수 있는 단위입니다.</p>
+    <div class="sec-head"><h3>기존 스크립트·패키지</h3><span class="n">참고 자료</span></div>
+    <p class="sec-desc">11월 번들의 실행 자료입니다. 운영 전환 순서와 검증 항목은 아래의 현재 계획을 따릅니다.</p>
     <div id="fileList"></div>
   </section>
 
@@ -377,8 +392,8 @@
   </section>
 
   <section id="phases">
-    <div class="sec-head"><h3>순서</h3><span class="n">D-15 → D-0</span></div>
-    <p class="sec-desc">내보내기와 가져오기 사이에 기기가 바뀌므로, <strong>두 기기가 동시에 돌지 않는 날</strong>을 골라 ④를 실행하세요.</p>
+    <div class="sec-head"><h3>전환 순서</h3><span class="n">반납일 확정 후 최종 정리</span></div>
+    <p class="sec-desc">병행 기간에는 각 기기의 작업 범위를 확인하고, 같은 운영 원장에는 한 기기만 쓰도록 관리합니다.</p>
     <div id="phaseList"></div>
   </section>
 
@@ -418,7 +433,7 @@
   const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const DATA_URL = 'data/migration_handoff.json';
-  const CK_KEY = 'lets.handoff.ck.v1';
+  const CK_KEY = 'lets.handoff.ck.v2';
   let DATA = null;
 
   function toast(msg){
@@ -439,13 +454,6 @@
     const b = e.target.closest('[data-copy]');
     if(b){ e.preventDefault(); copyText(b.getAttribute('data-copy')); }
   });
-
-  function dday(){
-    const end = new Date('2026-12-31T23:59:59+09:00');
-    const now = new Date();
-    const days = Math.ceil((end - now) / 86400000);
-    $('#dday').textContent = days > 0 ? `D-${days}` : (days === 0 ? 'D-DAY' : `D+${-days}`);
-  }
 
   function renderRoute(){
     const s = DATA.source, t = DATA.target;
@@ -671,7 +679,6 @@
   }
 
   async function init(){
-    dday();
     try{
       const res = await fetch(DATA_URL, {cache:'no-store'});
       if(!res.ok) throw new Error('HTTP '+res.status);
