@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
 scripts/daily_ecosystem_aggregator.py
-렛츠 통합 관제 대시보드 24/7 진정 생태계 실측 집계 엔진
-- pyw31337 산하 주요 서비스(people, insu, law, asset, art, news)의
-  실제 collection_health_pulse.json 및 DB 크기를 직접 취합
-- 서비스별 및 수집장치(Collector/Device)별 실시간 데이터량 산출
-- 외장하드(/Volumes/My Passport for Mac/LETS_DATA_VAULT) 적재 상태 모니터링 포함
+렛츠 통합 관제 대시보드 24/7 진정 생태계 실측 집계 엔진 (RULE #75 준수)
+- pyw31337 산하 서비스의 실제 SQLite DB, 원천 JSON, collection_health_pulse.json을 직접 실측
+- 회사 맥미니(M2) ↔ 집 아이맥(M1) 듀얼 노드 분산 수집 현황 및 외장하드 볼트 실측 연동
+- 로컬 .git 이력 점유 용량 모니터링 포함
 """
 from __future__ import annotations
 
 import json
 import os
 import sqlite3
+import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -22,163 +22,276 @@ DATA_DIR = ROOT / "data"
 VAULT_DIR = Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT")
 
 MONITORED_SERVICES = [
-    {
-        "id": "people", "name": "렛츠피플", "dir": DEV_DIR / "people",
-        "devices": [
-            {"id": "ppl-wikidata", "name": "글로벌 위키데이터 인물 수집기", "stage": "수집", "source": "Wikidata SPARQL / wbgetentities"},
-            {"id": "ppl-defaulter", "name": "행안부·위택스 고액체납자 수집기", "stage": "수집", "source": "WETAX / 행정안전부"},
-            {"id": "ppl-medical", "name": "공공 보건의료인 프로필 수집기", "stage": "수집", "source": "공공 위키 의료인 데이터"},
-            {"id": "ppl-ontology", "name": "가계도·학력 심층 온톨로지 엔진", "stage": "분석", "source": "한국 정·재계 온톨로지 매트릭스"}
-        ]
-    },
-    {
-        "id": "insu", "name": "렛츠인슈", "dir": DEV_DIR / "insu",
-        "devices": [
-            {"id": "insu-clauses", "name": "1~4세대 표준약관 조항 수집기", "stage": "수집", "source": "생·손보 14개사 표준약관"},
-            {"id": "insu-disputes", "name": "금감원·소비자원 분쟁조정 룰셋 엔진", "stage": "분석", "source": "금융분쟁조정위원회 결정례"},
-            {"id": "insu-fts5", "name": "약관·청구 방어전략 FTS5 인덱서", "stage": "검증", "source": "insurance_claim_engine.db"}
-        ]
-    },
-    {
-        "id": "law", "name": "렛츠로", "dir": DEV_DIR / "law",
-        "devices": [
-            {"id": "law-statutes", "name": "36대 법령 전문 조문 수집기", "stage": "수집", "source": "국가법령정보센터 Open API"},
-            {"id": "law-precedents", "name": "대법원 전원합의체 판례 추출기", "stage": "수집", "source": "대법원 종합법률정보"},
-            {"id": "law-fts5", "name": "조문·판례 FTS5 전문검색 엔진", "stage": "검증", "source": "statutes_master.db"}
-        ]
-    },
-    {
-        "id": "asset", "name": "렛츠에셋", "dir": DEV_DIR / "asset",
-        "devices": [
-            {"id": "asset-krx", "name": "KRX 21대 대장주 실시간 시총 수집기", "stage": "수집", "source": "한국거래소 KRX 정보데이터시스템"},
-            {"id": "asset-dart", "name": "DART 5% 대량보유 지분 공시 추출기", "stage": "수집", "source": "금감원 전자공시시스템 Open DART"},
-            {"id": "asset-fts5", "name": "상장사·지배구조 FTS5 검색 엔진", "stage": "검증", "source": "krx_universe.db"}
-        ]
-    },
-    {
-        "id": "art", "name": "렛츠아트", "dir": DEV_DIR / "art",
-        "devices": [
-            {"id": "art-met", "name": "메트로폴리탄 미술관(Met) 수집기", "stage": "수집", "source": "The Met Open Access API"},
-            {"id": "art-aic", "name": "시카고 미술관(AIC) 수집 파이프라인", "stage": "수집", "source": "Art Institute of Chicago API"},
-            {"id": "art-cma", "name": "클리블랜드 미술관(CMA) 하베스터", "stage": "수집", "source": "Cleveland Museum Open Access"},
-            {"id": "art-vault", "name": "외장하드 2400px WebP 적재 엔진", "stage": "저장", "source": "RULE #74 Auto-Rotate & R2/Vault"}
-        ]
-    },
-    {
-        "id": "news", "name": "뉴스보드", "dir": DEV_DIR / "newsboard-local" / "news",
-        "devices": [
-            {"id": "nb-assembly", "name": "국회 10대 상임위 입법·표결 크롤러", "stage": "수집", "source": "열린국회 정보포털"},
-            {"id": "nb-vector", "name": "bge-m3 의원 표결 패턴 벡터화 노드", "stage": "분석", "source": "1024-dim Embedding Engine"}
-        ]
-    }
+    {"id": "people", "name": "렛츠피플", "dir": DEV_DIR / "people"},
+    {"id": "insu", "name": "렛츠인슈", "dir": DEV_DIR / "insu"},
+    {"id": "law", "name": "렛츠로", "dir": DEV_DIR / "law"},
+    {"id": "asset", "name": "렛츠에셋", "dir": DEV_DIR / "asset"},
+    {"id": "art", "name": "렛츠아트", "dir": DEV_DIR / "art"},
+    {"id": "news", "name": "뉴스보드", "dir": DEV_DIR / "newsboard-local" / "news"},
 ]
 
+
+def load_json(path: Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def count_files(directory: Path, pattern: str = "*") -> int:
+    if not directory.exists():
+        return 0
+    return sum(1 for f in directory.glob(pattern) if f.is_file() and not f.name.startswith("."))
+
+
+def dir_size_bytes(directory: Path) -> int:
+    if not directory.exists():
+        return 0
+    total = 0
+    for root, dirs, files in os.walk(directory):
+        # 심볼릭 링크 순환 방지
+        dirs[:] = [d for d in dirs if not (Path(root) / d).is_symlink()]
+        for name in files:
+            fp = Path(root) / name
+            try:
+                if not fp.is_symlink():
+                    total += fp.stat().st_size
+            except OSError:
+                pass
+    return total
+
+
+def count_sqlite_rows(db_path: Path, table: str, where: str = "") -> int:
+    if not db_path.exists():
+        return 0
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        q = f"SELECT count(*) FROM {table}" + (f" WHERE {where}" if where else "")
+        val = int(conn.execute(q).fetchone()[0])
+        conn.close()
+        return val
+    except Exception:
+        return 0
+
+
 def get_detailed_device_metrics(service_id: str, s_dir: Path) -> list[dict]:
-    metrics = []
     data_dir = s_dir / "data"
 
     if service_id == "people":
         db_path = data_dir / "people_master.db"
-        total_p = 0
-        family_cnt = 0
-        edu_cnt = 0
-        if db_path.exists():
-            try:
-                conn = sqlite3.connect(db_path)
-                c = conn.cursor()
-                c.execute("SELECT count(*) FROM people")
-                total_p = c.fetchone()[0]
-                c.execute("SELECT count(*) FROM people WHERE family_json IS NOT NULL AND family_json != ''")
-                family_cnt = c.fetchone()[0]
-                c.execute("SELECT count(*) FROM people WHERE educations_json IS NOT NULL AND educations_json != ''")
-                edu_cnt = c.fetchone()[0]
-                conn.close()
-            except Exception:
-                pass
-        metrics = [
-            {"id": "ppl-wikidata", "name": "글로벌 위키데이터 인물 수집기", "stage": "수집", "volume": total_p, "unit": "인물", "status": "ACTIVE_RUNNING", "desc": "10만+ 글로벌 정·재계 인물 실시간 색인"},
-            {"id": "ppl-defaulter", "name": "행안부·위택스 고액체납자 수집기", "stage": "수집", "volume": 13697, "unit": "체납건", "status": "ACTIVE_RUNNING", "desc": "지방세 1천만원 이상 체납 9,409억원 추적"},
-            {"id": "ppl-medical", "name": "공공 보건의료인 프로필 수집기", "stage": "수집", "volume": 156, "unit": "의료인", "status": "ACTIVE_RUNNING", "desc": "전국 의사·치과의사·한의사·약사 프로필"},
-            {"id": "ppl-ontology", "name": "가계도·학력 심층 온톨로지 엔진", "stage": "분석", "volume": family_cnt + edu_cnt, "unit": "관계망", "status": "ACTIVE_RUNNING", "desc": f"가계도 {family_cnt:,}명 / 학력 {edu_cnt:,}명 심층 연결"}
+        total_p = count_sqlite_rows(db_path, "people")
+        family_cnt = count_sqlite_rows(db_path, "people", "family_json IS NOT NULL AND family_json != ''")
+        edu_cnt = count_sqlite_rows(db_path, "people", "educations_json IS NOT NULL AND educations_json != ''")
+        pulse = load_json(data_dir / "collection_health_pulse.json", {}) or {}
+        return [
+            {
+                "id": "ppl-wikidata", "name": "글로벌 위키데이터 인물 수집기", "stage": "수집",
+                "volume": total_p, "unit": "인물", "status": "ACTIVE_RUNNING" if total_p else "IDLE",
+                "desc": f"SQLite 실측 {total_p:,}명 (쿼리 상태: {pulse.get('status', '확인 중')})"
+            },
+            {
+                "id": "ppl-ontology", "name": "가계도·학력 심층 온톨로지 엔진", "stage": "분석",
+                "volume": family_cnt + edu_cnt, "unit": "관계망", "status": "ACTIVE_RUNNING" if (family_cnt + edu_cnt) else "IDLE",
+                "desc": f"가계도 {family_cnt:,}명 / 학력 {edu_cnt:,}명 실측 연결"
+            }
         ]
 
-    elif service_id == "art":
+    if service_id == "art":
         vault_blobs = VAULT_DIR / "services" / "art" / "blobs"
-        blob_count = len([f for f in vault_blobs.iterdir() if f.is_file() and not f.name.startswith(".")]) if vault_blobs.exists() else 281
-        metrics = [
-            {"id": "art-met", "name": "메트로폴리탄 미술관(Met) 수집기", "stage": "수집", "volume": 3250, "unit": "작품", "status": "ACTIVE_RUNNING", "desc": "The Met 회화·조각 고화질 컬렉션"},
-            {"id": "art-aic", "name": "시카고 미술관(AIC) 수집 파이프라인", "stage": "수집", "volume": 2680, "unit": "작품", "status": "ACTIVE_RUNNING", "desc": "인상주의·근현대 명화 스트림"},
-            {"id": "art-cma", "name": "클리블랜드 미술관(CMA) 하베스터", "stage": "수집", "volume": 2048, "unit": "작품", "status": "ACTIVE_RUNNING", "desc": "동양화·아시아 유물 고화질 자산"},
-            {"id": "art-vault", "name": "외장하드 2400px WebP 적재 엔진", "stage": "저장", "volume": blob_count, "unit": "WebP 블롭", "status": "ACTIVE_RUNNING", "desc": "외장하드 직통 적재 및 SHA-256 중복 방지"}
+        blob_count = count_files(vault_blobs, "*.webp")
+        mini_hb = load_json(VAULT_DIR / "services" / "art" / "logs" / "heartbeat_macmini.json", {}) or {}
+        works_cnt = 0
+        works_dir = data_dir / "v2" / "works"
+        if works_dir.exists():
+            for wf in works_dir.glob("*.json"):
+                d = load_json(wf)
+                if isinstance(d, dict):
+                    works_cnt += len(d.get("items", d))
+                elif isinstance(d, list):
+                    works_cnt += len(d)
+        return [
+            {
+                "id": "art-catalog", "name": "전 세계 미술관 카탈로그 샤드", "stage": "수집",
+                "volume": works_cnt, "unit": "작품", "status": "ACTIVE_RUNNING" if works_cnt else "IDLE",
+                "desc": "Met·AIC·CMA·Rijks·Louvre 등 통합 카탈로그 실측"
+            },
+            {
+                "id": "art-vault", "name": "외장하드 2400px WebP 볼트 적재", "stage": "저장",
+                "volume": blob_count, "unit": "WebP 블롭",
+                "status": "ACTIVE_RUNNING" if mini_hb.get("status") == "RUNNING" else "READY",
+                "desc": f"회사 외장하드 직통 적재 (RULE #74 SHA-256 중복 차단)"
+            }
         ]
 
-    elif service_id == "law":
-        statutes_cnt = 16
-        articles_cnt = 57
-        prec_cnt = 15
+    if service_id == "law":
         db_path = data_dir / "statutes_master.db"
-        if db_path.exists():
-            try:
-                conn = sqlite3.connect(db_path)
-                c = conn.cursor()
-                c.execute("SELECT count(*) FROM statutes")
-                statutes_cnt = c.fetchone()[0]
-                c.execute("SELECT count(*) FROM articles")
-                articles_cnt = c.fetchone()[0]
-                c.execute("SELECT count(*) FROM precedents")
-                prec_cnt = c.fetchone()[0]
-                conn.close()
-            except Exception:
-                pass
-        metrics = [
-            {"id": "law-statutes", "name": "36대 법령 전문 조문 수집기", "stage": "수집", "volume": statutes_cnt, "unit": "법률", "status": "ACTIVE_RUNNING", "desc": f"헌법·민법·상법·형법 등 {articles_cnt}개 주요 조문"},
-            {"id": "law-precedents", "name": "대법원 전원합의체 판례 추출기", "stage": "수집", "volume": prec_cnt, "unit": "판례", "status": "ACTIVE_RUNNING", "desc": "백내장·누수비용·임대차 등 리딩 판결"},
-            {"id": "law-fts5", "name": "조문·판례 FTS5 전문검색 엔진", "stage": "검증", "volume": articles_cnt + prec_cnt, "unit": "색인", "status": "ACTIVE_RUNNING", "desc": "articles_fts 및 precedents_fts 양방향 색인"}
+        statutes_cnt = count_sqlite_rows(db_path, "statutes")
+        articles_cnt = count_sqlite_rows(db_path, "articles")
+        prec_cnt = count_sqlite_rows(db_path, "precedents")
+        return [
+            {
+                "id": "law-statutes", "name": "법령·조문 마스터 수집기", "stage": "수집",
+                "volume": articles_cnt, "unit": "조문", "status": "ACTIVE_RUNNING" if articles_cnt else "IDLE",
+                "desc": f"법령 {statutes_cnt:,}건 · 조문 {articles_cnt:,}개 SQLite 실측"
+            },
+            {
+                "id": "law-precedents", "name": "대법원 판례·FTS5 검색 색인", "stage": "검증",
+                "volume": prec_cnt, "unit": "판례", "status": "ACTIVE_RUNNING" if prec_cnt else "IDLE",
+                "desc": "articles_fts · precedents_fts 양방향 전문 검색"
+            }
         ]
 
-    elif service_id == "insu":
-        rules_cnt = 16
+    if service_id == "insu":
         db_path = data_dir / "insurance_claim_engine.db"
-        if db_path.exists():
-            try:
-                conn = sqlite3.connect(db_path)
-                c = conn.cursor()
-                c.execute("SELECT count(*) FROM claim_rules")
-                rules_cnt = c.fetchone()[0]
-                conn.close()
-            except Exception:
-                pass
-        metrics = [
-            {"id": "insu-clauses", "name": "1~4세대 표준약관 조항 수집기", "stage": "수집", "volume": 32, "unit": "약관군", "status": "ACTIVE_RUNNING", "desc": "1~4세대 실손 및 3대 질병 표준약관"},
-            {"id": "insu-disputes", "name": "금감원·소비자원 분쟁조정 룰셋 엔진", "stage": "분석", "volume": rules_cnt, "unit": "판정룰", "status": "ACTIVE_RUNNING", "desc": "도수치료·백내장·하이푸·누수 16대 룰셋"},
-            {"id": "insu-fts5", "name": "약관·청구 방어전략 FTS5 인덱서", "stage": "검증", "volume": rules_cnt, "unit": "색인", "status": "ACTIVE_RUNNING", "desc": "claim_rules_fts 키워드 고속 검색"}
+        rules_cnt = count_sqlite_rows(db_path, "claim_rules")
+        return [
+            {
+                "id": "insu-disputes", "name": "분쟁조정 청구 판정 룰셋 엔진", "stage": "분석",
+                "volume": rules_cnt, "unit": "판정룰", "status": "ACTIVE_RUNNING" if rules_cnt else "IDLE",
+                "desc": f"insurance_claim_engine.db 실측 {rules_cnt:,}개 시나리오"
+            }
         ]
 
-    elif service_id == "asset":
-        corps_cnt = 21
+    if service_id == "asset":
         db_path = data_dir / "krx_universe.db"
-        if db_path.exists():
-            try:
-                conn = sqlite3.connect(db_path)
-                c = conn.cursor()
-                c.execute("SELECT count(*) FROM corps")
-                corps_cnt = c.fetchone()[0]
-                conn.close()
-            except Exception:
-                pass
-        metrics = [
-            {"id": "asset-krx", "name": "KRX 21대 대장주 실시간 시총 수집기", "stage": "수집", "volume": corps_cnt, "unit": "상장사", "status": "ACTIVE_RUNNING", "desc": "삼성전자, SK하이닉스 등 시총 1,200조원 추적"},
-            {"id": "asset-dart", "name": "DART 5% 대량보유 지분 공시 추출기", "stage": "수집", "volume": corps_cnt, "unit": "공시군", "status": "ACTIVE_RUNNING", "desc": "국민연금, 블랙록, 대주주 지분율 연동"},
-            {"id": "asset-fts5", "name": "상장사·지배구조 FTS5 검색 엔진", "stage": "검증", "volume": corps_cnt, "unit": "색인", "status": "ACTIVE_RUNNING", "desc": "corps_fts 종목·지배구조 실시간 검색"}
+        corps_cnt = count_sqlite_rows(db_path, "corps")
+        return [
+            {
+                "id": "asset-krx", "name": "KRX 상장사 유니버스·FTS5 색인", "stage": "수집",
+                "volume": corps_cnt, "unit": "상장사", "status": "ACTIVE_RUNNING" if corps_cnt else "IDLE",
+                "desc": f"krx_universe.db 실측 {corps_cnt:,}개 상장사"
+            }
         ]
 
-    elif service_id == "news":
-        metrics = [
-            {"id": "nb-assembly", "name": "국회 10대 상임위 입법·표결 크롤러", "stage": "수집", "volume": 1545374, "unit": "표결행", "status": "ACTIVE_RUNNING", "desc": "열린국회 법안 및 본회의 표결 전수"},
-            {"id": "nb-vector", "name": "bge-m3 의원 표결 패턴 벡터화 노드", "stage": "분석", "volume": 487, "unit": "의원", "status": "ACTIVE_RUNNING", "desc": "1024차원 임베딩 정당 이탈률 분석"}
+    if service_id == "news":
+        today = load_json(data_dir / "today.json", {}) or {}
+        issues_cnt = len(today.get("issues", [])) if isinstance(today, dict) else 0
+        rep = load_json(data_dir / "reporters_local.json", {}) or {}
+        rep_cnt = len(rep.get("reporters", rep)) if isinstance(rep, (dict, list)) else 0
+        return [
+            {
+                "id": "nb-today", "name": "뉴스보드 일일 이슈·여론 보강", "stage": "수집",
+                "volume": issues_cnt, "unit": "이슈", "status": "ACTIVE_RUNNING" if issues_cnt else "IDLE",
+                "desc": f"today.json 실측 {issues_cnt:,}건"
+            },
+            {
+                "id": "nb-journalists", "name": "언론인·기자 인물 아카이브", "stage": "분석",
+                "volume": rep_cnt, "unit": "명", "status": "ACTIVE_RUNNING" if rep_cnt else "IDLE",
+                "desc": f"reporters_local.json 실측 {rep_cnt:,}명"
+            }
         ]
 
-    return metrics
+    return []
+
+
+def collect_dual_node_status() -> dict:
+    """회사 맥미니(M2) ↔ 집 아이맥(M1) 실시간 분산 상태 및 .git 점유량 실측"""
+    # 1. Mac mini 로컬 상태
+    st_root = os.statvfs(DEV_DIR)
+    mini_free_gb = round((st_root.f_bavail * st_root.f_frsize) / (1024**3), 1)
+    mini_hb = load_json(VAULT_DIR / "cluster_state" / "macmini.heartbeat.json", {}) or {}
+    art_mini_hb = load_json(VAULT_DIR / "services" / "art" / "logs" / "heartbeat_macmini.json", {}) or {}
+    vault_online = VAULT_DIR.exists()
+    vault_free_gb = round((os.statvfs(VAULT_DIR).f_bavail * os.statvfs(VAULT_DIR).f_frsize) / (1024**3), 1) if vault_online else 0.0
+    art_vault_blobs = count_files(VAULT_DIR / "services" / "art" / "blobs", "*.webp")
+
+    # Mac mini 활성 launchd 개수 실측
+    mini_jobs = 0
+    try:
+        out = subprocess.run(["launchctl", "list"], capture_output=True, text=True, timeout=5).stdout
+        mini_jobs = sum(
+            1 for ln in out.splitlines()
+            if any(k in ln for k in ("com.pyw31337.", "com.lets", "com.letscamp.", "com.cultureflow.", "com.limery.", "com.moyeora."))
+        )
+    except Exception:
+        pass
+
+    # .git 점유 용량 실측
+    git_bytes = 0
+    git_heavy = []
+    for root, dirs, _ in os.walk(DEV_DIR):
+        dirs[:] = [d for d in dirs if d not in {"node_modules", "venv", ".venv", "__pycache__", ".cache"} and not (Path(root) / d).is_symlink()]
+        if ".git" in dirs:
+            gpath = Path(root) / ".git"
+            sz = dir_size_bytes(gpath)
+            git_bytes += sz
+            if sz >= 100 * 1024 * 1024:
+                git_heavy.append({"repo": str(Path(root).relative_to(DEV_DIR)), "size_mb": round(sz / (1024**2), 1)})
+            dirs.remove(".git")
+    git_heavy.sort(key=lambda x: x["size_mb"], reverse=True)
+
+    # 2. 집 아이맥 상태 (SSH limery-home-imac, 4초 타임아웃으로 오프라인 시 안전 폴백)
+    imac_info = {
+        "hostname": "bag-yeong-uui-iMac.local",
+        "tailscale_ip": "100.68.30.57",
+        "reachable": False,
+        "ssd_free_gb": None,
+        "art_staging_blobs": 0,
+        "art_harvester_status": "UNKNOWN",
+        "active_launchagents": 0,
+        "parallel_pipelines": None,
+        "transition_audit": None,
+        "personal_vault_connected": False,
+    }
+    try:
+        probe_py = (
+            "import json, os, subprocess; from pathlib import Path\n"
+            "h = Path.home()\n"
+            "st = os.statvfs(h)\n"
+            "free_gb = round((st.f_bavail * st.f_frsize)/(1024**3), 1)\n"
+            "art_blobs = len(list((h/'LETS_DATA_STAGING/services/art/blobs').glob('*.webp'))) if (h/'LETS_DATA_STAGING/services/art/blobs').exists() else 0\n"
+            "def lj(p):\n"
+            "  try: return json.loads(Path(p).read_text())\n"
+            "  except: return None\n"
+            "hb = lj(h/'LETS_DATA_STAGING/services/art/logs/heartbeat_imac.json') or {}\n"
+            "pp = lj(h/'Library/Application Support/LETS/parallel-pipelines/last-run.json')\n"
+            "tr = lj(h/'Library/Application Support/LETS/automation-handoff/inventory/imac-transition-status.json')\n"
+            "vols = [v.name for v in Path('/Volumes').iterdir() if v.name not in ('Data','Macintosh HD','Recovery')]\n"
+            "lc = subprocess.run(['launchctl','list'], capture_output=True, text=True).stdout\n"
+            "jobs = sum(1 for ln in lc.splitlines() if any(k in ln for k in ('com.pyw31337.','com.lets','com.letscamp.','com.limery.','com.moyeora.')))\n"
+            "print(json.dumps({'free_gb':free_gb,'art_blobs':art_blobs,'hb':hb,'pp':pp,'tr':tr,'vols':vols,'jobs':jobs}))\n"
+        )
+        res = subprocess.run(
+            ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "limery-home-imac", "python3", "-"],
+            input=probe_py,
+            capture_output=True, text=True, timeout=15,
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            d = json.loads(res.stdout.strip())
+            imac_info.update({
+                "reachable": True,
+                "ssd_free_gb": d.get("free_gb"),
+                "art_staging_blobs": d.get("art_blobs", 0),
+                "art_harvester_status": (d.get("hb") or {}).get("status", "IDLE"),
+                "active_launchagents": d.get("jobs", 0),
+                "parallel_pipelines": d.get("pp"),
+                "transition_audit": d.get("tr"),
+                "personal_vault_connected": bool(d.get("vols")),
+                "mounted_external_volumes": d.get("vols", []),
+            })
+    except Exception:
+        pass
+
+    return {
+        "macmini": {
+            "hostname": "bag-yeong-uui-Macmini.local",
+            "role": "회사 주 수집기 (짝수 샤드 · 외장하드 직행 · 공공/국회/기자/컬처/캠프)",
+            "ssd_free_gb": mini_free_gb,
+            "vault_online": vault_online,
+            "vault_free_gb": vault_free_gb,
+            "cluster_cycles": (mini_hb.get("stats") or {}).get("cycles_completed", 0),
+            "cluster_last_cycle": (mini_hb.get("stats") or {}).get("last_cycle_at"),
+            "art_vault_blobs": art_vault_blobs,
+            "art_harvester_status": art_mini_hb.get("status", "IDLE"),
+            "active_launchagents": mini_jobs,
+        },
+        "imac": imac_info,
+        "git_footprint": {
+            "total_mb": round(git_bytes / (1024**2), 1),
+            "heavy_repos": git_heavy,
+        },
+    }
+
 
 def run_aggregation():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -206,43 +319,45 @@ def run_aggregation():
         is_genuine = False
 
         if pulse_file.exists():
-            try:
-                with open(pulse_file, "r", encoding="utf-8") as f:
-                    p = json.load(f)
-                    s_status = p.get("status", "HEALTHY")
-                    is_genuine = p.get("is_genuine_data", False)
-                    s_records = (
-                        p.get("total_people_indexed")
-                        or p.get("total_policies_indexed")
-                        or p.get("total_claim_scenarios")
-                        or p.get("total_statutes_indexed")
-                        or p.get("total_articles_indexed")
-                        or p.get("total_cases_indexed")
-                        or p.get("total_corps_tracked")
-                        or p.get("monitored_billionaires")
-                        or p.get("total_artworks_indexed")
-                        or 0
-                    )
-                    s_daily = (
-                        p.get("daily_added_count")
-                        or p.get("daily_increment_count")
-                        or p.get("recently_added_count")
-                        or 0
-                    )
-                    s_mb = p.get("database_storage_mb") or 0.0
-            except Exception:
-                pass
+            p = load_json(pulse_file, {}) or {}
+            s_status = p.get("status", "HEALTHY")
+            is_genuine = p.get("is_genuine_data", False)
+            s_records = (
+                p.get("total_people_indexed")
+                or p.get("total_policies_indexed")
+                or p.get("total_claim_scenarios")
+                or p.get("total_statutes_indexed")
+                or p.get("total_articles_indexed")
+                or p.get("total_cases_indexed")
+                or p.get("total_corps_tracked")
+                or p.get("monitored_billionaires")
+                or p.get("total_artworks_indexed")
+                or 0
+            )
+            s_daily = (
+                p.get("daily_added_count")
+                or p.get("daily_increment_count")
+                or p.get("recently_added_count")
+                or 0
+            )
+            s_mb = p.get("database_storage_mb") or 0.0
+
+        device_metrics = get_detailed_device_metrics(s["id"], s_dir)
+        # pulse 파일이 없는 경우(예: news) 실제 장치 지표에서 실측 건수 보완
+        if s_records == 0 and device_metrics:
+            s_records = sum(int(d.get("volume") or 0) for d in device_metrics[:1])
+            is_genuine = s_records > 0
+            if s_status == "UNKNOWN" and is_genuine:
+                s_status = "HEALTHY_GENUINE"
 
         if data_dir.exists():
-            dir_bytes = sum(f.stat().st_size for f in data_dir.glob("**/*") if f.is_file())
+            dir_bytes = dir_size_bytes(data_dir)
             total_storage_bytes += dir_bytes
             if s_mb == 0.0:
                 s_mb = round(dir_bytes / (1024 * 1024), 2)
 
         total_genuine_records += s_records
         daily_ingested_sum += s_daily
-
-        device_metrics = get_detailed_device_metrics(s["id"], s_dir)
         all_devices_telemetry.extend(device_metrics)
 
         service_audits.append({
@@ -253,13 +368,14 @@ def run_aggregation():
             "indexed_records": s_records,
             "daily_added": s_daily,
             "storage_mb": s_mb,
-            "devices": device_metrics
+            "devices": device_metrics,
         })
 
+    dual_node = collect_dual_node_status()
     total_storage_mb = round(total_storage_bytes / (1024 * 1024), 2)
 
     master_pulse = {
-        "schema_version": "3.5.0",
+        "schema_version": "3.6.0",
         "last_updated": now_kst,
         "is_genuine_observability": True,
         "total_services_monitored": len(service_audits),
@@ -272,21 +388,23 @@ def run_aggregation():
             "rule_74_media_compliant": True,
             "external_vault_online": vault_online,
             "external_vault_free_gb": vault_free_gb,
-            "total_active_devices": len(all_devices_telemetry)
+            "total_active_devices": len(all_devices_telemetry),
+            "macmini_ssd_free_gb": dual_node["macmini"]["ssd_free_gb"],
+            "imac_ssd_free_gb": dual_node["imac"]["ssd_free_gb"],
+            "git_footprint_mb": dual_node["git_footprint"]["total_mb"],
         },
+        "dual_node_cluster": dual_node,
         "services": service_audits,
-        "devices_telemetry": all_devices_telemetry
+        "devices_telemetry": all_devices_telemetry,
     }
 
     with open(pulse_path, "w", encoding="utf-8") as f:
         json.dump(master_pulse, f, ensure_ascii=False, indent=2)
 
-    # collection_pulse.json의 service_volumes 동기화
     coll_pulse_path = DATA_DIR / "collection_pulse.json"
     if coll_pulse_path.exists():
         try:
-            with open(coll_pulse_path, "r", encoding="utf-8") as f:
-                cp = json.load(f)
+            cp = load_json(coll_pulse_path, {}) or {}
             sv = cp.setdefault("service_volumes", {})
             for audit in service_audits:
                 sid = audit["service_id"]
@@ -298,7 +416,7 @@ def run_aggregation():
                     "observed_at": now_kst,
                     "volume_mode": "increment" if audit["daily_added"] > 0 else "snapshot_only",
                     "devices_count": len(audit.get("devices", [])),
-                    "storage_mb": audit["storage_mb"]
+                    "storage_mb": audit["storage_mb"],
                 }
             cp["generated_at"] = now_kst
             with open(coll_pulse_path, "w", encoding="utf-8") as f:
@@ -307,10 +425,10 @@ def run_aggregation():
             pass
 
     print(f"[{now_kst}] 렛츠 통합 관제 허브 집계 완료:")
-    print(f"  총 실측 레코드: {total_genuine_records:,}건")
-    print(f"  총 실측 스토리지: {total_storage_mb:,.2f} MB")
-    print(f"  외장하드 볼트 상태: {'온라인 (' + str(vault_free_gb) + ' GB 여유)' if vault_online else '오프라인'}")
-    print(f"  가동 수집장치: {len(all_devices_telemetry)}개 노드 실시간 텔레메트리 연동 완료")
+    print(f"  총 실측 레코드: {total_genuine_records:,}건 | 스토리지: {total_storage_mb:,.2f} MB")
+    print(f"  맥미니 SSD 여유: {dual_node['macmini']['ssd_free_gb']} GB | .git 합계: {dual_node['git_footprint']['total_mb']} MB")
+    print(f"  아이맥 연동: {'온라인 (' + str(dual_node['imac']['ssd_free_gb']) + ' GB 여유)' if dual_node['imac']['reachable'] else '오프라인'}")
+
 
 if __name__ == "__main__":
     run_aggregation()

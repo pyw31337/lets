@@ -1126,14 +1126,17 @@
           <div style="display:flex; align-items:center; gap:10px;">
             <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
             <span style="font-weight:700; font-size:14px; color:#0f172a;">서비스별·수집장치별 실시간 수집 텔레메트리 (Live Devices)</span>
-            <span id="telemetryDeviceCount" class="stage-tag tag-ingest" style="font-size:11px; font-weight:700;">19대 수집노드 가동 중</span>
+            <span id="telemetryDeviceCount" class="stage-tag tag-ingest" style="font-size:11px; font-weight:700;">가동 중</span>
           </div>
           <div style="display:flex; align-items:center; gap:10px; font-size:12px;" class="mono">
             <span id="vaultStatusBadge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:4px 10px; border-radius:6px; font-weight:700;">
-              💾 외장하드 볼트: 온라인 (3,918.1 GB 여유)
+              💾 외장하드 볼트 확인 중...
             </span>
             <span id="liveTelemetryClock" style="color:#64748b;">30초 주기 실시간 연동</span>
           </div>
+        </div>
+        <div id="dualNodeClusterGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; margin-bottom:14px;">
+          <!-- Dynamically populated dual-node status from master_ecosystem_pulse.json -->
         </div>
         <div id="liveDeviceCardsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:12px;">
           <!-- Dynamically populated from master_ecosystem_pulse.json -->
@@ -2183,6 +2186,49 @@
       if (clock) {
         const now = new Date();
         clock.textContent = `실시간 수집 연동 (${now.toLocaleTimeString('ko-KR')})`;
+      }
+
+      const clusterGrid = document.getElementById('dualNodeClusterGrid');
+      const dnc = ecosystemPulseData.dual_node_cluster;
+      if (clusterGrid && dnc) {
+        const mini = dnc.macmini || {};
+        const imac = dnc.imac || {};
+        const gitFp = dnc.git_footprint || {};
+        const ppJobs = (imac.parallel_pipelines && imac.parallel_pipelines.jobs) || {};
+        const ppOk = Object.values(ppJobs).filter(j => j.status === 'ok').length;
+        const ppTotal = Object.keys(ppJobs).length;
+        clusterGrid.innerHTML = `
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:700; font-size:12.5px; color:#0f172a;">🖥️ 회사 맥미니 (M2 · 짝수 샤드)</span>
+              <span class="stage-tag tag-ingest" style="font-size:10px;">가동 중 · ${mini.active_launchagents || 0}개 작업</span>
+            </div>
+            <div class="mono" style="font-size:11px; color:#334155; line-height:1.6;">
+              SSD 여유: <b>${mini.ssd_free_gb ?? '-'} GB</b> · 외장 볼트 블롭: <b>${(mini.art_vault_blobs || 0).toLocaleString()}점</b><br>
+              클러스터 사이클: <b>${(mini.cluster_cycles || 0).toLocaleString()}회</b> · 아트 수집: <b>${escapeHtml(mini.art_harvester_status || 'IDLE')}</b>
+            </div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:700; font-size:12.5px; color:#0f172a;">🏠 집 아이맥 (M1 · 홀수 샤드/승계)</span>
+              <span class="stage-tag ${imac.reachable ? 'tag-ingest' : 'tag-quality'}" style="font-size:10px;">${imac.reachable ? 'Tailscale 연결됨' : '오프라인'} · ${imac.active_launchagents || 0}개 작업</span>
+            </div>
+            <div class="mono" style="font-size:11px; color:#334155; line-height:1.6;">
+              SSD 여유: <b>${imac.ssd_free_gb ?? '-'} GB</b> · 스테이징 블롭: <b>${(imac.art_staging_blobs || 0).toLocaleString()}점</b><br>
+              병렬 파이프라인: <b>${ppTotal ? `${ppOk}/${ppTotal} 정상` : '대기'}</b> · 개인 외장하드: <b>${imac.personal_vault_connected ? '연결됨' : '연결 대기'}</b>
+            </div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:700; font-size:12.5px; color:#0f172a;">🧹 로컬 Git 경량화 & 인계 센터</span>
+              <a href="handoff.html" style="font-size:11px; color:#2563eb; font-weight:700;">인계 현황 →</a>
+            </div>
+            <div class="mono" style="font-size:11px; color:#334155; line-height:1.6;">
+              로컬 .git 점유: <b>${gitFp.total_mb != null ? (gitFp.total_mb >= 1024 ? (gitFp.total_mb/1024).toFixed(1) + ' GB' : gitFp.total_mb + ' MB') : '-'}</b><br>
+              기준: <b>--depth 1 스냅샷 유지 (이력은 GitHub 보관)</b>
+            </div>
+          </div>
+        `;
       }
 
       const services = ecosystemPulseData.services || [];

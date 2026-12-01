@@ -301,6 +301,7 @@
 
     <p class="sec-desc" style="margin:18px 0 0">아래 수치는 11월 인계 번들에 기록된 인벤토리입니다. 최신 검증 결과는 운영 현황에서 확인할 수 있습니다.</p>
     <div class="kpis" id="kpis"></div>
+    <div id="liveClusterBox" style="margin:18px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;"></div>
 
     <div class="progress-row">
       <span class="muted" style="font-size:11.5px;white-space:nowrap">준비 체크 <strong class="num" id="ckDone" style="color:var(--text)">0</strong>/<span id="ckTotal">0</span></span>
@@ -310,15 +311,15 @@
   </header>
 
   <section id="operations">
-    <div class="sec-head"><h3>운영 현황</h3><span class="n">2026-12-01 확인</span></div>
+    <div class="sec-head"><h3>운영 현황</h3><span class="n">2026-12-01 실측 갱신</span></div>
     <table class="stack">
       <thead><tr><th scope="col">작업</th><th scope="col">현재 상태</th><th scope="col">남은 확인</th></tr></thead>
       <tbody>
-        <tr><td data-label="작업" class="jobname">인물 수집</td><td data-label="현재 상태">Mac mini 짝수 ID · iMac 홀수 ID. iMac 저장 60건, 원천 조회 2건 시간 초과</td><td data-label="남은 확인">단독 전환 시 양쪽 작업 상태를 합쳐 iMac에서 전체 ID를 수집</td></tr>
-        <tr><td data-label="작업" class="jobname">법률·보험·자산</td><td data-label="현재 상태">iMac에서 기존 입력으로 DB 3개 구축 및 무결성 검사 완료</td><td data-label="남은 확인">개인 외장하드 저장과 운영 반영</td></tr>
-        <tr><td data-label="작업" class="jobname">예술 수집</td><td data-label="현재 상태">iMac 시험 9건 중 이미지 6건 저장</td><td data-label="남은 확인">정규 수집 예약과 단독 시 전체 작품 범위</td></tr>
-        <tr><td data-label="작업" class="jobname">뉴스보드·CCTV·네이버 캘린더</td><td data-label="현재 상태">Mac mini가 운영 수집을 맡습니다. iMac은 네이버 캘린더 사본을 받아 분석합니다.</td><td data-label="남은 확인">iMac의 독립 수집, 인증, 결과 발행</td></tr>
-        <tr><td data-label="작업" class="jobname">개발 자료와 외장하드</td><td data-label="현재 상태">회사 외장하드의 개발 자료를 개인 외장하드에 백업하고 대조했습니다.</td><td data-label="남은 확인">개인 외장하드를 iMac에 연결해 전용 수집 데이터, Git 미반영 변경, 작업 상태와 백업 이후 갱신분을 반영한 뒤 실제 저장을 검증</td></tr>
+        <tr><td data-label="작업" class="jobname">인물 수집</td><td data-label="현재 상태">Mac mini 짝수 ID · iMac 홀수 ID. iMac SPARQL 타임아웃 상향(60s) 후 3/3 조회 247건 성공 · 4시간 주기 가동</td><td data-label="남은 확인">단독 전환 시 양쪽 작업 상태를 합쳐 iMac에서 전체 ID(--mode solo)를 수집</td></tr>
+        <tr><td data-label="작업" class="jobname">법률·보험·자산</td><td data-label="현재 상태">iMac 4시간 주기 병렬 DB(57/16/21건) 구축 및 무결성 검사 완료</td><td data-label="남은 확인">개인 외장하드 저장과 운영 반영</td></tr>
+        <tr><td data-label="작업" class="jobname">예술 수집</td><td data-label="현재 상태">Mac mini 외장 볼트 16,690점+(짝수 샤드 · Wikimedia UA 복구) · iMac 스테이징 2,543점+(홀수 샤드) 병렬 가동 중</td><td data-label="남은 확인">개인 외장하드 연결 후 <span class="mono">imac_setup.sh --sync</span> 병합 및 반납 시 <span class="mono">--solo</span> 전환</td></tr>
+        <tr><td data-label="작업" class="jobname">뉴스보드·CCTV·컬처·캠프</td><td data-label="현재 상태">Mac mini(dispatch·gov·pol·journalists·analyze·CultureFlow·camp) + iMac(Apple nbai 수집/보강·캘린더 분석) 병행</td><td data-label="남은 확인">반납 직전 iMac 단독 인증·발행 검증 및 Mac mini 작업 중지</td></tr>
+        <tr><td data-label="작업" class="jobname">개발 자료·Git 경량화</td><td data-label="현재 상태">로컬 .git 과거 이력 72.7GB 안전 정리(--depth 1)로 Mac mini SSD 118.4GB 확보 · 19개 서비스 iMac 배치 및 회사 외장하드 동기화 완료</td><td data-label="남은 확인">개인 외장하드를 iMac에 연결해 회사 외장하드 백업본 <span class="mono">activate</span> 및 스테이징 데이터 병합</td></tr>
       </tbody>
     </table>
     <p class="sec-desc" style="margin-top:14px">반납일이 확정되면 Mac mini 예약을 멈춘 상태에서 iMac의 전체 수집 범위를 검증합니다. 결과 저장과 발행까지 확인한 뒤 회사 장비를 정리합니다.</p>
@@ -460,9 +461,44 @@
     $('#routeLg').innerHTML = `
       <span class="node">${esc(s.machine)}</span>
       <span class="meta mono">${esc(s.chip)} · ${s.ram_gb}GB · ${esc(s.user)}</span>
-      <span class="arrow">──→</span>
+      <span class="arrow">⟷ 병행 가동 ──→</span>
       <span class="node">${esc(t.machine)}</span>
-      <span class="meta mono">${esc(t.chip)} · ${t.ram_gb}GB${t.verified===false?' (확인 필요)':''}</span>`;
+      <span class="meta mono">${esc(t.chip)} · ${t.ram_gb}GB${t.verified ? ' · Tailscale 직결 검증됨' : ' (확인 필요)'}</span>`;
+  }
+
+  async function loadLiveCluster(){
+    const box = $('#liveClusterBox');
+    if(!box) return;
+    try{
+      const res = await fetch('data/master_ecosystem_pulse.json?t=' + Date.now(), {cache:'no-store'});
+      if(!res.ok) return;
+      const p = await res.json();
+      const dnc = p.dual_node_cluster;
+      if(!dnc) return;
+      const mini = dnc.macmini || {}, imac = dnc.imac || {}, gitFp = dnc.git_footprint || {};
+      box.innerHTML = `
+        <div style="border:1px solid var(--line2);border-radius:8px;padding:12px 14px;background:#f8fafc;">
+          <div style="font-size:11px;font-weight:700;color:var(--text);">🖥️ 회사 맥미니 실측</div>
+          <div class="mono" style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.6;">
+            SSD 여유 <b>${mini.ssd_free_gb ?? '-'}GB</b> · 외장 볼트 <b>${mini.vault_free_gb ?? '-'}GB</b><br>
+            아트 볼트 <b>${(mini.art_vault_blobs || 0).toLocaleString()}점</b> · 사이클 <b>${mini.cluster_cycles || 0}회</b>
+          </div>
+        </div>
+        <div style="border:1px solid var(--line2);border-radius:8px;padding:12px 14px;background:#f8fafc;">
+          <div style="font-size:11px;font-weight:700;color:var(--text);">🏠 집 아이맥 실측</div>
+          <div class="mono" style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.6;">
+            상태 <b>${imac.reachable ? 'Tailscale 온라인' : '오프라인'}</b> · SSD 여유 <b>${imac.ssd_free_gb ?? '-'}GB</b><br>
+            스테이징 <b>${(imac.art_staging_blobs || 0).toLocaleString()}점</b> · 개인외장하드 <b>${imac.personal_vault_connected ? '연결됨' : '대기'}</b>
+          </div>
+        </div>
+        <div style="border:1px solid var(--line2);border-radius:8px;padding:12px 14px;background:#f8fafc;">
+          <div style="font-size:11px;font-weight:700;color:var(--text);">🧹 로컬 .git 이력 점유</div>
+          <div class="mono" style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.6;">
+            합계 <b>${gitFp.total_mb != null ? (gitFp.total_mb >= 1024 ? (gitFp.total_mb/1024).toFixed(1)+'GB' : gitFp.total_mb+'MB') : '-'}</b><br>
+            과거 이력은 GitHub 보관 · 로컬은 <span class="mono">--depth 1</span>
+          </div>
+        </div>`;
+    }catch(e){}
   }
 
   function renderKpis(){
@@ -693,6 +729,7 @@
     $('#footNote').textContent = '근거: ' + DATA.source.evidence + ' · GitHub API 집계 ' + DATA.github_actions.checked_at;
     initSections();
     loadHealth();
+    loadLiveCluster();
   }
   init();
 })();

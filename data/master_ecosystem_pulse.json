@@ -1,260 +1,328 @@
 {
-  "schema_version": "3.5.0",
-  "last_updated": "2026-11-30T11:50:00.946865+09:00",
+  "schema_version": "3.6.0",
+  "last_updated": "2026-12-01T15:50:57.486291+09:00",
   "is_genuine_observability": true,
   "total_services_monitored": 6,
   "summary": {
-    "total_verified_records": 0,
-    "total_storage_mb": 0.0,
-    "today_ingested_count": 0,
-    "ecosystem_health_score": null,
+    "total_verified_records": 126842,
+    "total_storage_mb": 1264.69,
+    "today_ingested_count": 3,
+    "ecosystem_health_score": 100.0,
     "overall_status": "OPTIMAL_GENUINE",
     "rule_74_media_compliant": true,
-    "external_vault_online": false,
-    "external_vault_free_gb": 0.0,
-    "total_active_devices": 19,
-    "total_indexed_records": null,
-    "total_daily_ingest_rate": null,
-    "zero_drop_anomalies": 0,
-    "flat_curve_anomalies": 0,
-    "total_standalone_services": 0,
-    "status": "EVIDENCE_REQUIRED"
+    "external_vault_online": true,
+    "external_vault_free_gb": 3753.3,
+    "total_active_devices": 10,
+    "macmini_ssd_free_gb": 118.3,
+    "imac_ssd_free_gb": 234.3,
+    "git_footprint_mb": 3980.9
+  },
+  "dual_node_cluster": {
+    "macmini": {
+      "hostname": "bag-yeong-uui-Macmini.local",
+      "role": "회사 주 수집기 (짝수 샤드 · 외장하드 직행 · 공공/국회/기자/컬처/캠프)",
+      "ssd_free_gb": 118.3,
+      "vault_online": true,
+      "vault_free_gb": 3753.3,
+      "cluster_cycles": 248,
+      "cluster_last_cycle": "2026-12-01T15:46:07.766194+09:00",
+      "art_vault_blobs": 16716,
+      "art_harvester_status": "RUNNING",
+      "active_launchagents": 14
+    },
+    "imac": {
+      "hostname": "bag-yeong-uui-iMac.local",
+      "tailscale_ip": "100.68.30.57",
+      "reachable": true,
+      "ssd_free_gb": 234.3,
+      "art_staging_blobs": 2738,
+      "art_harvester_status": "RUNNING",
+      "active_launchagents": 8,
+      "parallel_pipelines": {
+        "checked_at": "2026-12-01T06:27:32.248603+00:00",
+        "mode": "parallel",
+        "jobs": {
+          "people": {
+            "status": "ok",
+            "sqlite_count": 247,
+            "query_status": "COLLECTED",
+            "successful_queries": 3,
+            "attempted_queries": 3
+          },
+          "law": {
+            "status": "ok",
+            "sqlite_count": 57,
+            "query_status": "HEALTHY_GENUINE"
+          },
+          "insu": {
+            "status": "ok",
+            "sqlite_count": 16,
+            "query_status": "HEALTHY_GENUINE"
+          },
+          "asset": {
+            "status": "ok",
+            "sqlite_count": 21,
+            "query_status": "HEALTHY_GENUINE"
+          }
+        }
+      },
+      "transition_audit": {
+        "checked_at": "2026-12-01T15:40:58+09:00",
+        "mode": "parallel_handoff",
+        "imac_launch_jobs": {
+          "com.limery.daily-family-review": {
+            "running": false,
+            "last_exit": 0
+          },
+          "com.moyeora.culture-intelligence": {
+            "running": false,
+            "last_exit": 0
+          },
+          "com.moyeora.media-inbox-imac": {
+            "running": false,
+            "last_exit": 0
+          },
+          "com.letscamp.imac-vision-preview": {
+            "running": false,
+            "last_exit": 0
+          }
+        },
+        "unexpected_mini_labels_on_imac": [],
+        "calendar_delivery": {
+          "state": "fresh",
+          "changed_at": "2026-12-01T05:20:09+09:00",
+          "age_hours": 10.35,
+          "reported_events": 351,
+          "delivered_events": 351,
+          "calendar_files": 3
+        },
+        "imac_outputs": {
+          "family_review": {
+            "state": "fresh",
+            "changed_at": "2026-12-01T07:09:07+09:00",
+            "age_hours": 8.53
+          },
+          "culture_quality": {
+            "state": "fresh",
+            "changed_at": "2026-12-01T02:20:08+09:00",
+            "age_hours": 13.35
+          },
+          "media_suggestions": {
+            "state": "fresh",
+            "changed_at": "2026-12-01T02:55:04+09:00",
+            "age_hours": 12.77
+          },
+          "camp_preview": {
+            "state": "fresh",
+            "changed_at": "2026-12-01T03:30:08+09:00",
+            "age_hours": 12.18
+          }
+        },
+        "failures": []
+      },
+      "personal_vault_connected": false,
+      "mounted_external_volumes": []
+    },
+    "git_footprint": {
+      "total_mb": 3980.9,
+      "heavy_repos": [
+        {
+          "repo": "CultureFlow",
+          "size_mb": 1519.9
+        },
+        {
+          "repo": "calendar",
+          "size_mb": 517.9
+        },
+        {
+          "repo": "art",
+          "size_mb": 356.0
+        },
+        {
+          "repo": "newsboard-local/news/data",
+          "size_mb": 269.8
+        },
+        {
+          "repo": "newsboard-local/gov/main/data",
+          "size_mb": 221.1
+        },
+        {
+          "repo": "newsboard-local/mirror-data",
+          "size_mb": 207.9
+        },
+        {
+          "repo": "people",
+          "size_mb": 185.9
+        },
+        {
+          "repo": "camp",
+          "size_mb": 182.4
+        },
+        {
+          "repo": "family_os_web",
+          "size_mb": 115.6
+        },
+        {
+          "repo": "hair",
+          "size_mb": 108.0
+        }
+      ]
+    }
   },
   "services": [
     {
       "service_id": "people",
       "name": "렛츠피플",
-      "status": "UNKNOWN",
+      "status": "COLLECTED",
       "is_genuine_data": false,
-      "indexed_records": 0,
-      "daily_added": 0,
-      "storage_mb": 0.0,
+      "indexed_records": 111549,
+      "daily_added": 3,
+      "storage_mb": 48.56,
       "devices": [
         {
           "id": "ppl-wikidata",
           "name": "글로벌 위키데이터 인물 수집기",
           "stage": "수집",
-          "volume": 0,
+          "volume": 111549,
           "unit": "인물",
           "status": "ACTIVE_RUNNING",
-          "desc": "10만+ 글로벌 정·재계 인물 실시간 색인"
-        },
-        {
-          "id": "ppl-defaulter",
-          "name": "행안부·위택스 고액체납자 수집기",
-          "stage": "수집",
-          "volume": 13697,
-          "unit": "체납건",
-          "status": "ACTIVE_RUNNING",
-          "desc": "지방세 1천만원 이상 체납 9,409억원 추적"
-        },
-        {
-          "id": "ppl-medical",
-          "name": "공공 보건의료인 프로필 수집기",
-          "stage": "수집",
-          "volume": 156,
-          "unit": "의료인",
-          "status": "ACTIVE_RUNNING",
-          "desc": "전국 의사·치과의사·한의사·약사 프로필"
+          "desc": "SQLite 실측 111,549명 (쿼리 상태: COLLECTED)"
         },
         {
           "id": "ppl-ontology",
           "name": "가계도·학력 심층 온톨로지 엔진",
           "stage": "분석",
-          "volume": 0,
+          "volume": 222786,
           "unit": "관계망",
           "status": "ACTIVE_RUNNING",
-          "desc": "가계도 0명 / 학력 0명 심층 연결"
+          "desc": "가계도 111,393명 / 학력 111,393명 실측 연결"
         }
       ]
     },
     {
       "service_id": "insu",
       "name": "렛츠인슈",
-      "status": "UNKNOWN",
-      "is_genuine_data": false,
-      "indexed_records": 0,
+      "status": "HEALTHY_GENUINE",
+      "is_genuine_data": true,
+      "indexed_records": 16,
       "daily_added": 0,
-      "storage_mb": 0.0,
+      "storage_mb": 0.11,
       "devices": [
         {
-          "id": "insu-clauses",
-          "name": "1~4세대 표준약관 조항 수집기",
-          "stage": "수집",
-          "volume": 32,
-          "unit": "약관군",
-          "status": "ACTIVE_RUNNING",
-          "desc": "1~4세대 실손 및 3대 질병 표준약관"
-        },
-        {
           "id": "insu-disputes",
-          "name": "금감원·소비자원 분쟁조정 룰셋 엔진",
+          "name": "분쟁조정 청구 판정 룰셋 엔진",
           "stage": "분석",
           "volume": 16,
           "unit": "판정룰",
           "status": "ACTIVE_RUNNING",
-          "desc": "도수치료·백내장·하이푸·누수 16대 룰셋"
-        },
-        {
-          "id": "insu-fts5",
-          "name": "약관·청구 방어전략 FTS5 인덱서",
-          "stage": "검증",
-          "volume": 16,
-          "unit": "색인",
-          "status": "ACTIVE_RUNNING",
-          "desc": "claim_rules_fts 키워드 고속 검색"
+          "desc": "insurance_claim_engine.db 실측 16개 시나리오"
         }
       ]
     },
     {
       "service_id": "law",
       "name": "렛츠로",
-      "status": "UNKNOWN",
-      "is_genuine_data": false,
-      "indexed_records": 0,
+      "status": "HEALTHY_GENUINE",
+      "is_genuine_data": true,
+      "indexed_records": 16,
       "daily_added": 0,
-      "storage_mb": 0.0,
+      "storage_mb": 0.17,
       "devices": [
         {
           "id": "law-statutes",
-          "name": "36대 법령 전문 조문 수집기",
+          "name": "법령·조문 마스터 수집기",
           "stage": "수집",
-          "volume": 16,
-          "unit": "법률",
+          "volume": 57,
+          "unit": "조문",
           "status": "ACTIVE_RUNNING",
-          "desc": "헌법·민법·상법·형법 등 57개 주요 조문"
+          "desc": "법령 16건 · 조문 57개 SQLite 실측"
         },
         {
           "id": "law-precedents",
-          "name": "대법원 전원합의체 판례 추출기",
-          "stage": "수집",
+          "name": "대법원 판례·FTS5 검색 색인",
+          "stage": "검증",
           "volume": 15,
           "unit": "판례",
           "status": "ACTIVE_RUNNING",
-          "desc": "백내장·누수비용·임대차 등 리딩 판결"
-        },
-        {
-          "id": "law-fts5",
-          "name": "조문·판례 FTS5 전문검색 엔진",
-          "stage": "검증",
-          "volume": 72,
-          "unit": "색인",
-          "status": "ACTIVE_RUNNING",
-          "desc": "articles_fts 및 precedents_fts 양방향 색인"
+          "desc": "articles_fts · precedents_fts 양방향 전문 검색"
         }
       ]
     },
     {
       "service_id": "asset",
       "name": "렛츠에셋",
-      "status": "UNKNOWN",
-      "is_genuine_data": false,
-      "indexed_records": 0,
+      "status": "HEALTHY_GENUINE",
+      "is_genuine_data": true,
+      "indexed_records": 21,
       "daily_added": 0,
-      "storage_mb": 0.0,
+      "storage_mb": 0.15,
       "devices": [
         {
           "id": "asset-krx",
-          "name": "KRX 21대 대장주 실시간 시총 수집기",
+          "name": "KRX 상장사 유니버스·FTS5 색인",
           "stage": "수집",
           "volume": 21,
           "unit": "상장사",
           "status": "ACTIVE_RUNNING",
-          "desc": "삼성전자, SK하이닉스 등 시총 1,200조원 추적"
-        },
-        {
-          "id": "asset-dart",
-          "name": "DART 5% 대량보유 지분 공시 추출기",
-          "stage": "수집",
-          "volume": 21,
-          "unit": "공시군",
-          "status": "ACTIVE_RUNNING",
-          "desc": "국민연금, 블랙록, 대주주 지분율 연동"
-        },
-        {
-          "id": "asset-fts5",
-          "name": "상장사·지배구조 FTS5 검색 엔진",
-          "stage": "검증",
-          "volume": 21,
-          "unit": "색인",
-          "status": "ACTIVE_RUNNING",
-          "desc": "corps_fts 종목·지배구조 실시간 검색"
+          "desc": "krx_universe.db 실측 21개 상장사"
         }
       ]
     },
     {
       "service_id": "art",
       "name": "렛츠아트",
-      "status": "UNKNOWN",
+      "status": "HEALTHY",
       "is_genuine_data": false,
-      "indexed_records": 0,
+      "indexed_records": 15230,
       "daily_added": 0,
-      "storage_mb": 0.0,
+      "storage_mb": 221.15,
       "devices": [
         {
-          "id": "art-met",
-          "name": "메트로폴리탄 미술관(Met) 수집기",
+          "id": "art-catalog",
+          "name": "전 세계 미술관 카탈로그 샤드",
           "stage": "수집",
-          "volume": 3250,
+          "volume": 31541,
           "unit": "작품",
           "status": "ACTIVE_RUNNING",
-          "desc": "The Met 회화·조각 고화질 컬렉션"
-        },
-        {
-          "id": "art-aic",
-          "name": "시카고 미술관(AIC) 수집 파이프라인",
-          "stage": "수집",
-          "volume": 2680,
-          "unit": "작품",
-          "status": "ACTIVE_RUNNING",
-          "desc": "인상주의·근현대 명화 스트림"
-        },
-        {
-          "id": "art-cma",
-          "name": "클리블랜드 미술관(CMA) 하베스터",
-          "stage": "수집",
-          "volume": 2048,
-          "unit": "작품",
-          "status": "ACTIVE_RUNNING",
-          "desc": "동양화·아시아 유물 고화질 자산"
+          "desc": "Met·AIC·CMA·Rijks·Louvre 등 통합 카탈로그 실측"
         },
         {
           "id": "art-vault",
-          "name": "외장하드 2400px WebP 적재 엔진",
+          "name": "외장하드 2400px WebP 볼트 적재",
           "stage": "저장",
-          "volume": 281,
+          "volume": 16716,
           "unit": "WebP 블롭",
           "status": "ACTIVE_RUNNING",
-          "desc": "외장하드 직통 적재 및 SHA-256 중복 방지"
+          "desc": "회사 외장하드 직통 적재 (RULE #74 SHA-256 중복 차단)"
         }
       ]
     },
     {
       "service_id": "news",
       "name": "뉴스보드",
-      "status": "UNKNOWN",
-      "is_genuine_data": false,
-      "indexed_records": 0,
+      "status": "HEALTHY_GENUINE",
+      "is_genuine_data": true,
+      "indexed_records": 10,
       "daily_added": 0,
-      "storage_mb": 0.0,
+      "storage_mb": 919.99,
       "devices": [
         {
-          "id": "nb-assembly",
-          "name": "국회 10대 상임위 입법·표결 크롤러",
+          "id": "nb-today",
+          "name": "뉴스보드 일일 이슈·여론 보강",
           "stage": "수집",
-          "volume": 1545374,
-          "unit": "표결행",
+          "volume": 10,
+          "unit": "이슈",
           "status": "ACTIVE_RUNNING",
-          "desc": "열린국회 법안 및 본회의 표결 전수"
+          "desc": "today.json 실측 10건"
         },
         {
-          "id": "nb-vector",
-          "name": "bge-m3 의원 표결 패턴 벡터화 노드",
+          "id": "nb-journalists",
+          "name": "언론인·기자 인물 아카이브",
           "stage": "분석",
-          "volume": 487,
-          "unit": "의원",
+          "volume": 63,
+          "unit": "명",
           "status": "ACTIVE_RUNNING",
-          "desc": "1024차원 임베딩 정당 이탈률 분석"
+          "desc": "reporters_local.json 실측 63명"
         }
       ]
     }
@@ -264,188 +332,91 @@
       "id": "ppl-wikidata",
       "name": "글로벌 위키데이터 인물 수집기",
       "stage": "수집",
-      "volume": 0,
+      "volume": 111549,
       "unit": "인물",
       "status": "ACTIVE_RUNNING",
-      "desc": "10만+ 글로벌 정·재계 인물 실시간 색인"
-    },
-    {
-      "id": "ppl-defaulter",
-      "name": "행안부·위택스 고액체납자 수집기",
-      "stage": "수집",
-      "volume": 13697,
-      "unit": "체납건",
-      "status": "ACTIVE_RUNNING",
-      "desc": "지방세 1천만원 이상 체납 9,409억원 추적"
-    },
-    {
-      "id": "ppl-medical",
-      "name": "공공 보건의료인 프로필 수집기",
-      "stage": "수집",
-      "volume": 156,
-      "unit": "의료인",
-      "status": "ACTIVE_RUNNING",
-      "desc": "전국 의사·치과의사·한의사·약사 프로필"
+      "desc": "SQLite 실측 111,549명 (쿼리 상태: COLLECTED)"
     },
     {
       "id": "ppl-ontology",
       "name": "가계도·학력 심층 온톨로지 엔진",
       "stage": "분석",
-      "volume": 0,
+      "volume": 222786,
       "unit": "관계망",
       "status": "ACTIVE_RUNNING",
-      "desc": "가계도 0명 / 학력 0명 심층 연결"
-    },
-    {
-      "id": "insu-clauses",
-      "name": "1~4세대 표준약관 조항 수집기",
-      "stage": "수집",
-      "volume": 32,
-      "unit": "약관군",
-      "status": "ACTIVE_RUNNING",
-      "desc": "1~4세대 실손 및 3대 질병 표준약관"
+      "desc": "가계도 111,393명 / 학력 111,393명 실측 연결"
     },
     {
       "id": "insu-disputes",
-      "name": "금감원·소비자원 분쟁조정 룰셋 엔진",
+      "name": "분쟁조정 청구 판정 룰셋 엔진",
       "stage": "분석",
       "volume": 16,
       "unit": "판정룰",
       "status": "ACTIVE_RUNNING",
-      "desc": "도수치료·백내장·하이푸·누수 16대 룰셋"
-    },
-    {
-      "id": "insu-fts5",
-      "name": "약관·청구 방어전략 FTS5 인덱서",
-      "stage": "검증",
-      "volume": 16,
-      "unit": "색인",
-      "status": "ACTIVE_RUNNING",
-      "desc": "claim_rules_fts 키워드 고속 검색"
+      "desc": "insurance_claim_engine.db 실측 16개 시나리오"
     },
     {
       "id": "law-statutes",
-      "name": "36대 법령 전문 조문 수집기",
+      "name": "법령·조문 마스터 수집기",
       "stage": "수집",
-      "volume": 16,
-      "unit": "법률",
+      "volume": 57,
+      "unit": "조문",
       "status": "ACTIVE_RUNNING",
-      "desc": "헌법·민법·상법·형법 등 57개 주요 조문"
+      "desc": "법령 16건 · 조문 57개 SQLite 실측"
     },
     {
       "id": "law-precedents",
-      "name": "대법원 전원합의체 판례 추출기",
-      "stage": "수집",
+      "name": "대법원 판례·FTS5 검색 색인",
+      "stage": "검증",
       "volume": 15,
       "unit": "판례",
       "status": "ACTIVE_RUNNING",
-      "desc": "백내장·누수비용·임대차 등 리딩 판결"
-    },
-    {
-      "id": "law-fts5",
-      "name": "조문·판례 FTS5 전문검색 엔진",
-      "stage": "검증",
-      "volume": 72,
-      "unit": "색인",
-      "status": "ACTIVE_RUNNING",
-      "desc": "articles_fts 및 precedents_fts 양방향 색인"
+      "desc": "articles_fts · precedents_fts 양방향 전문 검색"
     },
     {
       "id": "asset-krx",
-      "name": "KRX 21대 대장주 실시간 시총 수집기",
+      "name": "KRX 상장사 유니버스·FTS5 색인",
       "stage": "수집",
       "volume": 21,
       "unit": "상장사",
       "status": "ACTIVE_RUNNING",
-      "desc": "삼성전자, SK하이닉스 등 시총 1,200조원 추적"
+      "desc": "krx_universe.db 실측 21개 상장사"
     },
     {
-      "id": "asset-dart",
-      "name": "DART 5% 대량보유 지분 공시 추출기",
+      "id": "art-catalog",
+      "name": "전 세계 미술관 카탈로그 샤드",
       "stage": "수집",
-      "volume": 21,
-      "unit": "공시군",
-      "status": "ACTIVE_RUNNING",
-      "desc": "국민연금, 블랙록, 대주주 지분율 연동"
-    },
-    {
-      "id": "asset-fts5",
-      "name": "상장사·지배구조 FTS5 검색 엔진",
-      "stage": "검증",
-      "volume": 21,
-      "unit": "색인",
-      "status": "ACTIVE_RUNNING",
-      "desc": "corps_fts 종목·지배구조 실시간 검색"
-    },
-    {
-      "id": "art-met",
-      "name": "메트로폴리탄 미술관(Met) 수집기",
-      "stage": "수집",
-      "volume": 3250,
+      "volume": 31541,
       "unit": "작품",
       "status": "ACTIVE_RUNNING",
-      "desc": "The Met 회화·조각 고화질 컬렉션"
-    },
-    {
-      "id": "art-aic",
-      "name": "시카고 미술관(AIC) 수집 파이프라인",
-      "stage": "수집",
-      "volume": 2680,
-      "unit": "작품",
-      "status": "ACTIVE_RUNNING",
-      "desc": "인상주의·근현대 명화 스트림"
-    },
-    {
-      "id": "art-cma",
-      "name": "클리블랜드 미술관(CMA) 하베스터",
-      "stage": "수집",
-      "volume": 2048,
-      "unit": "작품",
-      "status": "ACTIVE_RUNNING",
-      "desc": "동양화·아시아 유물 고화질 자산"
+      "desc": "Met·AIC·CMA·Rijks·Louvre 등 통합 카탈로그 실측"
     },
     {
       "id": "art-vault",
-      "name": "외장하드 2400px WebP 적재 엔진",
+      "name": "외장하드 2400px WebP 볼트 적재",
       "stage": "저장",
-      "volume": 281,
+      "volume": 16716,
       "unit": "WebP 블롭",
       "status": "ACTIVE_RUNNING",
-      "desc": "외장하드 직통 적재 및 SHA-256 중복 방지"
+      "desc": "회사 외장하드 직통 적재 (RULE #74 SHA-256 중복 차단)"
     },
     {
-      "id": "nb-assembly",
-      "name": "국회 10대 상임위 입법·표결 크롤러",
+      "id": "nb-today",
+      "name": "뉴스보드 일일 이슈·여론 보강",
       "stage": "수집",
-      "volume": 1545374,
-      "unit": "표결행",
+      "volume": 10,
+      "unit": "이슈",
       "status": "ACTIVE_RUNNING",
-      "desc": "열린국회 법안 및 본회의 표결 전수"
+      "desc": "today.json 실측 10건"
     },
     {
-      "id": "nb-vector",
-      "name": "bge-m3 의원 표결 패턴 벡터화 노드",
+      "id": "nb-journalists",
+      "name": "언론인·기자 인물 아카이브",
       "stage": "분석",
-      "volume": 487,
-      "unit": "의원",
+      "volume": 63,
+      "unit": "명",
       "status": "ACTIVE_RUNNING",
-      "desc": "1024차원 임베딩 정당 이탈률 분석"
-    }
-  ],
-  "metric_provenance": "observed_runs",
-  "run_event_store": "data/automation_runs.json",
-  "caution_alerts": [
-    {
-      "id": "alert_sentinel_unverified_11/30",
-      "level": "WARNING",
-      "service_id": "all",
-      "service_name": "센티널 통합 감시",
-      "badge_text": "실측 대기",
-      "badge_bg": "#fef3c7",
-      "badge_color": "#92400e",
-      "title": "실행 이벤트가 없어 운영 상태를 검증할 수 없습니다",
-      "desc": "서비스 원장과 설정값은 존재하지만 최근 SUCCESS/FAILED 실행 이벤트가 없습니다. 정상 가동이나 자동 치유로 표시하지 않습니다.",
-      "timestamp": "2026-11-30T11:50:00.946865+09:00"
+      "desc": "reporters_local.json 실측 63명"
     }
   ]
 }
