@@ -1,249 +1,133 @@
 {
   "schema_version": "3.6.0",
-  "last_updated": "2026-12-01T15:50:57.486291+09:00",
+  "last_updated": "2026-12-01T19:04:09.085553+09:00",
   "is_genuine_observability": true,
   "total_services_monitored": 6,
   "summary": {
-    "total_verified_records": 126842,
-    "total_storage_mb": 1264.69,
-    "today_ingested_count": 3,
-    "ecosystem_health_score": 100.0,
+    "total_verified_records": 0,
+    "total_storage_mb": 0.0,
+    "today_ingested_count": 0,
+    "ecosystem_health_score": null,
     "overall_status": "OPTIMAL_GENUINE",
     "rule_74_media_compliant": true,
-    "external_vault_online": true,
-    "external_vault_free_gb": 3753.3,
+    "external_vault_online": false,
+    "external_vault_free_gb": 0.0,
     "total_active_devices": 10,
-    "macmini_ssd_free_gb": 118.3,
-    "imac_ssd_free_gb": 234.3,
-    "git_footprint_mb": 3980.9
+    "macmini_ssd_free_gb": 86.7,
+    "imac_ssd_free_gb": null,
+    "git_footprint_mb": 1.1,
+    "total_indexed_records": null,
+    "total_daily_ingest_rate": null,
+    "zero_drop_anomalies": 0,
+    "flat_curve_anomalies": 0,
+    "total_standalone_services": 0,
+    "status": "EVIDENCE_REQUIRED"
   },
   "dual_node_cluster": {
     "macmini": {
       "hostname": "bag-yeong-uui-Macmini.local",
       "role": "회사 주 수집기 (짝수 샤드 · 외장하드 직행 · 공공/국회/기자/컬처/캠프)",
-      "ssd_free_gb": 118.3,
-      "vault_online": true,
-      "vault_free_gb": 3753.3,
-      "cluster_cycles": 248,
-      "cluster_last_cycle": "2026-12-01T15:46:07.766194+09:00",
-      "art_vault_blobs": 16716,
-      "art_harvester_status": "RUNNING",
-      "active_launchagents": 14
+      "ssd_free_gb": 86.7,
+      "vault_online": false,
+      "vault_free_gb": 0.0,
+      "cluster_cycles": 0,
+      "cluster_last_cycle": null,
+      "art_vault_blobs": 0,
+      "art_harvester_status": "IDLE",
+      "active_launchagents": 0
     },
     "imac": {
       "hostname": "bag-yeong-uui-iMac.local",
       "tailscale_ip": "100.68.30.57",
-      "reachable": true,
-      "ssd_free_gb": 234.3,
-      "art_staging_blobs": 2738,
-      "art_harvester_status": "RUNNING",
-      "active_launchagents": 8,
-      "parallel_pipelines": {
-        "checked_at": "2026-12-01T06:27:32.248603+00:00",
-        "mode": "parallel",
-        "jobs": {
-          "people": {
-            "status": "ok",
-            "sqlite_count": 247,
-            "query_status": "COLLECTED",
-            "successful_queries": 3,
-            "attempted_queries": 3
-          },
-          "law": {
-            "status": "ok",
-            "sqlite_count": 57,
-            "query_status": "HEALTHY_GENUINE"
-          },
-          "insu": {
-            "status": "ok",
-            "sqlite_count": 16,
-            "query_status": "HEALTHY_GENUINE"
-          },
-          "asset": {
-            "status": "ok",
-            "sqlite_count": 21,
-            "query_status": "HEALTHY_GENUINE"
-          }
-        }
-      },
-      "transition_audit": {
-        "checked_at": "2026-12-01T15:40:58+09:00",
-        "mode": "parallel_handoff",
-        "imac_launch_jobs": {
-          "com.limery.daily-family-review": {
-            "running": false,
-            "last_exit": 0
-          },
-          "com.moyeora.culture-intelligence": {
-            "running": false,
-            "last_exit": 0
-          },
-          "com.moyeora.media-inbox-imac": {
-            "running": false,
-            "last_exit": 0
-          },
-          "com.letscamp.imac-vision-preview": {
-            "running": false,
-            "last_exit": 0
-          }
-        },
-        "unexpected_mini_labels_on_imac": [],
-        "calendar_delivery": {
-          "state": "fresh",
-          "changed_at": "2026-12-01T05:20:09+09:00",
-          "age_hours": 10.35,
-          "reported_events": 351,
-          "delivered_events": 351,
-          "calendar_files": 3
-        },
-        "imac_outputs": {
-          "family_review": {
-            "state": "fresh",
-            "changed_at": "2026-12-01T07:09:07+09:00",
-            "age_hours": 8.53
-          },
-          "culture_quality": {
-            "state": "fresh",
-            "changed_at": "2026-12-01T02:20:08+09:00",
-            "age_hours": 13.35
-          },
-          "media_suggestions": {
-            "state": "fresh",
-            "changed_at": "2026-12-01T02:55:04+09:00",
-            "age_hours": 12.77
-          },
-          "camp_preview": {
-            "state": "fresh",
-            "changed_at": "2026-12-01T03:30:08+09:00",
-            "age_hours": 12.18
-          }
-        },
-        "failures": []
-      },
-      "personal_vault_connected": false,
-      "mounted_external_volumes": []
+      "reachable": false,
+      "ssd_free_gb": null,
+      "art_staging_blobs": 0,
+      "art_harvester_status": "UNKNOWN",
+      "active_launchagents": 0,
+      "parallel_pipelines": null,
+      "transition_audit": null,
+      "personal_vault_connected": false
     },
     "git_footprint": {
-      "total_mb": 3980.9,
-      "heavy_repos": [
-        {
-          "repo": "CultureFlow",
-          "size_mb": 1519.9
-        },
-        {
-          "repo": "calendar",
-          "size_mb": 517.9
-        },
-        {
-          "repo": "art",
-          "size_mb": 356.0
-        },
-        {
-          "repo": "newsboard-local/news/data",
-          "size_mb": 269.8
-        },
-        {
-          "repo": "newsboard-local/gov/main/data",
-          "size_mb": 221.1
-        },
-        {
-          "repo": "newsboard-local/mirror-data",
-          "size_mb": 207.9
-        },
-        {
-          "repo": "people",
-          "size_mb": 185.9
-        },
-        {
-          "repo": "camp",
-          "size_mb": 182.4
-        },
-        {
-          "repo": "family_os_web",
-          "size_mb": 115.6
-        },
-        {
-          "repo": "hair",
-          "size_mb": 108.0
-        }
-      ]
+      "total_mb": 1.1,
+      "heavy_repos": []
     }
   },
   "services": [
     {
       "service_id": "people",
       "name": "렛츠피플",
-      "status": "COLLECTED",
+      "status": "UNKNOWN",
       "is_genuine_data": false,
-      "indexed_records": 111549,
-      "daily_added": 3,
-      "storage_mb": 48.56,
+      "indexed_records": 0,
+      "daily_added": 0,
+      "storage_mb": 0.0,
       "devices": [
         {
           "id": "ppl-wikidata",
           "name": "글로벌 위키데이터 인물 수집기",
           "stage": "수집",
-          "volume": 111549,
+          "volume": 0,
           "unit": "인물",
-          "status": "ACTIVE_RUNNING",
-          "desc": "SQLite 실측 111,549명 (쿼리 상태: COLLECTED)"
+          "status": "IDLE",
+          "desc": "SQLite 실측 0명 (쿼리 상태: 확인 중)"
         },
         {
           "id": "ppl-ontology",
           "name": "가계도·학력 심층 온톨로지 엔진",
           "stage": "분석",
-          "volume": 222786,
+          "volume": 0,
           "unit": "관계망",
-          "status": "ACTIVE_RUNNING",
-          "desc": "가계도 111,393명 / 학력 111,393명 실측 연결"
+          "status": "IDLE",
+          "desc": "가계도 0명 / 학력 0명 실측 연결"
         }
       ]
     },
     {
       "service_id": "insu",
       "name": "렛츠인슈",
-      "status": "HEALTHY_GENUINE",
-      "is_genuine_data": true,
-      "indexed_records": 16,
+      "status": "UNKNOWN",
+      "is_genuine_data": false,
+      "indexed_records": 0,
       "daily_added": 0,
-      "storage_mb": 0.11,
+      "storage_mb": 0.0,
       "devices": [
         {
           "id": "insu-disputes",
           "name": "분쟁조정 청구 판정 룰셋 엔진",
           "stage": "분석",
-          "volume": 16,
+          "volume": 0,
           "unit": "판정룰",
-          "status": "ACTIVE_RUNNING",
-          "desc": "insurance_claim_engine.db 실측 16개 시나리오"
+          "status": "IDLE",
+          "desc": "insurance_claim_engine.db 실측 0개 시나리오"
         }
       ]
     },
     {
       "service_id": "law",
       "name": "렛츠로",
-      "status": "HEALTHY_GENUINE",
-      "is_genuine_data": true,
-      "indexed_records": 16,
+      "status": "UNKNOWN",
+      "is_genuine_data": false,
+      "indexed_records": 0,
       "daily_added": 0,
-      "storage_mb": 0.17,
+      "storage_mb": 0.0,
       "devices": [
         {
           "id": "law-statutes",
           "name": "법령·조문 마스터 수집기",
           "stage": "수집",
-          "volume": 57,
+          "volume": 0,
           "unit": "조문",
-          "status": "ACTIVE_RUNNING",
-          "desc": "법령 16건 · 조문 57개 SQLite 실측"
+          "status": "IDLE",
+          "desc": "법령 0건 · 조문 0개 SQLite 실측"
         },
         {
           "id": "law-precedents",
           "name": "대법원 판례·FTS5 검색 색인",
           "stage": "검증",
-          "volume": 15,
+          "volume": 0,
           "unit": "판례",
-          "status": "ACTIVE_RUNNING",
+          "status": "IDLE",
           "desc": "articles_fts · precedents_fts 양방향 전문 검색"
         }
       ]
@@ -251,48 +135,48 @@
     {
       "service_id": "asset",
       "name": "렛츠에셋",
-      "status": "HEALTHY_GENUINE",
-      "is_genuine_data": true,
-      "indexed_records": 21,
+      "status": "UNKNOWN",
+      "is_genuine_data": false,
+      "indexed_records": 0,
       "daily_added": 0,
-      "storage_mb": 0.15,
+      "storage_mb": 0.0,
       "devices": [
         {
           "id": "asset-krx",
           "name": "KRX 상장사 유니버스·FTS5 색인",
           "stage": "수집",
-          "volume": 21,
+          "volume": 0,
           "unit": "상장사",
-          "status": "ACTIVE_RUNNING",
-          "desc": "krx_universe.db 실측 21개 상장사"
+          "status": "IDLE",
+          "desc": "krx_universe.db 실측 0개 상장사"
         }
       ]
     },
     {
       "service_id": "art",
       "name": "렛츠아트",
-      "status": "HEALTHY",
+      "status": "UNKNOWN",
       "is_genuine_data": false,
-      "indexed_records": 15230,
+      "indexed_records": 0,
       "daily_added": 0,
-      "storage_mb": 221.15,
+      "storage_mb": 0.0,
       "devices": [
         {
           "id": "art-catalog",
           "name": "전 세계 미술관 카탈로그 샤드",
           "stage": "수집",
-          "volume": 31541,
+          "volume": 0,
           "unit": "작품",
-          "status": "ACTIVE_RUNNING",
+          "status": "IDLE",
           "desc": "Met·AIC·CMA·Rijks·Louvre 등 통합 카탈로그 실측"
         },
         {
           "id": "art-vault",
           "name": "외장하드 2400px WebP 볼트 적재",
           "stage": "저장",
-          "volume": 16716,
+          "volume": 0,
           "unit": "WebP 블롭",
-          "status": "ACTIVE_RUNNING",
+          "status": "READY",
           "desc": "회사 외장하드 직통 적재 (RULE #74 SHA-256 중복 차단)"
         }
       ]
@@ -300,29 +184,29 @@
     {
       "service_id": "news",
       "name": "뉴스보드",
-      "status": "HEALTHY_GENUINE",
-      "is_genuine_data": true,
-      "indexed_records": 10,
+      "status": "UNKNOWN",
+      "is_genuine_data": false,
+      "indexed_records": 0,
       "daily_added": 0,
-      "storage_mb": 919.99,
+      "storage_mb": 0.0,
       "devices": [
         {
           "id": "nb-today",
           "name": "뉴스보드 일일 이슈·여론 보강",
           "stage": "수집",
-          "volume": 10,
+          "volume": 0,
           "unit": "이슈",
-          "status": "ACTIVE_RUNNING",
-          "desc": "today.json 실측 10건"
+          "status": "IDLE",
+          "desc": "today.json 실측 0건"
         },
         {
           "id": "nb-journalists",
           "name": "언론인·기자 인물 아카이브",
           "stage": "분석",
-          "volume": 63,
+          "volume": 0,
           "unit": "명",
-          "status": "ACTIVE_RUNNING",
-          "desc": "reporters_local.json 실측 63명"
+          "status": "IDLE",
+          "desc": "reporters_local.json 실측 0명"
         }
       ]
     }
@@ -332,91 +216,107 @@
       "id": "ppl-wikidata",
       "name": "글로벌 위키데이터 인물 수집기",
       "stage": "수집",
-      "volume": 111549,
+      "volume": 0,
       "unit": "인물",
-      "status": "ACTIVE_RUNNING",
-      "desc": "SQLite 실측 111,549명 (쿼리 상태: COLLECTED)"
+      "status": "IDLE",
+      "desc": "SQLite 실측 0명 (쿼리 상태: 확인 중)"
     },
     {
       "id": "ppl-ontology",
       "name": "가계도·학력 심층 온톨로지 엔진",
       "stage": "분석",
-      "volume": 222786,
+      "volume": 0,
       "unit": "관계망",
-      "status": "ACTIVE_RUNNING",
-      "desc": "가계도 111,393명 / 학력 111,393명 실측 연결"
+      "status": "IDLE",
+      "desc": "가계도 0명 / 학력 0명 실측 연결"
     },
     {
       "id": "insu-disputes",
       "name": "분쟁조정 청구 판정 룰셋 엔진",
       "stage": "분석",
-      "volume": 16,
+      "volume": 0,
       "unit": "판정룰",
-      "status": "ACTIVE_RUNNING",
-      "desc": "insurance_claim_engine.db 실측 16개 시나리오"
+      "status": "IDLE",
+      "desc": "insurance_claim_engine.db 실측 0개 시나리오"
     },
     {
       "id": "law-statutes",
       "name": "법령·조문 마스터 수집기",
       "stage": "수집",
-      "volume": 57,
+      "volume": 0,
       "unit": "조문",
-      "status": "ACTIVE_RUNNING",
-      "desc": "법령 16건 · 조문 57개 SQLite 실측"
+      "status": "IDLE",
+      "desc": "법령 0건 · 조문 0개 SQLite 실측"
     },
     {
       "id": "law-precedents",
       "name": "대법원 판례·FTS5 검색 색인",
       "stage": "검증",
-      "volume": 15,
+      "volume": 0,
       "unit": "판례",
-      "status": "ACTIVE_RUNNING",
+      "status": "IDLE",
       "desc": "articles_fts · precedents_fts 양방향 전문 검색"
     },
     {
       "id": "asset-krx",
       "name": "KRX 상장사 유니버스·FTS5 색인",
       "stage": "수집",
-      "volume": 21,
+      "volume": 0,
       "unit": "상장사",
-      "status": "ACTIVE_RUNNING",
-      "desc": "krx_universe.db 실측 21개 상장사"
+      "status": "IDLE",
+      "desc": "krx_universe.db 실측 0개 상장사"
     },
     {
       "id": "art-catalog",
       "name": "전 세계 미술관 카탈로그 샤드",
       "stage": "수집",
-      "volume": 31541,
+      "volume": 0,
       "unit": "작품",
-      "status": "ACTIVE_RUNNING",
+      "status": "IDLE",
       "desc": "Met·AIC·CMA·Rijks·Louvre 등 통합 카탈로그 실측"
     },
     {
       "id": "art-vault",
       "name": "외장하드 2400px WebP 볼트 적재",
       "stage": "저장",
-      "volume": 16716,
+      "volume": 0,
       "unit": "WebP 블롭",
-      "status": "ACTIVE_RUNNING",
+      "status": "READY",
       "desc": "회사 외장하드 직통 적재 (RULE #74 SHA-256 중복 차단)"
     },
     {
       "id": "nb-today",
       "name": "뉴스보드 일일 이슈·여론 보강",
       "stage": "수집",
-      "volume": 10,
+      "volume": 0,
       "unit": "이슈",
-      "status": "ACTIVE_RUNNING",
-      "desc": "today.json 실측 10건"
+      "status": "IDLE",
+      "desc": "today.json 실측 0건"
     },
     {
       "id": "nb-journalists",
       "name": "언론인·기자 인물 아카이브",
       "stage": "분석",
-      "volume": 63,
+      "volume": 0,
       "unit": "명",
-      "status": "ACTIVE_RUNNING",
-      "desc": "reporters_local.json 실측 63명"
+      "status": "IDLE",
+      "desc": "reporters_local.json 실측 0명"
+    }
+  ],
+  "metric_provenance": "observed_runs",
+  "run_event_store": "data/automation_runs.json",
+  "caution_alerts": [
+    {
+      "id": "alert_sentinel_unverified_12/01",
+      "level": "WARNING",
+      "service_id": "all",
+      "service_name": "센티널 통합 감시",
+      "badge_text": "실측 대기",
+      "badge_bg": "#fef3c7",
+      "badge_color": "#92400e",
+      "title": "실행 이벤트가 없어 운영 상태를 검증할 수 없습니다",
+      "desc": "서비스 원장과 설정값은 존재하지만 최근 SUCCESS/FAILED 실행 이벤트가 없습니다. 정상 가동이나 자동 치유로 표시하지 않습니다.",
+      "timestamp": "2026-12-01T19:04:09.085553+09:00"
     }
   ]
 }
