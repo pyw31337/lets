@@ -12,6 +12,7 @@ import json
 import os
 import sqlite3
 import subprocess
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -19,7 +20,39 @@ KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 DEV_DIR = ROOT.parent
 DATA_DIR = ROOT / "data"
-VAULT_DIR = Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT")
+
+# 외장 볼트 위치 — 회사 외장하드(맥미니)와 개인 외장하드(아이맥, LETS-Developer APFS 볼륨)를
+# 모두 찾는다. LETS_VAULT_DIR 환경변수가 있으면 그것을 먼저 쓴다.
+VAULT_CANDIDATES = [
+    Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT"),
+    Path("/Volumes/LETS-Developer/LETS_DATA_VAULT"),
+    Path("/Volumes/UX550A/LETS_DATA_VAULT"),
+]
+
+
+def resolve_vault_dir() -> Path:
+    env = os.environ.get("LETS_VAULT_DIR")
+    if env:
+        return Path(env)
+    for cand in VAULT_CANDIDATES:
+        if cand.exists():
+            return cand
+    return VAULT_CANDIDATES[0]
+
+
+VAULT_DIR = resolve_vault_dir()
+
+
+def local_measurement_available() -> bool:
+    """이 스크립트는 맥 두 대의 로컬 SQLite·launchd·외장 볼트를 직접 읽는다.
+
+    GitHub 호스팅 러너(Linux)에서 돌리면 /Users·/Volumes·launchctl·ssh 가 없어
+    모든 값이 0으로 덮여 써진다(2026-12-01 19:04 실행에서 실측 126,842건 → 0건).
+    실측이 불가능한 환경에서는 파일을 덮어쓰지 않고 그대로 둔다.
+    """
+    if sys.platform != "darwin":
+        return False
+    return any((DEV_DIR / name).exists() for name in ("people", "law", "insu", "asset", "art"))
 
 MONITORED_SERVICES = [
     {"id": "people", "name": "렛츠피플", "dir": DEV_DIR / "people"},
@@ -232,6 +265,7 @@ def collect_dual_node_status() -> dict:
         "parallel_pipelines": None,
         "transition_audit": None,
         "personal_vault_connected": False,
+        "mounted_external_volumes": [],
     }
     try:
         probe_py = (
@@ -294,6 +328,14 @@ def collect_dual_node_status() -> dict:
 
 
 def run_aggregation():
+    if not local_measurement_available():
+        print(
+            "[skip] 로컬 실측이 불가능한 환경입니다 "
+            f"(platform={sys.platform}, DEV_DIR={DEV_DIR}). "
+            "master_ecosystem_pulse.json 을 덮어쓰지 않습니다."
+        )
+        return
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     pulse_path = DATA_DIR / "master_ecosystem_pulse.json"
     now_kst = datetime.now(KST).isoformat()
