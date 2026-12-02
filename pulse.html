@@ -73,6 +73,11 @@
   .linkage-card { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .linkage-title { font-weight: 600; color: var(--text); }
   .linkage-num { font-size: 20px; font-weight: 800; color: var(--text); }
+  .evidence-metrics { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; margin: 10px 0; }
+  .evidence-metrics dd { font-weight: 700; overflow-wrap: anywhere; text-align: right; }
+  .evidence-review-list { padding-left: 20px; margin: 6px 0; }
+  .evidence-subhead { margin: 20px 0 0; color: var(--text); }
+  #service-evidence .linkage-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 </style>
 </head>
 <body>
@@ -101,6 +106,16 @@
 
   <h2>서비스 간 연계</h2>
   <div class="linkage-grid" id="linkage"></div>
+
+  <section id="service-evidence" aria-labelledby="evidence-heading">
+    <h2 id="evidence-heading">자료 원천과 교차검증</h2>
+    <p id="evidence-updated" class="muted" role="status">자료를 확인하고 있습니다.</p>
+    <h3 class="evidence-subhead">서비스 간 대조</h3>
+    <div class="linkage-grid" id="evidence-checks"></div>
+    <h3 class="evidence-subhead">서비스별 자료</h3>
+    <div class="linkage-grid" id="evidence-sources"></div>
+  </section>
+  <script src="js/service-evidence.js" defer></script>
 
   <script>
     async function load() {
