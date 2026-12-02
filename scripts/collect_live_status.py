@@ -250,7 +250,9 @@ def main() -> int:
     for repo, name in REPOS:
         base = f"/repos/{OWNER}/{repo}"
         meta, error = get_json(base, token)
-        runs, runs_error = get_json(base + "/actions/runs?per_page=20", token)
+        runs, runs_error = get_json(base + "/actions/runs?per_page=100", token)
+        recent_workflows, _ = get_json(base + "/actions/workflows?per_page=50", token)
+        active_wf_names = {w.get("name") for w in ((recent_workflows or {}).get("workflows") or []) if w.get("state") == "active" and w.get("name")}
         issues, issues_error = get_json(base + "/issues?state=open&per_page=10&sort=updated", token)
         if error and not meta:
             warnings.append(f"{repo}: {error}")
@@ -263,6 +265,33 @@ def main() -> int:
             if not primary or r.get("name") in primary or str(r.get("path", "")).endswith("/collect.yml")
         ]
         latest = (relevant_runs or run_items)[0] if run_items else {}
+        latest_by_wf = {}
+        active_now_wfs = set()
+        for r in run_items:
+            wname = r.get("name")
+            if not wname or (active_wf_names and wname not in active_wf_names):
+                continue
+            if r.get("status") in {"in_progress", "queued", "waiting"}:
+                active_now_wfs.add(wname)
+            elif r.get("status") == "completed" and wname not in latest_by_wf:
+                latest_by_wf[wname] = r
+        broken_workflows = []
+        for wname, wf_run in latest_by_wf.items():
+            concl = wf_run.get("conclusion")
+            ev = wf_run.get("event")
+            if concl in {"failure", "timed_out", "startup_failure"} or (concl == "cancelled" and ev == "schedule"):
+                broken_workflows.append({
+                    "name": wname,
+                    "workflow_id": wf_run.get("workflow_id"),
+                    "run_id": wf_run.get("id"),
+                    "run_attempt": wf_run.get("run_attempt") or 1,
+                    "conclusion": concl,
+                    "event": ev,
+                    "created_at": wf_run.get("created_at"),
+                    "updated_at": wf_run.get("updated_at"),
+                    "url": wf_run.get("html_url"),
+                    "active_now": wname in active_now_wfs,
+                })
         failed_steps = []
         jobs_error = None
         if latest.get("id"):
@@ -327,23 +356,45 @@ def main() -> int:
                     "updated_at": issue.get("updated_at")
                 })
         for run in recent_failures[:2]:
-            if run.get("conclusion") == "cancelled":
-                continue # 수동 취소는 장애 인시던트로 잡지 않음
+            if run.get("conclusion") == "cancelled" and run.get("event") != "schedule":
+                continue # 수동 취소만 제외하고, 예약 실행 중 취소(concurrency 등)는 장애 인시던트로 기록
+            is_cancel = run.get("conclusion") == "cancelled"
             incidents.append({
-                "severity": "high",
-                "title": f"{repo} 실행 실패: {run.get('name', 'workflow')}",
+                "severity": "medium" if is_cancel else "high",
+                "title": f"{repo} {'예약 취소' if is_cancel else '실행 실패'}: {run.get('name', 'workflow')}",
                 "service": name,
-                "why": f"{run.get('conclusion')} · {run.get('head_branch', 'main')}",
-                "action": "실패 로그 확인 후 재실행",
+                "why": f"{'schedule_cancelled' if is_cancel else run.get('conclusion')} · {run.get('head_branch', 'main')}",
+                "action": "자동 재실행 또는 실패 로그 확인",
                 "href": run.get("html_url", f"https://github.com/{OWNER}/{repo}/actions"),
                 "updated_at": run.get("updated_at")
             })
+        seen_inc_urls = {inc.get("href") for inc in incidents if inc.get("href")}
+        for bw in broken_workflows:
+            if bw.get("url") and bw["url"] not in seen_inc_urls:
+                seen_inc_urls.add(bw["url"])
+                is_cancel = bw.get("conclusion") == "cancelled"
+                incidents.append({
+                    "severity": "medium" if is_cancel else "high",
+                    "title": f"{repo} {'예약 취소' if is_cancel else '실행 실패'}: {bw['name']}",
+                    "service": name,
+                    "why": f"{'schedule_cancelled' if is_cancel else bw['conclusion']} · main",
+                    "action": "자동 재실행 또는 실패 로그 확인",
+                    "href": bw["url"],
+                    "updated_at": bw.get("updated_at") or bw.get("created_at") or "",
+                })
+        if broken_workflows and status == "healthy":
+            has_fail = any(b.get("conclusion") != "cancelled" for b in broken_workflows)
+            status = "degraded"
+            label = "워크플로우 실패" if has_fail else "예약 취소"
+            detail = f"{len(broken_workflows)}개 워크플로우 이상: " + ", ".join(b["name"] for b in broken_workflows[:4])
+            next_action = "이상 워크플로우 자동 재실행 및 로그 확인"
         services.append({
             "id": repo, "name": name, "status": status, "label": label,
             "detail": detail, "updated_at": iso(latest_time), "age_hours": age_hours,
             "url": f"https://github.com/{OWNER}/{repo}/actions",
             "repo": f"https://github.com/{OWNER}/{repo}", "next": next_action,
             "latest_run": {"name": latest.get("name"), "conclusion": conclusion, "status": latest.get("status"), "url": latest.get("html_url"), "failed_steps": failed_steps[:10]},
+            "workflows_summary": {"total": len(latest_by_wf), "broken_count": len(broken_workflows), "broken": broken_workflows},
             "open_issues": len(open_items),
         })
     # NewsBoard의 실제 산출물 원장을 workflow 실행 상태와 별도로 확인한다.
@@ -388,7 +439,8 @@ def main() -> int:
                 news_service["detail"] = "수집 원장은 있으나 data 게시 확인이 완료되지 않았습니다"
 
     # Other services can expose the same public contract. A workflow result is
-    # never promoted to a healthy collector without a successful collect stage.
+    # never promoted to a healthy collector without a successful collect stage,
+    # nor while secondary workflows are failing or the ledger itself is stale.
     for service in services:
         service_id = service.get("id")
         if service_id == "news" or service_id not in OBSERVABILITY_SOURCES:
@@ -400,9 +452,17 @@ def main() -> int:
         stages = observability.get("stages") or {}
         collect_stage = stages.get("collect") or {}
         collect_status = str(collect_stage.get("status") or "unknown")
+        obs_at = observability.get("observed_at")
+        obs_age = None
+        if obs_at:
+            try:
+                obs_age = round((now - datetime.fromisoformat(str(obs_at).replace("Z", "+00:00"))).total_seconds() / 3600, 2)
+            except ValueError:
+                pass
         service["observability"] = {
             "status": "observed",
-            "observed_at": observability.get("observed_at"),
+            "observed_at": obs_at,
+            "age_hours": obs_age,
             "run_id": observability.get("run_id"),
             "stages": stages,
             "counts": observability.get("counts") or {},
@@ -410,7 +470,28 @@ def main() -> int:
         }
         record_observed_ingest(service_id, observability)
         quality_status = str((stages.get("quality") or {}).get("status") or "unknown")
-        if collect_status in {"success", "observed"} and quality_status == "success":
+        wf_broken = (service.get("workflows_summary") or {}).get("broken") or []
+        latest_run = service.get("latest_run") or {}
+        failed_steps = latest_run.get("failed_steps") or []
+        max_obs_age = MAX_AGE_HOURS.get(service_id, 48)
+        if wf_broken or latest_run.get("conclusion") in {"failure", "timed_out", "startup_failure"}:
+            has_fail = any(b.get("conclusion") != "cancelled" for b in wf_broken) or latest_run.get("conclusion") in {"failure", "timed_out", "startup_failure"}
+            service["status"] = "degraded"
+            service["label"] = "워크플로우 실패" if has_fail else "예약 취소"
+            names = [b["name"] for b in wf_broken[:4]] or [latest_run.get("name") or "workflow"]
+            service["detail"] = f"{len(wf_broken) or 1}개 워크플로우 이상: {', '.join(names)}"
+            service["next"] = "이상 워크플로우 자동 재실행 및 로그 확인"
+        elif failed_steps:
+            service["status"] = "degraded"
+            service["label"] = "단계 실패"
+            service["detail"] = f"continue-on-error 단계 실패: {', '.join(str(x) for x in failed_steps[:3])}"
+            service["next"] = "실패 단계 로그 확인"
+        elif obs_age is not None and obs_age > max_obs_age:
+            service["status"] = "degraded"
+            service["label"] = "원장 신선도 경과"
+            service["detail"] = f"관측 원장이 {round(obs_age, 1)}시간 경과했습니다 (기준 {max_obs_age}시간)"
+            service["next"] = "수집기 실행 상태 확인"
+        elif collect_status in {"success", "observed"} and quality_status == "success":
             service["status"] = "healthy"
             service["label"] = "실측 수집"
             service["detail"] = str(observability.get("note") or "원천 수집과 품질 검증 원장이 확인되었습니다")

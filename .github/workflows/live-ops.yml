@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
   issues: write
 
 jobs:
@@ -30,6 +30,11 @@ jobs:
         run: python scripts/audit_truth_contract.py
       - name: Decide safe remediation actions
         run: python scripts/decide_ops_actions.py
+      - name: Execute bounded auto-remediation
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.LETS_STATUS_TOKEN || github.token }}
+        run: python scripts/remediate_ecosystem.py --apply
       - name: Dispatch anomaly alerts
         if: always()
         env:
@@ -66,7 +71,7 @@ jobs:
         run: |
           git config user.name "LetsHub Operations Bot"
           git config user.email "action@github.com"
-          git add data/live_operations.json data/collection_pulse.json data/automation_runs.json data/observability/source_validation.json data/observability/self_audit.json data/observability/action_plan.json data/observability/snapshot_history.json
+          git add data/live_operations.json data/collection_pulse.json data/automation_runs.json data/observability/source_validation.json data/observability/self_audit.json data/observability/action_plan.json data/observability/snapshot_history.json data/observability/remediation_history.json
           if git diff --cached --quiet; then
             echo "No operational change"
           else
