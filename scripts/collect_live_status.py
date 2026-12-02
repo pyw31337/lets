@@ -41,23 +41,10 @@ OUT = ROOT / "data/live_operations.json"
 RUN_EVENTS = ROOT / "data/automation_runs.json"
 SNAPSHOT_HISTORY = ROOT / "data/observability/snapshot_history.json"
 KST = timezone(timedelta(hours=9))
-NEWS_OBSERVABILITY_URL = "https://raw.githubusercontent.com/pyw31337/news/data/observability/latest.json"
-OBSERVABILITY_SOURCES = {
-    "art": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json",
-    "asset": "https://raw.githubusercontent.com/pyw31337/asset/main/data/observability/latest.json",
-    "cctv": "https://raw.githubusercontent.com/pyw31337/cctv/main/data/observability/latest.json",
-    "camp": "https://raw.githubusercontent.com/pyw31337/camp/main/data/observability/latest.json",
-    "law": "https://raw.githubusercontent.com/pyw31337/law/main/data/observability/latest.json",
-    "meat": "https://raw.githubusercontent.com/pyw31337/meat/main/data/observability/latest.json",
-    "cart": "https://raw.githubusercontent.com/pyw31337/cart/main/data/observability/latest.json",
-    "news": NEWS_OBSERVABILITY_URL,
-    "people": "https://raw.githubusercontent.com/pyw31337/people/main/data/observability/latest.json",
-    "culture": "https://raw.githubusercontent.com/pyw31337/culture/main/public/data/observability/latest.json",
-    "calendar": "https://raw.githubusercontent.com/pyw31337/calendar/main/public-vite/data/observability/latest.json",
-    "metro": "https://raw.githubusercontent.com/pyw31337/metro/main/public/data/observability/latest.json",
-    "insu": "https://raw.githubusercontent.com/pyw31337/insu/main/data/observability/latest.json",
-    "limery": "https://pyw31337.github.io/lets/data/observability/limery_latest.json",
-}
+OBSERVABILITY_SOURCES = json.loads(
+    (ROOT / "data/observability/source_registry.json").read_text(encoding="utf-8")
+)["sources"]
+NEWS_OBSERVABILITY_URL = OBSERVABILITY_SOURCES["news"]
 
 
 def get_json(path: str, token: str | None):
