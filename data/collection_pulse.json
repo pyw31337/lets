@@ -1,6 +1,6 @@
 {
   "schema": "collection_pulse_v2",
-  "generated_at": "2026-12-02T18:46:35.931597+09:00",
+  "generated_at": "2026-12-03T01:56:26.331287+09:00",
   "provenance": {
     "workflow_state": "data/live_operations.json",
     "run_events": "data/automation_runs.json",
@@ -8,23 +8,18 @@
     "rule": "Configured targets and workflow completion are never treated as observed record volume."
   },
   "overall": {
-    "volume_evidence": "observed",
-    "today_collected": 1529,
-    "yesterday_collected": 51,
-    "delta_pct": 2898.0,
-    "week_current": 83327,
-    "week_previous": 1566950,
-    "week_delta_pct": -94.7,
+    "volume_evidence": "not_connected",
+    "today_collected": null,
+    "yesterday_collected": 1529,
+    "delta_pct": null,
+    "week_current": 2113,
+    "week_previous": 1648164,
+    "week_delta_pct": -99.9,
     "collectors_healthy": 10,
     "collectors_total": 16,
     "registered_nodes": 0
   },
   "daily_trend": [
-    {
-      "date": "2026-11-19",
-      "collected": null,
-      "evidence": "not_connected"
-    },
     {
       "date": "2026-11-20",
       "collected": 1545374,
@@ -89,6 +84,11 @@
       "date": "2026-12-02",
       "collected": 1529,
       "evidence": "observed"
+    },
+    {
+      "date": "2026-12-03",
+      "collected": null,
+      "evidence": "not_connected"
     }
   ],
   "service_volumes": {
@@ -125,40 +125,40 @@
       "volume_mode": "snapshot_only"
     },
     "meat": {
-      "today": 11,
-      "yesterday": 12,
+      "today": null,
+      "yesterday": 11,
       "snapshot": 738,
       "snapshot_unit": "records",
       "observed_at": "2026-12-02T08:27:58.783455+00:00",
-      "volume_mode": "increment"
+      "volume_mode": "snapshot_only"
     },
     "cart": {
       "today": null,
-      "yesterday": 39,
+      "yesterday": null,
       "snapshot": 39,
       "snapshot_unit": "records",
       "observed_at": "2026-12-01T08:42:48.914217+00:00",
       "volume_mode": "snapshot_only"
     },
     "camp": {
-      "today": 18,
-      "yesterday": null,
+      "today": null,
+      "yesterday": 18,
       "snapshot": 7758,
       "snapshot_unit": "records",
       "observed_at": "2026-12-02T09:21:07.626688+00:00",
-      "volume_mode": "increment"
+      "volume_mode": "snapshot_only"
     },
     "cctv": {
-      "today": 0,
+      "today": null,
       "yesterday": 0,
       "snapshot": 18294,
       "snapshot_unit": "records",
       "observed_at": "2026-12-02T08:25:17.251239+00:00",
-      "volume_mode": "increment"
+      "volume_mode": "snapshot_only"
     },
     "metro": {
       "today": null,
-      "yesterday": 0,
+      "yesterday": null,
       "snapshot": 354369,
       "snapshot_unit": "records",
       "observed_at": "2026-12-01T08:37:51.418565+00:00",
@@ -174,7 +174,7 @@
     },
     "law": {
       "today": null,
-      "yesterday": 0,
+      "yesterday": null,
       "snapshot": 20,
       "snapshot_unit": "records",
       "observed_at": "2026-12-01T08:47:39.699080+00:00",
@@ -182,39 +182,39 @@
     },
     "insu": {
       "today": null,
-      "yesterday": 0,
+      "yesterday": null,
       "snapshot": 11,
       "snapshot_unit": "records",
       "observed_at": "2026-12-01T08:17:04.329153+00:00",
       "volume_mode": "snapshot_only"
     },
     "people": {
-      "today": 0,
-      "yesterday": null,
+      "today": null,
+      "yesterday": 0,
       "snapshot": 127076,
       "snapshot_unit": "records",
       "observed_at": "2026-12-02T07:53:03.563562+00:00",
-      "volume_mode": "increment"
+      "volume_mode": "snapshot_only"
     },
     "asset": {
       "today": null,
-      "yesterday": 0,
+      "yesterday": null,
       "snapshot": 66,
       "snapshot_unit": "records",
       "observed_at": "2026-12-01T05:21:37.005599+00:00",
       "volume_mode": "snapshot_only"
     },
     "art": {
-      "today": 1500,
-      "yesterday": null,
+      "today": null,
+      "yesterday": 1500,
       "snapshot": 57207,
       "snapshot_unit": "records",
       "observed_at": "2026-12-02T08:55:28.523025+00:00",
-      "volume_mode": "increment"
+      "volume_mode": "snapshot_only"
     },
     "limery": {
       "today": null,
-      "yesterday": 0,
+      "yesterday": null,
       "snapshot": 29,
       "snapshot_unit": "bundles",
       "observed_at": "2026-12-01T08:44:55.877465+00:00",
@@ -1264,6 +1264,13 @@
       "detail": "새 목록이 검증을 통과하지 못해 기존 목록을 보존했습니다.",
       "action": "원천 수집기와 검증 원장 연결",
       "href": "https://github.com/pyw31337/cctv/actions"
+    },
+    {
+      "type": "VOLUME_NOT_CONNECTED",
+      "service_id": "all",
+      "service": "수집량 원장",
+      "detail": "실제 적재량 이벤트가 연결되지 않아 전일·주간 비교를 계산할 수 없습니다.",
+      "action": "수집기 완료 시 automation_runs.json에 INGEST observed.count를 기록하세요."
     }
   ]
 }
