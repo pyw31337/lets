@@ -2285,6 +2285,7 @@
         service.liveActionsUrl = live.url;
         service.liveRepoUrl = live.repo || null;
         service.liveObservability = live.observability || null;
+        service.workflowsSummary = live.workflows_summary || null;
         if (live.observability?.stages) {
           service.stages = { ...(service.stages || {}), ...live.observability.stages };
         }
@@ -2767,6 +2768,7 @@
                     <h4>실행</h4>
                     <div>상태: <b class="mono" style="color:${s.status==='failed'?'#dc2626':(s.status==='stale'?'#d97706':'#059669')};">${s.statusText}</b></div>
                     <div>마지막: <b class="mono">${escapeHtml(s.observedDetail || '원장 대기')}</b></div>
+                    ${s.workflowsSummary ? `<div>워크플로: <b class="mono" style="color:${s.workflowsSummary.broken_count ? '#dc2626' : '#059669'};">${s.workflowsSummary.broken_count ? `전체 ${s.workflowsSummary.total}개 중 이상 ${s.workflowsSummary.broken_count}건 (${escapeHtml((s.workflowsSummary.broken || []).slice(0, 3).map(b => b.name).join(', '))})` : `전체 ${s.workflowsSummary.total}개 정상`}</b></div>` : ''}
                     <div>근거: <b class="mono">GitHub Actions</b></div>
                   </div>
 
@@ -2775,6 +2777,8 @@
                     <div>오늘: <b class="mono">${s.dailyThroughput}</b></div>
                     <div>품질: <b class="mono" style="color:${qualityColor};">${escapeHtml(qualityStatus)}</b></div>
                     <div>누적: <b class="mono">${escapeHtml(cumulativeLabel)}</b></div>
+                    ${typeof obs.counts?.youtube_facts_videos === 'number' ? `<div>영상·자막: <b class="mono">${obs.counts.youtube_facts_videos.toLocaleString('ko-KR')}건 (자막 ${Number(obs.counts.youtube_transcripts || 0).toLocaleString('ko-KR')} · 단서 ${Number(obs.counts.youtube_facts_camps || 0).toLocaleString('ko-KR')}곳)</b></div>` : ''}
+                    ${typeof obs.counts?.video_camps === 'number' ? `<div>미디어·후기: <b class="mono">영상 ${obs.counts.video_camps.toLocaleString('ko-KR')}곳 · 후기 ${Number(obs.counts.review_camps || 0).toLocaleString('ko-KR')}곳</b></div>` : ''}
                   </div>
                 </div>
               </div>
