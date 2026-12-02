@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-02T07:26:25.886420+00:00",
+  "generated_at": "2026-12-02T07:35:14.117972+00:00",
   "source": "github-actions-live",
   "overall": {
     "status": "attention",
@@ -17,15 +17,15 @@
       "status": "degraded",
       "label": "데이터 단계 주의",
       "detail": "실행 원장에 수집·분석·품질 단계 주의가 기록되어 있습니다",
-      "updated_at": "2026-12-02T07:12:17Z",
-      "age_hours": 0.24,
+      "updated_at": "2026-12-02T07:27:40Z",
+      "age_hours": 0.13,
       "url": "https://github.com/pyw31337/news/actions",
       "repo": "https://github.com/pyw31337/news",
-      "next": "완료 결과 확인",
+      "next": "이상 워크플로우 자동 재실행 및 로그 확인",
       "latest_run": {
         "name": "collect-news",
-        "conclusion": null,
-        "status": "in_progress",
+        "conclusion": "success",
+        "status": "completed",
         "url": "https://github.com/pyw31337/news/actions/runs/46830720995",
         "failed_steps": []
       },
@@ -51,7 +51,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-02T07:23:40+00:00",
-        "age_hours": 0.05,
+        "age_hours": 0.19,
         "run_id": "46830720995",
         "stages": {
           "collect": {
@@ -109,16 +109,16 @@
       "status": "degraded",
       "label": "품질 단계 주의",
       "detail": "Persisted CultureFlow calendar snapshot.",
-      "updated_at": "2026-12-01T20:33:09Z",
-      "age_hours": 10.89,
+      "updated_at": "2026-12-02T07:33:08Z",
+      "age_hours": 0.04,
       "url": "https://github.com/pyw31337/culture/actions",
       "repo": "https://github.com/pyw31337/culture",
       "next": "원천 수집기와 검증 원장 연결",
       "latest_run": {
-        "name": "Deploy to GitHub Pages",
+        "name": "Publish LetsHub observability",
         "conclusion": "success",
         "status": "completed",
-        "url": "https://github.com/pyw31337/culture/actions/runs/46737911986",
+        "url": "https://github.com/pyw31337/culture/actions/runs/46833407746",
         "failed_steps": []
       },
       "workflows_summary": {
@@ -129,13 +129,13 @@
       "open_issues": 0,
       "observability": {
         "status": "observed",
-        "observed_at": "2026-12-01T08:34:23.498962+00:00",
-        "age_hours": 22.87,
-        "run_id": "culture-20261201T083423Z",
+        "observed_at": "2026-12-02T07:33:02.671348+00:00",
+        "age_hours": 0.04,
+        "run_id": "culture-20261202T073302Z",
         "stages": {
           "collect": {
             "status": "success",
-            "ok": 8579,
+            "ok": 8518,
             "artifact": true
           },
           "analyze": {
@@ -144,7 +144,16 @@
           },
           "quality": {
             "status": "degraded",
-            "quality_issue_count": 0
+            "quality_issue_count": 245,
+            "blocking_issue_count": 0,
+            "warning_counts": {
+              "bracketLocationMismatchCount": 4,
+              "unknownPriceCount": 93,
+              "invalidDateCount": 2,
+              "outOfSeasonCount": 146
+            },
+            "checked_at": "2026-12-01T20:26:44.953Z",
+            "checked_item_count": 8518
           },
           "publish": {
             "status": "success",
@@ -152,7 +161,7 @@
           }
         },
         "counts": {
-          "records": 8579
+          "records": 8518
         },
         "url": "https://raw.githubusercontent.com/pyw31337/culture/main/public/data/observability/latest.json"
       }
@@ -162,9 +171,9 @@
       "name": "렛츠픽",
       "status": "degraded",
       "label": "원장 신선도 경과",
-      "detail": "관측 원장이 199.0시간 경과했습니다 (기준 36시간)",
+      "detail": "관측 원장이 199.1시간 경과했습니다 (기준 36시간)",
       "updated_at": "2026-11-24T00:29:25Z",
-      "age_hours": 198.95,
+      "age_hours": 199.1,
       "url": "https://github.com/pyw31337/pick/actions",
       "repo": "https://github.com/pyw31337/pick",
       "next": "수집기 실행 상태 확인",
@@ -184,7 +193,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-11-24T00:28:00.000000+00:00",
-        "age_hours": 198.97,
+        "age_hours": 199.12,
         "run_id": "pick-20261124T002800Z",
         "stages": {
           "collect": {
@@ -219,9 +228,9 @@
       "name": "렛츠헤어",
       "status": "degraded",
       "label": "원장 신선도 경과",
-      "detail": "관측 원장이 199.0시간 경과했습니다 (기준 36시간)",
+      "detail": "관측 원장이 199.1시간 경과했습니다 (기준 36시간)",
       "updated_at": "2026-11-24T00:29:37Z",
-      "age_hours": 198.95,
+      "age_hours": 199.09,
       "url": "https://github.com/pyw31337/hair/actions",
       "repo": "https://github.com/pyw31337/hair",
       "next": "수집기 실행 상태 확인",
@@ -241,7 +250,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-11-24T00:28:00.000000+00:00",
-        "age_hours": 198.97,
+        "age_hours": 199.12,
         "run_id": "hair-20261124T002800Z",
         "stages": {
           "collect": {
@@ -278,7 +287,7 @@
       "label": "실측 수집",
       "detail": "Persisted price history rows; increment is the latest persisted date.",
       "updated_at": "2026-12-02T04:06:45Z",
-      "age_hours": 3.33,
+      "age_hours": 3.47,
       "url": "https://github.com/pyw31337/meat/actions",
       "repo": "https://github.com/pyw31337/meat",
       "next": "예약 실행 유지",
@@ -298,7 +307,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-02T04:05:36.337492+00:00",
-        "age_hours": 3.35,
+        "age_hours": 3.49,
         "run_id": "meat-20261202T040536Z",
         "stages": {
           "collect": {
@@ -335,7 +344,7 @@
       "label": "실측 수집",
       "detail": "Persisted LetsCart catalog and price snapshot; source service is LetsCart, not deprecated LetsBuy.",
       "updated_at": "2026-12-02T00:16:32Z",
-      "age_hours": 7.16,
+      "age_hours": 7.31,
       "url": "https://github.com/pyw31337/cart/actions",
       "repo": "https://github.com/pyw31337/cart",
       "next": "예약 실행 유지",
@@ -355,7 +364,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T08:42:48.914217+00:00",
-        "age_hours": 22.73,
+        "age_hours": 22.87,
         "run_id": "cart-20261201T084248Z",
         "stages": {
           "collect": {
@@ -393,20 +402,20 @@
       "status": "degraded",
       "label": "워크플로우 실패",
       "detail": "1개 워크플로우 이상: Link check",
-      "updated_at": "2026-12-02T07:13:34Z",
-      "age_hours": 0.21,
+      "updated_at": "2026-12-02T07:30:34Z",
+      "age_hours": 0.08,
       "url": "https://github.com/pyw31337/camp/actions",
       "repo": "https://github.com/pyw31337/camp",
       "next": "이상 워크플로우 자동 재실행 및 로그 확인",
       "latest_run": {
-        "name": "Quality supervisor",
-        "conclusion": "success",
-        "status": "completed",
-        "url": "https://github.com/pyw31337/camp/actions/runs/46830689085",
+        "name": "Web quality",
+        "conclusion": null,
+        "status": "in_progress",
+        "url": "https://github.com/pyw31337/camp/actions/runs/46833211534",
         "failed_steps": []
       },
       "workflows_summary": {
-        "total": 22,
+        "total": 20,
         "broken_count": 1,
         "broken": [
           {
@@ -419,7 +428,7 @@
             "created_at": "2026-12-02T02:45:33Z",
             "updated_at": "2026-12-02T04:09:09Z",
             "url": "https://github.com/pyw31337/camp/actions/runs/46797470103",
-            "active_now": false
+            "active_now": true
           }
         ]
       },
@@ -427,7 +436,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-02T06:27:19.957363+00:00",
-        "age_hours": 0.98,
+        "age_hours": 1.13,
         "run_id": "camp-20261202T062719Z",
         "stages": {
           "collect": {
@@ -467,9 +476,9 @@
       "name": "렛츠CCTV",
       "status": "degraded",
       "label": "원장 신선도 경과",
-      "detail": "관측 원장이 28.9시간 경과했습니다 (기준 12시간)",
+      "detail": "관측 원장이 29.0시간 경과했습니다 (기준 12시간)",
       "updated_at": "2026-12-02T07:23:53Z",
-      "age_hours": 0.04,
+      "age_hours": 0.19,
       "url": "https://github.com/pyw31337/cctv/actions",
       "repo": "https://github.com/pyw31337/cctv",
       "next": "수집기 실행 상태 확인",
@@ -489,7 +498,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T02:35:04.571620+00:00",
-        "age_hours": 28.86,
+        "age_hours": 29.0,
         "run_id": "cctv-20261201T023504Z",
         "stages": {
           "collect": {
@@ -523,7 +532,7 @@
       "label": "실측 수집",
       "detail": "Persisted metro public catalog snapshot; no daily increment inferred.",
       "updated_at": "2026-12-01T08:38:02Z",
-      "age_hours": 22.81,
+      "age_hours": 22.95,
       "url": "https://github.com/pyw31337/metro/actions",
       "repo": "https://github.com/pyw31337/metro",
       "next": "예약 실행 유지",
@@ -543,7 +552,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T08:37:51.418565+00:00",
-        "age_hours": 22.81,
+        "age_hours": 22.96,
         "run_id": "metro-20261201T083751Z",
         "stages": {
           "collect": {
@@ -578,7 +587,7 @@
       "label": "실측 수집",
       "detail": "Persisted calendar public data snapshot.",
       "updated_at": "2026-12-01T19:24:44Z",
-      "age_hours": 12.03,
+      "age_hours": 12.18,
       "url": "https://github.com/pyw31337/calendar/actions",
       "repo": "https://github.com/pyw31337/calendar",
       "next": "예약 실행 유지",
@@ -598,7 +607,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T08:36:45.490991+00:00",
-        "age_hours": 22.83,
+        "age_hours": 22.97,
         "run_id": "calendar-20261201T083645Z",
         "stages": {
           "collect": {
@@ -632,7 +641,7 @@
       "label": "실측 수집",
       "detail": "UK legislation public Atom feed snapshot.",
       "updated_at": "2026-12-01T08:47:44Z",
-      "age_hours": 22.64,
+      "age_hours": 22.79,
       "url": "https://github.com/pyw31337/law/actions",
       "repo": "https://github.com/pyw31337/law",
       "next": "예약 실행 유지",
@@ -652,7 +661,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T08:47:39.699080+00:00",
-        "age_hours": 22.65,
+        "age_hours": 22.79,
         "run_id": "law-20261201T084739Z",
         "stages": {
           "collect": {
@@ -688,7 +697,7 @@
       "label": "실측 수집",
       "detail": "Persisted insurance policy ledger snapshot; no daily increment inferred.",
       "updated_at": "2026-12-01T08:17:09Z",
-      "age_hours": 23.15,
+      "age_hours": 23.3,
       "url": "https://github.com/pyw31337/insu/actions",
       "repo": "https://github.com/pyw31337/insu",
       "next": "예약 실행 유지",
@@ -708,7 +717,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T08:17:04.329153+00:00",
-        "age_hours": 23.16,
+        "age_hours": 23.3,
         "run_id": "insu-20261201T081704Z",
         "stages": {
           "collect": {
@@ -739,43 +748,30 @@
       "id": "people",
       "name": "렛츠피플",
       "status": "degraded",
-      "label": "워크플로우 실패",
-      "detail": "1개 워크플로우 이상: Deploy Let's People to GitHub Pages",
-      "updated_at": "2026-12-02T07:26:19Z",
-      "age_hours": 0.0,
+      "label": "수집 미관측",
+      "detail": "Wikidata global notables, Wikipedia Korean medical/political figures, and elite network clusters.",
+      "updated_at": "2026-12-02T07:27:49Z",
+      "age_hours": 0.12,
       "url": "https://github.com/pyw31337/people/actions",
       "repo": "https://github.com/pyw31337/people",
-      "next": "이상 워크플로우 자동 재실행 및 로그 확인",
+      "next": "원천 수집기와 검증 원장 연결",
       "latest_run": {
         "name": "Deploy Let's People to GitHub Pages",
-        "conclusion": null,
-        "status": "in_progress",
+        "conclusion": "success",
+        "status": "completed",
         "url": "https://github.com/pyw31337/people/actions/runs/46832623234",
         "failed_steps": []
       },
       "workflows_summary": {
         "total": 3,
-        "broken_count": 1,
-        "broken": [
-          {
-            "name": "Deploy Let's People to GitHub Pages",
-            "workflow_id": 422085702,
-            "run_id": 46818442871,
-            "run_attempt": 1,
-            "conclusion": "failure",
-            "event": "workflow_run",
-            "created_at": "2026-12-02T05:37:18Z",
-            "updated_at": "2026-12-02T05:42:01Z",
-            "url": "https://github.com/pyw31337/people/actions/runs/46818442871",
-            "active_now": true
-          }
-        ]
+        "broken_count": 0,
+        "broken": []
       },
       "open_issues": 0,
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-02T05:36:58.975292+00:00",
-        "age_hours": 1.82,
+        "age_hours": 1.97,
         "run_id": "people-20261202T053658Z",
         "stages": {
           "collect": {
@@ -815,7 +811,7 @@
       "label": "실측 수집",
       "detail": "World Bank Korea GDP series snapshot.",
       "updated_at": "2026-12-02T07:26:19Z",
-      "age_hours": 0.0,
+      "age_hours": 0.15,
       "url": "https://github.com/pyw31337/asset/actions",
       "repo": "https://github.com/pyw31337/asset",
       "next": "예약 실행 유지",
@@ -835,7 +831,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T05:21:37.005599+00:00",
-        "age_hours": 26.08,
+        "age_hours": 26.23,
         "run_id": "asset-20261201T052137Z",
         "stages": {
           "collect": {
@@ -869,17 +865,17 @@
       "name": "렛츠아트",
       "status": "healthy",
       "label": "실측 수집",
-      "detail": "정상: 시카고 신규 100점, 클리블랜드 신규 100점, 메트로폴리탄 신규 0점 · 공개 작품 16,384점 · 사진 19,017장",
-      "updated_at": "2026-12-02T07:25:26Z",
-      "age_hours": 0.02,
+      "detail": "정상: 시카고 신규 100점, 클리블랜드 신규 100점, 메트로폴리탄 신규 0점 · 공개 작품 46,094점 · 사진 22,619장",
+      "updated_at": "2026-12-02T07:30:32Z",
+      "age_hours": 0.08,
       "url": "https://github.com/pyw31337/art/actions",
       "repo": "https://github.com/pyw31337/art",
       "next": "예약 실행 유지",
       "latest_run": {
-        "name": "Rebuild site after node upload",
-        "conclusion": null,
-        "status": "in_progress",
-        "url": "https://github.com/pyw31337/art/actions/runs/46832507590",
+        "name": "pages build and deployment",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/pyw31337/art/actions/runs/46832913921",
         "failed_steps": []
       },
       "workflows_summary": {
@@ -890,9 +886,9 @@
       "open_issues": 0,
       "observability": {
         "status": "observed",
-        "observed_at": "2026-12-02T05:13:26.058265+00:00",
-        "age_hours": 2.22,
-        "run_id": "art-20261202T051326Z",
+        "observed_at": "2026-12-02T07:27:21.462192+00:00",
+        "age_hours": 0.13,
+        "run_id": "art-20261202T072721Z",
         "stages": {
           "collect": {
             "status": "success",
@@ -911,28 +907,45 @@
           },
           "quality": {
             "status": "success",
-            "with_korean_docent": 539
+            "with_korean_docent": 580
           },
           "publish": {
             "status": "success",
             "artifact": true,
-            "built_at": "2026-12-02T05:13:01+00:00"
+            "built_at": "2026-12-02T07:26:08+00:00"
           }
         },
         "counts": {
-          "records": 16384,
+          "records": 46094,
           "increment": 200,
           "by_source": {
             "eco": 7865,
             "curated": 34,
             "cma": 4182,
             "aic": 1728,
-            "met": 2575
+            "met": 2575,
+            "wd": 24288,
+            "nga": 5422
           },
           "images_on_r2": 0,
-          "with_voice_audio": 20,
+          "with_voice_audio": 18,
           "with_wikipedia": 694,
-          "with_videos": 7508
+          "with_videos": 14504,
+          "museums": 86,
+          "museums_50plus": 80,
+          "photos": 22619,
+          "by_genre": {
+            "modern": 10289,
+            "print": 1083,
+            "painting": 30933,
+            "object": 1589,
+            "sculpture": 700,
+            "photo_art": 1500,
+            "photo": 22559,
+            "contemporary": 60
+          },
+          "themes": 76,
+          "topics": 118
         },
         "url": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json"
       }
@@ -964,7 +977,7 @@
       "observability": {
         "status": "observed",
         "observed_at": "2026-12-01T08:44:55.877465+00:00",
-        "age_hours": 22.69,
+        "age_hours": 22.84,
         "run_id": "limery-20261201T084455Z",
         "stages": {
           "collect": {
