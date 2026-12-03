@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Read public artifacts and materialize reproducible content checks for LetsHub."""
 import csv
+import html
 import json
 import math
 import re
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from io import StringIO
@@ -62,10 +64,32 @@ def fetch(path):
         return None, "응답 또는 파일 형식 확인 필요"
 
 
-def compare_culture(original, downstream):
-    def normal(text):
-        return " ".join(str(text or "").split()).casefold()
+def display_text(value):
+    return " ".join(str(value or "").split())
 
+
+def comparison_key(text):
+    decoded = html.unescape(html.unescape(text))
+    return "".join(char for char in unicodedata.normalize("NFKC", decoded).casefold() if char.isalnum())
+
+
+def review_text(field, key, left, right, reason=None):
+    return {"id": key, "title": left.get("title") or right.get("title"),
+            "upstream": display_text(left.get(field))[:180], "calendar": display_text(right.get(field))[:180],
+            "reason": reason}
+
+
+def venue_reason(upstream, calendar, left_link, right_link):
+    if not upstream or not calendar:
+        return "장소 누락"
+    if not left_link or left_link != right_link:
+        return "예매 링크 확인 필요"
+    if len(upstream) > 100 and len(calendar) <= 60 and re.search(r"티켓|예매|매표소|입장", upstream):
+        return "컬처플로우 예매 안내 혼입"
+    return "동일 예매 링크의 장소 상세 확인"
+
+
+def compare_culture(original, downstream):
     def date(value):
         match = re.match(r"^(\d{4})[.\-](\d{2})[.\-](\d{2})", str(value or ""))
         return "-".join(match.groups()) if match else ""
@@ -73,12 +97,23 @@ def compare_culture(original, downstream):
     a = {row["id"]: row for row in original if row.get("id")}
     b = {row["id"]: row for row in downstream if row.get("id")}
     common = a.keys() & b.keys()
-    title = venue = day = dates_compared = 0
-    date_reviews = []
+    title_format = venue_format = day = dates_compared = 0
+    date_reviews, title_reviews, venue_reviews = [], [], []
     for key in sorted(common):
         left, right = a[key], b[key]
-        title += normal(left.get("title")) != normal(right.get("title"))
-        venue += normal(left.get("venue")) != normal(right.get("venue"))
+        for field, reviews in (("title", title_reviews), ("venue", venue_reviews)):
+            upstream, calendar = display_text(left.get(field)), display_text(right.get(field))
+            if upstream.casefold() == calendar.casefold():
+                continue
+            normalized = comparison_key(upstream)
+            if normalized and normalized == comparison_key(calendar):
+                if field == "title":
+                    title_format += 1
+                else:
+                    venue_format += 1
+                continue
+            reason = venue_reason(upstream, calendar, left.get("link"), right.get("link")) if field == "venue" else "제목 원문 확인"
+            reviews.append(review_text(field, key, left, right, reason))
         before, after = date(left.get("startDate") or left.get("date")), date(right.get("startDate"))
         if before and after:
             dates_compared += 1
@@ -89,11 +124,13 @@ def compare_culture(original, downstream):
                                          "upstream": before, "calendar": after})
     return {
         "title": "컬처플로우 → 모여라 달력",
-        "detail": "같은 원천에서 전달된 행사 ID별 제목·장소·시작일을 대조했습니다. 모여라 달력은 일부 행사와 시점만 포함합니다.",
+        "detail": "공통 행사 ID의 제목·장소·시작일을 대조했습니다. 장소 상세는 같은 예매 링크라도 원문을 확인합니다.",
         "metrics": {"공통 행사 ID": len(common), "컬처플로우에만 있는 ID": len(a.keys() - b.keys()),
-                    "모여라 달력에만 있는 ID": len(b.keys() - a.keys()), "제목 차이": title,
-                    "장소 차이": venue, "시작일 비교 가능": dates_compared, "시작일 차이": day},
+                    "모여라 달력에만 있는 ID": len(b.keys() - a.keys()), "제목 표기 차이": title_format,
+                    "제목 확인 필요": len(title_reviews), "장소 표기 차이": venue_format,
+                    "장소 확인 필요": len(venue_reviews), "시작일 비교 가능": dates_compared, "시작일 차이": day},
         "services": ["culture", "calendar"], "dateReviews": date_reviews,
+        "titleReviews": title_reviews, "venueReviews": venue_reviews,
     }
 
 
@@ -142,6 +179,15 @@ def main():
             ):
                 if isinstance(row["ledger"].get(metric_key), int):
                     row["metrics"][label_key] = row["ledger"][metric_key]
+            if name == "law":
+                for label_key, metric_key in (
+                    ("국회 의안 원장 확인", "assembly_archive_verified"),
+                    ("국회 의안 게시", "assembly_bills_retained"),
+                    ("국회 의안 동기화 상태", "assembly_attempt_status"),
+                ):
+                    value = ledger_counts.get(metric_key)
+                    if value is not None:
+                        row["metrics"][label_key] = {"mirrored": "반영 완료", "unchanged": "변경 없음", "failed": "직전 정상본 유지", "skipped": "동기화 대기"}.get(value, value)
         elif ledger_error:
             row["ledgerError"] = ledger_error
         if payload is not None:
@@ -165,7 +211,7 @@ def main():
         "pick": "확장 배포본(1.5.0) · 유닛테스트 14건 통과 및 18개 미디어 출처 스키마로 교체했습니다(미검증 10,450건 제외).",
         "hair": "카카오 로컬 API 실측 540개 미용실(수도권 12개 권역)로 교체했습니다(기존 정적 1,420건 대체).",
         "buy": "확장 배포 파일과 30개 품목 단위가격(22종 정규화) 교차검증을 확인했습니다. 개인 주문은 허용된 브라우저에서만 처리합니다.",
-        "law": "국회 22대 의안(273건)·법제처 최근 동기화(2,425건)와 영국 피드(20건)·시드(6건)를 분리 집계합니다.",
+        "law": "국회 의안은 뉴스보드의 공식 원장에서 동기화합니다. 원장 확인 건수와 렛츠로 게시 건수를 각각 표시합니다.",
         "insu": "금감원 유의사항(28건)·32개 보험사(260개 문서)·법률 연계(68건)와 기존 시드(11건)를 분리 집계합니다.",
         "cctv": "카탈로그 등록과 KMA 4개 생활권 3일 단기예보·재생 캐시를 구분해 확인합니다.",
         "limery": "비공개 가족 자료를 제외한 정책 40건·나들이 62건·구매 30건 교차검증 공개 집계입니다.",

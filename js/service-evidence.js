@@ -74,12 +74,18 @@ async function loadServiceEvidence() {
       const card = node('article', '', 'linkage-card');
       card.append(node('h4', check.title, 'linkage-title'), node('p', check.detail, 'muted'));
       appendMetrics(card, check.metrics);
-      if (check.dateReviews?.length) {
+      for (const [label, items = []] of [
+        ['시작일 확인이 필요한 행사', check.dateReviews],
+        ['제목 확인이 필요한 행사', check.titleReviews],
+        ['장소 확인이 필요한 행사', check.venueReviews],
+      ]) {
+        if (!items.length) continue;
         const details = node('details');
-        details.append(node('summary', '시작일 확인이 필요한 행사'));
+        details.append(node('summary', label + ' (' + number.format(items.length) + '건)'));
         const list = node('ul', '', 'evidence-review-list');
-        for (const item of check.dateReviews) {
-          list.append(node('li', `${item.title} · 컬처플로우 ${item.upstream} · 모여라 달력 ${item.calendar}`));
+        for (const item of items) {
+          const reason = item.reason ? ` · ${item.reason}` : '';
+          list.append(node('li', `${item.title}${reason} · 컬처플로우 ${item.upstream || '기록 없음'} · 모여라 달력 ${item.calendar || '기록 없음'}`));
         }
         details.append(list);
         card.append(details);
