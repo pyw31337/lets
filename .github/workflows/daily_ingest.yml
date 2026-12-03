@@ -26,6 +26,7 @@ jobs:
 
       - name: Run Master Ecosystem Aggregator & Sentinel Anomaly Guard
         run: |
+          python scripts/enforce_retention_ttl.py
           python scripts/daily_ecosystem_aggregator.py
           python scripts/sentinel_anomaly_guard.py
           python scripts/build_cross_validation_hub.py
