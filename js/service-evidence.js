@@ -38,15 +38,32 @@ function appendMetrics(card, metrics) {
 async function loadServiceEvidence() {
   const status = document.querySelector('#evidence-updated');
   try {
-    const [response, hubResponse] = await Promise.all([
+    const [response, hubResponse, freeTierResponse] = await Promise.all([
       fetch('data/service_evidence.json', { cache: 'no-cache' }),
       fetch('data/cross_validation_hub.json', { cache: 'no-cache' }).catch(() => null),
+      fetch('data/free_tier_safety.json', { cache: 'no-cache' }).catch(() => null),
     ]);
     if (!response.ok) throw new Error('evidence unavailable');
     const data = await response.json();
     const hub = hubResponse && hubResponse.ok ? await hubResponse.json() : null;
+    const freeTier = freeTierResponse && freeTierResponse.ok ? await freeTierResponse.json() : null;
     const checks = document.querySelector('#evidence-checks');
     const sources = document.querySelector('#evidence-sources');
+    if (freeTier?.summary) {
+      const card = node('article', '', 'linkage-card');
+      card.append(
+        node('h4', '무료 티어 적산속도 & 안전기간 모니터', 'linkage-title'),
+        node('p', freeTier.cloudflare_r2?.note || 'GitHub 저장소 용량(5 GB), R2(10 GB), Actions 무료 한도(비공개 2,000분/월) 실측 점검입니다.', 'muted')
+      );
+      appendMetrics(card, {
+        '2GB 초과 저장소': (freeTier.summary.repos_over_2gb || []).join(', ') || '없음',
+        'Limery 월 예상 Actions(분)': freeTier.summary.limery_actions_projected_30d_min,
+        'Limery 안전 가동일(월)': freeTier.summary.limery_actions_safe_days_per_month,
+        'R2 실사용(GB)': freeTier.summary.r2_used_gb,
+        'R2 백필 후 예상(GB)': freeTier.summary.r2_projected_total_gb,
+      });
+      checks.append(card);
+    }
     for (const pillar of (hub?.pillars || [])) {
       const card = node('article', '', 'linkage-card');
       card.append(node('h4', pillar.title, 'linkage-title'), node('p', pillar.correction || '', 'muted'));
