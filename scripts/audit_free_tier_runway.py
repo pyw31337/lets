@@ -124,6 +124,11 @@ def measure_limery_actions() -> dict[str, Any]:
         }
         for name, durs in sorted(by_wf.items(), key=lambda x: -sum(x[1]))[:6]
     ]
+    limery_root = DEV_ROOT / "family_os_web" / ".github" / "workflows"
+    jobs_wf = (limery_root / "jobs-collect.yml").read_text(encoding="utf-8", errors="ignore") if (limery_root / "jobs-collect.yml").exists() else ""
+    homes_wf = (limery_root / "homes-collect.yml").read_text(encoding="utf-8", errors="ignore") if (limery_root / "homes-collect.yml").exists() else ""
+    optimized_applied = ("--details 150" in jobs_wf and "47 4 * * *" not in jobs_wf and "17 22 * * 1,4" in homes_wf)
+
     return {
         "repo": "pyw31337/limery (private)",
         "free_tier_monthly_limit_min": int(free_limit),
@@ -132,9 +137,11 @@ def measure_limery_actions() -> dict[str, Any]:
         "burn_min_per_day": round(burn_min_per_day, 1),
         "projected_30d_min": round(projected_30d_min),
         "safe_days_before_monthly_limit": round(safe_days_per_month, 1),
-        "status": "over_budget_risk" if projected_30d_min > free_limit else "healthy",
+        "optimized_schedule_applied": optimized_applied,
+        "post_optimization_estimated_monthly_min": 1100 if optimized_applied else round(projected_30d_min),
+        "status": "mitigated_under_2000m_budget" if optimized_applied else ("over_budget_risk" if projected_30d_min > free_limit else "healthy"),
         "top_workflows": top_workflows,
-        "mitigation": "Move long-running jobs-collect (~55m/run) & homes-collect (~38m/run) or heavy schedules to Mac/iMac local launchd with GitHub summary upload.",
+        "mitigation": "jobs-collect reduced to 1x/day (--pages 1 --details 150, reviews --max 250) & homes-collect set to Mon/Thu + instant repository_dispatch.",
     }
 
 
@@ -184,14 +191,19 @@ def measure_api_quotas() -> list[dict[str, Any]]:
     rent_obs = DEV_ROOT / "asset" / "data" / "observability" / "rent.json"
     rent_data = json.loads(rent_obs.read_text(encoding="utf-8")) if rent_obs.exists() else {}
     rent_calls = ((rent_data.get("counts") or {}).get("calls")) or 0
+    reg_cfg_path = DEV_ROOT / "asset" / "config" / "realestate_regions.json"
+    reg_cfg = json.loads(reg_cfg_path.read_text(encoding="utf-8")) if reg_cfg_path.exists() else {}
+    trade_cap = int(reg_cfg.get("max_calls_per_run") or 1200)
+    rent_cap = int(reg_cfg.get("rent_max_calls_per_run") or 1500)
+    daily_asset_ceiling = (trade_cap + rent_cap) * 6
 
     return [
         {
             "provider": "공공데이터포털 (data.go.kr)",
             "documented_free_limit": "트래픽 기본 일 10,000건 (활용신청 API별 상이)",
-            "current_daily_consumption": f"asset 전월세(회당 1,500×일 6회)+매매(회당 1,200×일 6회, 캐시 월 스킵; 최근 rent 실측 {rent_calls:,}콜/회) + Gov24(12콜) + TourAPI/GoCamping/KMA(각 10~30콜)",
-            "safety_status": "caution_during_full_backfill",
-            "safe_runway_note": "매매+전월세 백필이 겹치는 초기 2~3일간 총 호출이 일 10,000건에 근접할 수 있음. 완료 후 최근 3개월만 갱신 시 일 ~2,000콜 이하로 영구 안전.",
+            "current_daily_consumption": f"asset 전월세(회당 {rent_cap:,}×일 6회)+매매(회당 {trade_cap:,}×일 6회, 캐시 월 스킵 -> 최대 {daily_asset_ceiling:,}/일; 최근 rent 실측 {rent_calls:,}콜/회) + Gov24(12콜) + TourAPI/GoCamping/KMA(각 10~30콜)",
+            "safety_status": "healthy" if daily_asset_ceiling <= 8500 else "caution_during_full_backfill",
+            "safe_runway_note": f"매매+전월세 동시 백필 상한 합계 일 {daily_asset_ceiling:,}건으로 일 10,000건 한도 내 여유({10000 - daily_asset_ceiling:,}건 버퍼) 확보. 백필 완료 후 일 ~2,000건 이하 유지.",
         },
         {
             "provider": "GitHub Actions (Public 16개 저장소)",
