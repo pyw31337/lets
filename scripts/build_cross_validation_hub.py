@@ -94,7 +94,6 @@ def extract_separated_counts(service_id: str, obs: dict | None, extra: dict | No
         ledger = ledger if ledger is not None else _int_or_none(counts.get("sources"))
         published = _int_or_none(counts.get("issues"))
     elif service_id in {"culture", "calendar"} and extra:
-        ext = _int_or_none((extra.get("summary") or {}).get("total_candidates_validated"))
         ledger = ledger if ledger is not None else _int_or_none(counts.get("records"))
     elif service_id == "metro" and extra:
         ext = _int_or_none(extra.get("total_facilities"))
@@ -103,13 +102,11 @@ def extract_separated_counts(service_id: str, obs: dict | None, extra: dict | No
         ext = _int_or_none(extra.get("region_count")) or len(extra.get("regions") or [])
         ledger = ledger if ledger is not None else _int_or_none(counts.get("records"))
     elif service_id == "cart" and extra:
-        ext = _int_or_none((extra.get("summary") or {}).get("items_crosschecked"))
         ledger = ledger if ledger is not None else _int_or_none(counts.get("catalog_products")) or _int_or_none(counts.get("records"))
         published = _int_or_none(counts.get("catalog_products")) or published
     elif service_id == "buy" and extra:
-        ext = _int_or_none((extra.get("summary") or {}).get("items_crosschecked"))
         ledger = _int_or_none((extra.get("summary") or {}).get("unit_normalized_count"))
-        published = ext
+        published = _int_or_none((extra.get("summary") or {}).get("items_crosschecked"))
     elif service_id == "people":
         matched = _int_or_none(((extra or {}).get("counts") or {}).get("matched")) if extra else None
         ext = ext if ext is not None else ((matched or 0) + (_int_or_none(collect.get("ok")) or 0))
@@ -133,13 +130,6 @@ def extract_separated_counts(service_id: str, obs: dict | None, extra: dict | No
     elif service_id == "camp":
         ledger = _int_or_none(counts.get("records"))
     elif service_id == "limery" and obs:
-        cross = counts.get("crosscheck_totals") or {}
-        if cross:
-            ext = sum(int(v) for v in (
-                cross.get("gov24_details_fetched", 0),
-                cross.get("outing_candidates_validated", 0),
-                cross.get("commerce_items_crosschecked", 0),
-            ))
         ledger = _int_or_none(counts.get("files"))
         published = _int_or_none(counts.get("bundles"))
 
@@ -151,19 +141,18 @@ def extract_separated_counts(service_id: str, obs: dict | None, extra: dict | No
     }
 
 
-def refresh_limery_aggregate_ledger() -> None:
-    """Refresh public-safe aggregate counts in data/observability/limery_latest.json without copying PII."""
+def read_limery_crosscheck() -> dict:
+    """Read public-safe analysis without changing the backup ledger."""
     v3_dir = DEV_ROOT / "family_os_web" / "data" / "v3"
-    out_path = ROOT / "data" / "observability" / "limery_latest.json"
-    if not v3_dir.exists() or not out_path.exists():
-        return
+    fallback, _ = load_json_prefer_local("data/observability/limery_crosscheck.json", None)
+    if not v3_dir.exists():
+        return fallback or {}
     try:
-        current = json.loads(out_path.read_text(encoding="utf-8"))
         policy = json.loads((v3_dir / "policy_crosscheck.json").read_text(encoding="utf-8"))
         outing = json.loads((v3_dir / "outing_crosscheck.json").read_text(encoding="utf-8"))
         purchase = json.loads((v3_dir / "purchase_asset_crosscheck.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return
+        return fallback or {}
 
     ps = policy.get("summary") or {}
     os_sum = outing.get("summary") or {}
@@ -183,24 +172,12 @@ def refresh_limery_aggregate_ledger() -> None:
         "housing_bills_linked": len(purchase.get("housing_legislative_bills") or []),
         "kamis_retail_rows": _int_or_none(ms.get("kamis_retail_rows")) or 0,
     }
-    ext_total = (
-        crosscheck_totals["gov24_details_fetched"]
-        + crosscheck_totals["outing_candidates_validated"]
-        + crosscheck_totals["commerce_items_crosschecked"]
-    )
-    now_iso = datetime.now(timezone.utc).isoformat()
-    current["run_id"] = "limery-crosscheck-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    current["observed_at"] = now_iso
-    current.setdefault("counts", {})
-    current["counts"]["external_fetched"] = ext_total
-    current["counts"]["crosscheck_totals"] = crosscheck_totals
-    current["stages"]["collect"]["external_fetched"] = ext_total
-    current["note"] = "Privacy-safe aggregate counts only (cross-validated policy, outing, purchase/asset ledgers). Household records and monetary values remain private."
-    out_path.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    times = [document.get("generated_at") for document in (policy, outing, purchase)]
+    return {"counts": crosscheck_totals, "observed_at": max((t for t in times if isinstance(t, str)), default=None)}
 
 
 def main() -> int:
-    refresh_limery_aggregate_ledger()
+    limery_analysis = read_limery_crosscheck()
 
     services: list[dict[str, Any]] = []
     extras_by_id: dict[str, dict] = {}
@@ -225,7 +202,7 @@ def main() -> int:
             "note": (obs or {}).get("note") or (extra or {}).get("note"),
         })
 
-    limery_cross = ((obs_by_id.get("limery") or {}).get("counts") or {}).get("crosscheck_totals") or {}
+    limery_cross = limery_analysis.get("counts") or {}
     law_counts = (obs_by_id.get("law") or {}).get("counts") or {}
     insu_counts = (obs_by_id.get("insu") or {}).get("counts") or {}
     outing_sum = (extras_by_id.get("culture") or extras_by_id.get("calendar") or {}).get("summary") or {}
@@ -307,6 +284,7 @@ def main() -> int:
         "privacy": "public_aggregates_only_no_pii",
         "totals": totals,
         "pillars": pillars,
+        "limery_crosscheck_observed_at": limery_analysis.get("observed_at"),
         "services": services,
     }
     out = ROOT / "data" / "cross_validation_hub.json"
