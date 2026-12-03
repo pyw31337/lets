@@ -188,14 +188,32 @@ def measure_cloudflare_r2() -> dict[str, Any]:
 
 
 def measure_api_quotas() -> list[dict[str, Any]]:
+    from urllib.request import Request, urlopen
+
     rent_obs = DEV_ROOT / "asset" / "data" / "observability" / "rent.json"
-    rent_data = json.loads(rent_obs.read_text(encoding="utf-8")) if rent_obs.exists() else {}
+    if rent_obs.exists():
+        rent_data = json.loads(rent_obs.read_text(encoding="utf-8"))
+    else:
+        try:
+            with urlopen(Request("https://raw.githubusercontent.com/pyw31337/asset/main/data/observability/rent.json", headers={"User-Agent": "LetsHubRunway/1.0"}), timeout=10) as r:
+                rent_data = json.loads(r.read().decode("utf-8"))
+        except Exception:
+            rent_data = {}
     rent_calls = ((rent_data.get("counts") or {}).get("calls")) or 0
+
     reg_cfg_path = DEV_ROOT / "asset" / "config" / "realestate_regions.json"
-    reg_cfg = json.loads(reg_cfg_path.read_text(encoding="utf-8")) if reg_cfg_path.exists() else {}
-    trade_cap = int(reg_cfg.get("max_calls_per_run") or 1200)
-    rent_cap = int(reg_cfg.get("rent_max_calls_per_run") or 1500)
+    if reg_cfg_path.exists():
+        reg_cfg = json.loads(reg_cfg_path.read_text(encoding="utf-8"))
+    else:
+        try:
+            with urlopen(Request("https://raw.githubusercontent.com/pyw31337/asset/main/config/realestate_regions.json", headers={"User-Agent": "LetsHubRunway/1.0"}), timeout=10) as r:
+                reg_cfg = json.loads(r.read().decode("utf-8"))
+        except Exception:
+            reg_cfg = {}
+    trade_cap = int(reg_cfg.get("max_calls_per_run") or 700)
+    rent_cap = int(reg_cfg.get("rent_max_calls_per_run") or 700)
     daily_asset_ceiling = (trade_cap + rent_cap) * 6
+    buffer_calls = 10000 - daily_asset_ceiling
 
     return [
         {
@@ -203,7 +221,11 @@ def measure_api_quotas() -> list[dict[str, Any]]:
             "documented_free_limit": "트래픽 기본 일 10,000건 (활용신청 API별 상이)",
             "current_daily_consumption": f"asset 전월세(회당 {rent_cap:,}×일 6회)+매매(회당 {trade_cap:,}×일 6회, 캐시 월 스킵 -> 최대 {daily_asset_ceiling:,}/일; 최근 rent 실측 {rent_calls:,}콜/회) + Gov24(12콜) + TourAPI/GoCamping/KMA(각 10~30콜)",
             "safety_status": "healthy" if daily_asset_ceiling <= 8500 else "caution_during_full_backfill",
-            "safe_runway_note": f"매매+전월세 동시 백필 상한 합계 일 {daily_asset_ceiling:,}건으로 일 10,000건 한도 내 여유({10000 - daily_asset_ceiling:,}건 버퍼) 확보. 백필 완료 후 일 ~2,000건 이하 유지.",
+            "safe_runway_note": (
+                f"매매+전월세 동시 백필 상한 합계 일 {daily_asset_ceiling:,}건으로 일 10,000건 한도 내 여유({buffer_calls:,}건 버퍼) 확보. 백필 완료 후 일 ~2,000건 이하 유지."
+                if buffer_calls >= 0
+                else f"매매+전월세 상한 합계 일 {daily_asset_ceiling:,}건이 일 10,000건 한도를 초과할 수 있음(초과 가능 {abs(buffer_calls):,}건). 상한 축소 필요."
+            ),
         },
         {
             "provider": "GitHub Actions (Public 16개 저장소)",
