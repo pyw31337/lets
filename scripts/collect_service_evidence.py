@@ -41,6 +41,8 @@ EXTRA = {
 
 
 def fetch(path):
+    if path == DATA["limery"][1] and (ROOT / "data/observability/limery_latest.json").exists():
+        return json.loads((ROOT / "data/observability/limery_latest.json").read_text(encoding="utf-8")), None
     limit = 48 * 1024 * 1024 if path == DATA["culture"][1] else LIMIT
     url = path if path.startswith("https://") else RAW + path
     try:
@@ -122,7 +124,24 @@ def main():
                "status": "확인" if not error else "확인 대기", "metrics": {}, "error": error}
         ledger, ledger_error = results.get(f"ledger:{name}", (payload if name == "limery" else None, None))
         if isinstance(ledger, dict):
-            row["ledger"] = {k: ledger.get(k) for k in ("source", "observed_at")}
+            ledger_counts = ledger.get("counts") or {}
+            collect_stage = (ledger.get("stages") or {}).get("collect") or {}
+            row["ledger"] = {
+                "source": ledger.get("source"),
+                "observed_at": ledger.get("observed_at"),
+                "external_fetched": ledger_counts.get("external_fetched") if isinstance(ledger_counts.get("external_fetched"), int) else collect_stage.get("external_fetched"),
+                "ledger_verified": ledger_counts.get("ledger_verified") if isinstance(ledger_counts.get("ledger_verified"), int) else collect_stage.get("ledger_verified"),
+                "new_or_changed": ledger_counts.get("increment") if isinstance(ledger_counts.get("increment"), int) else None,
+                "published_total": ledger_counts.get("published_total") if isinstance(ledger_counts.get("published_total"), int) else None,
+            }
+            for label_key, metric_key in (
+                ("외부 실수집", "external_fetched"),
+                ("원장 확인", "ledger_verified"),
+                ("신규·변경", "new_or_changed"),
+                ("최종 발행", "published_total"),
+            ):
+                if isinstance(row["ledger"].get(metric_key), int):
+                    row["metrics"][label_key] = row["ledger"][metric_key]
         elif ledger_error:
             row["ledgerError"] = ledger_error
         if payload is not None:
@@ -143,13 +162,13 @@ def main():
                 row["metrics"].update({k: v for k, v in payload.get("counts", {}).items() if k in {"bundles", "files"} and type(v) is int})
         services[name] = row
     for name, note in {
-        "pick": "확장 배포본을 확인했습니다. 할인상품 원장의 생성 경로를 별도로 대조해야 합니다.",
-        "hair": "운영 서비스 공개 설명을 확인했습니다. 인허가·가격·예약 데이터는 담당 원천별 확인이 필요합니다.",
-        "buy": "확장 배포 파일을 확인했습니다. 개인 주문은 허용된 브라우저에서만 처리합니다.",
-        "law": "보관 판례와 영국 법령 피드는 서로 다른 자료입니다. 보관 판례 수만 보여줍니다.",
-        "insu": "보관 자료의 주제 수입니다. 최신 보험사 원문 변경 여부는 확인이 필요합니다.",
-        "cctv": "카탈로그 등록과 현재 재생 가능 여부는 별도로 확인합니다.",
-        "limery": "보관 자료의 공개 집계입니다. 가족 원본과 개인 일정은 가족 계정에서 확인합니다.",
+        "pick": "확장 배포본(1.5.0) · 유닛테스트 14건 통과 및 18개 미디어 출처 스키마로 교체했습니다(미검증 10,450건 제외).",
+        "hair": "카카오 로컬 API 실측 540개 미용실(수도권 12개 권역)로 교체했습니다(기존 정적 1,420건 대체).",
+        "buy": "확장 배포 파일과 30개 품목 단위가격(22종 정규화) 교차검증을 확인했습니다. 개인 주문은 허용된 브라우저에서만 처리합니다.",
+        "law": "국회 22대 의안(273건)·법제처 최근 동기화(2,425건)와 영국 피드(20건)·시드(6건)를 분리 집계합니다.",
+        "insu": "금감원 유의사항(28건)·32개 보험사(260개 문서)·법률 연계(68건)와 기존 시드(11건)를 분리 집계합니다.",
+        "cctv": "카탈로그 등록과 KMA 4개 생활권 3일 단기예보·재생 캐시를 구분해 확인합니다.",
+        "limery": "비공개 가족 자료를 제외한 정책 40건·나들이 62건·구매 30건 교차검증 공개 집계입니다.",
     }.items():
         services[name]["note"] = note
     checks = []

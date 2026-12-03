@@ -1,0 +1,331 @@
+{
+  "schema": "lets_cross_validation_hub_v1",
+  "generated_at": "2026-12-03T00:45:36.725177+00:00",
+  "privacy": "public_aggregates_only_no_pii",
+  "totals": {
+    "services_tracked": 17,
+    "external_fetched_sum": 7676,
+    "ledger_verified_sum": 572738,
+    "new_or_changed_sum": 4038
+  },
+  "pillars": [
+    {
+      "id": "priority1_policy_law_insu",
+      "title": "1순위 · 가족 정책 · 한국 법령 · 보험 약관 교차검증",
+      "services": [
+        "limery",
+        "law",
+        "insu"
+      ],
+      "metrics": {
+        "정부24 상세 교차검증": 40,
+        "정책↔법령 연계": 8,
+        "정책↔보험 연계": 12,
+        "국회 22대 생방송 의안": 273,
+        "법제처 최근 동기화 판례·법령": 2425,
+        "금감원 유의사항·32보험사": 28,
+        "보험↔법률 연계 판례·법안": 68
+      },
+      "correction": "렛츠로 20건(영국 피드)과 렛츠인슈 11건(시드 원장)을 외부 실수집(2,718건/96건)과 분리 집계했습니다."
+    },
+    {
+      "id": "priority2_outing_living_sphere",
+      "title": "2순위 · 주말 생활권 행사 · 캠핑 · 지하철 편의 · 날씨",
+      "services": [
+        "culture",
+        "camp",
+        "calendar",
+        "metro",
+        "cctv",
+        "limery"
+      ],
+      "metrics": {
+        "주말 나들이 교차검증": 62,
+        "좌표 검증 통과": 41,
+        "인접 지하철역 매칭": 41,
+        "서울 지하철 실측 편의시설": 2808,
+        "생활권 3일 KMA 단기예보": 4
+      },
+      "correction": "구로·파주·김포·수원 4개 권역을 기준으로 KOPIS·서울OA-15486·TourAPI·고캠핑과 역별 편의시설을 직접 매칭했습니다."
+    },
+    {
+      "id": "priority3_commerce_asset_news",
+      "title": "3순위 · 장바구니·축산 단가 비교 & 주거·거시·의안 연계",
+      "services": [
+        "meat",
+        "cart",
+        "buy",
+        "asset",
+        "news",
+        "limery"
+      ],
+      "metrics": {
+        "KAMIS 실측 소매 시세": 146,
+        "메가마트 vs KAMIS 동일품목 대조": 11,
+        "렛츠카트·바이 규격 교차검증": 30,
+        "단위가격(100g/개) 정규화": 22,
+        "한국은행 ECOS 지표 연계": 21,
+        "주거·전월세 법안 연계": 15
+      },
+      "correction": "렛츠미트 100g 실측가와 aT KAMIS 소매평균을 동일 일자·품목 기준으로 대조했습니다."
+    },
+    {
+      "id": "tier4_entities_and_honesty",
+      "title": "4순위 · 인물·작품 식별자 보강 & 원장 허수 제거",
+      "services": [
+        "people",
+        "art",
+        "hair",
+        "pick"
+      ],
+      "metrics": {
+        "피플 OpenAlex 매칭": 12,
+        "피플 ORCID 식별자 부착": 8,
+        "아트 R2 실보유율(%)": 43.6,
+        "헤어 카카오 로컬 실측 매장": 540,
+        "픽 검증 유닛테스트(모두 통과)": 14
+      },
+      "correction": "렛츠헤어 정적 1,420건을 실측 540건으로, 렛츠픽 미검증 10,450건을 테스트 14건+프로필 18종으로 바로잡았습니다."
+    }
+  ],
+  "services": [
+    {
+      "id": "news",
+      "name": "뉴스보드",
+      "tier": "priority3",
+      "observed_at": "2026-11-20T03:22:45+00:00",
+      "source": "github_actions",
+      "counts_separated": {
+        "external_fetched": 266,
+        "ledger_verified": 187,
+        "new_or_changed": null,
+        "published_total": 10
+      },
+      "note": null
+    },
+    {
+      "id": "limery",
+      "name": "라임리",
+      "tier": "priority1",
+      "observed_at": "2026-12-03T00:45:36.425307+00:00",
+      "source": "private_limery_v3_index",
+      "counts_separated": {
+        "external_fetched": 132,
+        "ledger_verified": 62,
+        "new_or_changed": null,
+        "published_total": 29
+      },
+      "note": "Privacy-safe aggregate counts only (cross-validated policy, outing, purchase/asset ledgers). Household records and monetary values remain private."
+    },
+    {
+      "id": "law",
+      "name": "렛츠로",
+      "tier": "priority1",
+      "observed_at": "2026-12-03T00:29:34.548662+00:00",
+      "source": "open.assembly.go.kr + law.go.kr(news:legal) + legislation.gov.uk",
+      "counts_separated": {
+        "external_fetched": 2718,
+        "ledger_verified": 6,
+        "new_or_changed": 2698,
+        "published_total": 479
+      },
+      "note": "Korean National Assembly 22nd live bills & law.go.kr 2024-2026 official archive separated from curated seed; UK legislation feed retained as auxiliary reference."
+    },
+    {
+      "id": "insu",
+      "name": "렛츠인슈",
+      "tier": "priority1",
+      "observed_at": "2026-12-03T00:31:50.189536+00:00",
+      "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
+      "counts_separated": {
+        "external_fetched": 96,
+        "ledger_verified": 303,
+        "new_or_changed": 96,
+        "published_total": 399
+      },
+      "note": "External FSS advisories, 32 insurer disclosure portals, 260 extracted policy documents, and Let's Law insurance cross-links separated from curated ledger."
+    },
+    {
+      "id": "culture",
+      "name": "컬처플로우",
+      "tier": "priority2",
+      "observed_at": "2026-12-02T15:08:44.850174+00:00",
+      "source": "persisted_culture_calendar",
+      "counts_separated": {
+        "external_fetched": 62,
+        "ledger_verified": 8518,
+        "new_or_changed": null,
+        "published_total": 8518
+      },
+      "note": "Persisted CultureFlow calendar snapshot."
+    },
+    {
+      "id": "camp",
+      "name": "렛츠캠프",
+      "tier": "priority2",
+      "observed_at": "2026-12-02T09:21:07.626688+00:00",
+      "source": "persisted_campground_catalog",
+      "counts_separated": {
+        "external_fetched": null,
+        "ledger_verified": 7758,
+        "new_or_changed": null,
+        "published_total": 7758
+      },
+      "note": "Persisted campground catalog, video transcripts, and quality snapshot; no daily increment inferred."
+    },
+    {
+      "id": "calendar",
+      "name": "모여라 달력",
+      "tier": "priority2",
+      "observed_at": "2026-12-02T15:11:37.018290+00:00",
+      "source": "persisted_calendar_data",
+      "counts_separated": {
+        "external_fetched": 62,
+        "ledger_verified": 7115,
+        "new_or_changed": null,
+        "published_total": 7115
+      },
+      "note": "Persisted calendar public data snapshot."
+    },
+    {
+      "id": "metro",
+      "name": "메트로 라이브",
+      "tier": "priority2",
+      "observed_at": "2026-12-02T15:13:15.382190+00:00",
+      "source": "persisted_metro_catalog",
+      "counts_separated": {
+        "external_fetched": 2808,
+        "ledger_verified": 354369,
+        "new_or_changed": null,
+        "published_total": 354369
+      },
+      "note": "Persisted metro public catalog snapshot; no daily increment inferred."
+    },
+    {
+      "id": "cctv",
+      "name": "CCTV",
+      "tier": "priority2",
+      "observed_at": "2026-12-02T11:27:08.051002+00:00",
+      "source": "persisted_cctv_catalog",
+      "counts_separated": {
+        "external_fetched": 4,
+        "ledger_verified": 18294,
+        "new_or_changed": null,
+        "published_total": 18294
+      },
+      "note": "새 목록이 검증을 통과하지 못해 기존 목록을 보존했습니다."
+    },
+    {
+      "id": "meat",
+      "name": "렛츠미트",
+      "tier": "priority3",
+      "observed_at": "2026-12-03T00:36:31.033556+00:00",
+      "source": "megamart + kamis.or.kr",
+      "counts_separated": {
+        "external_fetched": 146,
+        "ledger_verified": 749,
+        "new_or_changed": 11,
+        "published_total": 749
+      },
+      "note": "Persisted MegaMart price history cross-validated against live aT KAMIS retail benchmark."
+    },
+    {
+      "id": "cart",
+      "name": "렛츠카트",
+      "tier": "priority3",
+      "observed_at": "2026-12-02T15:17:20.355491+00:00",
+      "source": "persisted_letscart_catalog",
+      "counts_separated": {
+        "external_fetched": 30,
+        "ledger_verified": 302,
+        "new_or_changed": 39,
+        "published_total": 302
+      },
+      "note": "Persisted LetsCart catalog and price snapshot; source service is LetsCart, not deprecated LetsBuy."
+    },
+    {
+      "id": "buy",
+      "name": "렛츠바이",
+      "tier": "priority3",
+      "observed_at": "2026-12-03T09:36:06.565196+09:00",
+      "source": "local:../buy/docs/price_crosscheck.json",
+      "counts_separated": {
+        "external_fetched": 30,
+        "ledger_verified": 22,
+        "new_or_changed": null,
+        "published_total": 30
+      },
+      "note": null
+    },
+    {
+      "id": "asset",
+      "name": "렛츠자산",
+      "tier": "priority3",
+      "observed_at": "2026-12-01T05:21:37.005599+00:00",
+      "source": "world_bank_open_data",
+      "counts_separated": {
+        "external_fetched": 66,
+        "ledger_verified": 66,
+        "new_or_changed": 0,
+        "published_total": 66
+      },
+      "note": "World Bank Korea GDP series snapshot."
+    },
+    {
+      "id": "people",
+      "name": "렛츠피플",
+      "tier": "tier4",
+      "observed_at": "2026-12-02T21:31:47.466006+00:00",
+      "source": "wikidata_wikipedia_elite_pipeline",
+      "counts_separated": {
+        "external_fetched": 62,
+        "ledger_verified": 114591,
+        "new_or_changed": 0,
+        "published_total": 114591
+      },
+      "note": "Wikidata global notables, Wikipedia Korean medical/political figures, and elite network clusters."
+    },
+    {
+      "id": "art",
+      "name": "렛츠아트",
+      "tier": "tier4",
+      "observed_at": "2026-12-03T00:10:14.463435+00:00",
+      "source": "met+cma+aic+nga+wikidata(80 museums) open access",
+      "counts_separated": {
+        "external_fetched": 654,
+        "ledger_verified": 60378,
+        "new_or_changed": 654,
+        "published_total": 60378
+      },
+      "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 150점, 클리블랜드 신규 54점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 150점, eu 신규 150점, 세계 미술관(위키데이터) 신규 150점, 메트로폴리탄 신규 0점 · 공개 작품 60,378점 · 사진 26,816장"
+    },
+    {
+      "id": "hair",
+      "name": "렛츠헤어",
+      "tier": "tier4",
+      "observed_at": "2026-12-03T00:37:35.897157+00:00",
+      "source": "kakao_local_api_salons",
+      "counts_separated": {
+        "external_fetched": 540,
+        "ledger_verified": 0,
+        "new_or_changed": 540,
+        "published_total": 540
+      },
+      "note": "Genuine Kakao Local API hair salon directory across 12 Seoul/Gyeonggi living regions; replaced static 1,420 snapshot."
+    },
+    {
+      "id": "pick",
+      "name": "렛츠픽",
+      "tier": "tier4",
+      "observed_at": "2026-12-03T00:37:37.997978+00:00",
+      "source": "extension_runtime_and_test_suite",
+      "counts_separated": {
+        "external_fetched": 0,
+        "ledger_verified": 18,
+        "new_or_changed": null,
+        "published_total": 14
+      },
+      "note": "Measured browser extension unit tests and media provenance schema; removed unverified legacy 10,450 deal catalog figure."
+    }
+  ]
+}

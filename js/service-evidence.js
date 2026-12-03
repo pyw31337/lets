@@ -38,11 +38,21 @@ function appendMetrics(card, metrics) {
 async function loadServiceEvidence() {
   const status = document.querySelector('#evidence-updated');
   try {
-    const response = await fetch('data/service_evidence.json', { cache: 'no-cache' });
+    const [response, hubResponse] = await Promise.all([
+      fetch('data/service_evidence.json', { cache: 'no-cache' }),
+      fetch('data/cross_validation_hub.json', { cache: 'no-cache' }).catch(() => null),
+    ]);
     if (!response.ok) throw new Error('evidence unavailable');
     const data = await response.json();
+    const hub = hubResponse && hubResponse.ok ? await hubResponse.json() : null;
     const checks = document.querySelector('#evidence-checks');
     const sources = document.querySelector('#evidence-sources');
+    for (const pillar of (hub?.pillars || [])) {
+      const card = node('article', '', 'linkage-card');
+      card.append(node('h4', pillar.title, 'linkage-title'), node('p', pillar.correction || '', 'muted'));
+      appendMetrics(card, pillar.metrics);
+      checks.append(card);
+    }
     for (const check of data.checks) {
       const card = node('article', '', 'linkage-card');
       card.append(node('h4', check.title, 'linkage-title'), node('p', check.detail, 'muted'));

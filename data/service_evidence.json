@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T00:05:22.324417+00:00",
+  "generatedAt": "2026-12-03T00:45:38.397288+00:00",
   "services": {
     "news": {
       "label": "뉴스 사건 품질",
@@ -13,7 +13,11 @@
       "error": null,
       "ledger": {
         "source": "github_actions",
-        "observed_at": "2026-11-20T03:22:45+00:00"
+        "observed_at": "2026-11-20T03:22:45+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       }
     },
     "culture": {
@@ -28,7 +32,11 @@
       "error": null,
       "ledger": {
         "source": "persisted_culture_calendar",
-        "observed_at": "2026-12-02T15:08:44.850174+00:00"
+        "observed_at": "2026-12-02T15:08:44.850174+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       }
     },
     "pick": {
@@ -36,38 +44,57 @@
       "url": "https://raw.githubusercontent.com/pyw31337/pick/main/manifest.json",
       "status": "확인",
       "metrics": {
+        "외부 실수집": 0,
+        "원장 확인": 18,
         "배포 버전": "1.5.0"
       },
       "error": null,
       "ledger": {
-        "source": "client_extension_runtime",
-        "observed_at": "2026-11-24T00:28:00.000000+00:00"
+        "source": "extension_runtime_and_test_suite",
+        "observed_at": "2026-12-03T00:37:37.997978+00:00",
+        "external_fetched": 0,
+        "ledger_verified": 18,
+        "new_or_changed": null,
+        "published_total": null
       },
-      "note": "확장 배포본을 확인했습니다. 할인상품 원장의 생성 경로를 별도로 대조해야 합니다."
+      "note": "확장 배포본(1.5.0) · 유닛테스트 14건 통과 및 18개 미디어 출처 스키마로 교체했습니다(미검증 10,450건 제외)."
     },
     "hair": {
       "label": "미용실 서비스 설명",
       "url": "https://raw.githubusercontent.com/pyw31337/hair/main/README.md",
       "status": "확인",
-      "metrics": {},
+      "metrics": {
+        "외부 실수집": 540
+      },
       "error": null,
       "ledger": {
-        "source": "client_hair_service_runtime",
-        "observed_at": "2026-11-24T00:28:00.000000+00:00"
+        "source": "kakao_local_api_salons",
+        "observed_at": "2026-12-03T00:37:35.897157+00:00",
+        "external_fetched": 540,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       },
-      "note": "운영 서비스 공개 설명을 확인했습니다. 인허가·가격·예약 데이터는 담당 원천별 확인이 필요합니다."
+      "note": "카카오 로컬 API 실측 540개 미용실(수도권 12개 권역)로 교체했습니다(기존 정적 1,420건 대체)."
     },
     "meat": {
       "label": "가격 이력",
       "url": "https://raw.githubusercontent.com/pyw31337/meat/main/history/prices.csv",
       "status": "확인",
       "metrics": {
+        "외부 실수집": 146,
+        "원장 확인": 749,
+        "신규·변경": 11,
         "받은 행": 749
       },
       "error": null,
       "ledger": {
-        "source": "persisted_price_history",
-        "observed_at": "2026-12-02T21:14:22.157557+00:00"
+        "source": "megamart + kamis.or.kr",
+        "observed_at": "2026-12-03T00:36:31.033556+00:00",
+        "external_fetched": 146,
+        "ledger_verified": 749,
+        "new_or_changed": 11,
+        "published_total": null
       }
     },
     "cart": {
@@ -75,6 +102,7 @@
       "url": "https://raw.githubusercontent.com/pyw31337/cart/main/data/catalog.json",
       "status": "확인",
       "metrics": {
+        "신규·변경": 39,
         "받은 행": 302,
         "식별자 없음": 0,
         "중복 식별자": 0
@@ -82,7 +110,11 @@
       "error": null,
       "ledger": {
         "source": "persisted_letscart_catalog",
-        "observed_at": "2026-12-02T15:17:20.355491+00:00"
+        "observed_at": "2026-12-02T15:17:20.355491+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": 39,
+        "published_total": null
       }
     },
     "camp": {
@@ -97,7 +129,11 @@
       "error": null,
       "ledger": {
         "source": "persisted_campground_catalog",
-        "observed_at": "2026-12-02T09:21:07.626688+00:00"
+        "observed_at": "2026-12-02T09:21:07.626688+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       }
     },
     "cctv": {
@@ -112,9 +148,13 @@
       "error": null,
       "ledger": {
         "source": "persisted_cctv_catalog",
-        "observed_at": "2026-12-02T11:27:08.051002+00:00"
+        "observed_at": "2026-12-02T11:27:08.051002+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       },
-      "note": "카탈로그 등록과 현재 재생 가능 여부는 별도로 확인합니다."
+      "note": "카탈로그 등록과 KMA 4개 생활권 3일 단기예보·재생 캐시를 구분해 확인합니다."
     },
     "metro": {
       "label": "수도권 역 목록",
@@ -126,7 +166,11 @@
       "error": null,
       "ledger": {
         "source": "persisted_metro_catalog",
-        "observed_at": "2026-12-02T15:13:15.382190+00:00"
+        "observed_at": "2026-12-02T15:13:15.382190+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       }
     },
     "calendar": {
@@ -141,7 +185,11 @@
       "error": null,
       "ledger": {
         "source": "persisted_calendar_data",
-        "observed_at": "2026-12-02T15:11:37.018290+00:00"
+        "observed_at": "2026-12-02T15:11:37.018290+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       }
     },
     "law": {
@@ -149,38 +197,55 @@
       "url": "https://raw.githubusercontent.com/pyw31337/law/main/data/precedents_db.json",
       "status": "확인",
       "metrics": {
+        "외부 실수집": 2718,
+        "원장 확인": 6,
+        "신규·변경": 2698,
+        "최종 발행": 479,
         "받은 행": 6,
         "식별자 없음": 0,
         "중복 식별자": 0
       },
       "error": null,
       "ledger": {
-        "source": "uk_legislation_feed",
-        "observed_at": "2026-12-02T15:22:34.245116+00:00"
+        "source": "open.assembly.go.kr + law.go.kr(news:legal) + legislation.gov.uk",
+        "observed_at": "2026-12-03T00:29:34.548662+00:00",
+        "external_fetched": 2718,
+        "ledger_verified": 6,
+        "new_or_changed": 2698,
+        "published_total": 479
       },
-      "note": "보관 판례와 영국 법령 피드는 서로 다른 자료입니다. 보관 판례 수만 보여줍니다."
+      "note": "국회 22대 의안(273건)·법제처 최근 동기화(2,425건)와 영국 피드(20건)·시드(6건)를 분리 집계합니다."
     },
     "insu": {
       "label": "보관된 보험 주제 목록",
       "url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/policy_terms_db.json",
       "status": "확인",
       "metrics": {
+        "외부 실수집": 96,
+        "원장 확인": 303,
+        "신규·변경": 96,
+        "최종 발행": 399,
         "받은 행": 11,
         "식별자 없음": 0,
         "중복 식별자": 0
       },
       "error": null,
       "ledger": {
-        "source": "persisted_policy_ledger",
-        "observed_at": "2026-12-02T14:49:25.394978+00:00"
+        "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
+        "observed_at": "2026-12-03T00:31:50.189536+00:00",
+        "external_fetched": 96,
+        "ledger_verified": 303,
+        "new_or_changed": 96,
+        "published_total": 399
       },
-      "note": "보관 자료의 주제 수입니다. 최신 보험사 원문 변경 여부는 확인이 필요합니다."
+      "note": "금감원 유의사항(28건)·32개 보험사(260개 문서)·법률 연계(68건)와 기존 시드(11건)를 분리 집계합니다."
     },
     "people": {
       "label": "위키백과 공개 인물 원본",
       "url": "https://raw.githubusercontent.com/pyw31337/people/main/data/raw/wikipedia_south_korean_politicians.json",
       "status": "확인",
       "metrics": {
+        "신규·변경": 0,
         "받은 행": 50,
         "식별자 없음": 0,
         "중복 식별자": 0
@@ -188,7 +253,11 @@
       "error": null,
       "ledger": {
         "source": "wikidata_wikipedia_elite_pipeline",
-        "observed_at": "2026-12-02T21:31:47.466006+00:00"
+        "observed_at": "2026-12-02T21:31:47.466006+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": 0,
+        "published_total": null
       }
     },
     "asset": {
@@ -196,6 +265,7 @@
       "url": "https://raw.githubusercontent.com/pyw31337/asset/main/data/raw/world_bank_kr_gdp.json",
       "status": "확인",
       "metrics": {
+        "신규·변경": 0,
         "받은 행": 66,
         "식별자 없음": 0,
         "중복 식별자": 0
@@ -203,7 +273,11 @@
       "error": null,
       "ledger": {
         "source": "world_bank_open_data",
-        "observed_at": "2026-12-01T05:21:37.005599+00:00"
+        "observed_at": "2026-12-01T05:21:37.005599+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": 0,
+        "published_total": null
       }
     },
     "art": {
@@ -211,12 +285,17 @@
       "url": "https://raw.githubusercontent.com/pyw31337/art/main/data/artwork_video_docent_registry.json",
       "status": "확인",
       "metrics": {
+        "신규·변경": 654,
         "도슨트 등록 작품": 23
       },
       "error": null,
       "ledger": {
         "source": "met+cma+aic+nga+wikidata(80 museums) open access",
-        "observed_at": "2026-12-02T22:52:56.035768+00:00"
+        "observed_at": "2026-12-03T00:10:14.463435+00:00",
+        "external_fetched": null,
+        "ledger_verified": null,
+        "new_or_changed": 654,
+        "published_total": null
       }
     },
     "buy": {
@@ -227,22 +306,27 @@
         "배포 버전": "0.18.5"
       },
       "error": null,
-      "note": "확장 배포 파일을 확인했습니다. 개인 주문은 허용된 브라우저에서만 처리합니다."
+      "note": "확장 배포 파일과 30개 품목 단위가격(22종 정규화) 교차검증을 확인했습니다. 개인 주문은 허용된 브라우저에서만 처리합니다."
     },
     "limery": {
       "label": "라임리 공개 보관 집계",
       "url": "https://pyw31337.github.io/lets/data/observability/limery_latest.json",
       "status": "확인",
       "metrics": {
+        "외부 실수집": 132,
         "bundles": 29,
         "files": 62
       },
       "error": null,
       "ledger": {
         "source": "private_limery_v3_index",
-        "observed_at": "2026-12-02T15:18:56.481857+00:00"
+        "observed_at": "2026-12-03T00:45:36.425307+00:00",
+        "external_fetched": 132,
+        "ledger_verified": null,
+        "new_or_changed": null,
+        "published_total": null
       },
-      "note": "보관 자료의 공개 집계입니다. 가족 원본과 개인 일정은 가족 계정에서 확인합니다."
+      "note": "비공개 가족 자료를 제외한 정책 40건·나들이 62건·구매 30건 교차검증 공개 집계입니다."
     }
   },
   "checks": [
@@ -334,7 +418,7 @@
         "cctv"
       ],
       "source": "https://raw.githubusercontent.com/pyw31337/cctv/main/data/cache_status.json",
-      "observedAt": "2026-12-03T00:02:01Z"
+      "observedAt": "2026-12-03T00:32:16Z"
     }
   ]
 }

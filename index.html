@@ -2778,6 +2778,7 @@
                     <div>오늘: <b class="mono">${s.dailyThroughput}</b></div>
                     <div>품질: <b class="mono" style="color:${qualityColor};">${escapeHtml(qualityStatus)}</b></div>
                     <div>누적: <b class="mono">${escapeHtml(cumulativeLabel)}</b></div>
+                    ${typeof (obs.counts?.external_fetched ?? obs.stages?.collect?.external_fetched) === 'number' || typeof (obs.counts?.ledger_verified ?? obs.stages?.collect?.ledger_verified) === 'number' ? `<div>분리: <b class="mono">외부 ${(obs.counts?.external_fetched ?? obs.stages?.collect?.external_fetched ?? 0).toLocaleString('ko-KR')}건 · 원장 ${(obs.counts?.ledger_verified ?? obs.stages?.collect?.ledger_verified ?? 0).toLocaleString('ko-KR')}건</b></div>` : ''}
                     ${typeof obs.counts?.youtube_facts_videos === 'number' ? `<div>영상·자막: <b class="mono">${obs.counts.youtube_facts_videos.toLocaleString('ko-KR')}건 (자막 ${Number(obs.counts.youtube_transcripts || 0).toLocaleString('ko-KR')} · 단서 ${Number(obs.counts.youtube_facts_camps || 0).toLocaleString('ko-KR')}곳)</b></div>` : ''}
                     ${typeof obs.counts?.video_camps === 'number' ? `<div>미디어·후기: <b class="mono">영상 ${obs.counts.video_camps.toLocaleString('ko-KR')}곳 · 후기 ${Number(obs.counts.review_camps || 0).toLocaleString('ko-KR')}곳</b></div>` : ''}
                   </div>
