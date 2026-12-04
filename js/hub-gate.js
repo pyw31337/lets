@@ -13,7 +13,12 @@
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
   function unhex(s) { var a = new Uint8Array(s.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(s.substr(i * 2, 2), 16); return a; }
   function same(a, b) { if (a.length !== b.length) return false; var r = 0; for (var i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
-  function wait() { var f = parseInt(sessionStorage.getItem(K_FAIL) || "0", 10); return f >= 3 ? Math.min(60, Math.pow(2, f - 2)) : 0; }
+  // 3회 이상 틀리면 마지막 실패 시각 기준으로 잠깐(2·4·8…최대 60초) 쉰다. 시간이 지나면 풀린다(예전엔 횟수만 봐서 영구 잠김이었다).
+  function wait() {
+    var f = parseInt(sessionStorage.getItem(K_FAIL) || "0", 10), t = parseInt(sessionStorage.getItem(K_FAIL + "_t") || "0", 10);
+    if (f < 3) return 0;
+    return Math.max(0, Math.ceil((t + Math.min(60, Math.pow(2, f - 2)) * 1000 - Date.now()) / 1000));
+  }
   function unlocked() {
     try { var s = JSON.parse(sessionStorage.getItem(K_SESS) || "null"); return !!(s && Date.now() - s.t < TTL); } catch (e) { return false; }
   }
@@ -62,12 +67,12 @@
       btn.disabled = false;
       if (ok) {
         sessionStorage.setItem(K_SESS, JSON.stringify({ t: Date.now() }));
-        sessionStorage.removeItem(K_FAIL);
+        sessionStorage.removeItem(K_FAIL); sessionStorage.removeItem(K_FAIL + "_t");
         root.classList.remove("lh-locked");
         gate.remove();
         style.remove();
       } else {
-        sessionStorage.setItem(K_FAIL, String(parseInt(sessionStorage.getItem(K_FAIL) || "0", 10) + 1));
+        sessionStorage.setItem(K_FAIL, String(parseInt(sessionStorage.getItem(K_FAIL) || "0", 10) + 1)); sessionStorage.setItem(K_FAIL + "_t", String(Date.now()));
         msg.textContent = wait() ? wait() + "초 뒤에 다시 시도해 주세요." : "비밀번호가 맞지 않아요.";
         input.select();
       }

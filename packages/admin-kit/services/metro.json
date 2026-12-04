@@ -1,0 +1,99 @@
+{
+ "id": "metro",
+ "name": "렛츠메트로",
+ "repo": "pyw31337/metro",
+ "site": "https://pyw31337.github.io/metro/",
+ "workflow_filter": "observability|Deploy|Publish",
+ "datasets": [
+  {
+   "id": "master-bus-stops",
+   "label": "전국 버스 정류장",
+   "paths": [
+    "public/data/master-bus-stops.json"
+   ],
+   "count": "len",
+   "kpi": true,
+   "kpi_label": "버스 정류장",
+   "unit": "곳"
+  },
+  {
+   "id": "master-bus-routes",
+   "label": "버스 노선",
+   "paths": [
+    "public/data/master-bus-routes.json"
+   ],
+   "count": "len",
+   "kpi": true,
+   "kpi_label": "버스 노선",
+   "unit": "개"
+  },
+  {
+   "id": "gg-bus",
+   "label": "경기 버스 정류장",
+   "paths": [
+    "public/data/gg-bus-stops.json"
+   ],
+   "count": "len",
+   "kpi": true,
+   "kpi_label": "경기 정류장",
+   "unit": "곳"
+  },
+  {
+   "id": "timetable-korail",
+   "label": "코레일 시간표",
+   "paths": [
+    "public/data/full-timetable-korail.json"
+   ],
+   "count": "len",
+   "kpi": true,
+   "kpi_label": "코레일 시간표",
+   "unit": "건"
+  },
+  {
+   "id": "facilities-live",
+   "label": "지하철 편의시설 실시간 상태",
+   "paths": [
+    "public/data/live_facilities_status.json"
+   ],
+   "count": "none",
+   "cadence_hours": 36
+  },
+  {
+   "id": "master",
+   "label": "정리된 마스터 자료",
+   "paths": [
+    "public/data/master-*.json"
+   ],
+   "per_file": true,
+   "count": "len"
+  }
+ ],
+ "storage": {
+  "limit_bytes": 1000000000,
+  "groups": [
+   {
+    "label": "화면용 자료(public/data)",
+    "paths": [
+     "public/data/**"
+    ]
+   },
+   {
+    "label": "원본 CSV(data/raw)",
+    "paths": [
+     "data/raw/**"
+    ]
+   },
+   {
+    "label": "화면 소스(src)",
+    "paths": [
+     "src/**"
+    ]
+   }
+  ]
+ },
+ "links": {
+  "docs": "https://github.com/pyw31337/metro/blob/main/README.md"
+ },
+ "feeds": [],
+ "obs": "public/data/observability/latest.json"
+}
