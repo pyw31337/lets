@@ -1,0 +1,24 @@
+{
+ "id": "asset", "name": "렛츠에셋", "repo": "pyw31337/asset", "site": "https://pyw31337.github.io/asset/",
+ "workflow_filter": "수집|Deploy",
+ "datasets": [
+  {"id": "disclosures", "label": "DART 공시", "paths": ["data/intel/disclosures.json"], "count": "path:items", "cadence_hours": 36, "kpi": true, "kpi_label": "DART 공시", "unit": "건"},
+  {"id": "fundamentals", "label": "상장사 재무·시가총액", "paths": ["data/intel/fundamentals.json"], "count": "path:items", "cadence_hours": 36, "kpi": true, "kpi_label": "상장사 재무", "unit": "곳"},
+  {"id": "insider", "label": "임원·5% 대량보유 보고", "paths": ["data/intel/insider_trades.json"], "count": "path:insider+major_5pct", "cadence_hours": 36, "kpi": true, "kpi_label": "임원·대량보유 보고", "unit": "건"},
+  {"id": "rich", "label": "상장주식 부호 목록", "paths": ["data/intel/rich_list.json"], "count": "path:people", "cadence_hours": 36, "kpi": true, "kpi_label": "부호 목록", "unit": "명"},
+  {"id": "prime-land", "label": "아파트 매매 실거래 요약", "paths": ["data/intel/prime_land.json"], "count": "path:top_trades_90d+record_highs_30d", "cadence_hours": 36},
+  {"id": "rent", "label": "전월세·전세가율 요약", "paths": ["data/intel/rent_summary.json"], "count": "path:regions", "cadence_hours": 48},
+  {"id": "apt-info", "label": "아파트 단지 정보", "paths": ["data/realestate/apt_info.json"], "count": "path:items", "kpi": true, "kpi_label": "아파트 단지", "unit": "곳"},
+  {"id": "market", "label": "시세 스냅샷(캐시 복원)", "paths": ["data/market/**/*.json"], "count": "none", "cadence_hours": 12},
+  {"id": "trades", "label": "실거래 원자료(캐시 복원)", "paths": ["data/realestate/trades/**/*.json"], "count": "none"},
+  {"id": "lawyers", "label": "전관 변호사 원장", "paths": ["data/intel/lawyers.json"], "count": "path:people", "cadence_hours": 72, "kpi": true, "kpi_label": "전관 변호사", "unit": "명"},
+  {"id": "ethics", "label": "퇴직공직자 취업심사", "paths": ["data/intel/ethics_review/rows.json"], "count": "path:rows", "cadence_hours": 72},
+  {"id": "stories", "label": "공개 기록(스토리)", "paths": ["data/intel/stories/index.json"], "count": "path:stories", "cadence_hours": 36},
+  {"id": "krx", "label": "KRX 상장사 유니버스(DB)", "paths": ["data/krx_universe.db"], "count": "sqlite:corps"}
+ ],
+ "storage": {"limit_bytes": 1000000000, "groups": [
+  {"label": "인텔(공시·부호·심사)", "paths": ["data/intel/**"]}, {"label": "부동산", "paths": ["data/realestate/**"]}, {"label": "시세", "paths": ["data/market/**"]}, {"label": "이미지", "paths": ["data/img/**"]}, {"label": "관측", "paths": ["data/observability/**"]}
+ ]},
+ "links": {"docs": "https://github.com/pyw31337/asset/blob/main/docs/DATA_CATALOG.md", "newsboard": "https://pyw31337.github.io/news/"},
+ "feeds": []
+}

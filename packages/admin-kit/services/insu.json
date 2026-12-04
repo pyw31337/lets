@@ -1,0 +1,20 @@
+{
+ "id": "insu", "name": "렛츠인슈", "repo": "pyw31337/insu", "site": "https://pyw31337.github.io/insu/",
+ "workflow_filter": "Ingestion|Deploy",
+ "datasets": [
+  {"id": "documents", "label": "보험 문서 색인", "paths": ["data/insu_document_index.json"], "count": "path:documents", "cadence_hours": 36, "kpi": true, "kpi_label": "보험 문서", "unit": "건"},
+  {"id": "providers", "label": "보험사 목록", "paths": ["data/provider_catalog.json"], "count": "path:providers", "cadence_hours": 36, "kpi": true, "kpi_label": "보험사", "unit": "곳"},
+  {"id": "intel", "label": "금감원·실시간 인텔", "paths": ["data/insu_live_intel.json"], "count": "none", "cadence_hours": 36},
+  {"id": "claim-rules", "label": "보험금 청구 규칙(원장 DB)", "paths": ["data/insurance_claim_engine.db"], "count": "sqlite:claim_rules", "kpi": true, "kpi_label": "청구 규칙", "unit": "건"},
+  {"id": "fss", "label": "금감원 공지(원장 DB)", "paths": ["data/insurance_claim_engine.db"], "count": "sqlite:fss_notices_live", "kpi": true, "kpi_label": "금감원 공지", "unit": "건"},
+  {"id": "claim-matrix", "label": "청구 심사 시나리오", "paths": ["data/claim_examination_matrix.json"], "count": "path:claim_scenarios"},
+  {"id": "policy-terms", "label": "약관 분쟁·용어", "paths": ["data/policy_terms_db.json"], "count": "path:policies"},
+  {"id": "categories", "label": "보험 분류", "paths": ["data/all_insurance_categories_db.json"], "count": "path:categories"},
+  {"id": "traffic", "label": "교통사고 과실 사례", "paths": ["data/traffic_accident_cases_db.json"], "count": "path:scenarios", "declared": "total_cases_indexed"}
+ ],
+ "storage": {"limit_bytes": 1000000000, "groups": [
+  {"label": "청구 규칙 원장 DB", "paths": ["data/*.db"]}, {"label": "수집 자료(JSON)", "paths": ["data/*.json"]}, {"label": "관측", "paths": ["data/observability/**"]}
+ ]},
+ "links": {"docs": "https://github.com/pyw31337/insu/blob/main/README.md", "law": "https://pyw31337.github.io/law/"},
+ "feeds": []
+}

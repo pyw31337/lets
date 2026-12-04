@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="js/hub-gate.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>실시간 관제 · 렛츠허브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --brand:#2563eb; --text:#0f172a; --text2:#334155; --muted:#64748b; --faint:#94a3b8; --line:#f1f5f9; --line2:#e2e8f0; --green:#059669; --amber:#d97706; --red:#dc2626; --bg:#fff; --card:#f8fafc; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Pretendard Variable",-apple-system,sans-serif; background:var(--bg); color:var(--text2); font-size:13px; line-height:1.5; padding:28px 32px 80px; max-width:1480px; margin:0 auto; }
+  a { color:var(--brand); text-decoration:none; } a:hover { text-decoration:underline; }
+  h1 { font-size:22px; font-weight:800; color:var(--text); letter-spacing:-.02em; }
+  h2 { font-size:15px; font-weight:700; color:var(--text); margin:30px 0 12px; display:flex; align-items:baseline; gap:10px; }
+  h2 small { font-size:12px; font-weight:500; color:var(--muted); }
+  .mono { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  .top { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; }
+  .top .l { display:flex; align-items:center; gap:12px; }
+  .live { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--green); }
+  .live i { width:8px; height:8px; border-radius:50%; background:var(--green); animation:pulse 1.6s infinite; }
+  .live.off { color:var(--faint); } .live.off i { background:var(--faint); animation:none; } .live.bad { color:var(--red); } .live.bad i { background:var(--red); }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(5,150,105,.5)} 70%{box-shadow:0 0 0 8px rgba(5,150,105,0)} 100%{box-shadow:0 0 0 0 rgba(5,150,105,0)} }
+  .ctl { display:flex; gap:8px; align-items:center; color:var(--muted); font-size:12px; }
+  button.b { font:inherit; font-size:12px; font-weight:600; padding:6px 12px; border:1px solid var(--line2); background:#fff; border-radius:8px; cursor:pointer; color:var(--text2); }
+  button.b:hover { border-color:var(--brand); color:var(--brand); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-top:20px; }
+  .kpi { background:var(--card); border-radius:12px; padding:14px 16px; }
+  .kpi .l { font-size:11px; color:var(--muted); } .kpi .v { font-size:28px; font-weight:800; color:var(--text); letter-spacing:-.03em; line-height:1.15; } .kpi .d { font-size:11px; color:var(--faint); margin-top:2px; }
+  .kpi.bad .v { color:var(--red); } .kpi.warn .v { color:var(--amber); } .kpi.ok .v { color:var(--green); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
+  .chip { font:inherit; font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; border:1px solid var(--line2); background:#fff; color:var(--muted); cursor:pointer; }
+  .chip.on { background:var(--text); color:#fff; border-color:var(--text); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+  .svc { border:1px solid var(--line2); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; background:#fff; }
+  .svc.attn { border-color:#fcd9a0; background:#fffbf3; } .svc.bad { border-color:#fecaca; background:#fff7f7; }
+  .svc h3 { font-size:15px; font-weight:800; color:var(--text); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--line); color:var(--muted); white-space:nowrap; }
+  .tag.ok { background:#dcfce7; color:#166534; } .tag.warn { background:#fef3c7; color:#92400e; } .tag.bad { background:#fee2e2; color:#991b1b; }
+  .svc .meta { font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; gap:2px 12px; }
+  .svc .meta b { color:var(--text2); font-weight:600; }
+  .kv { display:flex; flex-wrap:wrap; gap:6px 18px; }
+  .kv div { font-size:11px; color:var(--muted); } .kv b { display:block; font-size:16px; color:var(--text); letter-spacing:-.02em; }
+  .seg { display:flex; height:6px; border-radius:3px; overflow:hidden; background:var(--line); } .seg i { display:block; height:100%; }
+  .iss { font-size:12px; color:var(--text2); padding-left:12px; position:relative; } .iss::before { content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:50%; background:var(--amber); } .iss.high::before { background:var(--red); }
+  .acts { display:flex; gap:12px; margin-top:auto; font-size:12px; font-weight:600; }
+  .cols { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; align-items:start; } @media(max-width:1000px){ .cols{ grid-template-columns:1fr; } }
+  .feed { border:1px solid var(--line2); border-radius:14px; overflow:hidden; max-height:640px; overflow-y:auto; }
+  .ev { display:grid; grid-template-columns:78px 14px 1fr; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); font-size:12.5px; }
+  .ev:last-child { border-bottom:none; } .ev time { color:var(--faint); font-size:11px; } .ev .d { width:8px; height:8px; border-radius:50%; background:var(--faint); margin-top:6px; } .ev .d.high { background:var(--red); } .ev .d.medium { background:var(--amber); } .ev .d.info { background:var(--green); }
+  .ev b { color:var(--text); font-weight:600; } .ev p { color:var(--muted); font-size:11.5px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; } th { text-align:left; font-size:11px; color:var(--faint); font-weight:600; padding:7px 10px; border-bottom:1px solid var(--line2); } td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .wrap { border:1px solid var(--line2); border-radius:14px; overflow:auto; }
+  .empty { padding:22px; color:var(--faint); text-align:center; }
+  .foot { margin-top:36px; padding-top:14px; border-top:1px solid var(--line2); font-size:11.5px; color:var(--faint); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="l"><h1>실시간 관제</h1><span class="live" id="live"><i></i><span id="liveTxt">연결 중</span></span></div>
+    <div class="ctl"><span id="stamp">—</span><button class="b" id="btnAuto" type="button">자동 새로고침 켜짐</button><button class="b" id="btnNow" type="button">지금 새로고침</button><a href="index.html">← 허브</a> · <a href="pulse.html">수집 펄스</a> · <a href="handoff.html">인계 센터</a></div>
+  </div>
+  <p style="margin-top:6px;color:var(--muted)">모든 서비스의 운영 상태·수집 결과·점검 항목·로그를 한곳에서 봐요. 서비스 상태는 60초마다 각 서비스의 공개 상태 파일을 직접 읽고, 실행 기록은 5분마다 집계돼요.</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>서비스 <small id="svcCount"></small></h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"><div class="empty">불러오는 중…</div></div>
+
+  <div class="cols">
+    <div>
+      <h2>운영 로그 <small>상태 전환 · 점검 항목 · 실행 실패 · 수집 실패</small></h2>
+      <div class="chips" id="logChips"></div>
+      <div class="feed" id="feed"><div class="empty">불러오는 중…</div></div>
+    </div>
+    <div>
+      <h2>데이터 담당과 연계 <small>원본은 담당 서비스가 갖고, 나머지는 가져다 써요</small></h2>
+      <div class="wrap"><table><thead><tr><th>데이터</th><th>원본 담당</th><th>가져다 쓰는 곳</th></tr></thead><tbody id="own"></tbody></table></div>
+      <p class="foot" style="margin-top:10px;border:none;padding:0">출처: docs/ECOSYSTEM_OWNERSHIP.md — 담당이 아닌 서비스가 같은 자료를 따로 수집하면 ‘이전 대상’이에요.</p>
+    </div>
+  </div>
+
+  <p class="foot">수치는 각 서비스가 저장소의 실제 파일을 열어 센 실측값(data/admin/status.json)과 GitHub Actions 실행 기록을 그대로 옮긴 거예요. 받지 못한 값은 비워 두고, 채워 넣지 않아요. 이 화면은 읽기 전용이며 비밀값이 없어요.</p>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var num = function (v) { return v == null ? "—" : Number(v).toLocaleString("ko-KR"); };
+  function ago(iso) { var d = new Date(iso); if (!iso || isNaN(d)) return "—"; var m = Math.round((Date.now() - d) / 60000); if (m < 1) return "방금"; if (m < 60) return m + "분 전"; if (m < 2880) return Math.round(m / 60) + "시간 전"; return Math.round(m / 1440) + "일 전"; }
+  function kst(iso) { var d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); }
+  function get(url) { return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; }); }
+  var json = function (u) { return get(u).then(function (r) { return r.json(); }); };
+
+  var OWN = [
+    ["인물 원본(약력·직위·정당·사진)", "렛츠피플", "뉴스보드(정리본 보기)·라임리"], ["국회 법안·표결", "뉴스보드 → 렛츠로가 읽기", "렛츠로·렛츠피플(의원 연결)"],
+    ["법령·판례·전관 법률 자료", "렛츠로", "렛츠인슈·렛츠에셋(전관)"], ["보험 약관·청구 규칙·금감원 공지", "렛츠인슈", "렛츠로(교차 링크)"],
+    ["주식·공시·부호·재무", "렛츠에셋", "뉴스보드(시장 페이지)·렛츠피플(재산 연결)"], ["부동산 실거래·전월세", "렛츠에셋", "라임리(자산)·뉴스보드"],
+    ["미술·문학 작품", "렛츠아트", "렛츠피플(작가 연결)"], ["가격·장보기 상품", "렛츠카트", "라임리(가계)"], ["정육·식자재 가격", "렛츠미트", "렛츠카트"],
+    ["대중교통·화장실·시설", "렛츠메트로", "라임리(동선)"], ["공연·전시·영화 일정", "컬처플로우", "라임리·렛츠캘린더"]
+  ];
+  var S = { live: null, admin: null, log: [], runs: [], direct: {}, filter: "all", logFilter: "all", auto: true, timer: null, last: 0, fails: 0 };
+
+  function levelOf(svc) {
+    var d = S.direct[svc.id] || null, a = d && d.ok ? d : (S.adminById[svc.id] || null);
+    return { a: a, live: svc };
+  }
+  function build() {
+    var live = S.live || { services: [], incidents: [] }, admin = S.admin || { services: [] };
+    S.adminById = {}; admin.services.forEach(function (s) { S.adminById[s.id] = s; });
+    return live.services.map(function (svc) {
+      var direct = S.direct[svc.id], a = (direct && direct.ok) ? direct : S.adminById[svc.id];
+      var hasStd = !!(a && a.ok);
+      var health = svc.status === "healthy" ? "ok" : (svc.status === "blocked" ? "bad" : "warn");
+      var level = hasStd ? a.level : null;
+      var attn = health !== "ok" || (hasStd && level !== "ok");
+      return { svc: svc, a: hasStd ? a : null, hasStd: hasStd, health: health, attn: attn, bad: health === "bad" || (hasStd && a.high > 0) };
+    });
+  }
+  function seg(ds) {
+    if (!ds || !ds.total) return "";
+    var bad = ds.empty + ds.missing, stale = Math.max(ds.stale - 0, 0), ok = Math.max(ds.total - bad - stale, 0), t = ds.total;
+    return '<div class="seg" title="정상 ' + ok + ' · 갱신 늦음 ' + stale + ' · 비었거나 없음 ' + bad + '"><i style="width:' + 100 * ok / t + '%;background:#34d399"></i><i style="width:' + 100 * stale / t + '%;background:#fbbf24"></i><i style="width:' + 100 * bad / t + '%;background:#f87171"></i></div>';
+  }
+  function card(x) {
+    var s = x.svc, a = x.a, run = s.latest_run || {}, cls = x.bad ? "bad" : (x.attn ? "attn" : "");
+    var tag = x.health === "ok" ? '<span class="tag ok">정상</span>' : '<span class="tag ' + (x.health === "bad" ? "bad" : "warn") + '">' + esc(s.label || s.status) + "</span>";
+    var kv = a && a.kpis && a.kpis.length ? '<div class="kv">' + a.kpis.slice(0, 3).map(function (k) { return "<div>" + esc(k.label) + "<b>" + num(k.value) + (k.unit ? '<small style="font-size:11px;color:var(--muted)"> ' + esc(k.unit) + "</small>" : "") + "</b></div>"; }).join("") + "</div>" : "";
+    var iss = a && a.issues ? a.issues.filter(function (i) { return i.severity === "high" || i.severity === "medium"; }).slice(0, 2).map(function (i) { return '<div class="iss ' + esc(i.severity) + '">' + esc(i.title) + "</div>"; }).join("") : "";
+    var std = a ? '<span class="tag ' + (a.level === "ok" ? "ok" : "warn") + '" title="이 서비스가 직접 센 상태">자체 점검 ' + (a.level === "ok" ? "정상" : "주의 " + ((a.high || 0) + (a.medium || 0))) + "</span>" : '<span class="tag" title="data/admin/status.json 없음">표준 상태 파일 없음</span>';
+    return '<div class="svc ' + cls + '"><h3><span>' + esc(s.name) + "</span>" + tag + "</h3>"
+      + '<div class="meta"><span>마지막 실행 <b>' + esc(run.conclusion ? ({ success: "성공", failure: "실패", cancelled: "취소" }[run.conclusion] || run.conclusion) : (run.status || "—")) + '</b></span><span><b>' + esc(s.age_hours != null ? (s.age_hours < 48 ? Math.round(s.age_hours) + "시간 전" : Math.round(s.age_hours / 24) + "일 전") : "—") + '</b> 갱신</span><span>열린 이슈 <b>' + num(s.open_issues) + "</b></span></div>"
+      + std + kv + (a ? seg(a.datasets) : "") + iss
+      + (s.detail && !a ? '<div style="font-size:12px;color:var(--muted)">' + esc(String(s.detail).slice(0, 110)) + "</div>" : "")
+      + '<div class="acts">' + (x.a || x.svc ? '<a href="' + esc((a && a.admin_url) || ("https://pyw31337.github.io/" + s.id + "/admin/")) + '" target="_blank" rel="noopener">관리 화면 ↗</a>' : "") + '<a href="' + esc(s.repo) + '" target="_blank" rel="noopener">저장소 ↗</a><a href="' + esc(s.url) + '" target="_blank" rel="noopener">Actions ↗</a></div></div>';
+  }
+  function renderKpis(rows) {
+    var live = S.live || {}, ov = live.overall || {}, std = rows.filter(function (r) { return r.hasStd; }).length;
+    var high = rows.reduce(function (n, r) { return n + (r.a ? (r.a.high || 0) : 0); }, 0);
+    var since = Date.now() - 864e5, fails = (S.runs || []).filter(function (r) { return /FAIL/i.test(r.status || "") && new Date(r.completed_at) > since; }).length;
+    var k = [["정상 서비스", rows.filter(function (r) { return r.health === "ok"; }).length + " / " + rows.length, ov.status === "attention" ? "warn" : "ok", ov.label || ""],
+      ["확인 필요", rows.filter(function (r) { return r.attn; }).length, rows.some(function (r) { return r.bad; }) ? "bad" : "warn", "실행 상태 또는 자체 점검이 정상이 아님"],
+      ["자체 점검 보유", std + " / " + rows.length, std < rows.length ? "warn" : "ok", "공통 /admin 상태 파일(data/admin/status.json)"],
+      ["높음 점검 항목", high, high ? "bad" : "ok", "자체 점검에서 높음으로 분류된 항목 합계"],
+      ["24시간 실패 실행", fails, fails ? "warn" : "ok", "automation_runs 기록 기준"],
+      ["열린 사고(허브)", (live.incidents || []).length, (live.incidents || []).length ? "warn" : "ok", "live_operations.incidents"]];
+    $("#kpis").innerHTML = k.map(function (x) { return '<div class="kpi ' + x[2] + '"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + esc(x[3]) + "</div></div>"; }).join("");
+  }
+  function renderGrid(rows) {
+    var f = S.filter, shown = rows.filter(function (r) { return f === "all" || (f === "attn" && r.attn) || (f === "nostd" && !r.hasStd) || (f === "std" && r.hasStd); });
+    shown.sort(function (a, b) { return (b.bad - a.bad) || (b.attn - a.attn) || a.svc.name.localeCompare(b.svc.name, "ko"); });
+    $("#chips").innerHTML = [["all", "전체 " + rows.length], ["attn", "확인 필요 " + rows.filter(function (r) { return r.attn; }).length], ["std", "자체 점검 있음 " + rows.filter(function (r) { return r.hasStd; }).length], ["nostd", "자체 점검 없음 " + rows.filter(function (r) { return !r.hasStd; }).length]]
+      .map(function (c) { return '<button class="chip ' + (f === c[0] ? "on" : "") + '" data-f="' + c[0] + '">' + c[1] + "</button>"; }).join("");
+    $("#svcCount").textContent = shown.length + "곳 표시";
+    $("#grid").innerHTML = shown.map(card).join("") || '<div class="empty">조건에 맞는 서비스가 없어요.</div>';
+  }
+  function feedItems() {
+    var items = [];
+    (S.log || []).forEach(function (e) { items.push({ at: e.at, sev: e.severity, svc: e.service, title: e.title, detail: e.detail, k: "log" }); });
+    ((S.live || {}).incidents || []).forEach(function (i) { items.push({ at: i.updated_at, sev: i.severity === "high" ? "high" : "medium", svc: i.service, title: i.title, detail: (i.why || "") + (i.action ? " · " + i.action : ""), href: i.href, k: "incident" }); });
+    (S.runs || []).slice(-60).forEach(function (r) { if (/FAIL/i.test(r.status || "")) items.push({ at: r.completed_at, sev: "medium", svc: r.service_id, title: (r.workflow || "실행") + " 실패", detail: r.note || "", k: "run" }); });
+    return items.filter(function (i) { return i.at; }).sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+  }
+  function renderFeed() {
+    var all = feedItems(), f = S.logFilter;
+    var shown = all.filter(function (i) { return f === "all" || (f === "high" && i.sev === "high") || (f === "issue" && /issue|level|fetch/.test(i.title + i.k)) || f === i.k; }).slice(0, 120);
+    $("#logChips").innerHTML = [["all", "전체"], ["high", "높음만"], ["log", "자체 점검"], ["incident", "허브 사고"], ["run", "실행 실패"]].map(function (c) { return '<button class="chip ' + (f === c[0] ? "on" : "") + '" data-l="' + c[0] + '">' + c[1] + "</button>"; }).join("");
+    $("#feed").innerHTML = shown.length ? shown.map(function (i) { return '<div class="ev"><time title="' + esc(i.at) + '">' + esc(kst(i.at)) + '<br>' + esc(ago(i.at)) + '</time><span class="d ' + esc(i.sev) + '"></span><div><b>' + (i.href ? '<a href="' + esc(i.href) + '" target="_blank" rel="noopener">' + esc(i.title) + "</a>" : esc(i.title)) + "</b>" + (i.detail ? "<p>" + esc(String(i.detail).slice(0, 200)) + "</p>" : "") + "</div></div>"; }).join("") : '<div class="empty">기록이 없어요.</div>';
+  }
+  function render() {
+    var rows = build();
+    renderKpis(rows); renderGrid(rows); renderFeed();
+    $("#own").innerHTML = OWN.map(function (r) { return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("");
+  }
+  function setLive(state, txt) { var el = $("#live"); el.className = "live " + state; $("#liveTxt").textContent = txt; }
+
+  function refresh(full) {
+    var t0 = Date.now();
+    var jobs = [
+      json("data/live_operations.json").then(function (v) { S.live = v; }),
+      json("data/hub/admin_status.json").then(function (v) { S.admin = v; }).catch(function () { S.admin = S.admin || { services: [] }; }),
+      get("data/hub/ops_log.jsonl").then(function (r) { return r.text(); }).then(function (t) { S.log = t.split("\n").filter(Boolean).map(function (l) { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); }).catch(function () { S.log = S.log || []; }),
+      json("data/automation_runs.json").then(function (v) { S.runs = v.runs || []; }).catch(function () { S.runs = S.runs || []; })
+    ];
+    return Promise.all(jobs).then(function () {
+      // 각 서비스의 공개 상태 파일을 직접 읽어(60초마다) 집계 지연 없이 보여 준다. 못 읽는 서비스(파일 없음·CORS)는 집계본을 쓴다.
+      return Promise.all((S.live.services || []).map(function (svc) {
+        var site = "https://pyw31337.github.io/" + svc.id + "/";
+        return json(site + "data/admin/status.json").then(function (d) {
+          var issues = (d.issues || []);
+          S.direct[svc.id] = { ok: true, id: svc.id, level: (d.overall || {}).level, high: (d.overall || {}).high || 0, medium: (d.overall || {}).medium || 0, generated_at: d.generated_at, admin_url: site + "admin/",
+            kpis: (d.kpis || []).slice(0, 6).map(function (k) { return { label: k.label, value: k.value, unit: k.unit }; }),
+            datasets: { total: (d.datasets || []).length, empty: (d.datasets || []).filter(function (x) { return x.records === 0; }).length, stale: (d.datasets || []).filter(function (x) { return x.stale; }).length, missing: (d.datasets || []).filter(function (x) { return x.files === 0; }).length },
+            issues: issues.slice(0, 6).map(function (i) { return { severity: i.severity, title: i.title }; }) };
+        }).catch(function () { delete S.direct[svc.id]; });
+      }));
+    }).then(function () {
+      S.last = Date.now(); S.fails = 0;
+      var age = S.live && S.live.generated_at ? (Date.now() - new Date(S.live.generated_at)) / 60000 : null;
+      setLive(age != null && age > 30 ? "bad" : "", age != null && age > 30 ? "집계가 " + Math.round(age) + "분째 갱신되지 않아요" : "실시간");
+      $("#stamp").textContent = "새로고침 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + " · 집계 " + (S.live ? ago(S.live.generated_at) : "—");
+      render();
+    }).catch(function () { S.fails++; setLive("bad", "데이터를 받지 못했어요"); });
+  }
+  function schedule() { clearInterval(S.timer); if (S.auto) S.timer = setInterval(function () { if (!document.hidden) refresh(); }, 60000); }
+  $("#btnNow").addEventListener("click", function () { refresh(true); });
+  $("#btnAuto").addEventListener("click", function () { S.auto = !S.auto; this.textContent = "자동 새로고침 " + (S.auto ? "켜짐" : "꺼짐"); setLive(S.auto ? "" : "off", S.auto ? "실시간" : "일시 정지"); schedule(); });
+  document.addEventListener("click", function (e) { var c = e.target.closest("[data-f]"), l = e.target.closest("[data-l]"); if (c) { S.filter = c.getAttribute("data-f"); render(); } if (l) { S.logFilter = l.getAttribute("data-l"); render(); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - S.last > 60000) refresh(); });
+  S.adminById = {};
+  refresh().then(schedule);
+})();
+</script>
+</body>
+</html>
