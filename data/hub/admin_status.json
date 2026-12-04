@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-04T15:58:44+00:00",
+ "generated_at": "2026-12-04T22:57:54+00:00",
  "services": [
   {
    "id": "people",
@@ -11,16 +11,16 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-04T13:54:01+00:00",
-   "age_hours": 2.1,
+   "generated_at": "2026-12-04T22:33:45+00:00",
+   "age_hours": 0.4,
    "level": "attn",
-   "high": 0,
-   "medium": 2,
+   "high": 1,
+   "medium": 3,
    "low": 0,
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 64556,
+     "value": 64584,
      "unit": "명"
     }
    ],
@@ -32,10 +32,22 @@
    },
    "issues": [
     {
+     "severity": "high",
+     "key": "collect-stage",
+     "title": "수집 단계가 정상이 아니에요",
+     "detail": "마지막 수집 상태: degraded"
+    },
+    {
+     "severity": "medium",
+     "key": "collect-stale",
+     "title": "수집이 36시간 넘게 기록되지 않았어요",
+     "detail": "마지막 성공 기록 40시간 전"
+    },
+    {
      "severity": "medium",
      "key": "positions-coverage",
      "title": "상위 인물의 직위 이력 수집이 진행 중이에요",
-     "detail": "위키백과 40개 언어판 이상 인물 2,271명 중 직위 이력이 있는 비율 0% — 매일 3,000명씩 채워요."
+     "detail": "위키백과 40개 언어판 이상 인물 2,271명 중 직위 이력이 있는 비율 48% — 매일 3,000명씩 채워요."
     },
     {
      "severity": "medium",
@@ -47,13 +59,13 @@
    "pipeline": {
     "last_success_at": "2026-12-03T15:02:03.377655+09:00",
     "stages": {
-     "collect": "success",
+     "collect": "degraded",
      "analyze": "observed",
      "quality": "recorded",
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 111430123
+   "storage_bytes": 114849013
   },
   {
    "id": "asset",
@@ -64,8 +76,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T11:48:43+00:00",
-   "age_hours": 4.2,
+   "generated_at": "2026-12-04T22:27:34+00:00",
+   "age_hours": 0.5,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -83,7 +95,7 @@
     },
     {
      "label": "임원·대량보유 보고",
-     "value": 847,
+     "value": 830,
      "unit": "건"
     },
     {
@@ -110,7 +122,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-04T11:48:07.976139+00:00",
+    "last_success_at": "2026-12-04T22:27:10.670892+00:00",
     "stages": {
      "collect": "success",
      "analyze": "not_started",
@@ -118,7 +130,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 155934692
+   "storage_bytes": 157032620
   },
   {
    "id": "law",
@@ -129,10 +141,10 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T05:59:29+00:00",
-   "age_hours": 10.0,
-   "level": "attn",
-   "high": 1,
+   "generated_at": "2026-12-04T20:50:05+00:00",
+   "age_hours": 2.1,
+   "level": "ok",
+   "high": 0,
    "medium": 0,
    "low": 0,
    "kpis": [
@@ -163,19 +175,12 @@
     }
    ],
    "datasets": {
-    "total": 10,
+    "total": 11,
     "empty": 0,
     "stale": 0,
     "missing": 0
    },
-   "issues": [
-    {
-     "severity": "high",
-     "key": "declared-traffic",
-     "title": "교통사고 과실 사례: 적어 둔 건수와 실제 건수가 크게 달라요",
-     "detail": "파일에는 10,000건이라고 적혀 있지만 실제로 열어 센 건수는 8건이에요. 실제 수집 건수만 표기해야 해요(RULE #75)."
-    }
-   ],
+   "issues": [],
    "pipeline": {
     "last_success_at": "2026-12-03T20:02:04.740832+00:00",
     "stages": {
@@ -185,7 +190,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 2134916
+   "storage_bytes": 33525660
   },
   {
    "id": "insu",
@@ -196,10 +201,10 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T05:59:31+00:00",
-   "age_hours": 10.0,
-   "level": "attn",
-   "high": 1,
+   "generated_at": "2026-12-04T20:48:32+00:00",
+   "age_hours": 2.2,
+   "level": "ok",
+   "high": 0,
    "medium": 0,
    "low": 0,
    "kpis": [
@@ -230,14 +235,7 @@
     "stale": 0,
     "missing": 0
    },
-   "issues": [
-    {
-     "severity": "high",
-     "key": "declared-traffic",
-     "title": "교통사고 과실 사례: 적어 둔 건수와 실제 건수가 크게 달라요",
-     "detail": "파일에는 4,950건이라고 적혀 있지만 실제로 열어 센 건수는 4건이에요. 실제 수집 건수만 표기해야 해요(RULE #75)."
-    }
-   ],
+   "issues": [],
    "pipeline": {
     "last_success_at": "2026-12-03T19:16:21.653070+00:00",
     "stages": {
@@ -247,7 +245,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 512602
+   "storage_bytes": 574663
   },
   {
    "id": "art",
@@ -259,7 +257,7 @@
    "error": null,
    "schema": "lets_art_admin_status_v1",
    "generated_at": "2026-12-04T07:23:45+00:00",
-   "age_hours": 8.6,
+   "age_hours": 15.6,
    "level": "attention",
    "high": 1,
    "medium": 4,
@@ -338,8 +336,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T15:43:22+00:00",
-   "age_hours": 0.3,
+   "generated_at": "2026-12-04T19:35:16+00:00",
+   "age_hours": 3.4,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -374,7 +372,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-04T15:42:58.169329+00:00",
+    "last_success_at": "2026-12-04T19:34:49.096054+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -382,7 +380,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 2224524
+   "storage_bytes": 2224527
   },
   {
    "id": "metro",
@@ -394,7 +392,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-04T06:58:42+00:00",
-   "age_hours": 9.0,
+   "age_hours": 16.0,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -455,11 +453,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T05:58:56+00:00",
-   "age_hours": 10.0,
-   "level": "ok",
+   "generated_at": "2026-12-04T20:49:05+00:00",
+   "age_hours": 2.1,
+   "level": "attn",
    "high": 0,
-   "medium": 0,
+   "medium": 1,
    "low": 0,
    "kpis": [
     {
@@ -486,10 +484,17 @@
    "datasets": {
     "total": 5,
     "empty": 0,
-    "stale": 0,
+    "stale": 1,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "stale-rivals",
+     "title": "라이벌 가격 비교(다나와) 갱신이 늦어요",
+     "detail": "마지막 커밋 351시간 전 (기대 주기 168시간)"
+    }
+   ],
    "pipeline": {
     "last_success_at": "2026-12-03T19:55:46.226727+00:00",
     "stages": {
@@ -499,7 +504,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 4649956
+   "storage_bytes": 4656136
   },
   {
    "id": "pick",
@@ -510,11 +515,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T05:59:21+00:00",
-   "age_hours": 10.0,
-   "level": "ok",
+   "generated_at": "2026-12-04T20:54:29+00:00",
+   "age_hours": 2.1,
+   "level": "attn",
    "high": 0,
-   "medium": 0,
+   "medium": 1,
    "low": 0,
    "kpis": [
     {
@@ -539,7 +544,14 @@
     "stale": 0,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "obs-stale",
+     "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
+     "detail": "마지막 관측 44시간 전"
+    }
+   ],
    "pipeline": {
     "last_success_at": "2026-12-03T00:37:37.997978+00:00",
     "stages": {
@@ -549,7 +561,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 11797381
+   "storage_bytes": 11801799
   },
   {
    "id": "culture",
@@ -602,6 +614,6 @@
   "with_status": 9,
   "without_status": 6,
   "attention": 5,
-  "high": 3
+  "high": 2
  }
 }
