@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.lets.ingest.law</string>
+  <key>ProgramArguments</key><array>
+    <string>/usr/bin/python3</string><string>/Users/pyw31337/Developer/lets/packages/ingest-kit/ingest.py</string>
+    <string>run</string><string>law</string><string>--forever</string>
+  </array>
+  <!-- 환경변수(CF_*, R2_*, LAW_OC)는 아래 EnvironmentVariables 에 직접 채우고 이 파일은 저장소에 커밋하지 않는다. insu 용은 Label·인자를 바꿔 복사. -->
+  <key>EnvironmentVariables</key><dict></dict>
+  <key>RunAtLoad</key><true/><key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/tmp/lets-ingest-law.log</string><key>StandardErrorPath</key><string>/tmp/lets-ingest-law.err</string>
+</dict></plist>
