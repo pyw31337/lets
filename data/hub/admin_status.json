@@ -1,0 +1,607 @@
+{
+ "schema": "lets_hub_admin_status_v1",
+ "generated_at": "2026-12-04T07:14:59+00:00",
+ "services": [
+  {
+   "id": "people",
+   "name": "렛츠피플",
+   "site": "https://pyw31337.github.io/people/",
+   "admin_url": "https://pyw31337.github.io/people/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "people_admin_status_v1",
+   "generated_at": "2026-12-04T06:58:14+00:00",
+   "age_hours": 0.3,
+   "level": "attn",
+   "high": 0,
+   "medium": 2,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "공개 프로필",
+     "value": 64550,
+     "unit": "명"
+    }
+   ],
+   "datasets": {
+    "total": 0,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "positions-coverage",
+     "title": "상위 인물의 직위 이력 수집이 진행 중이에요",
+     "detail": "위키백과 40개 언어판 이상 인물 2,271명 중 직위 이력이 있는 비율 0% — 매일 3,000명씩 채워요."
+    },
+    {
+     "severity": "medium",
+     "key": "duplicates",
+     "title": "같은 사람일 수 있는 중복 후보가 있어요",
+     "detail": "이름·출생연도가 같은 프로필 묶음입니다. 같은 분야·소스별 1건이면 하나로 합치고, 동명이인 가능성이 있으면 그대로 둬요."
+    }
+   ],
+   "pipeline": {
+    "last_success_at": "2026-12-03T15:02:03.377655+09:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "observed",
+     "quality": "recorded",
+     "publish": "artifact_built"
+    }
+   },
+   "storage_bytes": 108821469
+  },
+  {
+   "id": "asset",
+   "name": "렛츠에셋",
+   "site": "https://pyw31337.github.io/asset/",
+   "admin_url": "https://pyw31337.github.io/asset/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-04T06:57:50+00:00",
+   "age_hours": 0.3,
+   "level": "ok",
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "DART 공시",
+     "value": 500,
+     "unit": "건"
+    },
+    {
+     "label": "상장사 재무",
+     "value": 2579,
+     "unit": "곳"
+    },
+    {
+     "label": "임원·대량보유 보고",
+     "value": 834,
+     "unit": "건"
+    },
+    {
+     "label": "부호 목록",
+     "value": 300,
+     "unit": "명"
+    },
+    {
+     "label": "아파트 단지",
+     "value": 1527,
+     "unit": "곳"
+    },
+    {
+     "label": "전관 변호사",
+     "value": 1004,
+     "unit": "명"
+    }
+   ],
+   "datasets": {
+    "total": 13,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [],
+   "pipeline": {
+    "last_success_at": "2026-12-03T21:30:28.606997+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "not_started",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 152842379
+  },
+  {
+   "id": "law",
+   "name": "렛츠로",
+   "site": "https://pyw31337.github.io/law/",
+   "admin_url": "https://pyw31337.github.io/law/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-04T05:59:29+00:00",
+   "age_hours": 1.3,
+   "level": "attn",
+   "high": 1,
+   "medium": 0,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "수집한 법안",
+     "value": 306,
+     "unit": "건"
+    },
+    {
+     "label": "최근 동기화 판례",
+     "value": 120,
+     "unit": "건"
+    },
+    {
+     "label": "판례 모음",
+     "value": 66,
+     "unit": "건"
+    },
+    {
+     "label": "법령(원장 DB)",
+     "value": 16,
+     "unit": "건"
+    },
+    {
+     "label": "조문(원장 DB)",
+     "value": 57,
+     "unit": "건"
+    }
+   ],
+   "datasets": {
+    "total": 10,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "high",
+     "key": "declared-traffic",
+     "title": "교통사고 과실 사례: 적어 둔 건수와 실제 건수가 크게 달라요",
+     "detail": "파일에는 10,000건이라고 적혀 있지만 실제로 열어 센 건수는 8건이에요. 실제 수집 건수만 표기해야 해요(RULE #75)."
+    }
+   ],
+   "pipeline": {
+    "last_success_at": "2026-12-03T20:02:04.740832+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 2134916
+  },
+  {
+   "id": "insu",
+   "name": "렛츠인슈",
+   "site": "https://pyw31337.github.io/insu/",
+   "admin_url": "https://pyw31337.github.io/insu/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-04T05:59:31+00:00",
+   "age_hours": 1.3,
+   "level": "attn",
+   "high": 1,
+   "medium": 0,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "보험 문서",
+     "value": 260,
+     "unit": "건"
+    },
+    {
+     "label": "보험사",
+     "value": 32,
+     "unit": "곳"
+    },
+    {
+     "label": "청구 규칙",
+     "value": 16,
+     "unit": "건"
+    },
+    {
+     "label": "금감원 공지",
+     "value": 28,
+     "unit": "건"
+    }
+   ],
+   "datasets": {
+    "total": 9,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "high",
+     "key": "declared-traffic",
+     "title": "교통사고 과실 사례: 적어 둔 건수와 실제 건수가 크게 달라요",
+     "detail": "파일에는 4,950건이라고 적혀 있지만 실제로 열어 센 건수는 4건이에요. 실제 수집 건수만 표기해야 해요(RULE #75)."
+    }
+   ],
+   "pipeline": {
+    "last_success_at": "2026-12-03T19:16:21.653070+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 512602
+  },
+  {
+   "id": "art",
+   "name": "렛츠아트",
+   "site": "https://pyw31337.github.io/art/",
+   "admin_url": "https://pyw31337.github.io/art/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_art_admin_status_v1",
+   "generated_at": "2026-12-04T06:15:36+00:00",
+   "age_hours": 1.0,
+   "level": "attention",
+   "high": 1,
+   "medium": 4,
+   "low": 2,
+   "kpis": [],
+   "datasets": {
+    "total": 0,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "high",
+     "key": "rights-unverified",
+     "title": "이용조건을 확인하지 못한 작품",
+     "detail": "작품의 12.4% — 공개·재사용 전에 출처 확인이 필요합니다."
+    },
+    {
+     "severity": "medium",
+     "key": "focal-missing",
+     "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
+     "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다."
+    },
+    {
+     "severity": "medium",
+     "key": "docent-gap",
+     "title": "한국어 해설이 없는 작품",
+     "detail": "해설 보유율 2.2% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
+    },
+    {
+     "severity": "medium",
+     "key": "museum-thin",
+     "title": "작품 10점 미만 미술관",
+     "detail": "국립고궁박물관, 청주고인쇄박물관, 상주박물관, 송파책박물관, 인천시립박물관, 충청남도역사문화연구원 …"
+    },
+    {
+     "severity": "medium",
+     "key": "pages-size",
+     "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
+     "detail": "1262MB"
+    },
+    {
+     "severity": "low",
+     "key": "voice-gap",
+     "title": "녹음된 음성 도슨트가 적음",
+     "detail": "41점 / 63227점"
+    }
+   ],
+   "pipeline": {
+    "last_success_at": null,
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 1262495693
+  },
+  {
+   "id": "news",
+   "name": "뉴스보드",
+   "site": "https://pyw31337.github.io/news/",
+   "admin_url": "https://pyw31337.github.io/news/admin/",
+   "http": 404,
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "id": "meat",
+   "name": "렛츠미트",
+   "site": "https://pyw31337.github.io/meat/",
+   "admin_url": "https://pyw31337.github.io/meat/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-04T06:57:57+00:00",
+   "age_hours": 0.3,
+   "level": "ok",
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "가격 기록",
+     "value": 760,
+     "unit": "건"
+    },
+    {
+     "label": "분석 상품",
+     "value": 25,
+     "unit": "개"
+    },
+    {
+     "label": "KAMIS 소매 행",
+     "value": 146,
+     "unit": "건"
+    },
+    {
+     "label": "오늘 늘어난 기록",
+     "value": 11,
+     "unit": "건"
+    }
+   ],
+   "datasets": {
+    "total": 3,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [],
+   "pipeline": {
+    "last_success_at": "2026-12-04T03:40:49.901550+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 2223721
+  },
+  {
+   "id": "metro",
+   "name": "렛츠메트로",
+   "site": "https://pyw31337.github.io/metro/",
+   "admin_url": "https://pyw31337.github.io/metro/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-04T06:58:42+00:00",
+   "age_hours": 0.3,
+   "level": "attn",
+   "high": 0,
+   "medium": 1,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "버스 정류장",
+     "value": 238406,
+     "unit": "곳"
+    },
+    {
+     "label": "버스 노선",
+     "value": 21263,
+     "unit": "개"
+    },
+    {
+     "label": "경기 정류장",
+     "value": 34585,
+     "unit": "곳"
+    },
+    {
+     "label": "코레일 시간표",
+     "value": 6486,
+     "unit": "건"
+    }
+   ],
+   "datasets": {
+    "total": 34,
+    "empty": 13,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "empty-group-master",
+     "title": "비어 있는 자료 파일이 13개 있어요",
+     "detail": "master-chungcheong-toilets.json, master-details.json, master-distances.json, master-gangwon-toilets.json, master-gg-bus-stops.json, master-gyeonggi-toilets.json, master-incheon-toilets.json, master-jeju-toilets.json, mas"
+    }
+   ],
+   "pipeline": {
+    "last_success_at": "2026-12-03T19:45:37.843489+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "not_started",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 370227978
+  },
+  {
+   "id": "cart",
+   "name": "렛츠카트",
+   "site": "https://pyw31337.github.io/cart/",
+   "admin_url": "https://pyw31337.github.io/cart/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-04T05:58:56+00:00",
+   "age_hours": 1.3,
+   "level": "ok",
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "카탈로그 상품",
+     "value": 302,
+     "unit": "개"
+    },
+    {
+     "label": "비교 품목",
+     "value": 20,
+     "unit": "개"
+    },
+    {
+     "label": "라임리 피드 상품",
+     "value": 302,
+     "unit": "개"
+    },
+    {
+     "label": "트래킹 상품",
+     "value": 39,
+     "unit": "개"
+    }
+   ],
+   "datasets": {
+    "total": 5,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [],
+   "pipeline": {
+    "last_success_at": "2026-12-03T19:55:46.226727+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 4649956
+  },
+  {
+   "id": "pick",
+   "name": "렛츠픽",
+   "site": "https://pyw31337.github.io/pick/",
+   "admin_url": "https://pyw31337.github.io/pick/admin/",
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-04T05:59:21+00:00",
+   "age_hours": 1.3,
+   "level": "ok",
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "kpis": [
+    {
+     "label": "플랫폼 프로필",
+     "value": 18,
+     "unit": "개"
+    },
+    {
+     "label": "통과한 단위 테스트",
+     "value": 14,
+     "unit": "개"
+    },
+    {
+     "label": "플랫폼 프로필",
+     "value": 18,
+     "unit": "개"
+    }
+   ],
+   "datasets": {
+    "total": 3,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [],
+   "pipeline": {
+    "last_success_at": "2026-12-03T00:37:37.997978+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": 11797381
+  },
+  {
+   "id": "culture",
+   "name": "컬처플로우",
+   "site": "https://pyw31337.github.io/culture/",
+   "admin_url": "https://pyw31337.github.io/culture/admin/",
+   "http": 404,
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "id": "camp",
+   "name": "렛츠캠핑",
+   "site": "https://pyw31337.github.io/camp/",
+   "admin_url": "https://pyw31337.github.io/camp/admin/",
+   "http": 404,
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "id": "cctv",
+   "name": "렛츠CCTV",
+   "site": "https://pyw31337.github.io/cctv/",
+   "admin_url": "https://pyw31337.github.io/cctv/admin/",
+   "http": 404,
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "id": "calendar",
+   "name": "렛츠캘린더",
+   "site": "https://pyw31337.github.io/calendar/",
+   "admin_url": "https://pyw31337.github.io/calendar/admin/",
+   "http": 404,
+   "ok": false,
+   "error": "HTTP 404"
+  },
+  {
+   "id": "hair",
+   "name": "렛츠헤어",
+   "site": "https://pyw31337.github.io/hair/",
+   "admin_url": "https://pyw31337.github.io/hair/admin/",
+   "http": 404,
+   "ok": false,
+   "error": "HTTP 404"
+  }
+ ],
+ "totals": {
+  "services": 15,
+  "with_status": 9,
+  "without_status": 6,
+  "attention": 5,
+  "high": 3
+ }
+}
