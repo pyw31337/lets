@@ -49,7 +49,9 @@ def main():
             cand = json.load(urllib.request.urlopen(f"{base}/product_candidates.json"))
             urls = [(m.get("insurer", ""), m["url"]) for m in man if m.get("enabled", True)]
             links = [(p.get("insurer", ""), l["url"]) for p in cand.get("providers", []) for l in p.get("candidate_links", [])]
-            print("seed", insu.seed(q, urls, links))
+            def _get(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf8", "ignore")
+            from ingest.adapters import assoc
+            print("seed", insu.seed(q, urls, links, assoc.menu_urls(_get)))
         return
     adapter = law if a.svc == "law" else insu
     q.ensure_indexes()

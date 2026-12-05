@@ -4,9 +4,10 @@
 import hashlib, json, os, re, time, urllib.parse, urllib.request
 
 from .. import extract
+from . import assoc
 
 SERVICE = "insu"
-KINDS = ["html_list", "doc_url"]
+KINDS = ["html_list", "doc_url", "assoc_page"]
 UA = {"User-Agent": "Mozilla/5.0 (LetsInsu-ingest; official public disclosures only)"}
 DOC_EXT = (".pdf", ".hwp", ".docx", ".png", ".jpg", ".jpeg")
 MAX_BYTES = 120_000_000
@@ -28,6 +29,8 @@ def _ext(url, ctype):
 def handle(job, ctx):
     kind, key, pl = job["kind"], job["key"], job["payload"]
     q = ctx.queue
+    if kind == "assoc_page":
+        return assoc.handle(job, ctx)
     if kind == "html_list":
         data, _, final = _fetch(key, ctx, 5_000_000)
         html = data.decode("utf-8", "ignore")
@@ -54,8 +57,9 @@ def handle(job, ctx):
                (SERVICE, key, pl.get("title", ""), pl.get("insurer", ""), pl.get("product", ""), pl.get("period_from", ""), pl.get("period_to", ""), tk, n, sha, json.dumps(pl, ensure_ascii=False)[:2000], int(time.time())))
     return {"sha256": sha, "text_key": tk, "text_chars": n, "method": method}
 
-def seed(queue, manifest_urls=(), doc_links=()):
-    rows = [(SERVICE, "html_list", u, {"insurer": ins}, 20) for ins, u in manifest_urls]
+def seed(queue, manifest_urls=(), doc_links=(), assoc_urls=()):
+    rows = [(SERVICE, "assoc_page", u, {}, 30) for u in assoc_urls]
+    rows += [(SERVICE, "html_list", u, {"insurer": ins}, 20) for ins, u in manifest_urls]
     rows += [(SERVICE, "doc_url", u, {"insurer": ins}, 10) for ins, u in doc_links]
     queue.enqueue_many(rows)
     return len(rows)
