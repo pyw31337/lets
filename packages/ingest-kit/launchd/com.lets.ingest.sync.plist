@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <!-- 로컬에 끝난 단위를 R2·D1 로 올린다(30분마다). 한도 초과·네트워크 실패는 다음 실행으로 미뤄지고 수집에는 영향이 없다. 설치: lets_ingest_sync.sh 를 홈에 복사하고 이 파일을 ~/Library/LaunchAgents/ 에 복사 후 launchctl load -->
+  <key>Label</key><string>com.lets.ingest.sync</string>
+  <key>ProgramArguments</key><array><string>/Users/pyw31337/lets_ingest_sync.sh</string></array>
+  <key>StartInterval</key><integer>1800</integer><key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>/Users/pyw31337/lets_ingest_logs/sync.log</string>
+  <key>StandardErrorPath</key><string>/Users/pyw31337/lets_ingest_logs/sync.err</string>
+</dict></plist>
