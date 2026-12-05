@@ -106,4 +106,9 @@ if __name__ == "__main__":
     queue.done(job["job_id"], text_key="x/2.json.gz")
     assert sync.sync_r2(capped, root, limited, max_files=1) == (0, 0)
     assert limited.keys.keys() == {"x/1.json.gz"}
+    regional = LocalDB(os.path.join(tmp, "service.sqlite"))
+    d1b.query("INSERT INTO jobs(service,kind,key,payload,status,created_at,updated_at) VALUES ('insu','doc_url','other','{}','done',?,?)", (now, now))
+    sync.import_d1(regional, d1b, service="law", text_root=root)
+    assert regional.query("SELECT DISTINCT service FROM jobs") == [{"service": "law"}]
+    assert regional.query("SELECT status,text_key FROM jobs WHERE key='pNEW'") == [{"status": "pending", "text_key": None}]
     print("OK local-first")
