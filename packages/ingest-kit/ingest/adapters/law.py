@@ -3,6 +3,8 @@
 환경변수: LAW_OC. ※ 응답 구조는 `ingest.py probe law` 로 먼저 확인할 것(이 어댑터는 방어적으로 파싱한다)."""
 import json, os, re, time, urllib.parse, urllib.request
 
+from ..r2 import archive_raw
+
 SERVICE = "law2"   # 쪽 단위 묶음 방식(D1 쓰기 절약). 예전 "law" 건별 작업은 무시한다
 BASE = "https://www.law.go.kr/DRF"
 # target: (목록 target, 목록 추가 파라미터, 식별자 필드, 본문 target, 본문 id 파라미터, 우선순위)
@@ -24,7 +26,11 @@ def _get(params, ctx):
     for a in range(4):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.loads(r.read().decode("utf-8", "ignore"))
+                raw = r.read()
+            payload = json.loads(raw)
+            if getattr(ctx, "vault", None):
+                archive_raw(ctx.vault, raw, ".json.gz", compress=True)
+            return payload
         except Exception as e:
             if a == 3 or "404" in str(e): raise
             time.sleep(3 * (a + 1))

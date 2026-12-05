@@ -8,19 +8,21 @@
 
 ## 2. 현재 구조 (ingest-kit, `lets/packages/ingest-kit`)
 ```
-수집 워커(iMac launchd 4개) ──► 로컬 큐  ~/lets_queue/<law|insu>.sqlite  (WAL, 프로세스 간 원자적 claim)
-                          └──► 볼트 text_out  (외장하드 LETS_DATA_VAULT/services/lets<svc>/ , 없으면 ~/lets_vault)
-                                         │  유닛(파일·완료 작업) 단위
-sync (launchd 30분 간격, com.lets.ingest.sync)
-   1) R2 업로드(텍스트 gz JSON, r2_synced 테이블로 중복 방지)
-   2) D1 반영: 완료·실패 작업과 docs 색인. R2에 올라간 결과만. 하루 15,000행 예산, 한도 초과·오류 시 중단 후 다음 실행에서 이어서
-   3) 큐 백업 → 볼트 queue_backup/<svc>.sqlite
+iMac 수집 워커 서비스별 1개 → 내장 SSD SQLite 큐
+                           └→ UUID로 확인한 외장 볼트의 서비스별 원본 및 압축 결과
+매시 25분 백업 → 외장 볼트 queue_backup/<svc>.sqlite
+09:15 · 15:15 · 21:15 KST 발행 → 큐 백업 → 완료 유닛의 R2 gzip → D1 색인
 ```
+
+운영 설정은 INGEST_VAULT_ROOT와 INGEST_VAULT_UUID를 지정합니다. 외장 볼트 경로 또는 UUID가 달라지면 작업을 보류합니다. 법제처 JSON 원본은 원본 바이트 기준 SHA-256과 무손실 gzip으로 보관합니다. 보험 약관 파일과 공시 HTML 원본도 같은 볼트에 보관합니다.
+
+서비스별 UTC 하루 한도는 R2 PUT 시도 500건 및 64MiB, D1 논리 행 7,500건입니다. 버킷 누적량과 인덱스를 포함한 과금 행 수는 Cloudflare 계정 지표로 확인합니다. R2 발행은 완료 레코드가 참조하는 압축본으로 제한합니다.
+
 - 명령: `python3 ingest.py status [law|insu] [--remote]` · `seed` · `run <svc> --forever` · `sync [svc] [--budget N]` · `import-d1 [svc] [--budget N]`.
 - `import-d1`: D1에 이미 쌓인 작업·문서를 로컬로 한 번 가져온다(로컬에서 이미 끝난 작업은 보존, 대기 중인 것만 원격 상태 반영). **D1 한도가 풀린 뒤**(UTC 자정 이후) 한 번 실행한다. 그 전까지는 D1에서 끝난 작업을 로컬이 다시 받을 수 있다(같은 키로 덮어쓰므로 해는 없고 시간만 더 든다).
 - 환경변수는 `~/.lets_ingest.env`(저장소 밖). 저장소에 키를 올리지 않는다(RULE #73).
 - 시험: `tests/test_local_first.py`(4프로세스 동시 처리, 한도 초과 시 수집 보존, R2→D1 순서·예산·이어올리기, 백업, D1 가져오기), `tests/test_queue.py`, `tests/test_law_adapter.py`.
-- 설치된 launchd: `com.lets.ingest.law1|law2|law3|insu1`(수집), `com.lets.ingest.sync`(동기화). 설치용 원본은 `packages/ingest-kit/launchd/`.
+- 설치된 launchd: `com.lets.ingest.law1|insu1`(수집), `com.lets.ingest.sync`(동기화). 설치용 원본은 `packages/ingest-kit/launchd/`.
 
 ## 3. 서비스별 점검 결과 (2026-12-05)
 | 서비스 | 외부 의존 | 조치 |

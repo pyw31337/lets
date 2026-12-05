@@ -50,6 +50,7 @@ if __name__ == "__main__":
     root = os.path.join(tmp, "text_out"); st = LocalStore(root)
     for i in range(1, 301):
         if i <= 250: st.put_json_gz(f"x/{i}.json.gz", {"i": i})   # 250개만 파일이 있다(나머지는 R2 에 못 올림)
+    st.put_json_gz("unreferenced.json.gz", {"private": True})
     r2 = FakeR2(); n, f = sync.sync_r2(db, root, r2)
     assert (n, f) == (250, 0) and len(r2.keys) == 250
     n2, _ = sync.sync_r2(db, root, r2); assert n2 == 0, "이미 올린 파일을 다시 올림"
@@ -86,4 +87,18 @@ if __name__ == "__main__":
     assert got >= 3
     st_ = {r["key"]: r["status"] for r in db.query("SELECT key,status FROM jobs WHERE key IN ('pNEW','p0','pPEND')")}
     assert st_ == {"pNEW": "done", "p0": "done", "pPEND": "done"}, st_   # p0 은 로컬 done 유지, pPEND 는 원격 done 반영
+    # Failed or orphaned local objects never consume upload requests. A second call shares the daily budget.
+    capped = LocalDB(os.path.join(tmp, "capped.sqlite"))
+    queue = Queue(capped, "test")
+    queue.enqueue("law", "prec_list", "p1")
+    job = queue.claim("law", n=1)[0]
+    queue.done(job["job_id"], text_key="x/1.json.gz")
+    limited = FakeR2()
+    assert sync.sync_r2(capped, root, limited, max_bytes=1) == (0, 0)
+    assert sync.sync_r2(capped, root, limited, max_files=1) == (1, 0)
+    queue.enqueue("law", "prec_list", "p2")
+    job = queue.claim("law", n=1)[0]
+    queue.done(job["job_id"], text_key="x/2.json.gz")
+    assert sync.sync_r2(capped, root, limited, max_files=1) == (0, 0)
+    assert limited.keys.keys() == {"x/1.json.gz"}
     print("OK local-first")

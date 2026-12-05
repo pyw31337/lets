@@ -5,6 +5,7 @@ import hashlib, html, re, time, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
 from .. import net
+from ..r2 import archive_raw
 from . import sources
 
 UA = {"User-Agent": "Mozilla/5.0 (LetsInsu-ingest; official public disclosures only)"}
@@ -75,7 +76,11 @@ def handle(job, ctx):
     key, pl = job["key"], job["payload"]
     ctx.throttle()
     with net.open_url(key, UA, timeout=60) as r:
-        raw = r.read(8_000_000); final = r.geturl()
+        raw = r.read(8_000_001)
+        final = r.geturl()
+    if len(raw) > 8_000_000:
+        raise RuntimeError("공시 페이지가 8 MB를 초과합니다.")
+    archive_raw(ctx.vault, raw, ".html.gz", compress=True)
     page = raw.decode("utf-8", "ignore")
     p = parse(page)
     links = {urllib.parse.urljoin(final, h) for h in p.links if not h.lower().startswith(("javascript:", "mailto:", "tel:", "#"))}
