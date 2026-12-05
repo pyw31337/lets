@@ -4,6 +4,7 @@
 import hashlib, json, os, re, time, urllib.parse, urllib.request
 
 from .. import extract, net
+from ..r2 import archive_raw
 from . import assoc
 
 SERVICE = "insu"
@@ -49,24 +50,23 @@ def handle(job, ctx):
         return assoc.handle(job, ctx)
     if kind == "html_list":
         data, _, final = _fetch(key, ctx, 5_000_000)
+        archive_raw(ctx.vault, data, ".html.gz", compress=True)
         html = data.decode("utf-8", "ignore")
         links = {urllib.parse.urljoin(final, h) for h in re.findall(r'href=["\']([^"\']+)["\']', html) if not h.lower().startswith(("javascript:", "mailto:", "tel:", "#"))}
         docs = [u for u in links if urllib.parse.urlparse(u).path.lower().endswith(DOC_EXT)]
         q.enqueue_many([(SERVICE, "doc_url", u, {"insurer": pl.get("insurer", ""), "source_page": key}, 10) for u in docs])
         return {"text_chars": len(docs), "method": "html-links"}
     data, ctype, final = _fetch(key, ctx)
-    if "html" in ctype.lower() and _ext(final, ctype) not in DOC_EXT:
-        return _page(job, data, final, ctx)   # .do/.jsp/.shtm 처럼 문서가 아니라 공시 페이지인 경우
+    if "html" in ctype.lower():
+        archive_raw(ctx.vault, data, ".html.gz", compress=True)
+        return _page(job, data, final, ctx)
     sha = hashlib.sha256(data).hexdigest()
     dup = q.d1.query("SELECT text_key,text_chars FROM docs WHERE service='insu' AND sha256=? LIMIT 1", (sha,))
-    ext = _ext(final, ctype)
-    raw = os.path.join(ctx.vault, "raw", sha[:2], sha + ext)
-    if not os.path.exists(raw):
-        os.makedirs(os.path.dirname(raw), exist_ok=True); open(raw, "wb").write(data)
-    if dup:   # 같은 파일(여러 판매기간이 같은 약관을 가리키는 경우)은 다시 추출하지 않는다
+    raw = archive_raw(ctx.vault, data, _ext(final, ctype))
+    if dup and dup[0]["text_key"] and ctx.store.exists(dup[0]["text_key"]):   # 같은 파일(여러 판매기간이 같은 약관을 가리키는 경우)은 다시 추출하지 않는다
         tk, n, method = dup[0]["text_key"], dup[0]["text_chars"], "dedup"
     else:
-        text, method = extract.extract(raw)
+        text, method = extract.extract(str(raw))
         if len(text) < 30: raise RuntimeError("텍스트 추출 결과 없음")
         tk = f"terms/{sha}.json.gz"
         ctx.store.put_json_gz(tk, {"service": SERVICE, "sha256": sha, "source_url": final, "meta": pl, "method": method, "text": text})

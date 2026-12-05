@@ -2,11 +2,14 @@
 - 어느 쪽이든 실패·한도 초과가 나면 조용히 멈추고 다음 실행에서 이어 올린다. 수집은 영향을 받지 않는다.
 - D1 쓰기는 하루 예산(행 수)을 정해 두고 그 안에서만 올린다. 무료 한도는 하루 쓰기 10만 행(인덱스 포함)이다.
 - 순서: R2 텍스트 → D1 작업·문서 색인(텍스트가 올라간 것만). 색인이 가리키는 파일이 R2 에 없는 상태를 만들지 않는다."""
-import json, os, time
+import os, time
+from pathlib import Path
 
 JOB_COLS = ["service", "kind", "key", "payload", "status", "priority", "attempts", "sha256", "text_key", "text_chars", "method", "error", "created_at", "updated_at"]
 DOC_COLS = ["service", "doc_id", "title", "issuer", "product", "period_from", "period_to", "text_key", "text_chars", "sha256", "meta", "updated_at"]
-DEFAULT_D1_ROW_BUDGET = 15000     # 하루 D1 쓰기 예산(행). 인덱스 쓰기를 3배로 잡아도 무료 한도 10만 안
+DEFAULT_D1_ROW_BUDGET = 7500     # 서비스별 일일 논리 행 예산. D1의 인덱스 쓰기는 별도 계측
+DEFAULT_R2_DAILY_PUTS = 500      # 서비스별 일일 요청 시도 수
+DEFAULT_R2_DAILY_BYTES = 64 * 1024 * 1024
 DEFAULT_D1_READ_BUDGET = 300000   # 하루 D1 읽기 예산(행). 무료 한도 500만
 
 
@@ -24,29 +27,52 @@ def _budget_left(db, name, total):
     return total - int(db.get_state(key, 0)), key
 
 
-def sync_r2(db, text_root, r2, log=print, max_files=2000):
-    """text_out 아래 파일 중 아직 R2 에 올리지 않은 것을 올린다. 반환: (올림, 실패)."""
+def sync_r2(db, text_root, r2, log=print, max_files=DEFAULT_R2_DAILY_PUTS,
+            max_bytes=DEFAULT_R2_DAILY_BYTES):
+    """완료된 유닛이 가리키는 압축본만 올린다. 예산은 실패한 요청도 포함한다."""
     if r2 is None or not os.path.isdir(text_root):
         return 0, 0
-    done = fail = consec = 0
-    for dirpath, _, names in os.walk(text_root):
-        for n in sorted(names):
-            if not n.endswith(".json.gz"): continue
-            full = os.path.join(dirpath, n)
-            key = os.path.relpath(full, text_root)
-            if db.query("SELECT 1 FROM r2_synced WHERE key=?", (key,)): continue
-            try:
-                if not r2.exists(key):
-                    body = open(full, "rb").read()
-                    r2.s3.put_object(Bucket=r2.bucket, Key=key, Body=body, ContentType="application/json", ContentEncoding="gzip")
-                db.query("INSERT OR REPLACE INTO r2_synced(key,synced_at) VALUES (?,?)", (key, int(time.time())))
-                done += 1; consec = 0
-            except Exception as e:
-                fail += 1; consec += 1
-                log(f"[sync r2] {key} 실패 {type(e).__name__}: {str(e)[:100]}")
-                if consec >= 3: return done, fail   # 연속 실패 = 네트워크·권한 문제, 다음 실행으로 미룬다
-            if done >= max_files: return done, fail
-    return done, fail
+    puts, put_key = _budget_left(db, "r2_puts", max_files)
+    size_left, size_key = _budget_left(db, "r2_bytes", max_bytes)
+    if min(puts, size_left) <= 0:
+        log("[sync r2] 일일 업로드 예산 소진")
+        return 0, 0
+    rows = db.query("""
+        SELECT text_key, min(updated_at) AS oldest FROM (
+            SELECT text_key, updated_at FROM jobs WHERE status='done'
+            UNION ALL
+            SELECT text_key, updated_at FROM docs
+        ) WHERE text_key IS NOT NULL AND text_key != ''
+        AND NOT EXISTS (SELECT 1 FROM r2_synced WHERE key=text_key)
+        GROUP BY text_key ORDER BY oldest, text_key
+    """)
+    done = 0
+    for row in rows:
+        key = row["text_key"]
+        relative = Path(key)
+        if relative.is_absolute() or ".." in relative.parts or not key.endswith(".json.gz"):
+            continue
+        path = Path(text_root) / relative
+        try:
+            if not path.is_file() or path.stat().st_size > size_left:
+                continue
+            body = path.read_bytes()
+            if len(body) > size_left:
+                continue
+            puts -= 1
+            size_left -= len(body)
+            db.set_state(put_key, max_files - puts)
+            db.set_state(size_key, max_bytes - size_left)
+            r2.s3.put_object(Bucket=r2.bucket, Key=key, Body=body,
+                             ContentType="application/json", ContentEncoding="gzip")
+            db.query("INSERT OR REPLACE INTO r2_synced(key,synced_at) VALUES (?,?)", (key, int(time.time())))
+            done += 1
+        except Exception as exc:
+            log(f"[sync r2] 보류 {key} {type(exc).__name__}")
+            return done, 1
+        if min(puts, size_left) <= 0:
+            break
+    return done, 0
 
 
 def _upsert_sql(table, cols, conflict, n):
@@ -55,45 +81,44 @@ def _upsert_sql(table, cols, conflict, n):
     return f"INSERT INTO {table}({','.join(cols)}) VALUES " + ",".join([ph] * n) + f" ON CONFLICT({','.join(conflict)}) DO UPDATE SET {sets}"
 
 
-def _push(d1, table, cols, conflict, rows, per):
-    for i in range(0, len(rows), per):
-        part = rows[i:i + per]
-        params = [v for r in part for v in r]
-        d1.query(_upsert_sql(table, cols, conflict, len(part)), params)
-
-
-def sync_d1(db, d1, row_budget=DEFAULT_D1_ROW_BUDGET, log=print, batch=700):
-    """완료·실패한 작업과 문서 색인을 D1 로 올린다. 반환: 올린 행 수(작업, 문서)."""
-    left, bkey = _budget_left(db, "d1_rows", row_budget)
-    sent_jobs = sent_docs = 0
-    try:
-        while left > 0:
+def sync_d1(db, d1, row_budget=DEFAULT_D1_ROW_BUDGET, log=print):
+    """압축본 업로드가 확인된 문서·작업만 D1에 반영한다."""
+    sent = {"jobs": 0, "docs": 0}
+    for table, cols, conflict in (
+        ("docs", DOC_COLS, ["service", "doc_id"]),
+        ("jobs", JOB_COLS, ["service", "kind", "key"]),
+    ):
+        per_query = 100 // len(cols)
+        eligible = " AND status='done'" if table == "jobs" else ""
+        order = ",".join(["updated_at", *conflict])
+        while True:
+            left, budget_key = _budget_left(db, "d1_rows", row_budget)
+            if left <= 0:
+                break
             rows = db.query(
-                f"SELECT job_id,{','.join(JOB_COLS)} FROM jobs WHERE status IN ('done','failed') AND (d1_at IS NULL OR d1_at < updated_at) "
-                "AND (text_key IS NULL OR text_key='' OR text_key IN (SELECT key FROM r2_synced)) ORDER BY updated_at, job_id LIMIT ?", (min(batch, left),))
-            if not rows: break
-            _push(d1, "jobs", JOB_COLS, ["service", "kind", "key"], [[r[c] for c in JOB_COLS] for r in rows], 7)
-            now = int(time.time())   # 올린 시각을 행마다 남긴다 — 텍스트가 아직 R2 에 없어 건너뛴 행은 나중에 올라간다
-            db.query(f"UPDATE jobs SET d1_at=? WHERE job_id IN ({','.join('?' * len(rows))}) AND updated_at<=?", [max(now, 0)] + [r["job_id"] for r in rows] + [now])
-            left -= len(rows); sent_jobs += len(rows)
-            db.set_state(bkey, int(db.get_state(bkey, 0)) + len(rows))
-        while left > 0:
-            rows = db.query(
-                f"SELECT {','.join(DOC_COLS)} FROM docs WHERE (d1_at IS NULL OR d1_at < updated_at) AND text_key IN (SELECT key FROM r2_synced) "
-                "ORDER BY updated_at LIMIT ?", (min(batch, left),))
-            if not rows: break
-            _push(d1, "docs", DOC_COLS, ["service", "doc_id"], [[r[c] for c in DOC_COLS] for r in rows], 8)
-            now = int(time.time())
-            for r in rows:
-                db.query("UPDATE docs SET d1_at=? WHERE service=? AND doc_id=? AND updated_at<=?", (now, r["service"], r["doc_id"], now))
-            left -= len(rows); sent_docs += len(rows)
-            db.set_state(bkey, int(db.get_state(bkey, 0)) + len(rows))
-    except Exception as e:
-        if _quota_hit(e):
-            log("[sync d1] D1 무료 한도 초과 — 수집은 계속하고 올리기는 다음 실행으로 미룹니다.")
-        else:
-            log(f"[sync d1] 중단 {type(e).__name__}: {str(e)[:160]}")
-    return sent_jobs, sent_docs
+                f"SELECT {','.join(cols)} FROM {table} "
+                "WHERE (d1_at IS NULL OR d1_at < updated_at) "
+                f"AND text_key IN (SELECT key FROM r2_synced){eligible} "
+                f"ORDER BY {order} LIMIT ?", (min(left, per_query),),
+            )
+            if not rows:
+                break
+            db.set_state(budget_key, row_budget - left + len(rows))
+            try:
+                d1.query(_upsert_sql(table, cols, conflict, len(rows)), [r[c] for r in rows for c in cols])
+            except Exception as exc:
+                if _quota_hit(exc):
+                    db.set_state(budget_key, row_budget - left)
+                    log("[sync d1] D1 무료 한도 초과. 로컬 수집은 계속합니다.")
+                else:
+                    log(f"[sync d1] 보류 {type(exc).__name__}: {str(exc)[:160]}")
+                return sent["jobs"], sent["docs"]
+            where = " AND ".join(f"{col}=?" for col in conflict)
+            for row in rows:
+                db.query(f"UPDATE {table} SET d1_at=? WHERE {where} AND updated_at=? AND text_key=?",
+                         (row["updated_at"], *(row[c] for c in conflict), row["updated_at"], row["text_key"]))
+            sent[table] += len(rows)
+    return sent["jobs"], sent["docs"]
 
 
 def import_d1(db, d1, read_budget=DEFAULT_D1_READ_BUDGET, log=print, page=500):
