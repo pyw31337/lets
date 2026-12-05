@@ -26,6 +26,19 @@ class LocalDB:
         for stmt in [s for s in SCHEMA.split(";\n") if s.strip()]:
             self.query(stmt)
 
+        tables = ("jobs", "docs")
+        if any(not self.query(f"SELECT 1 FROM pragma_table_info('{table}') WHERE name='d1_at'") for table in tables):
+            conn = self._conn()
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                for table in tables:
+                    if not self.query(f"SELECT 1 FROM pragma_table_info('{table}') WHERE name='d1_at'"):
+                        conn.execute(f"ALTER TABLE {table} ADD COLUMN d1_at INTEGER")
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+
     def _conn(self):
         c = getattr(self._local, "c", None)
         if c is None:

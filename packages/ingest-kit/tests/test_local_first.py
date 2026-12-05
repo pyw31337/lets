@@ -35,7 +35,12 @@ class FakeR2:
 
 if __name__ == "__main__":
     tmp = tempfile.mkdtemp(); path = os.path.join(tmp, "q.sqlite")
+    with sqlite3.connect(path) as legacy:
+        with open(os.path.join(os.path.dirname(__file__), "schema.sql")) as schema:
+            legacy.executescript(schema.read())
     db = LocalDB(path); q = Queue(db, "seed")
+    for table in ("jobs", "docs"):
+        assert db.query(f"SELECT 1 FROM pragma_table_info('{table}') WHERE name='d1_at'")
     q.enqueue_many([("law", "prec_list", f"p{i}", {"page": i}, 0) for i in range(300)])
     q.enqueue_many([("law", "prec_list", f"p{i}", {"page": i}, 0) for i in range(300)])
     assert db.query("SELECT count(*) n FROM jobs")[0]["n"] == 300, "중복 시드 무시 실패"
