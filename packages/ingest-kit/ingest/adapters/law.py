@@ -3,7 +3,7 @@
 환경변수: LAW_OC. ※ 응답 구조는 `ingest.py probe law` 로 먼저 확인할 것(이 어댑터는 방어적으로 파싱한다)."""
 import json, os, re, time, urllib.parse, urllib.request
 
-SERVICE = "law"
+SERVICE = "law2"   # 쪽 단위 묶음 방식(D1 쓰기 절약). 예전 "law" 건별 작업은 무시한다
 BASE = "https://www.law.go.kr/DRF"
 # target: (목록 target, 목록 추가 파라미터, 식별자 필드, 본문 target, 본문 id 파라미터, 우선순위)
 TARGETS = {
@@ -14,7 +14,7 @@ TARGETS = {
     "admrul": ("admrul", {}, "행정규칙일련번호", "admrul", "ID", 10),
     "ordin":  ("ordin", {}, "자치법규일련번호", "ordin", "MST", 5),   # 본문은 ID 가 아니라 MST
 }
-KINDS = [f"{t}_list" for t in TARGETS] + [f"{t}_body" for t in TARGETS]
+KINDS = [f"{t}_list" for t in TARGETS]
 TEXT_KEYS = re.compile(r"(내용|제목|요지|사항|조문|이유|주문|결정|회답|질의|참조|전문|본문)")
 
 def _get(params, ctx):
@@ -47,41 +47,43 @@ def flatten(node, out):
     elif isinstance(node, str) and node.strip():
         out.append(re.sub(r"<[^>]+>", " ", node).strip())
 
+def _title(pl):
+    return pl.get("법령명한글") or pl.get("사건명") or pl.get("안건명") or pl.get("행정규칙명") or pl.get("자치법규명") or ""
+
 def handle(job, ctx):
+    """목록 한 쪽(최대 100건)을 읽어 건마다 본문을 받아 R2 에 묶음 파일 1개(<종류>/p00001.json.gz)로 저장한다.
+    D1 에는 작업 상태만 남겨, 건별로 쓰던 때보다 쓰기가 100배 적다."""
     kind, key, pl = job["kind"], job["key"], job["payload"]
-    tname, step = kind.rsplit("_", 1)
+    tname = kind.rsplit("_", 1)[0]
     ltarget, extra, idf, btarget, idp, prio = TARGETS[tname]
     q = ctx.queue
-    if step == "list":
-        page = int(pl.get("page", 1))
-        d = _get({"_ep": "lawSearch", "target": ltarget, "display": 100, "page": page, **extra}, ctx)
-        root, items = _first_list(d)
-        total = int(re.sub(r"\D", "", str(root.get("totalCnt", "0"))) or 0)
-        rows = []
-        for it in items:
-            if not isinstance(it, dict) or not it.get(idf): continue
-            rows.append((SERVICE, f"{tname}_body", str(it[idf]), {k: it[k] for k in list(it)[:12]}, prio))
-        q.enqueue_many(rows)
-        if page == 1 and total > 100:   # 첫 쪽을 처리하는 작업이 나머지 쪽 작업을 만든다
-            q.enqueue_many([(SERVICE, f"{tname}_list", f"p{p}", {"page": p}, prio + 1) for p in range(2, (total + 99) // 100 + 1)])
-        return {"text_chars": len(items), "method": f"list total={total}"}
-    d = _get({"_ep": "lawService", "target": btarget, idp: key}, ctx)
-    parts = []; flatten(d, parts)
-    text = "\n".join(p for p in parts if p)
-    if "일치하는" in text and len(text) < 80:
-        # 국세·지방세법령정보시스템 출처 판례 등 API 에 본문이 없는 건: 오류 재시도 대신 건너뛴다(메타만 docs 기록)
-        return {"text_chars": 0, "method": "no-body-skip"}
-    if len(text) < 20: raise RuntimeError("본문 비어 있음(404)")
-    doc = {"service": SERVICE, "type": tname, "id": key, "meta": pl, "text": text, "source": f"law.go.kr/DRF {btarget} {idp}={key}"}
-    tk = f"{tname}/{key}.json.gz"
-    ctx.store.put_json_gz(tk, doc)
-    title = pl.get("법령명한글") or pl.get("사건명") or pl.get("안건명") or pl.get("행정규칙명") or pl.get("자치법규명") or ""
-    q.d1.query("INSERT OR REPLACE INTO docs(service,doc_id,title,issuer,product,period_from,period_to,text_key,text_chars,sha256,meta,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-               (SERVICE, f"{tname}:{key}", title, pl.get("소관부처명") or pl.get("법원명") or "", tname, pl.get("시행일자") or pl.get("선고일자") or "", pl.get("공포일자") or "", tk, len(text), None, json.dumps(pl, ensure_ascii=False)[:2000], int(time.time())))
-    return {"text_key": tk, "text_chars": len(text), "method": "drf-json"}
+    page = int(pl.get("page", 1))
+    d = _get({"_ep": "lawSearch", "target": ltarget, "display": 100, "page": page, **extra}, ctx)
+    root, items = _first_list(d)
+    total = int(re.sub(r"\D", "", str(root.get("totalCnt", "0"))) or 0)
+    if page == 1 and total > 100:   # 첫 쪽을 처리하는 작업이 나머지 쪽 작업을 만든다
+        q.enqueue_many([(SERVICE, f"{tname}_list", f"p{p}", {"page": p}, prio) for p in range(2, (total + 99) // 100 + 1)])
+    docs, skipped, errors = [], 0, []
+    for it in items:
+        if not isinstance(it, dict) or not it.get(idf): continue
+        did = str(it[idf])
+        try:
+            parts = []; flatten(_get({"_ep": "lawService", "target": btarget, idp: did}, ctx), parts)
+            text = "\n".join(p for p in parts if p)
+        except Exception as e:
+            errors.append(f"{did}:{type(e).__name__}"); continue
+        if (("일치하는" in text and len(text) < 80) or len(text) < 20):
+            skipped += 1; continue   # 국세·지방세 출처 판례 등 API 에 본문이 없는 건
+        docs.append({"id": did, "title": _title(it), "meta": {k: it[k] for k in list(it)[:14]}, "text": text})
+    if items and len(errors) > max(5, len(items) // 3):
+        raise RuntimeError(f"본문 요청 실패 과다 {len(errors)}/{len(items)}: {errors[:3]}")
+    tk = f"{tname}/p{page:05d}.json.gz"
+    ctx.store.put_json_gz(tk, {"service": SERVICE, "type": tname, "page": page, "total": total, "docs": docs, "skipped_no_body": skipped, "errors": errors,
+                               "source": f"law.go.kr/DRF {btarget} {idp}"})
+    return {"text_key": tk, "text_chars": sum(len(x["text"]) for x in docs), "method": f"page docs={len(docs)} skip={skipped} err={len(errors)}"}
 
 def seed(queue, targets=None):
-    rows = [(SERVICE, f"{t}_list", "p1", {"page": 1}, TARGETS[t][5] + 1) for t in (targets or TARGETS)]
+    rows = [(SERVICE, f"{t}_list", "p1", {"page": 1}, TARGETS[t][5]) for t in (targets or TARGETS)]
     queue.enqueue_many(rows)
     return len(rows)
 

@@ -29,7 +29,7 @@ def main():
     ap.add_argument("cmd", choices=["status", "probe", "seed", "run"])
     ap.add_argument("svc", nargs="?", choices=["law", "insu"])
     ap.add_argument("--max", type=int); ap.add_argument("--delay", type=float, default=0.3)
-    ap.add_argument("--batch", type=int, default=10); ap.add_argument("--forever", action="store_true")
+    ap.add_argument("--batch", type=int, default=2); ap.add_argument("--forever", action="store_true")
     a = ap.parse_args()
     wid = f"{socket.gethostname()}-{os.getpid()}"
     if a.cmd == "probe":
@@ -52,6 +52,7 @@ def main():
             print("seed", insu.seed(q, urls, links))
         return
     adapter = law if a.svc == "law" else insu
+    q.ensure_indexes()
     vault = vault_dir(a.svc)
     store = make_store(a.svc, vault)
     while True:
