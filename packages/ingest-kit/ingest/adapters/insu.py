@@ -3,7 +3,7 @@
 작업 종류: html_list(공시 페이지에서 문서 링크 찾기 → doc_url 생성), doc_url(내려받기→텍스트)."""
 import hashlib, json, os, re, time, urllib.parse, urllib.request
 
-from .. import extract
+from .. import extract, net
 from . import assoc
 
 SERVICE = "insu"
@@ -14,8 +14,7 @@ MAX_BYTES = 120_000_000
 
 def _fetch(url, ctx, limit=MAX_BYTES):
     ctx.throttle()
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=90) as r:
+    with net.open_url(url, UA, timeout=90) as r:
         data = r.read(limit + 1)
         if len(data) > limit: raise RuntimeError("파일이 너무 큼")
         return data, r.headers.get("Content-Type", ""), r.geturl()
@@ -26,6 +25,23 @@ def _ext(url, ctype):
     if "pdf" in ctype: return ".pdf"
     return e or ".bin"
 
+def _page(job, data, final, ctx):
+    """문서 주소가 실제로는 HTML 페이지였던 경우: 표·제목을 텍스트 묶음으로 저장하고 첨부(pdf·hwp 등) 링크를 doc_url 로 넘긴다."""
+    pl = job["payload"]
+    p = assoc.parse(data.decode("utf-8", "ignore"))
+    links = {urllib.parse.urljoin(final, h) for h in p.links if not h.lower().startswith(("javascript:", "mailto:", "tel:", "#"))}
+    files = sorted(u for u in links if urllib.parse.urlparse(u).path.lower().endswith(assoc.FILE_EXT))
+    n = sum(len(c) for t in p.tables for r in t for c in r)
+    if not files and n < 30:
+        raise RuntimeError("공시 페이지에 표·첨부 없음(스크립트로 그려지는 화면일 수 있음)")
+    h = hashlib.sha1(job["key"].encode()).hexdigest()[:12]
+    tk = f"insu_page/{h}.json.gz"
+    ctx.store.put_json_gz(tk, {"service": SERVICE, "kind": "insurer_page", "url": final, "insurer": pl.get("insurer", ""), "title": re.sub(r"\s+", " ", p.title).strip(),
+                               "headings": p.heads[:12], "tables": p.tables, "files": files, "fetched_at": int(time.time())})
+    if files:
+        ctx.queue.enqueue_many([(SERVICE, "doc_url", u, {"insurer": pl.get("insurer", ""), "source_page": job["key"]}, 10) for u in files[:50]])
+    return {"text_key": tk, "text_chars": n, "method": f"page tables={len(p.tables)} files={len(files)}"}
+
 def handle(job, ctx):
     kind, key, pl = job["kind"], job["key"], job["payload"]
     q = ctx.queue
@@ -34,11 +50,13 @@ def handle(job, ctx):
     if kind == "html_list":
         data, _, final = _fetch(key, ctx, 5_000_000)
         html = data.decode("utf-8", "ignore")
-        links = {urllib.parse.urljoin(final, h) for h in re.findall(r'href=["\']([^"\']+)["\']', html)}
+        links = {urllib.parse.urljoin(final, h) for h in re.findall(r'href=["\']([^"\']+)["\']', html) if not h.lower().startswith(("javascript:", "mailto:", "tel:", "#"))}
         docs = [u for u in links if urllib.parse.urlparse(u).path.lower().endswith(DOC_EXT)]
         q.enqueue_many([(SERVICE, "doc_url", u, {"insurer": pl.get("insurer", ""), "source_page": key}, 10) for u in docs])
         return {"text_chars": len(docs), "method": "html-links"}
     data, ctype, final = _fetch(key, ctx)
+    if "html" in ctype.lower() and _ext(final, ctype) not in DOC_EXT:
+        return _page(job, data, final, ctx)   # .do/.jsp/.shtm 처럼 문서가 아니라 공시 페이지인 경우
     sha = hashlib.sha256(data).hexdigest()
     dup = q.d1.query("SELECT text_key,text_chars FROM docs WHERE service='insu' AND sha256=? LIMIT 1", (sha,))
     ext = _ext(final, ctype)
