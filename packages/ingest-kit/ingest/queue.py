@@ -24,14 +24,29 @@ class Queue:
                 params += [s, k, key, json.dumps(pl or {}, ensure_ascii=False), pr, now, now]
             self.d1.query(sql, params)
 
-    def claim(self, service, kinds, n=10):
+    INDEXES = [
+        "CREATE INDEX IF NOT EXISTS jobs_pending ON jobs(service, status, priority DESC, job_id)",
+        "CREATE INDEX IF NOT EXISTS jobs_lease ON jobs(service, status, lease_until)",
+    ]
+
+    def ensure_indexes(self):
+        for sql in self.INDEXES: self.d1.query(sql)
+
+    def claim(self, service, kinds=None, n=10):
+        """대기 작업을 n건 가져온다. 서비스별 인덱스로 필요한 행만 읽는다(D1 무료 한도는 하루 읽기 500만 행).
+        kinds 는 호환용 인자이며 서비스 하나의 작업만 쓰므로 무시한다."""
         now = int(time.time())
-        ph = ",".join("?" * len(kinds))
         rows = self.d1.query(
-            f"UPDATE jobs SET status='leased', lease_owner=?, lease_until=?, attempts=attempts+1, updated_at=? WHERE job_id IN ("
-            f"SELECT job_id FROM jobs WHERE service=? AND kind IN ({ph}) AND attempts<? AND (status='pending' OR (status='leased' AND lease_until<?)) "
-            f"ORDER BY priority DESC, job_id LIMIT ?) RETURNING job_id,kind,key,payload,attempts",
-            [self.worker, now + LEASE_SEC, now, service, *kinds, MAX_ATTEMPTS, now, n])
+            "UPDATE jobs SET status='leased', lease_owner=?, lease_until=?, attempts=attempts+1, updated_at=? WHERE job_id IN ("
+            "SELECT job_id FROM jobs WHERE service=? AND status='pending' AND attempts<? ORDER BY priority DESC, job_id LIMIT ?) "
+            "RETURNING job_id,kind,key,payload,attempts",
+            [self.worker, now + LEASE_SEC, now, service, MAX_ATTEMPTS, n])
+        if len(rows) < n:   # 모자라면 임대가 만료된 작업(죽은 워커 몫)을 이어받는다
+            rows += self.d1.query(
+                "UPDATE jobs SET status='leased', lease_owner=?, lease_until=?, attempts=attempts+1, updated_at=? WHERE job_id IN ("
+                "SELECT job_id FROM jobs WHERE service=? AND status='leased' AND lease_until<? AND attempts<? ORDER BY lease_until LIMIT ?) "
+                "RETURNING job_id,kind,key,payload,attempts",
+                [self.worker, now + LEASE_SEC, now, service, now, MAX_ATTEMPTS, n - len(rows)])
         for r in rows:
             r["payload"] = json.loads(r["payload"] or "{}")
         return rows
@@ -51,5 +66,5 @@ class Queue:
                       (self.worker, host, service, int(time.time()), claimed, done, failed, note))
 
     def stats(self, service=None):
-        w, p = ("WHERE service=?", (service,)) if service else ("", ())
+        w, p = ("WHERE service LIKE ?", (service + "%",)) if service else ("", ())
         return self.d1.query(f"SELECT service,kind,status,count(*) n, coalesce(sum(text_chars),0) chars FROM jobs {w} GROUP BY service,kind,status ORDER BY service,kind,status", p)

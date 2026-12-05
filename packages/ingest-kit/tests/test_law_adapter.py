@@ -21,13 +21,13 @@ class Ctx:
     def throttle(s): pass
 ctx = Ctx()
 law.seed(q, ["prec"])
-j = q.claim("law", law.KINDS, 5)[0]; assert j["kind"] == "prec_list"
-law.handle(j, ctx)
-n = d1.query("SELECT kind,count(*) n FROM jobs GROUP BY kind")
-kinds = {r["kind"]: r["n"] for r in n}
-assert kinds["prec_list"] == 3 and kinds["prec_body"] == 2, kinds   # 250건 → 3쪽, 첫 쪽에서 본문 2건
-b = [x for x in q.claim("law", ["prec_body"], 5)][0]
-r = law.handle(b, ctx)
+j = q.claim(law.SERVICE, law.KINDS, 5)[0]; assert j["kind"] == "prec_list"
+r = law.handle(j, ctx)
+kinds = {x["kind"]: x["n"] for x in d1.query("SELECT kind,count(*) n FROM jobs GROUP BY kind")}
+assert kinds == {"prec_list": 3}, kinds                      # 250건 → 3쪽, 본문 작업은 따로 만들지 않는다
 assert r["text_chars"] > 30 and os.path.exists(os.path.join(tmp, r["text_key"]))
-assert d1.query("SELECT count(*) n FROM docs")[0]["n"] == 1
+import gzip, json
+bundle = json.loads(gzip.decompress(open(os.path.join(tmp, r["text_key"]), "rb").read()))
+assert len(bundle["docs"]) == 2 and bundle["docs"][0]["title"] == "임대차 보증금", bundle
+assert d1.query("SELECT count(*) n FROM docs")[0]["n"] == 0   # 건별 D1 쓰기 없음
 print("OK law adapter", kinds)
