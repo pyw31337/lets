@@ -12,10 +12,10 @@ TARGETS = {
     "detc":   ("detc", {}, "헌재결정례일련번호", "detc", "ID", 30),
     "expc":   ("expc", {}, "법령해석례일련번호", "expc", "ID", 20),
     "admrul": ("admrul", {}, "행정규칙일련번호", "admrul", "ID", 10),
-    "ordin":  ("ordin", {}, "자치법규일련번호", "ordin", "ID", 5),
+    "ordin":  ("ordin", {}, "자치법규일련번호", "ordin", "MST", 5),   # 본문은 ID 가 아니라 MST
 }
 KINDS = [f"{t}_list" for t in TARGETS] + [f"{t}_body" for t in TARGETS]
-TEXT_KEYS = re.compile(r"(내용|제목|요지|사항|조문|이유|주문|결정|회답|질의|참조)")
+TEXT_KEYS = re.compile(r"(내용|제목|요지|사항|조문|이유|주문|결정|회답|질의|참조|전문|본문)")
 
 def _get(params, ctx):
     ctx.throttle()
@@ -68,6 +68,9 @@ def handle(job, ctx):
     d = _get({"_ep": "lawService", "target": btarget, idp: key}, ctx)
     parts = []; flatten(d, parts)
     text = "\n".join(p for p in parts if p)
+    if "일치하는" in text and len(text) < 80:
+        # 국세·지방세법령정보시스템 출처 판례 등 API 에 본문이 없는 건: 오류 재시도 대신 건너뛴다(메타만 docs 기록)
+        return {"text_chars": 0, "method": "no-body-skip"}
     if len(text) < 20: raise RuntimeError("본문 비어 있음(404)")
     doc = {"service": SERVICE, "type": tname, "id": key, "meta": pl, "text": text, "source": f"law.go.kr/DRF {btarget} {idp}={key}"}
     tk = f"{tname}/{key}.json.gz"
