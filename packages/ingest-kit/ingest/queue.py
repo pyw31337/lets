@@ -13,7 +13,7 @@ class Queue:
         self.d1.query("INSERT OR IGNORE INTO jobs(service,kind,key,payload,priority,created_at,updated_at) VALUES (?,?,?,?,?,?,?)",
                       (service, kind, key, json.dumps(payload or {}, ensure_ascii=False), priority, now, now))
 
-    def enqueue_many(self, rows, chunk=40):
+    def enqueue_many(self, rows, chunk=14):  # D1 은 쿼리당 바인딩 변수 100개 제한: 7개 x 14행 = 98
         """rows: (service, kind, key, payload, priority) 목록. D1 요청 수를 줄이려 한 번에 여러 행을 넣는다."""
         now = int(time.time())
         for i in range(0, len(rows), chunk):
