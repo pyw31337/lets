@@ -121,18 +121,31 @@ def sync_d1(db, d1, row_budget=DEFAULT_D1_ROW_BUDGET, log=print):
     return sent["jobs"], sent["docs"]
 
 
-def import_d1(db, d1, read_budget=DEFAULT_D1_READ_BUDGET, log=print, page=500):
+def import_d1(db, d1, read_budget=DEFAULT_D1_READ_BUDGET, log=print, page=500, *, service=None, text_root=None):
     """D1 에 이미 쌓인 작업·문서를 로컬로 한 번 가져온다(이어받기 가능). 로컬에서 이미 진행한 작업은 덮지 않는다."""
     left, bkey = _budget_left(db, "d1_reads", read_budget)
     got = 0
     try:
         for table, pk in (("jobs", "job_id"), ("docs", "rowid")):
+            cursor_key = f"import_{table}_cursor" if service is None else f"import_{table}_{service}_cursor"
+            where = f"{pk} > ?" if service is None else f"{pk} > ? AND service = ?"
             while left > 0:
-                cur = int(db.get_state(f"import_{table}_cursor", 0))
-                rows = d1.query(f"SELECT {pk} AS _pk, * FROM {table} WHERE {pk} > ? ORDER BY {pk} LIMIT ?", (cur, min(page, left)))
+                cur = int(db.get_state(cursor_key, 0))
+                params = (cur, min(page, left)) if service is None else (cur, service, min(page, left))
+                rows = d1.query(f"SELECT {pk} AS _pk, * FROM {table} WHERE {where} ORDER BY {pk} LIMIT ?", params)
                 if not rows: break
                 for r in rows:
-                    pkv = r.pop("_pk"); r.pop("job_id", None)
+                    cur = r.pop("_pk")
+                    r.pop("job_id", None)
+                    if text_root is not None:
+                        key = Path(r.get("text_key") or "")
+                        local_text = (not key.is_absolute() and ".." not in key.parts
+                                      and (Path(text_root) / key).is_file())
+                        if table == "docs" and not local_text:
+                            continue
+                        if table == "jobs" and not local_text:
+                            r.update(status="pending", attempts=0, sha256=None, text_key=None,
+                                     text_chars=None, method=None, error=None)
                     cols = list(r)
                     if table == "jobs":
                         # 임대 중이던 작업은 대기로 돌려 로컬 워커가 다시 가져가게 한다
@@ -143,8 +156,7 @@ def import_d1(db, d1, read_budget=DEFAULT_D1_READ_BUDGET, log=print, page=500):
                         db.query(f"INSERT INTO jobs({','.join(cols)}) VALUES ({','.join('?' * len(cols))}) ON CONFLICT(service,kind,key) DO UPDATE SET {sets} WHERE jobs.status='pending'", [r[c] for c in cols])
                     else:
                         db.query(f"INSERT OR IGNORE INTO docs({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", [r[c] for c in cols])
-                    cur = pkv
-                db.set_state(f"import_{table}_cursor", cur)
+                db.set_state(cursor_key, cur)
                 left -= len(rows); got += len(rows)
                 db.set_state(bkey, int(db.get_state(bkey, 0)) + len(rows))
     except Exception as e:

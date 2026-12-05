@@ -83,7 +83,9 @@ def main():
                 db = local_db(svc)
                 if a.cmd == "import-d1":
                     options = {"read_budget": a.budget} if a.budget is not None else {}
-                    n = syncmod.import_d1(db, D1(), **options)
+                    adapter = law if svc == "law" else insu
+                    n = syncmod.import_d1(db, D1(), service=adapter.SERVICE,
+                                          text_root=os.path.join(vault_dir(svc), "text_out"), **options)
                     print(f"[{svc}] D1 → 로컬 {n}행")
                     continue
                 vault = vault_dir(svc)
