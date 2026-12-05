@@ -30,7 +30,11 @@ class Queue:
     ]
 
     def ensure_indexes(self):
-        for sql in self.INDEXES: self.d1.query(sql)
+        """없는 인덱스만 만든다. 프로그램이 시작될 때마다 CREATE INDEX IF NOT EXISTS 를 보내면 이미 있어도 D1 쓰기 행이 하루 15만 건씩 쓰인다(무료 한도 10만)."""
+        have = {r["name"] for r in self.d1.query("SELECT name FROM sqlite_master WHERE type='index' AND name LIKE 'jobs_%'")}
+        for sql in self.INDEXES:
+            name = sql.split("EXISTS", 1)[1].split()[0]
+            if name not in have: self.d1.query(sql)
 
     def claim(self, service, kinds=None, n=10):
         """대기 작업을 n건 가져온다. 서비스별 인덱스로 필요한 행만 읽는다(D1 무료 한도는 하루 읽기 500만 행).

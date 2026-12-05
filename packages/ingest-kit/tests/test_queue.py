@@ -31,4 +31,13 @@ assert {j["job_id"] for j in gb} <= {j["job_id"] for j in rest}, "죽은 워커�
 j = rest[0]
 d1.query("UPDATE jobs SET lease_owner='mini', status='leased', attempts=5 WHERE job_id=?", (j["job_id"],)); a.fail(j["job_id"], "x")
 assert d1.query("SELECT status FROM jobs WHERE job_id=?", (j["job_id"],))[0]["status"] == "failed", "5회 실패 후 failed 아님"
+# 인덱스 보장은 한 번만 만들고, 이미 있으면 CREATE 를 보내지 않는다
+sent = []
+orig = d1.query
+d1.query = lambda sql, params=(): (sent.append(sql), orig(sql, params))[1]
+a.ensure_indexes(); a.ensure_indexes()
+creates = [x for x in sent if x.startswith("CREATE INDEX")]
+assert len(creates) <= 2, "인덱스 생성문을 반복해서 보냄"
+sent.clear(); a.ensure_indexes()
+assert not [x for x in sent if x.startswith("CREATE")], "이미 있는 인덱스를 다시 만들려 함"
 print("OK queue")
