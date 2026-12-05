@@ -64,7 +64,8 @@ def handle(job, ctx):
     """assoc_page: 페이지 한 쪽 → 표·제목·첨부 링크를 R2 에 저장."""
     key, pl = job["key"], job["payload"]
     ctx.throttle()
-    with urllib.request.urlopen(urllib.request.Request(key, headers=UA), timeout=60) as r:
+    from .. import net
+    with net.open_url(key, UA, timeout=60) as r:
         raw = r.read(8_000_000); final = r.geturl()
     page = raw.decode("utf-8", "ignore")
     p = parse(page)
