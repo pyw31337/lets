@@ -40,3 +40,29 @@ try: insu.handle(job(base + "/empty.do"), ctx); raise SystemExit("빈 페이지�
 except RuntimeError as e: assert "표·첨부 없음" in str(e)
 assert net.quote_url("https://x.kr/한글/a b.do?이름=값") == "https://x.kr/%ED%95%9C%EA%B8%80/a%20b.do?%EC%9D%B4%EB%A6%84=%EA%B0%92"
 print("OK insu fetch")
+
+# ── 공개 플랫폼 수집: 같은 호스트의 보험 관련 링크만 따라가고, 본문 위주 페이지도 저장 ──
+from ingest.adapters import assoc, sources
+LINKS = ("<html><title>소비자 안내</title><body><p>" + "보험금 청구 분쟁 조정 사례를 안내합니다. " * 12 + "</p>"
+         "<a href='/case/1.do'>보험금 분쟁 사례</a><a href='/news/zzz.do'>인사말</a><a href='http://other.example/보험.do'>외부 보험</a>"
+         "<a href='/login.do'>보험 로그인</a><a href='/f/guide.pdf'>가이드</a></body></html>")
+class H2(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        body = LINKS.encode() if self.path.startswith("/start") else b"<html><script>x()</script></html>"
+        self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+srv2 = HTTPServer(("127.0.0.1", 0), H2); threading.Thread(target=srv2.serve_forever, daemon=True).start()
+host2 = f"127.0.0.1:{srv2.server_port}"
+sources.PLATFORMS[host2] = {"name": "시험 플랫폼", "seeds": [], "depth": 2, "max_links": 10}
+j = {"job_id": 2, "kind": "assoc_page", "key": f"http://{host2}/start.do", "payload": {"depth": 0}, "attempts": 1}
+r = assoc.handle(j, ctx)
+assert "text=" in r["method"] and r["text_chars"] > 100, r
+nxt = [x["key"] for x in db.query("SELECT key FROM jobs WHERE kind='assoc_page'")]
+assert f"http://{host2}/case/1.do" in nxt, nxt                         # 보험 낱말이 든 같은 호스트 링크는 따라감
+assert not any("zzz" in k or "other.example" in k or "login" in k for k in nxt), nxt   # 무관·외부·로그인 링크는 제외
+assert any(x["key"].endswith("/f/guide.pdf") for x in db.query("SELECT key FROM jobs WHERE kind='doc_url'"))
+j2 = dict(j, key=f"http://{host2}/case/1.do", payload={"depth": 2})
+try: assoc.handle(j2, ctx); raise SystemExit("빈 스크립트 페이지가 성공 처리됨")
+except RuntimeError as e: assert "본문" in str(e)
+assert sources.pick_links(f"http://{host2}/start.do", {f"http://{host2}/case/2.do"}, {f"http://{host2}/case/2.do": "보험 사례"}, 2) == []   # 깊이 제한
+print("ok")

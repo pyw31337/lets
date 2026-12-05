@@ -4,6 +4,9 @@
 import hashlib, html, re, time, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
+from .. import net
+from . import sources
+
 UA = {"User-Agent": "Mozilla/5.0 (LetsInsu-ingest; official public disclosures only)"}
 SITES = {"https://kpub.knia.or.kr": ["/productDisc/guide/productInf.do"], "https://pub.insure.or.kr": ["/"]}
 FILE_EXT = (".pdf", ".hwp", ".hwpx", ".xls", ".xlsx", ".csv", ".zip", ".docx")
@@ -14,6 +17,7 @@ class _P(HTMLParser):
         self.tables, self._t, self._row, self._cell, self.title, self._in_title = [], None, None, None, "", False
         self.heads, self._h, self.links = [], None, []
         self._skip = 0
+        self.text, self.link_texts, self._a = [], {}, None
     def handle_starttag(self, tag, a):
         a = dict(a)
         if tag in ("script", "style", "noscript"): self._skip += 1
@@ -22,9 +26,11 @@ class _P(HTMLParser):
         elif tag == "table": self._t = []
         elif tag == "tr" and self._t is not None: self._row = []
         elif tag in ("td", "th") and self._row is not None: self._cell = ""
-        elif tag == "a" and a.get("href"): self.links.append(a["href"])
+        elif tag == "a" and a.get("href"): self.links.append(a["href"]); self._a = [a["href"], ""]
     def handle_endtag(self, tag):
         if tag in ("script", "style", "noscript"): self._skip = max(0, self._skip - 1)
+        elif tag == "a" and self._a:
+            self.link_texts.setdefault(self._a[0], re.sub(r"\s+", " ", self._a[1]).strip()[:80]); self._a = None
         elif tag == "title": self._in_title = False
         elif tag in ("h1", "h2", "h3") and self._h is not None:
             h = re.sub(r"\s+", " ", self._h).strip()
@@ -40,6 +46,8 @@ class _P(HTMLParser):
             self._t = None
     def handle_data(self, d):
         if self._skip: return
+        if self._a is not None: self._a[1] += d
+        if d.strip() and not self._in_title: self.text.append(d.strip())
         if self._in_title: self.title += d
         if self._h is not None: self._h += d
         if self._cell is not None: self._cell += d
@@ -54,30 +62,41 @@ def menu_urls(fetch):
     for base, seeds in SITES.items():
         found = set()
         for s in seeds:
-            t = fetch(base + s)
+            try: t = fetch(base + s)
+            except Exception: continue      # 접속이 안 되는 날은 메뉴 없이 시작 주소만 올린다
             found |= {m for m in re.findall(r'href="(/[^"#]+\.do[^"#]*)"', t) if "javascript" not in m}
         found |= {s for s in seeds if s != "/"}
         out += [base + u for u in sorted(found)]
     return out
 
 def handle(job, ctx):
-    """assoc_page: 페이지 한 쪽 → 표·제목·첨부 링크를 R2 에 저장."""
+    """assoc_page: 페이지 한 쪽 → 표·본문·제목·첨부 링크를 R2 에 저장. 알려진 공개 플랫폼(sources.PLATFORMS)이면
+    보험 관련 같은 호스트 링크를 다음 쪽 작업으로 올린다(깊이·개수 제한)."""
     key, pl = job["key"], job["payload"]
     ctx.throttle()
-    from .. import net
     with net.open_url(key, UA, timeout=60) as r:
         raw = r.read(8_000_000); final = r.geturl()
     page = raw.decode("utf-8", "ignore")
     p = parse(page)
-    links = {urllib.parse.urljoin(final, h) for h in p.links}
+    links = {urllib.parse.urljoin(final, h) for h in p.links if not h.lower().startswith(("javascript:", "mailto:", "tel:", "#"))}
+    texts = {urllib.parse.urljoin(final, h): t for h, t in p.link_texts.items()}
     files = sorted(u for u in links if urllib.parse.urlparse(u).path.lower().endswith(FILE_EXT))
+    body = re.sub(r"\s+", " ", " ".join(p.text)).strip()[:40000]
+    n = sum(len(c) for t in p.tables for r in t for c in r) + len(body)
+    if not files and not p.tables and len(body) < 200:
+        raise RuntimeError("페이지에 표·본문·첨부 없음(스크립트로 그려지는 화면이거나 접근 차단일 수 있음)")
     h = hashlib.sha1(key.encode()).hexdigest()[:12]
-    site = "knia" if "knia" in key else "klia"
+    plat = sources.platform(final) or sources.platform(key)
+    site = "knia" if "knia" in key and not plat else "klia" if "insure.or.kr" in key else sources.site_slug(final)
     tk = f"assoc/{site}/{h}.json.gz"
     doc = {"service": "insu", "kind": "assoc_page", "url": final, "title": re.sub(r"\s+", " ", p.title).strip(), "headings": p.heads[:12],
-           "tables": p.tables, "files": files, "fetched_at": int(time.time()), "source": "협회 공시실(공개 공시)"}
-    n = sum(len(c) for t in p.tables for r in t for c in r)
+           "tables": p.tables, "text": body, "files": files, "fetched_at": int(time.time()),
+           "source": (plat or {}).get("name") or "협회 공시실(공개 공시)"}
     ctx.store.put_json_gz(tk, doc)
-    if files:
-        ctx.queue.enqueue_many([("insu", "doc_url", u, {"insurer": "협회", "source_page": key, "product": doc["title"]}, 8) for u in files[:50]])
-    return {"text_key": tk, "text_chars": n, "method": f"assoc tables={len(p.tables)} files={len(files)}"}
+    rows = [("insu", "doc_url", u, {"insurer": doc["source"], "source_page": key, "product": doc["title"]}, 8) for u in files[:50]]
+    depth = int(pl.get("depth", 0))
+    for u in sources.pick_links(final, links - set(files), texts, depth):
+        rows.append(("insu", "assoc_page", u, {"depth": depth + 1}, 30))
+    if rows:
+        ctx.queue.enqueue_many(rows)
+    return {"text_key": tk, "text_chars": n, "method": f"assoc tables={len(p.tables)} text={len(body)} files={len(files)} next={len(rows) - min(len(files), 50)}"}

@@ -81,7 +81,8 @@ def main():
             links = [(p.get("insurer", ""), l["url"]) for p in cand.get("providers", []) for l in p.get("candidate_links", [])]
             def _get(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf8", "ignore")
             from ingest.adapters import assoc
-            print("seed", insu.seed(q, urls, links, assoc.menu_urls(_get)))
+            from ingest.adapters import sources
+            print("seed", insu.seed(q, urls, links, assoc.menu_urls(_get), sources.seed_urls()))
         return
     adapter = law if a.svc == "law" else insu
     vault = vault_dir(a.svc)

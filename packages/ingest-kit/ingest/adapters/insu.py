@@ -75,8 +75,9 @@ def handle(job, ctx):
                (SERVICE, key, pl.get("title", ""), pl.get("insurer", ""), pl.get("product", ""), pl.get("period_from", ""), pl.get("period_to", ""), tk, n, sha, json.dumps(pl, ensure_ascii=False)[:2000], int(time.time())))
     return {"sha256": sha, "text_key": tk, "text_chars": n, "method": method}
 
-def seed(queue, manifest_urls=(), doc_links=(), assoc_urls=()):
+def seed(queue, manifest_urls=(), doc_links=(), assoc_urls=(), platform_urls=()):
     rows = [(SERVICE, "assoc_page", u, {}, 30) for u in assoc_urls]
+    rows += [(SERVICE, "assoc_page", u, {"depth": 0}, 25) for u in platform_urls]
     rows += [(SERVICE, "html_list", u, {"insurer": ins}, 20) for ins, u in manifest_urls]
     rows += [(SERVICE, "doc_url", u, {"insurer": ins}, 10) for ins, u in doc_links]
     queue.enqueue_many(rows)
