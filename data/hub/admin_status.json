@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-05T04:01:04+00:00",
+ "generated_at": "2026-12-05T13:01:08+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-05T02:32:02+00:00",
-   "age_hours": 1.5,
+   "generated_at": "2026-12-05T12:23:58+00:00",
+   "age_hours": 0.6,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -20,7 +20,7 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 65481,
+     "value": 65485,
      "unit": "명"
     }
    ],
@@ -53,7 +53,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 118218599
+   "storage_bytes": 133973362
   },
   {
    "id": "asset",
@@ -64,8 +64,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-05T03:47:34+00:00",
-   "age_hours": 0.2,
+   "generated_at": "2026-12-05T11:23:43+00:00",
+   "age_hours": 1.6,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -110,7 +110,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-04T22:27:10.670892+00:00",
+    "last_success_at": "2026-12-05T11:23:22.958451+00:00",
     "stages": {
      "collect": "success",
      "analyze": "not_started",
@@ -118,7 +118,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 157042954
+   "storage_bytes": 155811576
   },
   {
    "id": "law",
@@ -129,8 +129,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T20:50:05+00:00",
-   "age_hours": 7.2,
+   "generated_at": "2026-12-05T07:44:04+00:00",
+   "age_hours": 5.3,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -138,7 +138,7 @@
    "kpis": [
     {
      "label": "수집한 법안",
-     "value": 306,
+     "value": 391,
      "unit": "건"
     },
     {
@@ -170,7 +170,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-03T20:02:04.740832+00:00",
+    "last_success_at": "2026-12-05T01:28:15.782107+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -178,7 +178,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 33525660
+   "storage_bytes": 33852246
   },
   {
    "id": "insu",
@@ -189,16 +189,16 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T20:48:32+00:00",
-   "age_hours": 7.2,
-   "level": "ok",
-   "high": 0,
+   "generated_at": "2026-12-05T07:42:06+00:00",
+   "age_hours": 5.3,
+   "level": "attn",
+   "high": 1,
    "medium": 0,
    "low": 0,
    "kpis": [
     {
      "label": "보험 문서",
-     "value": 260,
+     "value": 0,
      "unit": "건"
     },
     {
@@ -213,19 +213,26 @@
     },
     {
      "label": "금감원 공지",
-     "value": 28,
+     "value": 319,
      "unit": "건"
     }
    ],
    "datasets": {
     "total": 9,
-    "empty": 0,
+    "empty": 1,
     "stale": 0,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "high",
+     "key": "empty-documents",
+     "title": "보험 문서 색인 자료가 비어 있어요",
+     "detail": "1개 파일을 열었지만 건수가 0이에요."
+    }
+   ],
    "pipeline": {
-    "last_success_at": "2026-12-03T19:16:21.653070+00:00",
+    "last_success_at": "2026-12-05T00:34:28.438112+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -233,7 +240,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 574663
+   "storage_bytes": 703124
   },
   {
    "id": "art",
@@ -244,8 +251,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-05T02:30:28+00:00",
-   "age_hours": 1.5,
+   "generated_at": "2026-12-05T11:49:35+00:00",
+   "age_hours": 1.2,
    "level": "attention",
    "high": 1,
    "medium": 4,
@@ -262,7 +269,7 @@
      "severity": "high",
      "key": "rights-unverified",
      "title": "이용조건을 확인하지 못한 작품",
-     "detail": "작품의 12.0% — 공개·재사용 전에 출처 확인이 필요합니다."
+     "detail": "작품의 11.3% — 공개·재사용 전에 출처 확인이 필요합니다."
     },
     {
      "severity": "medium",
@@ -274,25 +281,25 @@
      "severity": "medium",
      "key": "docent-gap",
      "title": "한국어 해설이 없는 작품",
-     "detail": "해설 보유율 3.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
+     "detail": "해설 보유율 3.9% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
     },
     {
      "severity": "medium",
      "key": "museum-thin",
      "title": "작품 10점 미만 미술관",
-     "detail": "국립고궁박물관, 청주고인쇄박물관, 상주박물관, 송파책박물관, 인천시립박물관, 충청남도역사문화연구원 …"
+     "detail": "청주고인쇄박물관, 상주박물관, 송파책박물관, 인천시립박물관, 충청남도역사문화연구원, 광주광역시시립민속박물관 …"
     },
     {
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1266MB"
+     "detail": "1308MB"
     },
     {
      "severity": "low",
      "key": "voice-gap",
      "title": "녹음된 음성 도슨트가 적음",
-     "detail": "50점 / 65649점"
+     "detail": "53점 / 69698점"
     }
    ],
    "pipeline": {
@@ -304,7 +311,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 1265941626
+   "storage_bytes": 1307888183
   },
   {
    "id": "news",
@@ -324,11 +331,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-05T03:29:54+00:00",
-   "age_hours": 0.5,
-   "level": "ok",
+   "generated_at": "2026-12-05T11:16:57+00:00",
+   "age_hours": 1.7,
+   "level": "attn",
    "high": 0,
-   "medium": 0,
+   "medium": 1,
    "low": 0,
    "kpis": [
     {
@@ -355,12 +362,19 @@
    "datasets": {
     "total": 3,
     "empty": 0,
-    "stale": 0,
+    "stale": 1,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "stale-kamis",
+     "title": "KAMIS 소매가 기준표 갱신이 늦어요",
+     "detail": "마지막 커밋 58시간 전 (기대 주기 36시간)"
+    }
+   ],
    "pipeline": {
-    "last_success_at": "2026-12-05T03:29:30.595722+00:00",
+    "last_success_at": "2026-12-05T11:16:39.692190+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -380,7 +394,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-04T06:58:42+00:00",
-   "age_hours": 21.0,
+   "age_hours": 30.0,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -441,8 +455,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T20:49:05+00:00",
-   "age_hours": 7.2,
+   "generated_at": "2026-12-05T07:43:59+00:00",
+   "age_hours": 5.3,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -480,11 +494,11 @@
      "severity": "medium",
      "key": "stale-rivals",
      "title": "라이벌 가격 비교(다나와) 갱신이 늦어요",
-     "detail": "마지막 커밋 351시간 전 (기대 주기 168시간)"
+     "detail": "마지막 커밋 362시간 전 (기대 주기 168시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-03T19:55:46.226727+00:00",
+    "last_success_at": "2026-12-05T01:18:07.468057+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -492,7 +506,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 4656136
+   "storage_bytes": 4733014
   },
   {
    "id": "pick",
@@ -503,8 +517,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-04T20:54:29+00:00",
-   "age_hours": 7.1,
+   "generated_at": "2026-12-05T07:53:45+00:00",
+   "age_hours": 5.1,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -537,7 +551,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 44시간 전"
+     "detail": "마지막 관측 55시간 전"
     }
    ],
    "pipeline": {
@@ -549,7 +563,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 11801799
+   "storage_bytes": 11802109
   },
   {
    "id": "culture",
@@ -601,7 +615,7 @@
   "services": 15,
   "with_status": 9,
   "without_status": 6,
-  "attention": 5,
-  "high": 1
+  "attention": 7,
+  "high": 2
  }
 }
