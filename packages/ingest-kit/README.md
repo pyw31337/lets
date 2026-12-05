@@ -1,5 +1,10 @@
 # ingest-kit — 법률·보험 원본 대량 수집 (맥미니 + 아이맥 동시 가동)
 
+## 로컬 우선 원칙 (2026-12-05)
+수집·큐 관리는 **항상 이 기기의 로컬 SQLite(`~/lets_queue/<svc>.sqlite`)와 볼트**에서만 한다. 외부 서비스(D1·R2)의 한도·장애와 무관하게 수집이 계속된다.
+한 단위(텍스트 묶음, 완료된 작업)가 끝난 뒤 `python3 ingest.py sync` 가 R2 → D1 순서로 올린다(D1 쓰기는 하루 15,000행 예산, 실패·한도 초과는 다음 실행으로 미룸, 30분마다 `launchd/com.lets.ingest.sync.plist`).
+D1 에 이미 있는 작업·문서는 `python3 ingest.py import-d1` 로 한 번 가져온다(한도 풀린 뒤). 아래 "구조"의 D1 작업 큐 설명은 동기화 대상 저장소 기준으로 읽는다.
+
 ## 구조
 - **작업 큐**: Cloudflare D1 `lets-ingest` (jobs / workers / docs). 기기가 가져갈 때 임대(15분)를 걸어 서로 겹치지 않고, 기기가 꺼지면 임대가 만료되어 남은 기기가 이어받는다. → 맥미니가 꺼지고 아이맥만 남아도 같은 명령으로 계속된다.
 - **원본 파일**(PDF 등): 외장하드 `LETS_DATA_VAULT/services/letsinsu|letslaw/raw/<sha256 앞2자리>/<sha256>.<확장자>` (같은 파일은 한 번만 저장). R2 에는 올리지 않는다.
