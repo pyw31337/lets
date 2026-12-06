@@ -21,14 +21,14 @@ REPOS = [
     ("cart", "렛츠카트"), ("camp", "렛츠캠핑"), ("cctv", "렛츠CCTV"),
     ("metro", "렛츠메트로"), ("calendar", "렛츠캘린더"), ("law", "렛츠로"),
     ("insu", "렛츠인슈"), ("people", "렛츠피플"), ("asset", "렛츠에셋"),
-    ("art", "렛츠아트"), ("limery", "라임리"),
+    ("art", "렛츠아트"), ("buy", "렛츠바이"), ("limery", "라임리"),
 ]
 # A recent deployment is not enough to call a collector healthy. These
 # windows make stale schedules visible instead of silently reporting green.
 MAX_AGE_HOURS = {
     "news": 2, "culture": 36, "cctv": 12, "calendar": 36,
     "camp": 36, "meat": 36, "metro": 36, "pick": 36, "cart": 36,
-    "hair": 36, "law": 36, "insu": 36, "people": 36, "asset": 36, "art": 36, "limery": 36,
+    "hair": 36, "law": 36, "insu": 36, "people": 36, "asset": 36, "art": 36, "buy": 36, "limery": 36,
 }
 # Some repositories have deployment/recovery workflows that can run after a
 # collector. Prefer the primary data workflow so a recovery run cannot mask a
@@ -230,6 +230,63 @@ def record_observed_news_ingest(observability: dict | None) -> None:
     record_observed_ingest("news", observability)
 
 
+ART_RAW = "https://raw.githubusercontent.com/pyw31337/art/main"
+NODE_STALE_HOURS = 5  # 노드는 2시간마다 돈다 → 5시간 넘게 소식이 없으면 멈춘 것으로 본다
+
+
+def collect_local_nodes(now: datetime, incidents: list[dict], warnings: list[str]) -> list[dict]:
+    """집 아이맥·회사 맥미니처럼 GitHub Actions 밖에서 도는 기기의 실측 상태(하트비트)를 읽는다.
+    비밀값은 읽지도 싣지도 않는다. 하트비트가 없으면 정상으로 가정하지 않고 '확인 불가'로 둔다."""
+    cfg, err = get_public_json(f"{ART_RAW}/config/nodes.json")
+    if err or not isinstance(cfg, dict):
+        warnings.append(f"art nodes: {err}")
+        return []
+    out = []
+    for node, info in (cfg.get("nodes") or {}).items():
+        if not info.get("active", True) or info.get("shard") is None:
+            continue
+        hb, herr = get_public_json(f"{ART_RAW}/data/state/{node}/heartbeat.json")
+        entry = {"id": node, "label": info.get("label") or node, "service": "art", "status": "unknown", "label_ko": "확인 불가",
+                 "detail": "하트비트를 읽지 못했습니다", "finished": None, "age_hours": None}
+        if herr or not isinstance(hb, dict):
+            warnings.append(f"node {node}: heartbeat {herr}")
+            out.append(entry)
+            continue
+        finished = hb.get("finished")
+        age = None
+        try:
+            age = round((now - datetime.fromisoformat(str(finished).replace("Z", "+00:00"))).total_seconds() / 3600, 2)
+        except (ValueError, TypeError):
+            pass
+        ops = hb.get("ops") or {}
+        room, ahead = ops.get("r2_room_bytes"), ops.get("git_ahead")
+        problems = []
+        if age is None or age > NODE_STALE_HOURS:
+            problems.append(f"{'기록 없음' if age is None else f'{age:.1f}시간째 소식 없음'}")
+        if isinstance(ahead, int) and ahead >= 3:
+            problems.append(f"푸시 안 된 커밋 {ahead}개")
+        if "ops" in hb and room is None and not ops.get("error"):
+            problems.append("R2 업로드 중단 상태")
+        limit, measured = ops.get("r2_limit_bytes"), ops.get("r2_measured_bytes")
+        entry.update({
+            "finished": finished, "age_hours": age, "host": hb.get("host"), "code": hb.get("code"),
+            "roles": hb.get("roles"), "vault_disk": hb.get("vault_disk"), "local_free_gb": hb.get("local_free_gb"),
+            "voice_engine": hb.get("voice_engine"), "local_ai": hb.get("local_ai"),
+            "r2": {"limit_bytes": limit, "measured_bytes": measured, "room_bytes": room, "note": ops.get("r2_note")},
+            "git_ahead": ahead, "ledger": ops.get("ledger"),
+        })
+        if problems:
+            entry.update(status="degraded", label_ko="주의", detail=" · ".join(problems))
+            incidents.append({"severity": "high" if (age is None or age > NODE_STALE_HOURS * 2) else "medium",
+                              "title": f"{node} 기기 {entry['detail']}", "service": "렛츠아트", "why": "로컬 노드 하트비트",
+                              "action": "해당 기기의 예약 작업·네트워크·git 상태 확인", "href": f"https://github.com/pyw31337/art/blob/main/data/state/{node}/heartbeat.json",
+                              "updated_at": finished})
+        else:
+            entry.update(status="healthy", label_ko="정상", detail="최근 실행 정상 · 푸시 지연 없음")
+        out.append(entry)
+    return out
+
+
 def main() -> int:
     token = os.getenv("LETS_STATUS_TOKEN") or os.getenv("GITHUB_TOKEN")
     now = datetime.now(timezone.utc)
@@ -241,9 +298,10 @@ def main() -> int:
         recent_workflows, _ = get_json(base + "/actions/workflows?per_page=50", token)
         active_wf_names = {w.get("name") for w in ((recent_workflows or {}).get("workflows") or []) if w.get("state") == "active" and w.get("name")}
         issues, issues_error = get_json(base + "/issues?state=open&per_page=10&sort=updated", token)
-        if error and not meta:
+        private_bridge = repo == "limery"  # 비공개 저장소: 공개 집계 브리지로 관측하므로 API 404 는 정상
+        if error and not meta and not private_bridge:
             warnings.append(f"{repo}: {error}")
-        if runs_error:
+        if runs_error and not private_bridge:
             warnings.append(f"{repo} runs: {runs_error}")
         run_items = (runs or {}).get("workflow_runs", []) if isinstance(runs, dict) else []
         primary = PRIMARY_WORKFLOWS.get(repo)
@@ -342,9 +400,14 @@ def main() -> int:
                     "href": issue["html_url"],
                     "updated_at": issue.get("updated_at")
                 })
-        for run in recent_failures[:2]:
+        for run in recent_failures[:6]:
+            latest_same = latest_by_wf.get(run.get("name"))
+            if latest_same and latest_same.get("conclusion") == "success":
+                continue  # 같은 워크플로의 최신 완료 실행이 성공 → 이미 복구된 일시 실패
             if run.get("conclusion") == "cancelled" and run.get("event") != "schedule":
                 continue # 수동 취소만 제외하고, 예약 실행 중 취소(concurrency 등)는 장애 인시던트로 기록
+            if any(i.get("service") == name and f": {run.get('name', 'workflow')}" in i.get("title", "") for i in incidents):
+                continue  # 같은 서비스·워크플로 사건은 한 번만
             is_cancel = run.get("conclusion") == "cancelled"
             incidents.append({
                 "severity": "medium" if is_cancel else "high",
@@ -357,7 +420,8 @@ def main() -> int:
             })
         seen_inc_urls = {inc.get("href") for inc in incidents if inc.get("href")}
         for bw in broken_workflows:
-            if bw.get("url") and bw["url"] not in seen_inc_urls:
+            dup = any(i.get("service") == name and f": {bw['name']}" in i.get("title", "") for i in incidents)
+            if bw.get("url") and bw["url"] not in seen_inc_urls and not dup:
                 seen_inc_urls.add(bw["url"])
                 is_cancel = bw.get("conclusion") == "cancelled"
                 incidents.append({
@@ -456,6 +520,8 @@ def main() -> int:
             "url": source_url,
         }
         record_observed_ingest(service_id, observability)
+        if service_id == "limery":
+            service["updated_at"], service["age_hours"] = obs_at, obs_age
         quality_status = str((stages.get("quality") or {}).get("status") or "unknown")
         wf_broken = (service.get("workflows_summary") or {}).get("broken") or []
         latest_run = service.get("latest_run") or {}
@@ -509,13 +575,14 @@ def main() -> int:
         service["label"] = "수집 미관측"
         service["detail"] = "GitHub Actions 실행 기록만 있고 실제 수집·저장 원장이 없습니다"
         service["next"] = "수집기에서 observability/latest.json 발행"
+    local_nodes = collect_local_nodes(now, incidents, warnings)
     incidents.sort(key=lambda x: (0 if x["severity"] == "high" else 1, x.get("updated_at") or ""), reverse=False)
     healthy = sum(s["status"] == "healthy" for s in services)
     degraded = sum(s["status"] == "degraded" for s in services)
     snapshot = {
         "schema_version": "2.0.0", "generated_at": now.isoformat(), "source": "github-actions-live",
         "overall": {"status": "attention" if degraded else "healthy", "label": f"운영 주의 {degraded}건" if degraded else "전체 정상", "healthy": healthy, "degraded": degraded, "blocked": 0, "note": "GitHub Actions·열린 이슈를 5분 주기로 집계합니다."},
-        "services": services, "incidents": incidents[:30],
+        "services": services, "local_nodes": local_nodes, "incidents": incidents[:30],
         "checks": [{"name": "GitHub API", "state": "pass" if not warnings else "warn", "value": f"{len(services)}개 저장소 · {len(warnings)}개 경고"}, {"name": "실시간 집계", "state": "pass", "value": "5분 주기 Actions"}],
         "warnings": warnings,
     }
@@ -526,7 +593,13 @@ def main() -> int:
         return 2
     old = json.loads(OUT.read_text()) if OUT.exists() else None
     comparable = lambda x: {k: v for k, v in x.items() if k != "generated_at"}
-    if old and comparable(old) == comparable(snapshot):
+    fresh_enough = False
+    if old and old.get("generated_at"):
+        try:
+            fresh_enough = (now - datetime.fromisoformat(old["generated_at"])).total_seconds() < 1800
+        except ValueError:
+            pass
+    if old and comparable(old) == comparable(snapshot) and fresh_enough:
         record_workflow_events(services)
         return 0
     OUT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
