@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-06T12:24:59.439661+00:00",
+  "generated_at": "2026-12-06T13:12:45+00:00",
   "source": "github-actions-live",
   "overall": {
     "status": "attention",
-    "label": "운영 주의 6건",
-    "healthy": 12,
-    "degraded": 6,
+    "label": "운영 주의 7건",
+    "healthy": 11,
+    "degraded": 7,
     "blocked": 0,
     "note": "GitHub Actions·열린 이슈를 30분 간격으로 집계합니다."
   },
@@ -968,32 +968,32 @@
     {
       "id": "music",
       "name": "렛츠뮤직",
-      "status": "healthy",
-      "label": "실측 수집",
-      "detail": "Collected, analyzed, and quality-repaired locally on the iMac; only the compressed public catalog and aggregate telemetry are published. Raw catalog remains on the external LETS data volume.",
-      "updated_at": null,
-      "age_hours": null,
+      "status": "degraded",
+      "label": "품질 단계 주의",
+      "detail": "음악 원장 16,884건을 관측했습니다. 권리 검토 대기 6,973건, 음악 외 콘텐츠 숨김 263건, 작곡가 여부가 확인되지 않은 원본 크레딧 16,569건이 남아 있습니다.",
+      "updated_at": "2026-12-06T12:59:27Z",
+      "age_hours": 0.22,
       "url": "https://github.com/pyw31337/music/actions",
       "repo": "https://github.com/pyw31337/music",
-      "next": "예약 실행 유지",
+      "next": "권리·음악 크레딧 검토 대기열 처리",
       "latest_run": {
-        "name": null,
-        "conclusion": null,
-        "status": null,
-        "url": null,
+        "name": "Validate Music Catalog Package",
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/pyw31337/music/actions/runs/47652312005",
         "failed_steps": []
       },
       "workflows_summary": {
-        "total": 0,
+        "total": 1,
         "broken_count": 0,
         "broken": []
       },
       "open_issues": 0,
       "observability": {
         "status": "observed",
-        "observed_at": "2026-12-06T12:15:25.278088Z",
-        "age_hours": 0.16,
-        "run_id": "music-20261206T121525.278088Z-20c54b53f4",
+        "observed_at": "2026-12-06T12:56:20.687457+00:00",
+        "age_hours": 0.27,
+        "run_id": "music-20261206T125620.687457+0000-f13fea92b7",
         "stages": {
           "collect": {
             "status": "observed",
@@ -1001,7 +1001,8 @@
             "fail": null,
             "source_requests_succeeded": null,
             "failed_sources": [],
-            "detail": "Quality-only maintenance; no external collection was performed.",
+            "filtered_spoken_word": 0,
+            "detail": "Content, rights, or language quality maintenance; no external collection was performed.",
             "artifact": true
           },
           "analyze": {
@@ -1010,14 +1011,18 @@
             "fail": 0
           },
           "quality": {
-            "status": "success",
+            "status": "degraded",
             "blocking_issue_count": 0,
-            "quality_issue_count": 318,
+            "quality_issue_count": 24123,
             "legacy_warning_counts": {
               "mojibake_titles": 3,
-              "metadata_only_works_without_recordings": 315
+              "metadata_only_works_without_recordings": 315,
+              "recordings_needing_rights_review": 6973,
+              "spoken_word_hidden_from_music_shelves": 263,
+              "unverified_creator_credits": 16569,
+              "machine_translation_drafts": 14
             },
-            "catalog_validation": "structural validation passed; warnings describe legacy metadata gaps",
+            "catalog_validation": "structural validation passed; quality warnings describe rights and metadata review queues",
             "artifact": true
           },
           "publish": {
@@ -1029,10 +1034,11 @@
           "records": 16884,
           "increment": 0,
           "recordings": 16569,
-          "compressed_bytes": 1297896
+          "compressed_bytes": 1485326
         },
         "url": "https://raw.githubusercontent.com/pyw31337/music/main/data/observability/latest.json"
-      }
+      },
+      "actions_source": "github_api"
     },
     {
       "id": "limery",
