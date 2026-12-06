@@ -12,6 +12,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 OWNER = "pyw31337"
@@ -287,21 +288,67 @@ def collect_local_nodes(now: datetime, incidents: list[dict], warnings: list[str
     return out
 
 
+def private_run_snapshot(run: dict) -> dict:
+    """Accept only the fields that are safe to show for a private repository."""
+    status = run.get("status")
+    if status not in {"queued", "in_progress", "waiting", "pending", "requested", "completed"}:
+        return {}
+    conclusion = run.get("conclusion")
+    if conclusion not in {"success", "failure", "cancelled", "timed_out", "skipped", "neutral",
+                          "startup_failure", "action_required", "stale"}:
+        conclusion = None
+    try:
+        updated_at = datetime.fromisoformat(str(run.get("updated_at")).replace("Z", "+00:00"))
+    except ValueError:
+        return {}
+    if updated_at.tzinfo is None:
+        return {}
+    return {"status": status, "conclusion": conclusion, "updated_at": updated_at.astimezone(timezone.utc).isoformat()}
+
+
 def main() -> int:
-    token = os.getenv("LETS_STATUS_TOKEN") or os.getenv("GITHUB_TOKEN")
+    status_token = os.getenv("LETS_STATUS_TOKEN")
+    token = status_token or os.getenv("GITHUB_TOKEN")
     now = datetime.now(timezone.utc)
     services, incidents, checks, warnings = [], [], [], []
     for repo, name in REPOS:
         base = f"/repos/{OWNER}/{repo}"
-        meta, error = get_json(base, token)
+        known_private = repo == "limery"
+        meta, error = get_json(base, token) if status_token or not known_private else (None, None)
+        private = known_private or (meta or {}).get("private") is True
+        if private:
+            latest = {}
+            actions_source = "unavailable"
+            if status_token and (meta or {}).get("default_branch"):
+                branch = urlencode({"branch": meta["default_branch"], "per_page": 30})
+                runs, runs_error = get_json(f"{base}/actions/runs?{branch}", status_token)
+                if not runs_error:
+                    actions_source = "github_api"
+                    for run in (runs or {}).get("workflow_runs", []):
+                        if run.get("event") not in {"schedule", "workflow_dispatch"}:
+                            continue
+                        if repo == "limery" and run.get("path") == ".github/workflows/observability.yml":
+                            continue
+                        latest = private_run_snapshot(run)
+                        if latest:
+                            break
+            services.append({
+                "id": repo, "name": name, "status": "degraded", "label": "실행 확인",
+                "detail": "비공개 저장소의 집계 상태를 확인합니다.",
+                "updated_at": None, "age_hours": None, "open_issues": None,
+                "url": f"https://github.com/{OWNER}/{repo}/actions",
+                "repo": f"https://github.com/{OWNER}/{repo}", "next": "실행 또는 집계 확인",
+                "latest_run": latest, "actions_source": actions_source,
+                "workflows_summary": {"total": None, "broken_count": None, "broken": []},
+            })
+            continue
         runs, runs_error = get_json(base + "/actions/runs?per_page=100", token)
         recent_workflows, _ = get_json(base + "/actions/workflows?per_page=50", token)
         active_wf_names = {w.get("name") for w in ((recent_workflows or {}).get("workflows") or []) if w.get("state") == "active" and w.get("name")}
-        issues, issues_error = get_json(base + "/issues?state=open&per_page=10&sort=updated", token)
-        private_bridge = repo == "limery"  # 비공개 저장소: 공개 집계 브리지로 관측하므로 API 404 는 정상
-        if error and not meta and not private_bridge:
+        issues, _ = get_json(base + "/issues?state=open&per_page=10&sort=updated", token) if (meta or {}).get("private") is False else (None, None)
+        if error and not meta:
             warnings.append(f"{repo}: {error}")
-        if runs_error and not private_bridge:
+        if runs_error:
             warnings.append(f"{repo} runs: {runs_error}")
         run_items = (runs or {}).get("workflow_runs", []) if isinstance(runs, dict) else []
         primary = PRIMARY_WORKFLOWS.get(repo)
@@ -497,7 +544,15 @@ def main() -> int:
         if service_id == "news" or service_id not in OBSERVABILITY_SOURCES:
             continue
         source_url = OBSERVABILITY_SOURCES[service_id]
-        observability, source_error = get_public_json(source_url)
+        local_bridge = ROOT / "data/observability/limery_latest.json"
+        if service_id == "limery" and local_bridge.is_file():
+            try:
+                observability = json.loads(local_bridge.read_text(encoding="utf-8"))
+                source_error = None
+            except (OSError, json.JSONDecodeError):
+                observability, source_error = get_public_json(source_url)
+        else:
+            observability, source_error = get_public_json(source_url)
         if source_error or not isinstance(observability, dict):
             continue
         stages = observability.get("stages") or {}
@@ -522,6 +577,11 @@ def main() -> int:
         record_observed_ingest(service_id, observability)
         if service_id == "limery":
             service["updated_at"], service["age_hours"] = obs_at, obs_age
+            if not service["latest_run"]:
+                bridge_run = observability.get("latest_action_run")
+                if isinstance(bridge_run, dict):
+                    service["latest_run"] = private_run_snapshot(bridge_run)
+                service["actions_source"] = "aggregate_bridge" if service["latest_run"] else "ledger_only"
         quality_status = str((stages.get("quality") or {}).get("status") or "unknown")
         wf_broken = (service.get("workflows_summary") or {}).get("broken") or []
         latest_run = service.get("latest_run") or {}
@@ -563,6 +623,9 @@ def main() -> int:
     # A green workflow is operational evidence only.  It cannot establish that
     # a source was fetched, data was persisted, or quality passed.
     for service in services:
+        if "actions_source" in service:
+            run_time = service["latest_run"].get("updated_at")
+            service["actions_age_hours"] = round((now - datetime.fromisoformat(run_time)).total_seconds() / 3600, 2) if run_time else None
         if service.get("observability"):
             continue
         if service.get("id") == "limery":
@@ -581,9 +644,9 @@ def main() -> int:
     degraded = sum(s["status"] == "degraded" for s in services)
     snapshot = {
         "schema_version": "2.0.0", "generated_at": now.isoformat(), "source": "github-actions-live",
-        "overall": {"status": "attention" if degraded else "healthy", "label": f"운영 주의 {degraded}건" if degraded else "전체 정상", "healthy": healthy, "degraded": degraded, "blocked": 0, "note": "GitHub Actions·열린 이슈를 5분 주기로 집계합니다."},
+        "overall": {"status": "attention" if degraded else "healthy", "label": f"운영 주의 {degraded}건" if degraded else "전체 정상", "healthy": healthy, "degraded": degraded, "blocked": 0, "note": "GitHub Actions·열린 이슈를 30분 간격으로 집계합니다."},
         "services": services, "local_nodes": local_nodes, "incidents": incidents[:30],
-        "checks": [{"name": "GitHub API", "state": "pass" if not warnings else "warn", "value": f"{len(services)}개 저장소 · {len(warnings)}개 경고"}, {"name": "실시간 집계", "state": "pass", "value": "5분 주기 Actions"}],
+        "checks": [{"name": "GitHub API", "state": "pass" if not warnings else "warn", "value": f"{len(services)}개 저장소 · {len(warnings)}개 경고"}, {"name": "실시간 집계", "state": "pass", "value": "30분 간격 Actions"}],
         "warnings": warnings,
     }
     # Fail closed on authentication/rate-limit outages. Do not overwrite a

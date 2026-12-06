@@ -68,7 +68,7 @@ def select_candidates(live: dict, history: dict, now: datetime) -> list[dict]:
     candidates = []
     for svc in live.get("services", []):
         repo = svc.get("id")
-        if not repo:
+        if not repo or "actions_source" in svc:
             continue
         broken = (svc.get("workflows_summary") or {}).get("broken") or []
         for bw in broken:
@@ -112,7 +112,7 @@ def remediate(apply: bool = False, now: datetime | None = None) -> dict:
     history.setdefault("events", [])
 
     candidates = select_candidates(live, history, now)
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    token = os.environ.get("LETS_REMEDIATION_TOKEN", "")
     results = []
 
     for c in candidates:
@@ -129,7 +129,7 @@ def remediate(apply: bool = False, now: datetime | None = None) -> dict:
                         status = "triggered"
                     elif code in {403, 404}:
                         status = "requires_pat_token"
-                        detail = f"HTTP {code}: 타 저장소 Actions 재실행 권한이 없는 토큰 (LETS_STATUS_TOKEN 필요)"
+                        detail = f"HTTP {code}: 타 저장소 Actions 재실행 권한이 없는 토큰 (LETS_REMEDIATION_TOKEN 필요)"
                     else:
                         code2, err2 = gh_post(f"/repos/{OWNER}/{repo}/actions/workflows/{c['workflow_id']}/dispatches", token, {"ref": "main"})
                         status = "triggered" if code2 in {201, 204} else ("requires_pat_token" if code2 in {403, 404} else "failed")
@@ -140,7 +140,7 @@ def remediate(apply: bool = False, now: datetime | None = None) -> dict:
                         status = "triggered"
                     elif code in {403, 404}:
                         status = "requires_pat_token"
-                        detail = f"HTTP {code}: 타 저장소 workflow_dispatch 권한이 없는 토큰 (LETS_STATUS_TOKEN 필요)"
+                        detail = f"HTTP {code}: 타 저장소 workflow_dispatch 권한이 없는 토큰 (LETS_REMEDIATION_TOKEN 필요)"
                     else:
                         status = "failed"
                         detail = f"HTTP {code}: {err}"
