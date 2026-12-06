@@ -65,6 +65,9 @@ if __name__ == "__main__":
     assert (j, d) == (0, 0), "한도 초과인데 진행됨"
     assert db.query("SELECT count(*) n FROM jobs WHERE status='done'")[0]["n"] == 300, "동기화 실패가 수집 데이터를 건드림"
     d1.fail = False
+    assert sync.sync_d1(db, d1, row_budget=100, log=lambda *_: None) == (0, 0), "같은 날 한도 재요청"
+    assert d1.writes == 0
+    sync._today = lambda: "2026-12-07"
     j, d = sync.sync_d1(db, d1, row_budget=100, log=lambda *_: None)
     assert j == 100, f"예산 100행 초과/미달 {j}"
     j2, _ = sync.sync_d1(db, d1, row_budget=100, log=lambda *_: None)
@@ -79,6 +82,15 @@ if __name__ == "__main__":
     sync.sync_r2(db, root, r2); db.query("DELETE FROM sync_state WHERE name LIKE 'd1_rows:%'")
     sync.sync_d1(db, d1, row_budget=10000, log=lambda *_: None)
     assert d1.query("SELECT count(*) n FROM jobs")[0]["n"] == 300
+    # 반복 전송과 오래된 재기록이 원격을 변경하지 않는지 확인한다.
+    sample = d1.query(f"SELECT {','.join(sync.JOB_COLS)} FROM jobs LIMIT 1")[0]
+    cols = tuple(sample)
+    upsert = sync._upsert_sql("jobs", cols, ("service", "kind", "key"), 1)
+    before = d1.c.total_changes
+    d1.query(upsert, list(sample.values()))
+    sample["updated_at"] -= 1
+    d1.query(upsert, list(sample.values()))
+    assert d1.c.total_changes == before
     # 백업
     dest = os.path.join(tmp, "bk", "q.sqlite"); assert sync.backup(db, dest, log=lambda *_: None)
     assert sqlite3.connect(dest).execute("SELECT count(*) FROM jobs").fetchone()[0] == 300
