@@ -310,11 +310,34 @@ def private_run_snapshot(run: dict) -> dict:
     return {"status": status, "conclusion": conclusion, "updated_at": updated_at.astimezone(timezone.utc).isoformat()}
 
 
+def redact_private(services: list[dict], incidents: list[dict], private_repos: set[str]) -> None:
+    """비공개 저장소의 이슈 제목·워크플로 이름·실패 단계명은 공개 허브(data/*.json)에 싣지 않는다.
+    '무엇이 몇 건 어떤 상태인지'만 남기고 내용은 가린다 (RULE #73: 가족 정보 외부 노출 금지)."""
+    for service in services:
+        if service.get("id") not in private_repos:
+            continue
+        latest = service.get("latest_run") or {}
+        latest["name"] = "(비공개 워크플로)" if latest.get("name") else None
+        latest["failed_steps"] = [f"단계 {i + 1}" for i, _ in enumerate(latest.get("failed_steps") or [])]
+        latest["url"] = None
+        summary = service.get("workflows_summary") or {}
+        for i, broken in enumerate(summary.get("broken") or []):
+            broken["name"], broken["url"] = f"(비공개 워크플로 {i + 1})", None
+        service["detail"] = {"degraded": "비공개 저장소 — 상세 내용은 공개 화면에 표시하지 않습니다"}.get(service.get("status"), service.get("detail"))
+    names = {s.get("name") for s in services if s.get("id") in private_repos}
+    for inc in incidents:
+        if inc.get("service") in names:
+            kind = "이슈" if "이슈 #" in inc.get("title", "") else "실행 이상"
+            inc["title"] = f"{inc.get('service')} 비공개 저장소 {kind} (내용 생략)"
+            inc["why"], inc["href"] = "비공개 저장소", f"https://github.com/{OWNER}/{[s['id'] for s in services if s.get('name') == inc.get('service')][0]}"
+
+
 def main() -> int:
     status_token = os.getenv("LETS_STATUS_TOKEN")
     token = status_token or os.getenv("GITHUB_TOKEN")
     now = datetime.now(timezone.utc)
     services, incidents, checks, warnings = [], [], [], []
+    private_repos: set[str] = set()  # 토큰이 비공개 저장소까지 읽으므로, 공개 화면에 내용이 새지 않게 아래에서 가린다
     for repo, name in REPOS:
         base = f"/repos/{OWNER}/{repo}"
         lifecycle = SERVICE_LIFECYCLE.get(repo, {})
@@ -654,6 +677,7 @@ def main() -> int:
         service["label"] = "수집 미관측"
         service["detail"] = "GitHub Actions 실행 기록만 있고 실제 수집·저장 원장이 없습니다"
         service["next"] = "수집기에서 observability/latest.json 발행"
+    redact_private(services, incidents, private_repos)
     local_nodes = collect_local_nodes(now, incidents, warnings)
     incidents.sort(key=lambda x: (0 if x["severity"] == "high" else 1, x.get("updated_at") or ""), reverse=False)
     healthy = sum(s["status"] == "healthy" for s in services)
