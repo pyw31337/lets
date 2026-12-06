@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-06T09:27:35+00:00",
+ "generated_at": "2026-12-06T11:52:53+00:00",
  "services": [
   {
    "id": "people",
@@ -12,7 +12,7 @@
    "error": null,
    "schema": "people_admin_status_v1",
    "generated_at": "2026-12-06T06:14:41+00:00",
-   "age_hours": 3.2,
+   "age_hours": 5.6,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -65,7 +65,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T08:41:15+00:00",
-   "age_hours": 0.8,
+   "age_hours": 3.2,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -130,7 +130,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T07:29:57+00:00",
-   "age_hours": 2.0,
+   "age_hours": 4.4,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -190,7 +190,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T07:28:11+00:00",
-   "age_hours": 2.0,
+   "age_hours": 4.4,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -244,11 +244,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-06T08:54:19+00:00",
-   "age_hours": 0.6,
+   "generated_at": "2026-12-06T11:07:05+00:00",
+   "age_hours": 0.8,
    "level": "attention",
    "high": 1,
-   "medium": 4,
+   "medium": 5,
    "low": 2,
    "kpis": [],
    "datasets": {
@@ -260,9 +260,15 @@
    "issues": [
     {
      "severity": "high",
+     "key": "source-met",
+     "title": "MET 수집 실패",
+     "detail": "요청 실패 4회 (403 차단 4회)"
+    },
+    {
+     "severity": "medium",
      "key": "rights-unverified",
      "title": "이용조건을 확인하지 못한 작품",
-     "detail": "작품의 10.7% — 공개·재사용 전에 출처 확인이 필요합니다."
+     "detail": "7,865점은 권리 확인 전까지 공개 카탈로그에서 제외 중입니다. 원본 기록을 보존하고 출처·이용조건을 확인해야 합니다."
     },
     {
      "severity": "medium",
@@ -274,7 +280,7 @@
      "severity": "medium",
      "key": "docent-gap",
      "title": "한국어 해설이 없는 작품",
-     "detail": "해설 보유율 6.6% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
+     "detail": "해설 보유율 6.7% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
     },
     {
      "severity": "medium",
@@ -286,25 +292,19 @@
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1354MB"
-    },
-    {
-     "severity": "low",
-     "key": "voice-gap",
-     "title": "녹음된 음성 도슨트가 적음",
-     "detail": "63점 / 73558점"
+     "detail": "1269MB"
     }
    ],
    "pipeline": {
     "last_success_at": null,
     "stages": {
-     "collect": "success",
+     "collect": "partial",
      "analyze": "success",
      "quality": "success",
      "publish": "success"
     }
    },
-   "storage_bytes": 1353719990
+   "storage_bytes": 1268745831
   },
   {
    "id": "news",
@@ -324,8 +324,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-06T07:02:34+00:00",
-   "age_hours": 2.4,
+   "generated_at": "2026-12-06T11:03:06+00:00",
+   "age_hours": 0.8,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -363,11 +363,11 @@
      "severity": "medium",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 78시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 82시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-06T07:02:14.477314+00:00",
+    "last_success_at": "2026-12-06T11:02:45.664301+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -387,7 +387,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-04T06:58:42+00:00",
-   "age_hours": 50.5,
+   "age_hours": 52.9,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -449,7 +449,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T07:28:45+00:00",
-   "age_hours": 2.0,
+   "age_hours": 4.4,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -517,7 +517,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T07:40:31+00:00",
-   "age_hours": 1.8,
+   "age_hours": 4.2,
    "level": "attn",
    "high": 0,
    "medium": 1,
