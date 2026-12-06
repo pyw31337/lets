@@ -1,6 +1,16 @@
 name: LetsHub live operations monitor
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-ops.yml'
+      - 'scripts/collect_live_status.py'
+      - 'scripts/validate_observability_sources.py'
+      - 'scripts/audit_truth_contract.py'
+      - 'scripts/decide_ops_actions.py'
+      - 'data/service_lifecycle.json'
+      - 'data/observability/source_registry.json'
   schedule:
     - cron: '12,42 * * * *'
   workflow_dispatch:
