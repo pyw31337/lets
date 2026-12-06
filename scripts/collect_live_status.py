@@ -553,6 +553,9 @@ def main() -> int:
         if service_id == "news" or service_id not in OBSERVABILITY_SOURCES:
             continue
         source_url = OBSERVABILITY_SOURCES[service_id]
+        lifecycle = SERVICE_LIFECYCLE.get(service_id, {})
+        if lifecycle.get("monitoring_mode") == "client_local":
+            continue
         local_bridge = ROOT / "data/observability/limery_latest.json"
         if service_id == "limery" and local_bridge.is_file():
             try:
@@ -632,6 +635,8 @@ def main() -> int:
     # A green workflow is operational evidence only.  It cannot establish that
     # a source was fetched, data was persisted, or quality passed.
     for service in services:
+        if SERVICE_LIFECYCLE.get(service.get("id"), {}).get("monitoring_mode") == "client_local":
+            continue
         if "actions_source" in service:
             run_time = service["latest_run"].get("updated_at")
             service["actions_age_hours"] = round((now - datetime.fromisoformat(run_time)).total_seconds() / 3600, 2) if run_time else None

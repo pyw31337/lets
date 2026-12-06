@@ -24,6 +24,7 @@ registry = load(ROOT / "data/observability/source_registry.json", {"sources": {}
 validation = load(ROOT / "data/observability/source_validation.json", {"services": []})
 live = load(ROOT / "data/live_operations.json", {"services": []})
 pulse = load(ROOT / "data/collection_pulse.json", {})
+lifecycle = load(ROOT / "data/service_lifecycle.json", {"services": {}})
 issues = []
 
 source_ids = set((registry.get("sources") or {}).keys())
@@ -37,7 +38,9 @@ for item in validation.get("services", []):
     if item.get("status") in {"not_configured", "unreachable"}:
         issues.append({"severity": "high", "kind": item.get("status"), "service_id": item.get("service_id"), "detail": item.get("error")})
 for item in live.get("services", []):
-    if item.get("status") == "healthy" and not item.get("observability"):
+    service_lifecycle = (lifecycle.get("services") or {}).get(item.get("id"), {})
+    if (item.get("status") == "healthy" and not item.get("observability")
+            and service_lifecycle.get("monitoring_mode") != "client_local"):
         issues.append({"severity": "high", "kind": "healthy_without_observability", "service_id": item.get("id")})
 
 overall = pulse.get("overall") or {}
@@ -48,7 +51,6 @@ master = load(ROOT / "data/master_ecosystem_pulse.json", {})
 if master.get("metric_provenance") != "observed_runs":
     issues.append({"severity": "medium", "kind": "showcase_uses_configured_snapshot", "detail": master.get("metric_provenance")})
 
-lifecycle = load(ROOT / "data/service_lifecycle.json", {"services": {}})
 active_ids = source_ids | live_ids
 for service_id, record in (lifecycle.get("services") or {}).items():
     if record.get("status") == "retired" and service_id in active_ids:
