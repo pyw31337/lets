@@ -1,6 +1,6 @@
 {
   "schema": "lets_ops_action_plan_v2",
-  "generated_at": "2026-12-06T02:54:43.081951+00:00",
+  "generated_at": "2026-12-06T03:25:36.976813+00:00",
   "status": "actions_required",
   "actions": [
     {
@@ -12,36 +12,43 @@
     {
       "priority": "P1",
       "service_id": "news",
-      "workflow_id": 400974743,
-      "run_id": 47599680541,
-      "action": "rerun_or_dispatch_workflow",
-      "workflow": "Deploy current site",
-      "reason": "Deploy current site failure",
-      "url": "https://github.com/pyw31337/news/actions/runs/47599680541"
-    },
-    {
-      "priority": "P2",
-      "service_id": "news",
-      "workflow_id": 399020150,
-      "run_id": 47599674697,
-      "action": "dispatch_workflow",
-      "workflow": "collect-news",
-      "reason": "collect-news 예약 취소(큐 밀림)",
-      "url": "https://github.com/pyw31337/news/actions/runs/47599674697"
+      "action": "check_stale_collector",
+      "reason": "NewsBoard 실행 원장이 최신 수집 회차와 연결되지 않았습니다",
+      "url": "https://github.com/pyw31337/news/actions"
     },
     {
       "priority": "P1",
       "service_id": "pick",
       "action": "check_stale_collector",
-      "reason": "관측 원장이 74.3시간 경과했습니다 (기준 36시간)",
+      "reason": "관측 원장이 74.8시간 경과했습니다 (기준 36시간)",
       "url": "https://github.com/pyw31337/pick/actions"
     },
     {
       "priority": "P1",
       "service_id": "hair",
       "action": "check_stale_collector",
-      "reason": "관측 원장이 73.9시간 경과했습니다 (기준 36시간)",
+      "reason": "관측 원장이 74.4시간 경과했습니다 (기준 36시간)",
       "url": "https://github.com/pyw31337/hair/actions"
+    },
+    {
+      "priority": "P2",
+      "service_id": "camp",
+      "workflow_id": 382660353,
+      "run_id": 47585701076,
+      "action": "dispatch_workflow",
+      "workflow": "Data sync",
+      "reason": "Data sync 예약 취소(큐 밀림)",
+      "url": "https://github.com/pyw31337/camp/actions/runs/47585701076"
+    },
+    {
+      "priority": "P1",
+      "service_id": "camp",
+      "workflow_id": 382636256,
+      "run_id": 47585648403,
+      "action": "rerun_or_dispatch_workflow",
+      "workflow": "Pipeline quality",
+      "reason": "Pipeline quality failure",
+      "url": "https://github.com/pyw31337/camp/actions/runs/47585648403"
     }
   ],
   "policy": "자동 복구는 쿨다운·상한 내에서 실패/예약취소 워크플로우 재시도까지만 수행하며, 원천 데이터를 임의로 변조하지 않습니다."
