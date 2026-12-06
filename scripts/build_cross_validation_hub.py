@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a unified, source-backed cross-validation hub across all 17 Let's Ecosystem services.
+"""Build a unified, source-backed cross-validation hub across all 18 Let's Ecosystem services.
 
 Separates genuine external live fetches, persisted ledger verification, incremental deltas,
 and final published totals so LetsHub never mixes static seeds with live API ingestion.
@@ -34,6 +34,7 @@ SERVICE_CONFIGS: list[dict[str, Any]] = [
     {"id": "asset", "name": "렛츠자산", "tier": "priority3", "local_obs": "../asset/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/asset/main/data/observability/latest.json"},
     {"id": "people", "name": "렛츠피플", "tier": "tier4", "local_obs": "../people/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/people/main/data/observability/latest.json", "local_extra": "../people/data/researcher_identifiers.json", "remote_extra": f"{RAW_BASE}/people/main/data/researcher_identifiers.json"},
     {"id": "art", "name": "렛츠아트", "tier": "tier4", "local_obs": "../art/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/art/main/data/observability/latest.json", "local_extra": "../art/data/metadata_gap_audit.json", "remote_extra": f"{RAW_BASE}/art/main/data/metadata_gap_audit.json"},
+    {"id": "music", "name": "렛츠뮤직", "tier": "tier4", "local_obs": "../music/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/music/main/data/observability/latest.json"},
     {"id": "hair", "name": "렛츠헤어", "tier": "tier4", "local_obs": "../hair/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/hair/main/data/observability/latest.json", "local_extra": "../hair/data/salons_live.json", "remote_extra": f"{RAW_BASE}/hair/main/data/salons_live.json"},
     {"id": "pick", "name": "렛츠픽", "tier": "tier4", "local_obs": "../pick/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/pick/main/data/observability/latest.json", "local_extra": "../pick/data/media_provenance_schema.json", "remote_extra": f"{RAW_BASE}/pick/main/data/media_provenance_schema.json"},
 ]

@@ -22,20 +22,21 @@ REPOS = [
     ("cart", "렛츠카트"), ("camp", "렛츠캠핑"), ("cctv", "렛츠CCTV"),
     ("metro", "렛츠메트로"), ("calendar", "렛츠캘린더"), ("law", "렛츠로"),
     ("insu", "렛츠인슈"), ("people", "렛츠피플"), ("asset", "렛츠에셋"),
-    ("art", "렛츠아트"), ("buy", "렛츠바이"), ("limery", "라임리"),
+    ("art", "렛츠아트"), ("buy", "렛츠바이"), ("music", "렛츠뮤직"), ("limery", "라임리"),
 ]
 # A recent deployment is not enough to call a collector healthy. These
 # windows make stale schedules visible instead of silently reporting green.
 MAX_AGE_HOURS = {
     "news": 2, "culture": 36, "cctv": 12, "calendar": 36,
     "camp": 36, "meat": 36, "metro": 36, "pick": 36, "cart": 36,
-    "hair": 36, "law": 36, "insu": 36, "people": 36, "asset": 36, "art": 36, "buy": 36, "limery": 36,
+    "hair": 36, "law": 36, "insu": 36, "people": 36, "asset": 36, "art": 36, "buy": 36, "music": 36, "limery": 36,
 }
 # Some repositories have deployment/recovery workflows that can run after a
 # collector. Prefer the primary data workflow so a recovery run cannot mask a
 # stale or failed ingestion run.
 PRIMARY_WORKFLOWS = {
     "news": {"collect-news", "collect.yml"},
+    "music": {"Validate Music Catalog Package"},
 }
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/live_operations.json"
