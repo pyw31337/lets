@@ -544,7 +544,15 @@ def main() -> int:
         if service_id == "news" or service_id not in OBSERVABILITY_SOURCES:
             continue
         source_url = OBSERVABILITY_SOURCES[service_id]
-        observability, source_error = get_public_json(source_url)
+        local_bridge = ROOT / "data/observability/limery_latest.json"
+        if service_id == "limery" and local_bridge.is_file():
+            try:
+                observability = json.loads(local_bridge.read_text(encoding="utf-8"))
+                source_error = None
+            except (OSError, json.JSONDecodeError):
+                observability, source_error = get_public_json(source_url)
+        else:
+            observability, source_error = get_public_json(source_url)
         if source_error or not isinstance(observability, dict):
             continue
         stages = observability.get("stages") or {}
