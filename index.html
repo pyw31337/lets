@@ -2351,13 +2351,21 @@
       const strip = document.getElementById('truthAlertStrip');
       const list = document.getElementById('truthItemList');
       if (!strip || !list || !liveOperationsData?.services) return;
-      const attention = liveOperationsData.services.filter(service => service.status === 'degraded');
+      const nodes = liveOperationsData.local_nodes || [];
+      const nodeAttention = nodes.filter(node => node.status !== 'healthy').map(node => ({
+        id: node.id, name: (node.label || node.id).split(' ')[0] + ' ' + node.id, label: node.label_ko || '확인',
+        detail: node.detail, next: node.detail,
+        url: `https://github.com/pyw31337/art/blob/main/data/state/${node.id}/heartbeat.json`
+      }));
+      const attention = liveOperationsData.services.filter(service => service.status === 'degraded').concat(nodeAttention);
+      const checkedMin = liveOperationsData.generated_at ? Math.max(0, Math.round((Date.now() - new Date(liveOperationsData.generated_at).getTime()) / 60000)) : null;
+      const footer = `<span class="truth-sep">·</span><span style="color:#64748b;">기기 ${nodes.filter(n => n.status === 'healthy').length}/${nodes.length} 정상${checkedMin === null ? '' : ` · 마지막 확인 ${checkedMin >= 90 ? Math.round(checkedMin / 60) + '시간' : checkedMin + '분'} 전`}</span>`;
       const tag = strip.querySelector('.truth-tag');
       const dot = strip.querySelector('.truth-left .dot');
       if (tag) tag.textContent = attention.length ? `주의 (${attention.length}건)` : '전체 정상';
       if (dot) dot.className = `dot ${attention.some(service => /실패|failure|timed_out/i.test(`${service.label || ''} ${service.detail || ''}`)) ? 'dot-red' : (attention.length ? 'dot-amber' : 'dot-green')}`;
       if (!attention.length) {
-        list.innerHTML = '<span style="color:#64748b;">실측 운영 원장 기준 주의 항목 없음</span>';
+        list.innerHTML = '<span style="color:#64748b;">실측 운영 원장 기준 주의 항목 없음</span>' + footer;
         return;
       }
       const byLiveId = new Map(Object.entries(LIVE_SERVICE_IDS).map(([serviceId, liveId]) => [liveId, serviceId]));
@@ -2369,7 +2377,7 @@
           <span class="dot" style="background:${color};"></span>
           <span>${escapeHtml(service.name || service.id)} <b style="color:${color}; font-weight:700;">${escapeHtml(service.label || '확인')}</b></span>
         </button>`;
-      }).join('<span class="truth-sep">·</span>');
+      }).join('<span class="truth-sep">·</span>') + footer;
     }
 
     function renderObservedThroughput() {
