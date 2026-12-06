@@ -2,12 +2,16 @@ name: LetsHub live operations monitor
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '12,42 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: live-operations-monitor
+  cancel-in-progress: false
 
 permissions:
   contents: write
-  actions: write
+  actions: read
   issues: write
 
 jobs:
@@ -22,7 +26,8 @@ jobs:
         run: python scripts/validate_observability_sources.py
       - name: Collect cross-service GitHub status
         env:
-          GITHUB_TOKEN: ${{ secrets.LETS_STATUS_TOKEN || github.token }}
+          LETS_STATUS_TOKEN: ${{ secrets.LETS_STATUS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python scripts/collect_live_status.py
           python scripts/aggregate_collection_pulse.py
@@ -36,7 +41,7 @@ jobs:
       - name: Execute bounded auto-remediation
         if: always()
         env:
-          GITHUB_TOKEN: ${{ secrets.LETS_STATUS_TOKEN || github.token }}
+          LETS_REMEDIATION_TOKEN: ${{ secrets.LETS_REMEDIATION_TOKEN }}
         run: python scripts/remediate_ecosystem.py --apply
       - name: Dispatch anomaly alerts
         if: always()

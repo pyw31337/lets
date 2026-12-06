@@ -61,7 +61,7 @@
     <div class="l"><h1>실시간 관제</h1><span class="live" id="live"><i></i><span id="liveTxt">연결 중</span></span></div>
     <div class="ctl"><span id="stamp">—</span><button class="b" id="btnAuto" type="button">자동 새로고침 켜짐</button><button class="b" id="btnNow" type="button">지금 새로고침</button><a href="index.html">← 허브</a> · <a href="pulse.html">수집 펄스</a> · <a href="handoff.html">인계 센터</a></div>
   </div>
-  <p style="margin-top:6px;color:var(--muted)">모든 서비스의 운영 상태·수집 결과·점검 항목·로그를 한곳에서 봐요. 서비스 상태는 60초마다 각 서비스의 공개 상태 파일을 직접 읽고, 실행 기록은 5분마다 집계돼요.</p>
+  <p style="margin-top:6px;color:var(--muted)">모든 서비스의 운영 상태·수집 결과·점검 항목·로그를 한곳에서 봐요. 서비스 상태는 60초마다 각 서비스의 공개 상태 파일을 직접 읽고, 실행 기록은 30분 간격으로 집계돼요.</p>
 
   <div class="kpis" id="kpis"></div>
 
@@ -127,12 +127,15 @@
   }
   function card(x) {
     var s = x.svc, a = x.a, run = s.latest_run || {}, cls = x.bad ? "bad" : (x.attn ? "attn" : "");
+    var privateRun = s.actions_source;
+    var execution = run.conclusion ? ({ success: "성공", failure: "실패", cancelled: "취소" }[run.conclusion] || run.conclusion) : (run.status || "—");
+    var runInfo = privateRun ? (run.updated_at ? execution + " · " + ago(run.updated_at) : "집계 원장만 표시") : execution;
     var tag = x.health === "ok" ? '<span class="tag ok">정상</span>' : '<span class="tag ' + (x.health === "bad" ? "bad" : "warn") + '">' + esc(s.label || s.status) + "</span>";
     var kv = a && a.kpis && a.kpis.length ? '<div class="kv">' + a.kpis.slice(0, 3).map(function (k) { return "<div>" + esc(k.label) + "<b>" + num(k.value) + (k.unit ? '<small style="font-size:11px;color:var(--muted)"> ' + esc(k.unit) + "</small>" : "") + "</b></div>"; }).join("") + "</div>" : "";
     var iss = a && a.issues ? a.issues.filter(function (i) { return i.severity === "high" || i.severity === "medium"; }).slice(0, 2).map(function (i) { return '<div class="iss ' + esc(i.severity) + '">' + esc(i.title) + "</div>"; }).join("") : "";
     var std = a ? '<span class="tag ' + (a.level === "ok" ? "ok" : "warn") + '" title="이 서비스가 직접 센 상태">자체 점검 ' + (a.level === "ok" ? "정상" : "주의 " + ((a.high || 0) + (a.medium || 0))) + "</span>" : '<span class="tag" title="data/admin/status.json 없음">표준 상태 파일 없음</span>';
     return '<div class="svc ' + cls + '"><h3><span>' + esc(s.name) + "</span>" + tag + "</h3>"
-      + '<div class="meta"><span>마지막 실행 <b>' + esc(run.conclusion ? ({ success: "성공", failure: "실패", cancelled: "취소" }[run.conclusion] || run.conclusion) : (run.status || "—")) + '</b></span><span><b>' + esc(s.age_hours != null ? (s.age_hours < 48 ? Math.round(s.age_hours) + "시간 전" : Math.round(s.age_hours / 24) + "일 전") : "—") + '</b> 갱신</span><span>열린 이슈 <b>' + num(s.open_issues) + "</b></span></div>"
+      + '<div class="meta"><span>마지막 실행 <b>' + esc(runInfo) + '</b></span><span><b>' + esc(s.age_hours != null ? (s.age_hours < 48 ? Math.round(s.age_hours) + "시간 전" : Math.round(s.age_hours / 24) + "일 전") : "—") + '</b>' + (privateRun ? " 원장 갱신" : " 갱신") + '</span>' + (privateRun ? "" : '<span>열린 이슈 <b>' + num(s.open_issues) + '</b></span>') + '</div>'
       + std + kv + (a ? seg(a.datasets) : "") + iss
       + (s.detail && !a ? '<div style="font-size:12px;color:var(--muted)">' + esc(String(s.detail).slice(0, 110)) + "</div>" : "")
       + '<div class="acts">' + (x.a || x.svc ? '<a href="' + esc((a && a.admin_url) || ("https://pyw31337.github.io/" + s.id + "/admin/")) + '" target="_blank" rel="noopener">관리 화면 ↗</a>' : "") + '<a href="' + esc(s.repo) + '" target="_blank" rel="noopener">저장소 ↗</a><a href="' + esc(s.url) + '" target="_blank" rel="noopener">Actions ↗</a></div></div>';
@@ -200,7 +203,7 @@
     }).then(function () {
       S.last = Date.now(); S.fails = 0;
       var age = S.live && S.live.generated_at ? (Date.now() - new Date(S.live.generated_at)) / 60000 : null;
-      setLive(age != null && age > 30 ? "bad" : "", age != null && age > 30 ? "집계가 " + Math.round(age) + "분째 갱신되지 않아요" : "실시간");
+      setLive(age != null && age > 65 ? "bad" : "", age != null && age > 65 ? "집계가 " + Math.round(age) + "분째 갱신되지 않아요" : "실시간");
       $("#stamp").textContent = "새로고침 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + " · 집계 " + (S.live ? ago(S.live.generated_at) : "—");
       render();
     }).catch(function () { S.fails++; setLive("bad", "데이터를 받지 못했어요"); });
