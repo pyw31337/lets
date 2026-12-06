@@ -431,7 +431,8 @@ def main() -> int:
             status, label = "degraded", "단계 실패"
             detail = f"workflow는 완료됐지만 실패 단계 {len(failed_steps)}개 감지"
             next_action = "실패 단계 로그 확인"
-        elif age_hours is not None and age_hours > MAX_AGE_HOURS.get(repo, 36):
+        elif (lifecycle.get("monitoring_mode") != "client_local" and age_hours is not None
+              and age_hours > MAX_AGE_HOURS.get(repo, 36)):
             status, label = "degraded", "신선도 경과"
             detail = f"최근 성공 실행이 {age_hours:.1f}시간 전입니다"
             next_action = "예약 실행과 수집 신선도 확인"
