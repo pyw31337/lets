@@ -16,3 +16,9 @@
 ## 2026.12.06 렛츠로·렛츠인슈 D1 발행 재시도
 
 iMac 로컬 큐는 D1 한도 응답을 받으면 UTC 초기화까지 해당 큐의 외부 색인 발행을 보류합니다. 동일한 레코드 재전송과 더 오래된 레코드는 원격 쓰기를 발생시키지 않습니다. 외장 백업과 R2 전송, 로컬 수집은 D1 발행 결과와 독립적입니다.
+
+## 2026.12.06 레거시 D1 큐 종료
+
+`lets-ingest` D1은 렛츠로·렛츠인슈의 완료 레코드 색인을 유지합니다. 기존 Mac mini 워커는 새 대기 작업을 등록하거나 임대받을 수 없습니다. 외장 볼트의 `services/law/data/ingest/legacy-queue-checkpoint`에 절체 전 158,237개 레코드의 gzip과 SHA-256 영수증을 남겼습니다. `law2`의 대기·임대 키 3,213개는 모두 iMac SQLite에서도 확인했습니다.
+
+운영 D1에 적용한 SQL은 `packages/ingest-kit/migrations/d1_local_projection_guard.sql`에 있습니다. 롤백 전에 iMac 쪽 동일 원천의 수집 권한을 정리합니다. 롤백 SQL은 `DROP TRIGGER IF EXISTS lets_local_queue_no_remote_claim`과 `DROP TRIGGER IF EXISTS lets_local_queue_no_remote_seed`입니다. Mac mini가 다시 연결되면 레거시 실행 예약을 내리고 기기 역할을 확인합니다.
