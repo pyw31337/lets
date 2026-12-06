@@ -77,13 +77,23 @@ def sync_r2(db, text_root, r2, log=print, max_files=DEFAULT_R2_DAILY_PUTS,
 
 def _upsert_sql(table, cols, conflict, n):
     ph = "(" + ",".join("?" * len(cols)) + ")"
-    sets = ",".join(f"{c}=excluded.{c}" for c in cols if c not in conflict)
-    return f"INSERT INTO {table}({','.join(cols)}) VALUES " + ",".join([ph] * n) + f" ON CONFLICT({','.join(conflict)}) DO UPDATE SET {sets}"
+    updated = [column for column in cols if column not in conflict]
+    sets = ",".join(f"{column}=excluded.{column}" for column in updated)
+    differs = " OR ".join(f"{table}.{column} IS NOT excluded.{column}" for column in updated)
+    return (
+        f"INSERT INTO {table}({','.join(cols)}) VALUES " + ",".join([ph] * n)
+        + f" ON CONFLICT({','.join(conflict)}) DO UPDATE SET {sets}"
+        + f" WHERE {table}.updated_at <= excluded.updated_at AND ({differs})"
+    )
 
 
 def sync_d1(db, d1, row_budget=DEFAULT_D1_ROW_BUDGET, log=print):
     """압축본 업로드가 확인된 문서·작업만 D1에 반영한다."""
     sent = {"jobs": 0, "docs": 0}
+    cooldown = f"d1_quota_hit:{_today()}"
+    if db.get_state(cooldown, 0):
+        log("[sync d1] UTC 초기화까지 발행 보류")
+        return 0, 0
     for table, cols, conflict in (
         ("docs", DOC_COLS, ["service", "doc_id"]),
         ("jobs", JOB_COLS, ["service", "kind", "key"]),
@@ -109,6 +119,7 @@ def sync_d1(db, d1, row_budget=DEFAULT_D1_ROW_BUDGET, log=print):
             except Exception as exc:
                 if _quota_hit(exc):
                     db.set_state(budget_key, row_budget - left)
+                    db.set_state(cooldown, 1)
                     log("[sync d1] D1 무료 한도 초과. 로컬 수집은 계속합니다.")
                 else:
                     log(f"[sync d1] 보류 {type(exc).__name__}: {str(exc)[:160]}")

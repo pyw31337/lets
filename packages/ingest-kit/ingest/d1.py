@@ -19,9 +19,12 @@ class D1:
                     raise RuntimeError(str(d.get("errors"))[:300])
                 return d["result"][0].get("results") or []
             except urllib.error.HTTPError as e:
+                detail = e.read()
+                if b"free tier" in detail.lower() and b"limit" in detail.lower():
+                    raise RuntimeError("D1 free tier daily limit") from e
                 if e.code in (429, 500, 502, 503, 504) and attempt < 4:
                     time.sleep(2 ** attempt); continue
-                raise RuntimeError(f"D1 HTTP {e.code}: {e.read()[:200]!r}")
+                raise RuntimeError(f"D1 HTTP {e.code}: {detail[:200]!r}")
             except urllib.error.URLError:
                 if attempt < 4: time.sleep(2 ** attempt); continue
                 raise
