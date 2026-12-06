@@ -46,6 +46,9 @@ OBSERVABILITY_SOURCES = json.loads(
     (ROOT / "data/observability/source_registry.json").read_text(encoding="utf-8")
 )["sources"]
 NEWS_OBSERVABILITY_URL = OBSERVABILITY_SOURCES["news"]
+SERVICE_LIFECYCLE = json.loads(
+    (ROOT / "data/service_lifecycle.json").read_text(encoding="utf-8")
+).get("services", {})
 
 
 def get_json(path: str, token: str | None):
@@ -313,6 +316,7 @@ def main() -> int:
     services, incidents, checks, warnings = [], [], [], []
     for repo, name in REPOS:
         base = f"/repos/{OWNER}/{repo}"
+        lifecycle = SERVICE_LIFECYCLE.get(repo, {})
         known_private = repo == "limery"
         meta, error = get_json(base, token) if status_token or not known_private else (None, None)
         private = known_private or (meta or {}).get("private") is True
@@ -486,7 +490,7 @@ def main() -> int:
             label = "워크플로우 실패" if has_fail else "예약 취소"
             detail = f"{len(broken_workflows)}개 워크플로우 이상: " + ", ".join(b["name"] for b in broken_workflows[:4])
             next_action = "이상 워크플로우 자동 재실행 및 로그 확인"
-        services.append({
+        service_entry = {
             "id": repo, "name": name, "status": status, "label": label,
             "detail": detail, "updated_at": iso(latest_time), "age_hours": age_hours,
             "url": f"https://github.com/{OWNER}/{repo}/actions",
@@ -494,7 +498,12 @@ def main() -> int:
             "latest_run": {"name": latest.get("name"), "conclusion": conclusion, "status": latest.get("status"), "url": latest.get("html_url"), "failed_steps": failed_steps[:10]},
             "workflows_summary": {"total": len(latest_by_wf), "broken_count": len(broken_workflows), "broken": broken_workflows},
             "open_issues": len(open_items),
-        })
+        }
+        if lifecycle.get("monitoring_mode") == "client_local":
+            service_entry["actions_source"] = "github_api"
+            service_entry["upstream"] = lifecycle.get("upstream", [])
+            service_entry["data_boundary"] = lifecycle.get("data_boundary")
+        services.append(service_entry)
     # NewsBoard의 실제 산출물 원장을 workflow 실행 상태와 별도로 확인한다.
     # GitHub Actions 성공만으로 분석·품질·게시가 끝났다고 판단하지 않는다.
     news_obs, news_obs_error = get_public_json(NEWS_OBSERVABILITY_URL)
