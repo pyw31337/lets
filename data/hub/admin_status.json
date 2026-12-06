@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-06T12:07:40+00:00",
+ "generated_at": "2026-12-06T20:30:50+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-06T06:14:41+00:00",
-   "age_hours": 5.9,
+   "generated_at": "2026-12-06T17:20:41+00:00",
+   "age_hours": 3.2,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -20,7 +20,7 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 66562,
+     "value": 66572,
      "unit": "명"
     }
    ],
@@ -45,7 +45,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-06T10:48:06.814841+09:00",
+    "last_success_at": "2026-12-07T02:19:33.290585+09:00",
     "stages": {
      "collect": "success",
      "analyze": "observed",
@@ -53,7 +53,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 137410421
+   "storage_bytes": 140744648
   },
   {
    "id": "asset",
@@ -64,11 +64,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-06T08:41:15+00:00",
-   "age_hours": 3.4,
-   "level": "ok",
+   "generated_at": "2026-12-06T20:07:25+00:00",
+   "age_hours": 0.4,
+   "level": "attn",
    "high": 0,
-   "medium": 0,
+   "medium": 1,
    "low": 0,
    "kpis": [
     {
@@ -105,12 +105,19 @@
    "datasets": {
     "total": 13,
     "empty": 0,
-    "stale": 0,
+    "stale": 1,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "stale-lawyers",
+     "title": "전관 변호사 원장 갱신이 늦어요",
+     "detail": "마지막 커밋 108시간 전 (기대 주기 72시간)"
+    }
+   ],
    "pipeline": {
-    "last_success_at": "2026-12-06T03:45:03.318992+00:00",
+    "last_success_at": "2026-12-06T15:24:39.988824+00:00",
     "stages": {
      "collect": "success",
      "analyze": "not_started",
@@ -118,7 +125,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 155930408
+   "storage_bytes": 156796210
   },
   {
    "id": "law",
@@ -129,8 +136,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-06T07:29:57+00:00",
-   "age_hours": 4.6,
+   "generated_at": "2026-12-06T20:29:47+00:00",
+   "age_hours": 0.0,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -178,7 +185,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 49315101
+   "storage_bytes": 49315261
   },
   {
    "id": "insu",
@@ -189,8 +196,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-06T07:28:11+00:00",
-   "age_hours": 4.7,
+   "generated_at": "2026-12-06T20:28:53+00:00",
+   "age_hours": 0.0,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -233,7 +240,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 12045699
+   "storage_bytes": 36819981
   },
   {
    "id": "art",
@@ -244,10 +251,10 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-06T11:07:05+00:00",
-   "age_hours": 1.0,
-   "level": "attention",
-   "high": 1,
+   "generated_at": "2026-12-06T18:28:42+00:00",
+   "age_hours": 2.0,
+   "level": "notice",
+   "high": 0,
    "medium": 5,
    "low": 2,
    "kpis": [],
@@ -258,12 +265,6 @@
     "missing": 0
    },
    "issues": [
-    {
-     "severity": "high",
-     "key": "source-met",
-     "title": "MET 수집 실패",
-     "detail": "요청 실패 4회 (403 차단 4회)"
-    },
     {
      "severity": "medium",
      "key": "rights-unverified",
@@ -292,19 +293,25 @@
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1269MB"
+     "detail": "1271MB"
+    },
+    {
+     "severity": "low",
+     "key": "voice-gap",
+     "title": "녹음된 음성 도슨트가 적음",
+     "detail": "46점 / 65693점"
     }
    ],
    "pipeline": {
     "last_success_at": null,
     "stages": {
-     "collect": "partial",
+     "collect": "success",
      "analyze": "success",
      "quality": "success",
      "publish": "success"
     }
    },
-   "storage_bytes": 1268745831
+   "storage_bytes": 1271189859
   },
   {
    "id": "news",
@@ -324,8 +331,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-06T11:03:06+00:00",
-   "age_hours": 1.1,
+   "generated_at": "2026-12-06T19:01:51+00:00",
+   "age_hours": 1.5,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -333,7 +340,7 @@
    "kpis": [
     {
      "label": "가격 기록",
-     "value": 782,
+     "value": 793,
      "unit": "건"
     },
     {
@@ -363,11 +370,11 @@
      "severity": "medium",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 82시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 90시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-06T11:02:45.664301+00:00",
+    "last_success_at": "2026-12-06T19:01:34.302665+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -375,7 +382,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 2225333
+   "storage_bytes": 2226139
   },
   {
    "id": "metro",
@@ -387,7 +394,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-04T06:58:42+00:00",
-   "age_hours": 53.1,
+   "age_hours": 61.5,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -448,8 +455,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-06T07:28:45+00:00",
-   "age_hours": 4.6,
+   "generated_at": "2026-12-06T20:29:01+00:00",
+   "age_hours": 0.0,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -487,13 +494,13 @@
      "severity": "medium",
      "key": "stale-rivals",
      "title": "라이벌 가격 비교(다나와) 갱신이 늦어요",
-     "detail": "마지막 커밋 385시간 전 (기대 주기 168시간)"
+     "detail": "마지막 커밋 398시간 전 (기대 주기 168시간)"
     },
     {
      "severity": "medium",
      "key": "stale-d1-baseline",
      "title": "D1 원격 행 수 기준선 갱신이 늦어요",
-     "detail": "마지막 커밋 127시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 140시간 전 (기대 주기 72시간)"
     }
    ],
    "pipeline": {
@@ -505,7 +512,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 7483658
+   "storage_bytes": 7483795
   },
   {
    "id": "pick",
@@ -517,7 +524,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T07:40:31+00:00",
-   "age_hours": 4.5,
+   "age_hours": 12.8,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -614,7 +621,7 @@
   "services": 15,
   "with_status": 9,
   "without_status": 6,
-  "attention": 6,
-  "high": 1
+  "attention": 7,
+  "high": 0
  }
 }
