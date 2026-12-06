@@ -1,21 +1,21 @@
 {
   "schema": "lets_observability_validation_v1",
-  "generated_at": "2026-12-06T11:51:54.373200+00:00",
+  "generated_at": "2026-12-06T12:06:54.543107+00:00",
   "services": [
     {
       "service_id": "news",
       "url": "https://raw.githubusercontent.com/pyw31337/news/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-06T11:48:50+00:00",
-      "run_id": "47645213322",
+      "status": "degraded",
+      "observed_at": "2026-11-20T03:22:45+00:00",
+      "run_id": "44666085152",
       "counts": {
         "issues": 10,
-        "sources": 206,
+        "sources": 187,
         "entities": 36,
-        "global_issues": 12,
+        "global_issues": 0,
         "quality_issues": 10
       },
-      "collect": "success",
+      "collect": "degraded",
       "quality": "success"
     },
     {
@@ -285,9 +285,24 @@
       },
       "collect": "observed",
       "quality": "success"
+    },
+    {
+      "service_id": "music",
+      "url": "https://raw.githubusercontent.com/pyw31337/music/main/data/observability/latest.json",
+      "status": "observed",
+      "observed_at": "2026-12-06T11:46:11.343507Z",
+      "run_id": "music-20261206T114611.343507Z-2d2633fb0f",
+      "counts": {
+        "records": 16884,
+        "increment": 818,
+        "recordings": 16569,
+        "compressed_bytes": 1297934
+      },
+      "collect": "success",
+      "quality": "success"
     }
   ],
   "observed": 14,
   "not_configured": 0,
-  "degraded": 2
+  "degraded": 3
 }
