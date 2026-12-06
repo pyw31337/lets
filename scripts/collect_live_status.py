@@ -46,6 +46,9 @@ OBSERVABILITY_SOURCES = json.loads(
     (ROOT / "data/observability/source_registry.json").read_text(encoding="utf-8")
 )["sources"]
 NEWS_OBSERVABILITY_URL = OBSERVABILITY_SOURCES["news"]
+SERVICE_LIFECYCLE = json.loads(
+    (ROOT / "data/service_lifecycle.json").read_text(encoding="utf-8")
+).get("services", {})
 
 
 def get_json(path: str, token: str | None):
@@ -313,6 +316,21 @@ def main() -> int:
     services, incidents, checks, warnings = [], [], [], []
     for repo, name in REPOS:
         base = f"/repos/{OWNER}/{repo}"
+        lifecycle = SERVICE_LIFECYCLE.get(repo, {})
+        if lifecycle.get("monitoring_mode") == "client_local":
+            services.append({
+                "id": repo, "name": name, "status": "unknown",
+                "label": "기기 내 데이터 · 중앙 수집 안 함",
+                "detail": lifecycle.get("data_boundary") or "개인 정보는 사용자 기기에 남습니다.",
+                "updated_at": None, "age_hours": None, "open_issues": None,
+                "url": f"https://github.com/{OWNER}/{repo}/actions",
+                "repo": f"https://github.com/{OWNER}/{repo}",
+                "next": "사용자 동의 없이 개인 데이터 수집을 추가하지 않습니다.",
+                "latest_run": {}, "actions_source": "client_local_no_upload",
+                "workflows_summary": {"total": None, "broken_count": None, "broken": []},
+                "upstream": lifecycle.get("upstream", []),
+            })
+            continue
         known_private = repo == "limery"
         meta, error = get_json(base, token) if status_token or not known_private else (None, None)
         private = known_private or (meta or {}).get("private") is True
