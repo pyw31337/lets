@@ -28,7 +28,8 @@ def parse_time(value: str | None) -> datetime | None:
     if not value:
         return None
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return timestamp if timestamp.tzinfo else None
     except ValueError:
         return None
 
@@ -45,6 +46,38 @@ def success_rate(stage: dict):
     return None
 
 
+def stage_history(previous, services, dates, now):
+    stages = ("collect", "analyze", "quality", "publish")
+    history = {day: previous.get(day, {}) for day in dates}
+    for service in services:
+        observation = service.get("observability") or {}
+        at = parse_time(observation.get("observed_at"))
+        observed_stages = observation.get("stages") or {}
+        if not at or at > now or not observed_stages or not service.get("id"):
+            continue
+        day = at.astimezone(KST).date().isoformat()
+        if day not in history:
+            continue
+        rows = history[day]
+        earlier = parse_time((rows.get(service["id"]) or {}).get("at"))
+        if earlier and at < earlier:
+            continue
+        rows[service["id"]] = {
+            "at": at.isoformat(),
+            **{name: observed_stages[name].get("status") for name in stages if isinstance(observed_stages.get(name), dict)},
+        }
+    return history
+
+
+def completed_week_comparison(service_days, dates):
+    cohort = [rows for rows in service_days.values() if all(day in rows for day in dates)]
+    if not cohort:
+        return None, None, None, 0
+    current = sum(rows[day] for rows in cohort for day in dates[7:])
+    previous = sum(rows[day] for rows in cohort for day in dates[:7])
+    return int(current), int(previous), round((current - previous) / previous * 100, 1) if previous else None, len(cohort)
+
+
 def main() -> int:
     now = datetime.now(KST)
     live = load_json(DATA / "live_operations.json", {"services": []})
@@ -56,10 +89,13 @@ def main() -> int:
         event for event in events
         if event.get("status") == "SUCCESS"
         and str(event.get("stage", "")).upper() == "INGEST"
-        and isinstance(event.get("observed", {}).get("count"), (int, float))
-        and (event.get("service_id") == "news" or event.get("observed", {}).get("kind") == "increment")
+        and type(event.get("observed", {}).get("count")) is int
+        and event["observed"]["count"] >= 0
+        and event["observed"].get("unit") != "bundles"
+        and (event.get("service_id") == "news" or event["observed"].get("kind") == "increment")
     ]
-    dates = [(now.date() - timedelta(days=offset)).isoformat() for offset in range(13, -1, -1)]
+    dates = [(now.date() - timedelta(days=offset)).isoformat() for offset in range(14, -1, -1)]
+    preceding = {date: (datetime.fromisoformat(date).date() - timedelta(days=1)).isoformat() for date in dates}
     # Observability endpoints are snapshots and may be published more than
     # once per day.  Keep the largest proven increment per service/day rather
     # than adding repeated snapshots and inflating the cockpit totals.
@@ -67,6 +103,9 @@ def main() -> int:
     service_volume_by_day: dict[str, dict[str, float]] = defaultdict(dict)
     for event in ingests:
         day = event_day(event)
+        observation = event["observed"]
+        if observation.get("basis") == "snapshot_delta" and observation.get("prev_date") != preceding.get(day):
+            continue
         if day in dates:
             service_id = str(event.get("service_id") or "unknown")
             count = float(event["observed"]["count"])
@@ -78,18 +117,11 @@ def main() -> int:
     history = [
         {"date": day, "collected": int(volume_by_day[day]) if day in volume_by_day else None,
          "evidence": "observed" if day in volume_by_day else "not_connected"}
-        for day in dates
+        for day in dates[1:]
     ]
     today, yesterday = dates[-1], dates[-2]
     today_count, yesterday_count = volume_by_day.get(today), volume_by_day.get(yesterday)
-    delta_pct = None
-    if today_count is not None and yesterday_count not in (None, 0):
-        delta_pct = round((today_count - yesterday_count) / yesterday_count * 100, 1)
-    weekly = sum(volume_by_day[day] for day in dates[-7:]) if any(day in volume_by_day for day in dates[-7:]) else None
-    prior_week = sum(volume_by_day[day] for day in dates[:7]) if any(day in volume_by_day for day in dates[:7]) else None
-    weekly_delta = None
-    if weekly is not None and prior_week not in (None, 0):
-        weekly_delta = round((weekly - prior_week) / prior_week * 100, 1)
+    weekly, prior_week, weekly_delta, comparable_services = completed_week_comparison(service_volume_by_day, dates[:-1])
 
     services = live.get("services", [])
     degraded = [service for service in services if service.get("status") == "degraded"]
@@ -102,13 +134,6 @@ def main() -> int:
         alerts.append({"type": "VOLUME_NOT_CONNECTED", "service_id": "all", "service": "수집량 원장",
                        "detail": "실제 적재량 이벤트가 연결되지 않아 전일·주간 비교를 계산할 수 없습니다.",
                        "action": "수집기 완료 시 automation_runs.json에 INGEST observed.count를 기록하세요."})
-    elif today_count == 0 < yesterday_count:
-        alerts.append({"type": "ZERO_DROP", "service_id": "all", "service": "수집량 원장",
-                       "detail": "오늘 실제 적재량이 0건입니다.", "action": "수집기와 원천 소스를 확인하세요."})
-    elif delta_pct is not None and delta_pct <= -30:
-        alerts.append({"type": "SHARP_DROP", "service_id": "all", "service": "수집량 원장",
-                       "detail": f"전일 대비 {delta_pct}% 감소했습니다.", "action": "실행 로그와 API 제한을 확인하세요."})
-
     service_volumes = {}
     for service in services:
         sid = str(service.get("id") or "")
@@ -140,6 +165,8 @@ def main() -> int:
     news_obs = (news_live.get("observability") or {}) if news_live else {}
     news_stages = news_obs.get("stages") or observability.get("stages", {})
     news_counts = news_obs.get("counts") or observability.get("counts", {})
+    old_pulse = load_json(DATA / "collection_pulse.json", {})
+    stage_days = stage_history(old_pulse.get("daily_stage_evidence") or {}, services, dates[1:], now)
     obs_services = [s for s in services if (s.get("observability") or {}).get("status") == "observed"]
     quality_pass_services = [
         s for s in obs_services
@@ -157,12 +184,13 @@ def main() -> int:
             "volume_evidence": "observed" if today_count is not None else "not_connected",
             "today_collected": int(today_count) if today_count is not None else None,
             "yesterday_collected": int(yesterday_count) if yesterday_count is not None else None,
-            "delta_pct": delta_pct, "week_current": int(weekly) if weekly is not None else None,
-            "week_previous": int(prior_week) if prior_week is not None else None, "week_delta_pct": weekly_delta,
+            "delta_pct": None, "week_current": weekly, "week_previous": prior_week,
+            "week_delta_pct": weekly_delta, "week_comparable_services": comparable_services,
             "collectors_healthy": sum(service.get("status") == "healthy" for service in services),
             "collectors_total": len(services), "registered_nodes": len(inventory.get("automation_devices", [])),
         },
         "daily_trend": history,
+        "daily_stage_evidence": stage_days,
         "service_volumes": service_volumes,
         "quality": {
             "collect_success_pct": success_rate(news_stages.get("collect", {})),

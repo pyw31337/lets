@@ -150,7 +150,8 @@ def _update_snapshot_history(service_id: str, observed_at: str, run_id: str, sna
     if prev_dates:
         prev_date = prev_dates[-1]
         prev_val = svc_hist[prev_date].get("count")
-        if isinstance(prev_val, (int, float)) and snapshot_count >= prev_val:
+        yesterday = (datetime.fromisoformat(day_kst).date() - timedelta(days=1)).isoformat()
+        if prev_date == yesterday and isinstance(prev_val, (int, float)) and snapshot_count >= prev_val:
             prev_count = int(prev_val)
             delta = int(snapshot_count - prev_count)
     svc_hist[day_kst] = {
@@ -169,9 +170,8 @@ def record_observed_ingest(service_id: str, observability: dict | None) -> None:
     """Append a run only when a public observability ledger proves a count.
 
     Prefers explicit ``counts.increment`` (or ``counts.vote_rows`` for news).
-    When a collector only reports a cumulative snapshot (``records`` or
-    ``bundles``), records daily snapshots and computes the genuine day-over-day
-    delta once a prior day's source-backed snapshot exists.
+    For cumulative record counts, use only consecutive days. Bundle counts
+    describe published packaging and carry no evidence of a new source record.
     """
     if not isinstance(observability, dict):
         return
@@ -190,7 +190,7 @@ def record_observed_ingest(service_id: str, observability: dict | None) -> None:
     if isinstance(explicit_count, (int, float)):
         count = int(explicit_count)
     else:
-        snapshot_val = counts.get("records") if isinstance(counts.get("records"), (int, float)) else counts.get("bundles")
+        snapshot_val = counts.get("records")
         if not isinstance(snapshot_val, (int, float)):
             return
         delta, prev_date, prev_count = _update_snapshot_history(service_id, observed_at, str(run_id), int(snapshot_val))
