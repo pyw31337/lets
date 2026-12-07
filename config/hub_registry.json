@@ -1,0 +1,390 @@
+{
+  "schema": "lets_hub_registry_v1",
+  "updated_at": "2026-12-07T13:40:00+09:00",
+  "owner": "pyw31337",
+  "notes": [
+    "허브가 표시하는 서비스의 단일 목록입니다. 쇼핑·가격 원장은 렛츠카트가 단일 담당합니다.",
+    "kind: collector(정기 수집) · manual(로컬 수동 수집) · paused(잠정 보류) · static(정적, 수집 없음) · experimental(실험) · private(비공개 운영)",
+    "primary_workflow는 행의 '수집 실행' 버튼이 호출하는 워크플로 파일명이며, workers/lets-control/src/registry.js 와 같은 값이어야 합니다."
+  ],
+  "categories": {
+    "news": {
+      "label": "뉴스",
+      "order": 1
+    },
+    "shopping": {
+      "label": "쇼핑",
+      "order": 2
+    },
+    "culture": {
+      "label": "컬처",
+      "order": 3
+    },
+    "living": {
+      "label": "생활",
+      "order": 4
+    },
+    "transport": {
+      "label": "교통",
+      "order": 5
+    },
+    "knowledge": {
+      "label": "지식",
+      "order": 6
+    },
+    "personal": {
+      "label": "개인",
+      "order": 7
+    },
+    "portfolio": {
+      "label": "포트폴리오",
+      "order": 8
+    }
+  },
+  "services": [
+    {
+      "id": "news",
+      "name": "뉴스보드",
+      "repo": "pyw31337/news",
+      "category": "news",
+      "kind": "collector",
+      "subtitle": "국회·정치·기업 뉴스 원장",
+      "site": "https://pyw31337.github.io/news/",
+      "admin": null,
+      "primary_workflow": "collect.yml",
+      "workflows": [
+        "collect.yml",
+        "pages.yml",
+        "backup.yml"
+      ],
+      "data_note": "수집·분석·품질·게시 4단계를 observability/latest.json에 기록합니다."
+    },
+    {
+      "id": "culture",
+      "name": "컬처플로우",
+      "repo": "pyw31337/culture",
+      "category": "culture",
+      "kind": "collector",
+      "subtitle": "문화·전시·공연 일정",
+      "site": "https://pyw31337.github.io/culture/",
+      "admin": null,
+      "primary_workflow": "daily-update.yml",
+      "workflows": [
+        "daily-update.yml",
+        "observability.yml",
+        "deploy.yml"
+      ],
+      "data_note": "분석 단계가 not_started라 품질 경고가 남아 있습니다."
+    },
+    {
+      "id": "pick",
+      "name": "렛츠픽",
+      "repo": "pyw31337/pick",
+      "category": "shopping",
+      "kind": "static",
+      "state_label": "정적 서비스(수집 없음)",
+      "state_detail": "브라우저 확장·클라이언트 배포물입니다. 서버 수집과 분석 파이프라인이 없습니다.",
+      "subtitle": "브라우저 리소스 분석 클라이언트",
+      "site": "https://pyw31337.github.io/pick/",
+      "admin": "https://pyw31337.github.io/pick/admin/",
+      "primary_workflow": null,
+      "workflows": [],
+      "data_note": "사용자가 허용한 현재 탭의 분석은 기기 안에서 처리하며 중앙으로 보내지 않습니다."
+    },
+    {
+      "id": "hair",
+      "name": "렛츠헤어",
+      "repo": "pyw31337/hair",
+      "category": "living",
+      "kind": "static",
+      "state_label": "추가 수집 없음(정적)",
+      "state_detail": "마지막 수집(2026-12-03, 540곳) 이후 새로 수집되는 정보가 없습니다. 기존 자료만 제공합니다.",
+      "subtitle": "미용실 시술 가격",
+      "site": "https://pyw31337.github.io/hair/",
+      "admin": null,
+      "primary_workflow": null,
+      "workflows": [],
+      "data_note": "수집 크론이 없는 정적 배포 저장소입니다."
+    },
+    {
+      "id": "meat",
+      "name": "렛츠미트",
+      "repo": "pyw31337/meat",
+      "category": "living",
+      "kind": "collector",
+      "subtitle": "정육·식자재 가격",
+      "site": "https://pyw31337.github.io/meat/",
+      "admin": "https://pyw31337.github.io/meat/admin/",
+      "primary_workflow": "megamart_monitor.yml",
+      "workflows": [
+        "megamart_monitor.yml",
+        "health_monitor.yml",
+        "pages.yml"
+      ],
+      "data_note": "KAMIS 기준표와 매장 가격을 대조합니다."
+    },
+    {
+      "id": "cart",
+      "name": "렛츠카트",
+      "repo": "pyw31337/cart",
+      "category": "shopping",
+      "kind": "collector",
+      "subtitle": "쇼핑·가격 원장",
+      "site": "https://pyw31337.github.io/cart/",
+      "admin": "https://pyw31337.github.io/cart/admin/",
+      "primary_workflow": "observability.yml",
+      "workflows": [
+        "observability.yml",
+        "limery-feed.yml",
+        "admin-status.yml"
+      ],
+      "data_note": "쇼핑·가격 원장과 재구매 추천을 한 서비스에서 담당합니다."
+    },
+    {
+      "id": "camp",
+      "name": "렛츠캠프",
+      "repo": "pyw31337/camp",
+      "category": "living",
+      "kind": "collector",
+      "subtitle": "캠핑장·주변 편의시설",
+      "site": "https://pyw31337.github.io/camp/",
+      "admin": null,
+      "primary_workflow": "data-sync.yml",
+      "workflows": [
+        "data-sync.yml",
+        "conditions-sync.yml",
+        "observability.yml"
+      ],
+      "data_note": "워크플로 수가 많은 저장소라 깨진 워크플로를 별도 집계합니다."
+    },
+    {
+      "id": "cctv",
+      "name": "렛츠CCTV",
+      "repo": "pyw31337/cctv",
+      "category": "transport",
+      "kind": "collector",
+      "subtitle": "도로·교통 CCTV 재생주소",
+      "site": "https://pyw31337.github.io/cctv/",
+      "admin": null,
+      "primary_workflow": "update_cctv.yml",
+      "workflows": [
+        "update_cctv.yml",
+        "health-monitor.yml",
+        "daily-quality-maintenance.yml"
+      ],
+      "data_note": "재생주소 캐시와 스트림 상태를 갱신합니다."
+    },
+    {
+      "id": "metro",
+      "name": "렛츠메트로",
+      "repo": "pyw31337/metro",
+      "category": "transport",
+      "kind": "paused",
+      "state_label": "잠정 보류",
+      "state_detail": "실시간 지하철·버스 위치정보 수급이 불가해 잠정 보류했습니다. 정적 노선·역 정보만 제공합니다.",
+      "subtitle": "지하철·버스 노선 (실시간 보류)",
+      "site": "https://pyw31337.github.io/metro/",
+      "admin": "https://pyw31337.github.io/metro/admin/",
+      "primary_workflow": null,
+      "workflows": [],
+      "data_note": "수집 크론이 없고 노선 원장은 2026-04-07 이후 갱신되지 않았습니다. 실시간 위치정보 수급 불가로 잠정 보류 상태입니다."
+    },
+    {
+      "id": "calendar",
+      "name": "모여라달력",
+      "repo": "pyw31337/calendar",
+      "category": "culture",
+      "kind": "collector",
+      "subtitle": "가족·문화 일정",
+      "site": "https://pyw31337.github.io/calendar/",
+      "admin": null,
+      "primary_workflow": "culture-sync-daily.yml",
+      "workflows": [
+        "culture-sync-daily.yml",
+        "observability.yml",
+        "tag-maintenance-daily.yml"
+      ],
+      "data_note": "문화 행사 동기화와 사진 태그 유지보수를 분리해 실행합니다."
+    },
+    {
+      "id": "law",
+      "name": "렛츠로",
+      "repo": "pyw31337/law",
+      "category": "knowledge",
+      "kind": "collector",
+      "subtitle": "법령·판례·의안",
+      "site": "https://pyw31337.github.io/law/",
+      "admin": "https://pyw31337.github.io/law/admin/",
+      "primary_workflow": "daily_ingest.yml",
+      "workflows": [
+        "daily_ingest.yml",
+        "legal-archive.yml",
+        "admin-status.yml"
+      ],
+      "data_note": "국회 의안 수집이 0건으로 실패한 이력이 있습니다."
+    },
+    {
+      "id": "insu",
+      "name": "렛츠인슈",
+      "repo": "pyw31337/insu",
+      "category": "knowledge",
+      "kind": "collector",
+      "subtitle": "보험 약관·청구 규칙",
+      "site": "https://pyw31337.github.io/insu/",
+      "admin": "https://pyw31337.github.io/insu/admin/",
+      "primary_workflow": "daily_ingest.yml",
+      "workflows": [
+        "daily_ingest.yml",
+        "insu-archive.yml",
+        "admin-status.yml"
+      ],
+      "data_note": "법령·판례 교차링크를 함께 발행합니다."
+    },
+    {
+      "id": "people",
+      "name": "렛츠피플",
+      "repo": "pyw31337/people",
+      "category": "knowledge",
+      "kind": "collector",
+      "subtitle": "인물·관계·지분",
+      "site": "https://pyw31337.github.io/people/",
+      "admin": "https://pyw31337.github.io/people/admin/",
+      "primary_workflow": "daily_ingest.yml",
+      "workflows": [
+        "daily_ingest.yml",
+        "people-catalog.yml",
+        "capital-holdings.yml"
+      ],
+      "data_note": "배포 워크플로 실패가 잦아 별도 확인이 필요합니다."
+    },
+    {
+      "id": "asset",
+      "name": "렛츠에셋",
+      "repo": "pyw31337/asset",
+      "category": "knowledge",
+      "kind": "collector",
+      "subtitle": "주식·부동산·공시",
+      "site": "https://pyw31337.github.io/asset/",
+      "admin": "https://pyw31337.github.io/asset/admin/",
+      "primary_workflow": "collect.yml",
+      "workflows": [
+        "collect.yml",
+        "collect_rent.yml",
+        "collect_market.yml"
+      ],
+      "data_note": "수집 워크플로가 여러 개로 나뉘어 있어 원하는 수집만 실행할 수 있습니다."
+    },
+    {
+      "id": "art",
+      "name": "렛츠아트",
+      "repo": "pyw31337/art",
+      "category": "culture",
+      "kind": "collector",
+      "subtitle": "미술·문학 작품",
+      "site": "https://pyw31337.github.io/art/",
+      "admin": "https://pyw31337.github.io/art/admin/",
+      "primary_workflow": "daily_ingest.yml",
+      "workflows": [
+        "daily_ingest.yml",
+        "collect_now.yml",
+        "pages_slim.yml"
+      ],
+      "data_note": "누적 작품과 이미지 수가 가장 빠르게 늘어나는 서비스입니다."
+    },
+    {
+      "id": "music",
+      "name": "렛츠뮤직",
+      "repo": "pyw31337/music",
+      "category": "culture",
+      "kind": "manual",
+      "state_label": "수동 수집(로컬 아이맥)",
+      "state_detail": "집 아이맥에서 수동으로 수집·검증합니다. 저장소에는 검증 워크플로만 있습니다.",
+      "subtitle": "음악 카탈로그",
+      "site": "https://pyw31337.github.io/music/",
+      "admin": null,
+      "primary_workflow": null,
+      "workflows": [],
+      "data_note": "크론 수집이 아니라 집 아이맥에서 수동으로 수집·검증합니다. 저장소의 검증 워크플로는 수동 실행(workflow_dispatch)을 지원하지 않습니다."
+    },
+    {
+      "id": "limery",
+      "name": "라임리",
+      "repo": "pyw31337/limery",
+      "category": "personal",
+      "kind": "private",
+      "subtitle": "가족 타임라인 (비공개)",
+      "site": null,
+      "admin": null,
+      "primary_workflow": "calendar-caldav-cloud.yml",
+      "workflows": [
+        "calendar-caldav-cloud.yml",
+        "daily-briefing.yml",
+        "observability.yml",
+        "work24-collect.yml"
+      ],
+      "data_note": "비공개 저장소입니다. 허브에는 실행·신선도 요약만 표시합니다."
+    },
+    {
+      "id": "all",
+      "name": "올(all)",
+      "repo": "pyw31337/all",
+      "category": "portfolio",
+      "kind": "static",
+      "state_label": "포트폴리오(정적)",
+      "state_detail": "프로젝트 소개를 모은 정적 페이지입니다. 수집 파이프라인이 없습니다.",
+      "subtitle": "프로젝트 포트폴리오",
+      "site": "https://pyw31337.github.io/all/",
+      "admin": null,
+      "primary_workflow": null,
+      "workflows": [],
+      "data_note": "수동으로 갱신하는 소개 페이지입니다."
+    },
+    {
+      "id": "yasu",
+      "name": "야스(yasu)",
+      "repo": "pyw31337/yasu",
+      "category": "portfolio",
+      "kind": "static",
+      "state_label": "정적 서비스(게임)",
+      "state_detail": "정적 게임 페이지입니다. 수집 파이프라인이 없습니다.",
+      "subtitle": "정적 게임",
+      "site": "https://pyw31337.github.io/yasu/",
+      "admin": null,
+      "primary_workflow": null,
+      "workflows": [],
+      "data_note": "마지막 갱신 2026-11-05."
+    },
+    {
+      "id": "source-lens",
+      "name": "소스렌즈",
+      "repo": "pyw31337/source-lens",
+      "category": "portfolio",
+      "kind": "static",
+      "state_label": "정적 서비스(확장)",
+      "state_detail": "브라우저 확장 배포물입니다. 수집 파이프라인이 없습니다.",
+      "subtitle": "출처 확인 확장",
+      "site": null,
+      "admin": null,
+      "primary_workflow": null,
+      "workflows": [],
+      "data_note": "워크플로가 없는 정적 확장 저장소입니다."
+    },
+    {
+      "id": "cultureflow-ai-test",
+      "name": "컬처플로우 AI 테스트",
+      "repo": "pyw31337/cultureflow-ai-test",
+      "category": "culture",
+      "kind": "experimental",
+      "state_label": "실험 파이프라인",
+      "subtitle": "컬처플로우 실험 저장소",
+      "site": "https://pyw31337.github.io/cultureflow-ai-test/",
+      "admin": null,
+      "primary_workflow": "daily-update.yml",
+      "workflows": [
+        "daily-update.yml",
+        "deploy.yml"
+      ],
+      "data_note": "2026-12-07 감사 기준 7일 실행 실패율 41.7%인 실험 파이프라인입니다."
+    }
+  ]
+}

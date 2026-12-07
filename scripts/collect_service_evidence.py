@@ -32,7 +32,6 @@ DATA = {
     "people": ("위키백과 공개 인물 원본", "people/main/data/raw/wikipedia_south_korean_politicians.json", "records", "pageid"),
     "asset": ("한국 GDP 원본 스냅숏", "asset/main/data/raw/world_bank_kr_gdp.json", "records", "date"),
     "art": ("작품 도슨트 등록부", "art/main/data/artwork_video_docent_registry.json", None, None),
-    "buy": ("구매 확장 프로그램 배포본", "buy/main/extension/manifest.json", None, None),
     "limery": ("라임리 공개 보관 집계", "https://pyw31337.github.io/lets/data/observability/limery_latest.json", None, None),
 }
 EXTRA = {
@@ -202,7 +201,7 @@ def main():
                 row.update(status="확인 대기", error="예상 목록 형식과 다릅니다")
             if name == "art" and isinstance(payload, dict):
                 row["metrics"]["도슨트 등록 작품"] = len(payload)
-            if name in {"pick", "buy"} and isinstance(payload, dict):
+            if name == "pick" and isinstance(payload, dict):
                 row["metrics"]["배포 버전"] = payload.get("version")
             if name == "limery" and isinstance(payload, dict):
                 row["metrics"].update({k: v for k, v in payload.get("counts", {}).items() if k in {"bundles", "files"} and type(v) is int})
@@ -210,7 +209,6 @@ def main():
     for name, note in {
         "pick": "확장 배포본(1.5.0) · 유닛테스트 14건 통과 및 18개 미디어 출처 스키마로 교체했습니다(미검증 10,450건 제외).",
         "hair": "카카오 로컬 API 실측 540개 미용실(수도권 12개 권역)로 교체했습니다(기존 정적 1,420건 대체).",
-        "buy": "확장 배포 파일과 30개 품목 단위가격(22종 정규화) 교차검증을 확인했습니다. 개인 주문은 허용된 브라우저에서만 처리합니다.",
         "law": "국회 의안은 뉴스보드의 공식 원장에서 동기화합니다. 원장 확인 건수와 렛츠로 게시 건수를 각각 표시합니다.",
         "insu": "금감원 유의사항(28건)·32개 보험사(260개 문서)·법률 연계(68건)와 기존 시드(11건)를 분리 집계합니다.",
         "cctv": "카탈로그 등록과 KMA 4개 생활권 3일 단기예보·재생 캐시를 구분해 확인합니다.",

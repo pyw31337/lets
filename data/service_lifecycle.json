@@ -4,26 +4,30 @@
     "cart": {
       "status": "active",
       "canonical_name": "렛츠카트",
-      "repository": "pyw31337/cart"
-    },
-    "buy": {
-      "status": "active",
-      "canonical_name": "렛츠바이",
-      "repository": "pyw31337/buy",
-      "upstream": [
-        "cart"
-      ],
-      "monitoring_mode": "client_local",
-      "data_boundary": "개인 구매 내역은 브라우저 로컬 저장소에 남고, 공유 상품·가격 원장은 렛츠카트가 소유합니다.",
-      "reason": "렛츠바이는 렛츠카트의 상품·가격 정보를 소비하는 별도 재구매 추천 클라이언트입니다."
+      "repository": "pyw31337/cart",
+      "monitoring_mode": "server_collector"
     },
     "pick": {
-      "status": "active",
+      "status": "static",
       "canonical_name": "렛츠픽",
       "repository": "pyw31337/pick",
       "monitoring_mode": "client_local",
       "data_boundary": "사용자가 허용한 현재 브라우저 탭의 리소스 분석은 기기 안에서 처리하며 중앙으로 올리지 않습니다.",
       "reason": "개인 브라우징 데이터 수집 대신 공개 저장소의 실행·배포 상태만 확인합니다."
+    },
+    "hair": {
+      "status": "static",
+      "canonical_name": "렛츠헤어",
+      "repository": "pyw31337/hair",
+      "monitoring_mode": "static",
+      "reason": "추가 수집이 없는 정적 배포 저장소입니다. 기존 540곳 자료만 제공합니다."
+    },
+    "metro": {
+      "status": "paused",
+      "canonical_name": "렛츠메트로",
+      "repository": "pyw31337/metro",
+      "monitoring_mode": "paused",
+      "reason": "실시간 지하철·버스 위치정보 수급이 불가해 잠정 보류했습니다. 정적 노선·역 정보만 제공합니다."
     },
     "music": {
       "status": "active",
@@ -32,7 +36,42 @@
       "monitoring_mode": "local_collector",
       "data_boundary": "원본 카탈로그는 iMac 외장 데이터 볼륨에 보관하고, 공개 사이트에는 압축 카탈로그와 집계 관측값만 배포합니다.",
       "reason": "Internet Archive와 Open Opus의 원장 데이터를 로컬에서 수집·검증하는 음악 탐색 서비스입니다."
+    },
+    "all": {
+      "status": "static",
+      "canonical_name": "올",
+      "repository": "pyw31337/all",
+      "monitoring_mode": "static",
+      "reason": "프로젝트 소개를 모은 정적 포트폴리오 페이지입니다."
+    },
+    "yasu": {
+      "status": "static",
+      "canonical_name": "야스",
+      "repository": "pyw31337/yasu",
+      "monitoring_mode": "static",
+      "reason": "정적 게임 페이지입니다."
+    },
+    "source-lens": {
+      "status": "static",
+      "canonical_name": "소스렌즈",
+      "repository": "pyw31337/source-lens",
+      "monitoring_mode": "static",
+      "reason": "브라우저 확장 배포물이며 워크플로가 없습니다."
+    },
+    "cultureflow-ai-test": {
+      "status": "experimental",
+      "canonical_name": "컬처플로우 AI 테스트",
+      "repository": "pyw31337/cultureflow-ai-test",
+      "monitoring_mode": "server_collector",
+      "reason": "실험 파이프라인으로, 안정성 확인 전까지 별도 표기합니다."
+    },
+    "limery": {
+      "status": "active",
+      "canonical_name": "라임리",
+      "repository": "pyw31337/limery",
+      "monitoring_mode": "server_collector",
+      "visibility": "private"
     }
   },
-  "rule": "retired 서비스는 활성 목록에서 제외합니다. client_local 서비스는 서버 수집이 없는 설계로 표시하고 개인 데이터를 중앙에서 읽지 않습니다."
+  "rule": "retired 서비스는 활성 목록에서 제외합니다. client_local·static·paused 서비스는 서버 수집이 없는 설계로 표시하고 개인 데이터를 중앙에서 읽지 않습니다."
 }

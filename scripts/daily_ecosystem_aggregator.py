@@ -470,6 +470,10 @@ def run_aggregation():
     print(f"  총 실측 레코드: {total_genuine_records:,}건 | 스토리지: {total_storage_mb:,.2f} MB")
     print(f"  맥미니 SSD 여유: {dual_node['macmini']['ssd_free_gb']} GB | .git 합계: {dual_node['git_footprint']['total_mb']} MB")
     print(f"  아이맥 연동: {'온라인 (' + str(dual_node['imac']['ssd_free_gb']) + ' GB 여유)' if dual_node['imac']['reachable'] else '오프라인'}")
+    try:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_hub_view.py")], check=False, timeout=120)
+    except Exception as exc:
+        print(f"hub_view build skipped: {exc}")
 
 
 if __name__ == "__main__":

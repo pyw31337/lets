@@ -30,7 +30,6 @@ SERVICE_CONFIGS: list[dict[str, Any]] = [
     {"id": "cctv", "name": "CCTV", "tier": "priority2", "local_obs": "../cctv/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/cctv/main/data/observability/latest.json", "local_extra": "../cctv/data/kma_weekend_crosscheck.json", "remote_extra": f"{RAW_BASE}/cctv/main/data/kma_weekend_crosscheck.json"},
     {"id": "meat", "name": "렛츠미트", "tier": "priority3", "local_obs": "../meat/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/meat/main/data/observability/latest.json", "local_extra": "../meat/data/kamis_benchmark.json", "remote_extra": f"{RAW_BASE}/meat/main/data/kamis_benchmark.json"},
     {"id": "cart", "name": "렛츠카트", "tier": "priority3", "local_obs": "../cart/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/cart/main/data/observability/latest.json", "local_extra": "../cart/data/price_crosscheck.json", "remote_extra": f"{RAW_BASE}/cart/main/data/price_crosscheck.json"},
-    {"id": "buy", "name": "렛츠바이", "tier": "priority3", "local_extra": "../buy/docs/price_crosscheck.json", "remote_extra": f"{RAW_BASE}/buy/main/docs/price_crosscheck.json"},
     {"id": "asset", "name": "렛츠자산", "tier": "priority3", "local_obs": "../asset/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/asset/main/data/observability/latest.json"},
     {"id": "people", "name": "렛츠피플", "tier": "tier4", "local_obs": "../people/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/people/main/data/observability/latest.json", "local_extra": "../people/data/researcher_identifiers.json", "remote_extra": f"{RAW_BASE}/people/main/data/researcher_identifiers.json"},
     {"id": "art", "name": "렛츠아트", "tier": "tier4", "local_obs": "../art/data/observability/latest.json", "remote_obs": f"{RAW_BASE}/art/main/data/observability/latest.json", "local_extra": "../art/data/metadata_gap_audit.json", "remote_extra": f"{RAW_BASE}/art/main/data/metadata_gap_audit.json"},
@@ -105,9 +104,6 @@ def extract_separated_counts(service_id: str, obs: dict | None, extra: dict | No
     elif service_id == "cart" and extra:
         ledger = ledger if ledger is not None else _int_or_none(counts.get("catalog_products")) or _int_or_none(counts.get("records"))
         published = _int_or_none(counts.get("catalog_products")) or published
-    elif service_id == "buy" and extra:
-        ledger = _int_or_none((extra.get("summary") or {}).get("unit_normalized_count"))
-        published = _int_or_none((extra.get("summary") or {}).get("items_crosschecked"))
     elif service_id == "people":
         matched = _int_or_none(((extra or {}).get("counts") or {}).get("matched")) if extra else None
         ext = ext if ext is not None else ((matched or 0) + (_int_or_none(collect.get("ok")) or 0))
@@ -207,7 +203,7 @@ def main() -> int:
     law_counts = (obs_by_id.get("law") or {}).get("counts") or {}
     insu_counts = (obs_by_id.get("insu") or {}).get("counts") or {}
     outing_sum = (extras_by_id.get("culture") or extras_by_id.get("calendar") or {}).get("summary") or {}
-    cart_sum = (extras_by_id.get("cart") or extras_by_id.get("buy") or {}).get("summary") or {}
+    cart_sum = (extras_by_id.get("cart") or {}).get("summary") or {}
     meat_counts = (obs_by_id.get("meat") or {}).get("counts") or {}
     people_extra = extras_by_id.get("people") or {}
     art_extra = extras_by_id.get("art") or {}
@@ -246,11 +242,11 @@ def main() -> int:
         {
             "id": "priority3_commerce_asset_news",
             "title": "3순위 · 장바구니·축산 단가 비교 & 주거·거시·의안 연계",
-            "services": ["meat", "cart", "buy", "asset", "news", "limery"],
+            "services": ["meat", "cart", "asset", "news", "limery"],
             "metrics": {
                 "KAMIS 실측 소매 시세": meat_counts.get("kamis_retail_rows"),
                 "메가마트 vs KAMIS 동일품목 대조": meat_counts.get("megamart_vs_kamis"),
-                "렛츠카트·바이 규격 교차검증": cart_sum.get("items_crosschecked"),
+                "렛츠카트 규격 교차검증": cart_sum.get("items_crosschecked"),
                 "단위가격(100g/개) 정규화": cart_sum.get("unit_normalized_count"),
                 "한국은행 ECOS 지표 연계": limery_cross.get("ecos_macro_series"),
                 "주거·전월세 법안 연계": limery_cross.get("housing_bills_linked"),

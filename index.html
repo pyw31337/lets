@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="Let's 마스터 컨트롤 허브 — 15대 독립 서비스와 84대 무인 장치의 실측 운영 상태 통합 관제 콘솔">
-  <title>Let's 오퍼레이션 매트릭스 — 15대 서비스 & 84대 무인 장치 실측 관제</title>
+  <meta name="description" content="렛츠허브 — 실제 운영 원장으로 서비스 상태·수집량·원격 제어를 확인하는 통합 관제">
+  <title>렛츠허브 — 서비스 관제 · 수집 증분 · 원격 제어</title>
   
   <!-- Pretendard Variable Font -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -244,7 +244,7 @@
     /* Horizontal Category Tabs (Minimal Words & Generous Breathing Space) */
     .tab-row {
       display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
       align-items: center;
       gap: 0;
       border-bottom: 1px solid var(--line-subtle);
@@ -921,2290 +921,926 @@
       }
     }
 
+    /* ==========================================================
+       2026-12-07 실데이터 허브 보강 — 시스템 UI 없이 자체 컴포넌트만 사용
+       ========================================================== */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .dot-paused { background: #94a3b8; }
+    .dot-static { background: #cbd5e1; }
+    .banner { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; margin: 0 0 18px; border-left: 3px solid #93c5fd; background: #f8fafc; border-radius: 0 8px 8px 0; font-size: 12px; color: #334155; line-height: 1.55; }
+    .banner-warn { border-left-color: #f59e0b; background: #fffbeb; }
+    .banner-line { display: flex; gap: 8px; align-items: flex-start; }
+    .banner-dot { width: 6px; height: 6px; border-radius: 50%; background: #2563eb; margin-top: 6px; flex: 0 0 auto; }
+    .banner-dot.warn { background: #d97706; }
+    .status-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; margin-top: 5px; }
+    .pill-ok { background: #ecfdf5; color: #047857; }
+    .pill-warn { background: #fffbeb; color: #b45309; }
+    .pill-muted { background: #f1f5f9; color: #64748b; }
+    .kind-tag { font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: 1px; letter-spacing: .02em; }
+    .kind-collector { background: #eff6ff; color: #1d4ed8; }
+    .kind-manual { background: #f5f3ff; color: #6d28d9; }
+    .kind-paused { background: #f1f5f9; color: #64748b; }
+    .kind-static { background: #f8fafc; color: #94a3b8; }
+    .kind-experimental { background: #fff7ed; color: #c2410c; }
+    .kind-private { background: #f0f9ff; color: #0369a1; }
+    .metric-main { font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: -.02em; }
+    .metric-unit { font-size: 10.5px; color: #94a3b8; margin-left: 2px; }
+    .metric-note { font-size: 11px; color: #94a3b8; }
+    .inc-up { color: #059669; font-weight: 700; }
+    .inc-down { color: #dc2626; font-weight: 700; }
+    .inc-zero { color: #94a3b8; font-weight: 600; }
+    .master-table td { overflow-wrap: anywhere; }
+    .master-table .service-sub, .master-table td { word-break: keep-all; }
+    .stage-dots { display: flex; gap: 3px; margin-top: 5px; }
+    .stage-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+    .st-ok { background: #10b981; }
+    .st-warn { background: #f59e0b; }
+    .st-bad { background: #ef4444; }
+    .st-none { background: #e2e8f0; }
+    .trend { display: flex; align-items: flex-end; gap: 5px; height: 108px; padding: 4px 0 0; border-bottom: 1px solid #e2e8f0; }
+    .trend-col { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+    .trend-bar { width: 100%; max-width: 22px; background: #bfdbfe; border-radius: 2px 2px 0 0; min-height: 2px; transition: height .25s ease; }
+    .trend-col.today .trend-bar { background: #2563eb; }
+    .trend-labels { display: flex; gap: 5px; margin-top: 6px; font-size: 10px; color: #94a3b8; }
+    .trend-labels span { flex: 1; }
+    .evidence-gate { border-top: 1px solid #f1f5f9; padding: 22px 0 26px; margin-bottom: 28px; }
+    .evidence-gate-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .evidence-gate-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .evidence-gate-item { min-width: 0; }
+    .evidence-gate-label { font-size: 11px; color: #64748b; }
+    .evidence-gate-value { font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .evidence-gate-value.muted { color: #94a3b8; }
+    .evidence-gate-note { grid-column: 1 / -1; font-size: 11.5px; color: #94a3b8; line-height: 1.6; }
+    .table-tools { display: flex; align-items: center; gap: 8px; }
+    .custom-select { position: relative; }
+    .custom-select-button { border: 1px solid #e2e8f0; border-radius: 999px; padding: 5px 12px; background: #fff; color: #334155; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .custom-select-menu { position: absolute; right: 0; top: calc(100% + 5px); min-width: 150px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 12px 30px -12px rgba(15, 23, 42, .28); padding: 4px; z-index: 40; display: none; }
+    .custom-select-menu.open { display: block; }
+    .custom-select-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; font-size: 12px; padding: 7px 10px; border-radius: 6px; cursor: pointer; color: #334155; }
+    .custom-select-menu button:hover { background: #f1f5f9; }
+    .custom-select-menu button.on { color: #1d4ed8; font-weight: 700; background: #eff6ff; }
+    .ctl-group { display: flex; gap: 5px; flex-wrap: wrap; }
+    .ctl-btn { border: 1px solid #e2e8f0; background: #fff; border-radius: 999px; font: inherit; font-size: 11.5px; font-weight: 600; padding: 5px 10px; cursor: pointer; color: #334155; display: inline-flex; align-items: center; justify-content: center; gap: 3px; line-height: 1.3; white-space: nowrap; }
+    .ctl-btn:hover:not(:disabled) { border-color: #2563eb; color: #1d4ed8; }
+    .ctl-btn:disabled { opacity: .42; cursor: not-allowed; }
+    .ctl-btn.danger:hover:not(:disabled) { border-color: #dc2626; color: #dc2626; }
+    .ctl-btn.primary { background: #0f172a; border-color: #0f172a; color: #fff; }
+    .ctl-btn.primary:hover:not(:disabled) { background: #1e293b; border-color: #1e293b; color: #fff; }
+    .cockpit-links { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; font-weight: 600; }
+    .cockpit-links a { color: #2563eb; text-decoration: none; }
+    .cockpit-links a:hover { text-decoration: underline; }
+    .cockpit-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 28px; }
+    .cockpit-grid h4 { font-size: 11.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .evidence-row { display: grid; grid-template-columns: minmax(76px, .8fr) minmax(0, 1.4fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; }
+    .evidence-row:last-child { border-bottom: 0; }
+    .evidence-label { color: #64748b; }
+    .evidence-value { color: #0f172a; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+    .evidence-note { font-size: 10px; color: #94a3b8; font-weight: 400; margin-top: 1px; }
+    .stage-row { display: grid; grid-template-columns: 9px 46px 56px minmax(0, 1fr); gap: 7px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; }
+    .stage-row:last-child { border-bottom: 0; }
+    .stage-status { color: #334155; font-weight: 700; }
+    .control-workflow { margin-bottom: 4px; }
+    .control-label { font-size: 10.5px; color: #94a3b8; font-weight: 700; letter-spacing: .02em; margin-bottom: 5px; }
+    .workflow-menu { display: flex; flex-wrap: wrap; gap: 4px; }
+    .workflow-menu button { border: 1px solid #e2e8f0; background: #fff; border-radius: 5px; font: inherit; font-size: 10.5px; padding: 4px 7px; cursor: pointer; color: #475569; font-family: ui-monospace, monospace; }
+    .workflow-menu button.on { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-weight: 700; }
+    .control-note { font-size: 11px; color: #94a3b8; margin-top: 9px; line-height: 1.55; }
+    .control-log-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 6px; font-size: 10.5px; padding: 4px 0; border-bottom: 1px solid #f8fafc; color: #64748b; }
+    .cockpit-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #94a3b8; line-height: 1.6; }
+    .hub-footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #94a3b8; line-height: 1.7; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+    .hub-footer a { color: #2563eb; text-decoration: none; }
+    .hub-footer a:hover { text-decoration: underline; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100000; background: rgba(15, 23, 42, .45); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal { background: #fff; border-radius: 16px; width: min(460px, 100%); padding: 26px 24px 20px; box-shadow: 0 30px 80px -30px rgba(15, 23, 42, .5); }
+    .modal h3 { font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: -.02em; margin-bottom: 12px; }
+    .modal-text { font-size: 12.5px; line-height: 1.65; color: #334155; margin-bottom: 10px; }
+    .modal-text.muted, .modal .muted { color: #64748b; }
+    .modal input { width: 100%; height: 44px; border: 1.5px solid #e2e8f0; border-radius: 9px; padding: 0 12px; font: inherit; font-size: 14px; background: #fff; margin-top: 4px; }
+    .modal input:focus { outline: none; border-color: #2563eb; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .alert-preview { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 11px; line-height: 1.6; color: #334155; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow-y: auto; }
+    .toast-stack { position: fixed; right: 20px; bottom: 20px; z-index: 100001; display: flex; flex-direction: column; gap: 8px; max-width: min(400px, calc(100vw - 32px)); }
+    .toast { background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 12px; line-height: 1.5; box-shadow: 0 10px 30px -12px rgba(15, 23, 42, .5); }
+    .toast.err { background: #7f1d1d; }
+    @media (max-width: 900px) {
+      .evidence-gate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cockpit-grid { grid-template-columns: 1fr; gap: 18px; }
+      .evidence-row { grid-template-columns: 90px minmax(0, 1fr); }
+      .master-table tbody tr.master-row { cursor: pointer; }
+      .master-table tr:not(.cockpit-row) td:nth-child(5) { margin-top: 8px; }
+      .ctl-group { width: 100%; }
+      .ctl-btn { flex: 1 1 auto; }
+      .trend { height: 90px; gap: 3px; }
+    }
+    @media (max-width: 360px) {
+      .evidence-gate-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .evidence-gate-value { font-size: 14px; }
+      .top-actions { gap: 4px; }
+      .ctl-btn { font-size: 11px; padding: 6px 8px; }
+      .status-pill { margin-top: 4px; }
+    }
+
   </style>
-</head>
 <body>
   <div class="app-layout">
-    <!-- Left Sidebar (Desktop) -->
     <aside class="sidebar">
       <div class="side-brand">
         <div class="side-logo">L</div>
         <div>
           <div class="side-title">Let's 허브</div>
-          <div class="mono" style="font-size:10px; color:#94a3b8;">16개 서비스 관측</div>
+          <div class="mono" style="font-size:10.5px; color:var(--text-light); margin-top:2px;">실데이터 운영 관제</div>
         </div>
       </div>
 
       <div class="side-search">
-        <input type="text" id="sideSearchInput" placeholder="장치명 검색..." oninput="handleSearch(this.value)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="text" id="sideSearchInput" placeholder="서비스 검색" aria-label="서비스 검색" oninput="handleSearch(this.value)">
         <span class="kbd mono">⌘K</span>
       </div>
 
-      <nav class="side-nav">
+      <nav class="side-nav" aria-label="관제 메뉴">
         <div class="nav-header">매트릭스 관제</div>
-        <a class="nav-item active" onclick="filterByNav('all')">
-          <span class="nav-name">
-            <span class="dot dot-blue"></span>
-            <span>통합 관제 매트릭스</span>
-          </span>
-          <span class="mono" style="font-size:11px; color:#64748b;" id="navTotalCount">84대</span>
+        <a class="nav-item" id="navAll" onclick="setView('all')">
+          <span class="nav-name"><span class="dot dot-blue"></span><span>통합 관제 매트릭스</span></span>
+          <span class="mono" style="font-size:11px; color:#64748b;" id="navTotalCount">—</span>
         </a>
-        <a class="nav-item" onclick="filterByNav('attention')">
-          <span class="nav-name">
-            <span class="dot dot-red"></span>
-            <span>이상/지연 알림</span>
-          </span>
-          <span class="mono" style="font-size:11px; color:#dc2626;" id="navAttentionCount">5건</span>
+        <a class="nav-item" id="navAttention" onclick="setView('attention')">
+          <span class="nav-name"><span class="dot dot-red"></span><span>이상·지연 알림</span></span>
+          <span class="mono" style="font-size:11px; color:#dc2626;" id="navAttentionCount">—</span>
         </a>
-        <a class="nav-item" onclick="filterByNav('observability')">
-          <span class="nav-name">
-            <span class="dot dot-green"></span>
-            <span>실측 검증 게이트</span>
-          </span>
-          <span class="mono" style="font-size:11px; color:#059669;">LIVE</span>
+        <a class="nav-item" id="navStatic" onclick="setView('static')">
+          <span class="nav-name"><span class="dot dot-amber"></span><span>정적·잠정 보류</span></span>
+          <span class="mono" style="font-size:11px; color:#64748b;" id="navStaticCount">—</span>
+        </a>
+        <a class="nav-item" id="navCollectors" onclick="setView('collectors')">
+          <span class="nav-name"><span class="dot dot-green"></span><span>수집 대상</span></span>
+          <span class="mono" style="font-size:11px; color:#059669;" id="navCollectorCount">—</span>
         </a>
 
         <div class="nav-header">실시간 관제</div>
-        <a class="nav-item" href="monitor.html" title="전 서비스 상태·수집·로그 실시간 대시보드">
-          <span class="nav-name">
-            <span class="dot dot-green"></span>
-            <span>실시간 관제</span>
-          </span>
+        <a class="nav-item" href="monitor.html" title="서비스 상태·실행·로그 대시보드">
+          <span class="nav-name"><span class="dot dot-green"></span><span>실시간 관제</span></span>
           <span class="mono" style="font-size:11px; color:#059669;">LIVE</span>
+        </a>
+        <a class="nav-item" href="pulse.html" title="수집량·단계별 검증">
+          <span class="nav-name"><span class="dot dot-blue"></span><span>수집 펄스</span></span>
+          <span class="mono" style="font-size:11px; color:#2563eb;">관측</span>
         </a>
 
         <div class="nav-header">기기 인계</div>
-        <a class="nav-item" href="handoff.html" title="회사 Mac mini → 집 아이맥 M1 인계 센터">
-          <span class="nav-name">
-            <span class="dot dot-blue"></span>
-            <span>아이맥 M1 인계 센터</span>
-          </span>
-          <span class="mono" style="font-size:11px; color:#64748b;">13작업</span>
+        <a class="nav-item" href="handoff.html" title="회사 Mac mini → 집 아이맥 M1 인계">
+          <span class="nav-name"><span class="dot dot-blue"></span><span>아이맥 M1 인계 센터</span></span>
         </a>
 
-        <div class="nav-header">서비스 인벤토리 (16)</div>
-        <div id="sidebarServiceList">
-          <!-- Dynamically populated -->
-        </div>
+        <div class="nav-header" id="sidebarInventoryHeader">서비스 인벤토리</div>
+        <div id="sidebarServiceList"></div>
       </nav>
     </aside>
 
-    <!-- Main Workspace -->
     <main class="workspace">
-      <!-- Top Bar -->
       <div class="top-bar">
         <div class="title-group">
           <h1>오버뷰</h1>
-          <div class="sub mono" id="liveClockText">2026.11.20 (금) KST</div>
+          <div class="sub mono" id="liveClockText">—</div>
         </div>
         <div class="top-actions" style="position:relative;">
-          <a class="btn-quiet" href="handoff.html" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" title="회사 Mac mini → 집 아이맥 M1 인계 센터">인계 센터</a>
-          <button class="btn-quiet" onclick="triggerAlertBroadcast()" title="운영 이상 징후 실시간 채널 알림 발송">⚡ 관제 경보 발송</button>
-          <button class="btn-quiet" onclick="exportSnapshotData()">스냅샷 백업</button>
+          <a class="btn-quiet" href="handoff.html" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">인계 센터</a>
+          <button class="btn-quiet" onclick="sendAlert()" title="설정된 운영 채널로 실제 경보를 보냅니다">⚡ 경보 발송</button>
+          <button class="btn-quiet" onclick="exportSnapshotData()">스냅샷 저장</button>
           <button class="btn-quiet" onclick="triggerRestorePrompt()">오프라인 복원</button>
-          <button class="btn-primary-subtle" id="syncDropdownBtn" onclick="toggleSyncMenu(event)">실시간 동기화</button>
-          <div id="syncDropdownMenu" class="lds-dropdown-menu" style="display:none; position:absolute; right:0; top:36px; background:#ffffff; border:1px solid var(--line-border); border-radius:4px; box-shadow:0 8px 24px rgba(15,23,42,0.12); z-index:100; min-width:200px; padding:6px 0;">
-            <a onclick="refreshDashboardData('latest')" style="display:flex; align-items:center; gap:8px; padding:8px 14px; font-size:12px; cursor:pointer; color:var(--text-primary); text-decoration:none;">
-              <span class="dot dot-green"></span>
-              <span>최신 관제 원장 (latest.json) 동기화</span>
-            </a>
-            <a onclick="refreshDashboardData('ping')" style="display:flex; align-items:center; gap:8px; padding:8px 14px; font-size:12px; cursor:pointer; color:var(--text-primary); text-decoration:none;">
-              <span class="dot dot-blue"></span>
-              <span>15대 서비스 무인 핑 스윕</span>
-            </a>
-            <a onclick="exportSnapshotData()" style="display:flex; align-items:center; gap:8px; padding:8px 14px; font-size:12px; cursor:pointer; color:var(--text-primary); text-decoration:none; border-top:1px solid var(--line-subtle);">
-              <span>오프라인 스냅샷 파일 백업</span>
-            </a>
-          </div>
+          <button class="btn-primary-subtle" onclick="refreshDashboardData()">원장 새로고침</button>
         </div>
       </div>
 
-      <!-- Category Tabs (Disciplined LDS v3.5) -->
-      <div class="tab-row" id="categoryTabRow">
-        <a class="tab-link active" onclick="selectTab('all', this)">전체 <span class="tab-count">[84대]</span></a>
-        <a class="tab-link" onclick="selectTab('news', this)">뉴스 <span class="tab-count">[17대]</span></a>
-        <a class="tab-link" onclick="selectTab('shopping', this)">쇼핑 <span class="tab-count">[22대]</span></a>
-        <a class="tab-link" onclick="selectTab('culture', this)">컬처 <span class="tab-count">[16대]</span></a>
-        <a class="tab-link" onclick="selectTab('car', this)">차량 <span class="tab-count">[12대]</span></a>
-        <a class="tab-link" onclick="selectTab('camp', this)">캠핑 <span class="tab-count">[6대]</span></a>
-        <a class="tab-link" onclick="selectTab('food', this)">맛집 <span class="tab-count">[6대]</span></a>
-        <a class="tab-link" onclick="selectTab('hair', this)">헤어 <span class="tab-count">[5대]</span></a>
-      </div>
+      <div id="systemBanner" class="banner" role="status" style="display:none;"></div>
 
-      <!-- Ground Truth Attention Strip (Clickable Direct Remediation Triggers - ZERO BOX) -->
-      <div class="truth-strip" id="truthAlertStrip">
-        <div class="truth-left" onclick="filterByNav('attention')" title="주의 5건만 고립 필터링">
+      <div class="tab-row" id="categoryTabRow" role="tablist" aria-label="서비스 분류"></div>
+
+      <div class="truth-strip" id="truthStrip">
+        <div class="truth-left" onclick="setView('attention')" title="주의 서비스만 보기">
           <span class="dot dot-red"></span>
-          <span class="truth-tag mono">주의 (5건)</span>
+          <span class="truth-tag mono" id="truthTag">주의 —</span>
         </div>
-        <div class="truth-items mono" id="truthItemList">
-          <button class="truth-btn" onclick="openAttentionService('cultureflow')" title="CultureFlow AI 실패 원인 및 조치 권장 보기">
-            <span class="dot dot-red"></span>
-            <span>CultureFlow AI <b style="color:#dc2626; font-weight:700;">실패</b></span>
-          </button>
-          <span class="truth-sep">·</span>
-          <button class="truth-btn" onclick="openAttentionService('letspick')" title="렛츠픽 +87h 지연 분석 보기">
-            <span class="dot dot-amber"></span>
-            <span>렛츠픽 <b style="color:#d97706; font-weight:700;">+87h</b></span>
-          </button>
-          <span class="truth-sep">·</span>
-          <button class="truth-btn" onclick="openAttentionService('letshair')" title="렛츠헤어 +47h 지연 분석 보기">
-            <span class="dot dot-amber"></span>
-            <span>렛츠헤어 <b style="color:#d97706; font-weight:700;">+47h</b></span>
-          </button>
-          <span class="truth-sep">·</span>
-          <button class="truth-btn" onclick="openAttentionService('letsmeat')" title="렛츠미트 +41h 지연 분석 보기">
-            <span class="dot dot-amber"></span>
-            <span>렛츠미트 <b style="color:#d97706; font-weight:700;">+41h</b></span>
-          </button>
-          <span class="truth-sep">·</span>
-          <button class="truth-btn" onclick="openAttentionService('letscart')" title="렛츠카트 상태 분석 보기">
-            <span class="dot dot-amber"></span>
-            <span>렛츠카트 <b style="color:#d97706; font-weight:700;">확인 필요</b></span>
-          </button>
-        </div>
+        <div class="truth-items mono" id="truthItemList"></div>
       </div>
 
-      <!-- Observed collection pulse -->
       <div class="kpi-row">
-        <div class="kpi-col" onclick="toggleSort('throughput')" title="처리량순 정렬">
-          <div class="kpi-label">오늘 수집 <span class="info-icon" tabindex="0" data-tip="수집기가 기록한 실제 적재 건수만 표시합니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
-          <div class="kpi-hero">
-            <span id="kpiDailyThroughput">실측 대기</span> <span class="kpi-unit" id="kpiDailyThroughputUnit"></span>
-          </div>
-          <div class="kpi-desc mono" id="kpiDailyThroughputDetail">원장 대기</div>
+        <div class="kpi-col" title="collection_pulse가 관측한 오늘 증분">
+          <div class="kpi-label">오늘 관측 수집</div>
+          <div class="kpi-hero"><span id="kpiToday">—</span> <span class="kpi-unit">건</span></div>
+          <div class="kpi-desc mono" id="kpiTodayDetail">원장 대기</div>
         </div>
-
-        <div class="kpi-col" onclick="toggleSort('throughput')" title="전일 비교">
-          <div class="kpi-label">전일 비교 <span class="info-icon" tabindex="0" data-tip="두 날짜 모두 실제 적재 건수가 있을 때만 계산합니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
-          <div class="kpi-hero"><span id="kpiDayDelta">비교 대기</span></div>
-          <div class="kpi-desc mono" id="kpiDayDeltaDetail">전일 원장 대기</div>
+        <div class="kpi-col" title="전일 관측 증분">
+          <div class="kpi-label">전일 관측</div>
+          <div class="kpi-hero"><span id="kpiYesterday">—</span> <span class="kpi-unit">건</span></div>
+          <div class="kpi-desc mono" id="kpiYesterdayDetail">비교 대기</div>
         </div>
-
-        <div class="kpi-col" onclick="filterByNav('attention')" title="수집기 상태">
-          <div class="kpi-label">수집기 <span class="info-icon" tabindex="0" data-tip="GitHub Actions의 최신 실행과 신선도를 기준으로 계산합니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
-          <div class="kpi-hero"><span id="kpiCollectorHealth">대기</span> <span class="kpi-unit">정상</span></div>
-          <div class="kpi-desc mono" id="kpiCollectorHealthDetail">운영 원장 대기</div>
+        <div class="kpi-col" id="kpiCollectorCol" onclick="setView('collectors')" title="수집 대상 서비스의 정상 비율">
+          <div class="kpi-label">수집기 정상</div>
+          <div class="kpi-hero"><span id="kpiCollector">—</span></div>
+          <div class="kpi-desc mono" id="kpiCollectorDetail">정적·보류 제외</div>
         </div>
-
-        <div class="kpi-col" onclick="openAttentionService('newsboard')" title="품질 단계">
-          <div class="kpi-label">품질 단계 <span class="info-icon" tabindex="0" data-tip="수집, 분석, 검증 단계의 원장 상태입니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
-          <div class="kpi-hero"><span id="kpiQualityState">대기</span></div>
-          <div class="kpi-desc mono" id="kpiQualityDetail">검증 원장 대기</div>
+        <div class="kpi-col" onclick="setView('attention')" title="GitHub Actions 집계가 마지막으로 갱신된 시각">
+          <div class="kpi-label">마지막 집계</div>
+          <div class="kpi-hero"><span id="kpiAggregate">—</span></div>
+          <div class="kpi-desc mono" id="kpiAggregateDetail">집계 원장 대기</div>
         </div>
       </div>
 
-      <!-- Mid Section: Throughput Curve & External Quotas -->
       <div class="mid-section">
         <div>
           <div class="mid-head">
-            <div class="mid-title">수집 추이 <span class="info-icon" tabindex="0" data-tip="실제 적재 건수만 선으로 표시합니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
-            <div class="filter-pills">
-              <button class="pill-btn active" onclick="setChartFilter('day', this)">일</button>
-              <button class="pill-btn" onclick="setChartFilter('month', this)">월</button>
-              <button class="pill-btn" onclick="setChartFilter('year', this)">년</button>
-            </div>
+            <div class="mid-title">14일 관측 수집량 <span class="info-icon" tabindex="0" data-tip="수집기가 실제로 보고한 증분만 막대로 표시합니다. 보고가 없는 날은 회색 빈칸입니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
+            <span class="mono" id="trendPeak" style="font-size:11px; color:#94a3b8;"></span>
           </div>
-          <svg width="100%" height="80" viewBox="0 0 540 80" fill="none" id="streamChartSvg">
-            <path id="streamChartLine" d="M 10 65 L 90 62 L 180 55 L 270 50 L 360 45 L 450 20 L 530 15" stroke="#2563eb" stroke-width="2" fill="none"/>
-            <path id="streamChartArea" d="M 10 65 L 90 62 L 180 55 L 270 50 L 360 45 L 450 20 L 530 15 L 530 75 L 10 75 Z" fill="url(#blueFlow)" opacity="0.08"/>
-            <circle id="streamChartDot" cx="530" cy="15" r="3.5" fill="#2563eb"/>
-            <defs>
-              <linearGradient id="blueFlow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#ffffff"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <div id="chartTimeLabels" style="display:flex; justify-content:space-between; margin-top:6px; font-size:11px;" class="mono">
-            <span style="color:#94a3b8;">실측 원장 대기</span>
-          </div>
+          <div class="trend" id="trendChart" role="img" aria-label="14일 관측 수집량 막대 그래프"></div>
+          <div class="trend-labels mono" id="trendLabels"></div>
         </div>
 
         <div>
           <div class="mid-head">
-            <div class="mid-title">품질 흐름 <span class="info-icon" tabindex="0" data-tip="단계별 원장 상태입니다. 성공 실행과 품질 통과는 구분합니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
-            <span class="mono" id="qualityObservedAt" style="font-size:11px; color:#94a3b8; font-weight:700;">원장 대기</span>
+            <div class="mid-title">품질 흐름 <span class="info-icon" tabindex="0" data-tip="수집 성공과 품질 통과를 구분합니다. 값이 없는 단계는 비워 둡니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
+            <span class="mono" id="qualityObservedAt" style="font-size:11px; color:#94a3b8;">원장 대기</span>
           </div>
           <div class="pipeline-signal-list" id="qualityFlowList"></div>
         </div>
       </div>
 
-      <!-- Real-Time Per-Service & Per-Collector Telemetry Widget -->
-      <div id="liveTelemetryWidget" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; margin:24px 0 20px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
-            <span style="font-weight:700; font-size:14px; color:#0f172a;">서비스별·수집장치별 실시간 수집 텔레메트리 (Live Devices)</span>
-            <span id="telemetryDeviceCount" class="stage-tag tag-ingest" style="font-size:11px; font-weight:700;">가동 중</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px; font-size:12px;" class="mono">
-            <span id="vaultStatusBadge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:4px 10px; border-radius:6px; font-weight:700;">
-              💾 외장하드 볼트 확인 중...
-            </span>
-            <span id="liveTelemetryClock" style="color:#64748b;">30초 주기 실시간 연동</span>
-          </div>
+      <div class="evidence-gate" id="evidenceGate">
+        <div class="evidence-gate-head">
+          <div class="mid-title">생태계 원장 증거 계약</div>
+          <span class="status-pill" id="masterPulseStatus">확인 중</span>
         </div>
-        <div id="dualNodeClusterGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; margin-bottom:14px;">
-          <!-- Dynamically populated dual-node status from master_ecosystem_pulse.json -->
-        </div>
-        <div id="liveDeviceCardsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:12px;">
-          <!-- Dynamically populated from master_ecosystem_pulse.json -->
-        </div>
+        <div class="evidence-gate-grid" id="masterPulseBody"></div>
       </div>
 
-      <!-- Master Operation Table -->
       <div class="table-header-row">
-        <div class="table-title">16개 서비스 관측</div>
-        <div style="font-size:12px; color:#64748b;">
-          <select id="sortSelect" onchange="handleSortChange(this.value)" style="border:none; background:transparent; font-size:12px; color:#64748b; cursor:pointer;">
-            <option value="default">기본</option>
-            <option value="throughput">처리량</option>
-            <option value="status">이상</option>
-          </select>
+        <div>
+          <div class="table-title" id="tableTitle">서비스 관제</div>
+          <div class="service-sub" id="tableSubtitle">모든 수치는 원장이 보고한 값만 표시합니다.</div>
+        </div>
+        <div class="table-tools">
+          <div class="custom-select" id="sortSelect">
+            <button class="btn-quiet custom-select-button" type="button" onclick="toggleMenu('sortMenu', event)" aria-haspopup="listbox" aria-expanded="false" id="sortButton">정렬: 실행 위험</button>
+            <div class="custom-select-menu" id="sortMenu" role="listbox">
+              <button type="button" data-sort="risk" onclick="setSort('risk')" class="on">실행 위험</button>
+              <button type="button" data-sort="name" onclick="setSort('name')">이름</button>
+              <button type="button" data-sort="volume" onclick="setSort('volume')">누적 건수</button>
+              <button type="button" data-sort="fresh" onclick="setSort('fresh')">원장 신선도</button>
+            </div>
+          </div>
         </div>
       </div>
 
       <table class="master-table">
         <thead>
           <tr>
-            <th style="width:20%; cursor:pointer;" onclick="toggleSort('name')" title="서비스명 가나다순 정렬">
-              <span>서비스 도메인</span> <span id="sortIcon-name" class="sort-icon"></span>
-            </th>
-            <th style="width:13%; cursor:pointer;" onclick="toggleSort('throughput')" title="일일 처리량순 정렬">
-              <span>일일 처리량</span> <span id="sortIcon-throughput" class="sort-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
-            </th>
-            <th style="width:36%; cursor:pointer;" onclick="toggleSort('devices')" title="가동 노드수순 정렬">
-              <span>등록 구성</span> <span id="sortIcon-devices" class="sort-icon"></span>
-            </th>
-            <th style="width:13%; cursor:pointer;" onclick="toggleSort('progress')" title="목표 달성 점유비순 정렬">
-              <span>목표 달성 / 점유비</span> <span id="sortIcon-progress" class="sort-icon"></span>
-            </th>
-            <th style="width:12%; cursor:pointer;" onclick="toggleSort('status')" title="장애/지연 우선순 정렬">
-              <span>실행 제어 / 리소스</span> <span id="sortIcon-status" class="sort-icon"></span>
-            </th>
-            <th style="width:6%; text-align:right;">상세 제어</th>
+            <th style="width:23%;">서비스 도메인</th>
+            <th style="width:16%;">수집량 · 증분</th>
+            <th style="width:17%;">증거 상태</th>
+            <th style="width:19%;">운영 · 마지막 실행</th>
+            <th style="width:20%;">원격 제어</th>
+            <th style="width:5%; text-align:right;">상세</th>
           </tr>
         </thead>
         <tbody id="masterTableBody">
-          <!-- Dynamically populated with deep drilldown cockpits -->
+          <tr><td colspan="6" style="padding:28px 0; color:#94a3b8;">허브 원장을 불러오는 중입니다…</td></tr>
         </tbody>
       </table>
+
+      <div class="hub-footer">
+        <div><b>자료</b> · <a href="data/hub_view.json" target="_blank" rel="noopener">hub_view.json</a> · <a href="data/live_operations.json" target="_blank" rel="noopener">live_operations.json</a> · <a href="data/collection_pulse.json" target="_blank" rel="noopener">collection_pulse.json</a> · <a href="data/master_ecosystem_pulse.json" target="_blank" rel="noopener">master_ecosystem_pulse.json</a></div>
+        <div id="footerNote">실행 성공은 수집량이 아니며, 누적 건수는 각 서비스 원장이 보고한 값만 표시합니다. 정적·잠정 보류 서비스는 수집 지표에서 제외합니다.</div>
+      </div>
     </main>
   </div>
 
-  <!-- Deep File Upload Input (Hidden for restore) -->
+  <div id="modalRoot"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   <input type="file" id="snapshotFileInput" style="display:none;" accept=".json" onchange="handleSnapshotFile(event)">
 
   <script>
     /* ==========================================================
-       Client-Side Reactive Controller & Deep Observability Bridge (LDS v3.5)
+       Let's 허브 — 실데이터 운영 관제 (2026-12-07)
+       표시 원칙: 원장이 보고한 값만, 0을 정상으로 표시하지 않음.
        ========================================================== */
-    let observabilityData = null;
-    let liveOperationsData = null;
-    let collectionPulseData = null;
-    let masterData = null;
-    let dataLoadErrors = [];
-    let expandedServices = new Set(['newsboard']); // Default expanded for NewsBoard
-    let currentCategoryFilter = 'all';
-    let currentSearchTerm = '';
-    let currentSortMode = 'throughput';
-    let sortAscending = false;
+    var HUB = null;
+    var RESTORED = false;
+    var CONTROL = { endpoint: null, key_required: true };
+    var GATEWAY = { state: 'unknown', token: false, alert: false, detail: '' };
+    var KEY = sessionStorage.getItem('lh_control_key') || '';
+    var LOG = [];
+    var UI = { view: 'all', sort: 'risk', query: '', expanded: new Set(), workflows: {} };
+    var pendingKeyAction = null;
+    var refreshTimer = null;
 
-    // 15 Services Master Canonical Registry with 84 Sub-Devices (Math: 6*8 + 5*6 + 3*2 = 84)
-    const SERVICES_MASTER = [
-      {
-        id: 'newsboard',
-        name: '뉴스보드 (NewsBoard)',
-        category: 'news',
-        subtitle: 'NewsBoard · 국회 입법/투표',
-        dailyThroughput: '4,200건/일',
-        observedDetail: '실측 1.54M 투표행',
-        pipeline: [
-          { stage: 'ingest', text: '열린국회 & 국회 10대 위원회 실시간 법안 수집' },
-          { stage: 'analyze', text: 'bge-m3 임베딩 & 표결 정당별 패턴 분류' },
-          { stage: 'quality', text: 'SHA-256 원천 해시 검증 및 무결성 대조' },
-          { stage: 'publish', text: 'GitHub Pages 관제 콘솔 실시간 게시' }
-        ],
-        devices: [
-          { node: 'nb-gather-1', stage: '수집', name: '열린국회 상임위 법안 실시간 수집기', status: 'normal' },
-          { node: 'nb-gather-2', stage: '수집', name: '국회 본회의 표결 전수 크롤러', status: 'normal' },
-          { node: 'nb-embed', stage: '분석', name: 'bge-m3 의원 표결 패턴 벡터화 노드', status: 'normal' },
-          { node: 'nb-photo', stage: '분석', name: '의원 인물 사진 및 프로필 매핑 엔진', status: 'normal' },
-          { node: 'nb-gate', stage: '검증', name: 'SHA-256 데이터 무결성 검증 게이트', status: 'normal' },
-          { node: 'nb-pub', stage: '운영', name: 'GitHub Pages 관제 콘솔 자동 배포기', status: 'normal' }
-        ],
-        progress: 84,
-        progressLabel: '4,200 / 5,000',
-        intelligence: [
-        {
-                "title": "법안 통과 유력도 예측 모델",
-                "badge": "AI 가결 예측",
-                "badgeColor": "#2563eb",
-                "desc": "상임위 계류 15,240건 중 여야 공동발의율 및 회부 기간을 분석하여 연내 가결 유력 법안 312건(18.4%)을 도출했습니다.",
-                "metric": "• 모델 신뢰도 94.2% · 상임위 심사 가속 지표 연동"
-        },
-        {
-                "title": "본회의 표결 당론 이탈도 분석",
-                "badge": "정당 규율도",
-                "badgeColor": "#059669",
-                "desc": "최근 3개년 1,545,374건 표결 중 소신 투표(당론 불일치 반대/기권) 상위 의원 5인 및 당론 충성도 매트릭스를 추적합니다.",
-                "metric": "• 여당 이탈률 3.2% vs 야당 이탈률 4.1%"
-        },
-        {
-                "title": "실시간 상임위 급상승 입법 토픽",
-                "badge": "의사록 NLP",
-                "badgeColor": "#d97706",
-                "desc": "10대 상임위 회의록에서 빈도가 급증한 법안 키워드를 실시간 감지하여 입법 리스크 및 시장 영향도를 사전 판별합니다.",
-                "metric": "• #AI기본법 (+340%) · #반도체특별법 (+210%) · #상속세개편 (+180%)"
-        }
-],
-        share: '점유율 11.2%',
-        runtime: 'GitHub Actions | Local',
-        status: 'success',
-        statusText: '정상 가동 (SUCCESS)',
-        dotClass: 'dot-blue',
-        hasLiveObservability: true,
-        stages: {
-          collect: { status: 'success', count: '1,545,374 행', note: 'open.assembly.go.kr 전수 완료' },
-          analyze: { status: 'observed', count: '487 인물', note: 'bge-m3 1024-dim 가속' },
-          quality: { status: 'unknown', count: '0 이슈', note: 'Gate 연결 대기 (차기 회차 자동)' },
-          publish: { status: 'success', count: 'Mac-mini', note: 'pushed 로그 실측 확인' }
-        },
-        hashes: {
-          today: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-          global: '8f480329ac61abb35e1012fa6d80d8561de1849a29db88914ac0e141f2207777',
-          status: 'a1b2c3d4e5f67890123456789abcdef0123456789abcdef0123456789abcdef0',
-          quality: 'pending_gate_validation'
-        }
-      },
-      {
-        id: 'cultureflow',
-        name: 'CultureFlow AI',
-        category: 'culture',
-        subtitle: '문화·전시 LLM 분석',
-        dailyThroughput: '중단됨',
-        observedDetail: '0건 처리 (Exit 1)',
-        pipeline: [
-          { stage: 'ingest', text: '전시 데이터 수집 완료 (정상)' },
-          { stage: 'analyze', text: '데이터 처리 파이프라인 에러 (Exit 1)', alert: true }
-        ],
-        devices: [
-          { node: 'cf-gather', stage: '수집', name: '전국 갤러리·미술관 전시 크롤러', status: 'normal' },
-          { node: 'cf-proc', stage: '분석', name: '전시 소개문 LLM 요약 추출 워커', status: 'alert' },
-          { node: 'cf-trans', stage: '분석', name: '영문 도슨트 음성 자동 변환 노드', status: 'warning' },
-          { node: 'cf-val', stage: '검증', name: '문화재 저작권 라이선스 검증기', status: 'warning' },
-          { node: 'cf-push', stage: '운영', name: '앱 푸시 실시간 발송 데몬', status: 'warning' },
-          { node: 'cf-web', stage: '운영', name: '웹 인터페이스 피드 캐시 워커', status: 'normal' }
-        ],
-        progress: 0,
-        progressLabel: '0 / 2,000 (0%)',
-        intelligence: [
-        {
-                "title": "전시·공연 티켓 소진 속도 (Velocity)",
-                "badge": "실시간 매진 경보",
-                "badgeColor": "#dc2626",
-                "desc": "국립현대미술관·예술의전당 주요 전시의 예매 오픈 후 좌석 소진 속도를 추적하여 오픈 8.4분 내 초고속 매진을 감지합니다.",
-                "metric": "• 주말 황금시간대 잔여석 0% · 취소표 모니터링 가동"
-        },
-        {
-                "title": "K-Culture 글로벌 바이럴 지수",
-                "badge": "글로벌 반응",
-                "badgeColor": "#2563eb",
-                "desc": "글로벌 SNS 4개 채널의 한국 문화 전시·공연 언급량을 크롤링하여 해외 관람객 유입 잠재력을 지수화합니다.",
-                "metric": "• 바이럴 스코어 89.4점 (전주 대비 +6.8% 상승)"
-        },
-        {
-                "title": "다국어 AI 음성 도슨트 파이프라인",
-                "badge": "음성 합성 대기",
-                "badgeColor": "#64748b",
-                "desc": "한/영/중/일 4개 국어 전시 소개문을 전문 오디오 도슨트로 자동 생성하는 LLM 파이프라인 복구 대기 중입니다.",
-                "metric": "• Docker 워커 OOM 해결 후 즉시 가동 예정"
-        }
-],
-        share: '점유율 0.0%',
-        runtime: 'Docker / Cloud Run',
-        status: 'failed',
-        statusText: '처리 실패 (Exit 1)',
-        dotClass: 'dot-red',
-        incident: {
-          why: '데이터 처리 단계 Exit 1 에러 (OOM 메모리 초과)',
-          action: '파이프라인 재실행 및 워커 메모리 2GB 상향 조정 권장'
-        },
-        stages: {
-          collect: { status: 'success', count: '124 전시', note: '수집 완료' },
-          analyze: { status: 'failed', count: 'Exit code 1', note: 'LLM 요약 단계 중단' },
-          quality: { status: 'unknown', count: '미생성', note: '산출물 없음' },
-          publish: { status: 'blocked', count: '차단됨', note: '배포 파이프라인 정지' }
-        },
-        hashes: {
-          today: 'missing_artifact (실패로 미생성)',
-          global: 'c891f7a421bde792bce819f7a9321c7a8291f0923e1b7890123456789abcdef0',
-          status: 'error_exit_1_code',
-          quality: 'unverified'
-        }
-      },
-      {
-        id: 'letspick',
-        name: '렛츠픽 (LetsPick)',
-        category: 'shopping',
-        subtitle: 'LetsPick · 최저가/특가',
-        dailyThroughput: '10,450건/일',
-        observedDetail: '지연 +87h 경과',
-        pipeline: [
-          { stage: 'ingest', text: '한국 4,500대 쇼핑몰 실시간 핫딜 전수 수집' },
-          { stage: 'analyze', text: '유효할인율 & 역대 최저가 판별' }
-        ],
-        devices: [
-          { node: 'pk-gather-1', stage: '수집', name: '종합몰 15사 타임세일 크롤러', status: 'stale' },
-          { node: 'pk-gather-2', stage: '수집', name: '오픈마켓 8사 핫딜 수집 노드', status: 'stale' },
-          { node: 'pk-diff', stage: '분석', name: '역대 최저가 시계열 차액 판별기', status: 'normal' },
-          { node: 'pk-bot', stage: '분석', name: '바이럴/광고성 딜 자동 필터링 AI', status: 'normal' },
-          { node: 'pk-gate', stage: '검증', name: '품절 및 유효 쿠폰 실시간 검증기', status: 'stale' },
-          { node: 'pk-sync', stage: '운영', name: '텔레그램 특가 알림 봇 릴레이', status: 'normal' }
-        ],
-        progress: 87,
-        progressLabel: '10,450 / 12,000',
-        intelligence: [
-        {
-                "title": "가격 표기 오류 (Price Error) 자동 포착",
-                "badge": "실시간 격리",
-                "badgeColor": "#dc2626",
-                "desc": "정가 대비 85% 이상 비정상 급락한 쇼핑몰 전산 오류 의심 딜 4건을 즉각 포착하여 특가 채널에 우선 격리 표출합니다.",
-                "metric": "• 역대 최저가 대비 40% 이상 하회 품목 탐지"
-        },
-        {
-                "title": "180일 역대 최저가 갱신율",
-                "badge": "진짜 특가 판별",
-                "badgeColor": "#059669",
-                "desc": "오늘 등록된 핫딜 10,450건 중 과거 180일 내 최저가를 실제로 갱신한 진성 할인 상품은 14.2%로 나타났습니다.",
-                "metric": "• 4,500개 종합몰·오픈마켓 시계열 대조"
-        },
-        {
-                "title": "다크패턴 가짜 할인 필터링",
-                "badge": "소비자 보호",
-                "badgeColor": "#d97706",
-                "desc": "행사 직전 정가를 뻥튀기한 후 50% 할인으로 둔갑시킨 가짜 할인 상품 128건을 자동 필터링하여 사용자 노출을 차단했습니다.",
-                "metric": "• 공정위 가격표시 가이드라인 기준 차단"
-        }
-],
-        share: '점유율 27.8%',
-        runtime: 'GitHub Actions',
-        status: 'stale',
-        staleHours: 87,
-        statusText: '지연 (+87h 경과)',
-        dotClass: 'dot-amber',
-        stages: {
-          collect: { status: 'stale', count: '마지막 성공 87h 전', note: '크론 스케줄 재확인 필요' },
-          analyze: { status: 'degraded', count: '과거 스냅샷 의존', note: '신선도 지연' },
-          quality: { status: 'unverified', count: '미검증', note: '최신 실행 원장 부재' },
-          publish: { status: 'observed', count: '캐시 제공 중', note: 'Edge CDN 서빙' }
-        },
-        hashes: {
-          today: 'stale_snapshot_hash_87h_old',
-          global: 'f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2',
-          status: 'warning_stale_87h',
-          quality: 'unverified'
-        }
-      },
-      {
-        id: 'letshair',
-        name: '렛츠헤어 (LetsHair)',
-        category: 'hair',
-        subtitle: 'LetsHair · 미용실/단가',
-        dailyThroughput: '1,420건/일',
-        observedDetail: '지연 +47h 경과',
-        pipeline: [
-          { stage: 'ingest', text: '수도권 8천개 미용실 시술별 공시가격 수집' },
-          { stage: 'analyze', text: '기장 추가금 및 옵션 바가지 지수 산출' }
-        ],
-        devices: [
-          { node: 'hr-gather', stage: '수집', name: '수도권 헤어샵 예약가 수집 노드', status: 'stale' },
-          { node: 'hr-style', stage: '수집', name: '트렌드 헤어스타일 태깅 크롤러', status: 'stale' },
-          { node: 'hr-model', stage: '분석', name: '기장 추가금 불투명도 분석 엔진', status: 'normal' },
-          { node: 'hr-val', stage: '검증', name: '원천 가격표 유효성 검증 게이트', status: 'stale' },
-          { node: 'hr-sync', stage: '운영', name: '지역별 헤어 단가 레저 배포기', status: 'normal' }
-        ],
-        progress: 71,
-        progressLabel: '1,420 / 2,000',
-        intelligence: [
-        {
-                "title": "미용실 기장 추가금 불투명도 지수",
-                "badge": "추가금 경보",
-                "badgeColor": "#d97706",
-                "desc": "강남권 헤어샵 표시가 대비 실제 네이버페이 최종 결제액을 역추적한 결과 평균 +35%의 기장 추가금이 발생하는 것으로 나타났습니다.",
-                "metric": "• 강남권 불투명도 48.2점 vs 홍대권 31.4점"
-        }
-],
-        share: '점유율 3.8%',
-        runtime: 'GitHub Actions',
-        status: 'stale',
-        staleHours: 47,
-        statusText: '지연 (+47h 경과)',
-        dotClass: 'dot-amber',
-        stages: {
-          collect: { status: 'stale', count: '47시간 전 성공', note: 'SLA 24시간 초과' },
-          analyze: { status: 'degraded', count: '스냅샷 분석', note: '주간 업데이트 유지' },
-          quality: { status: 'unverified', count: '미검증', note: '실측 원장 부재' },
-          publish: { status: 'observed', count: '배포 완료', note: '정적 파일 호스팅' }
-        },
-        hashes: {
-          today: 'stale_snapshot_hair_47h_old',
-          global: 'a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3',
-          status: 'warning_stale_47h',
-          quality: 'unverified'
-        }
-      },
-      {
-        id: 'letsmeat',
-        name: '렛츠미트 (LetsMeat)',
-        category: 'food',
-        subtitle: 'LetsMeat · 한우/육류 경매',
-        dailyThroughput: '5,120건/일',
-        observedDetail: '지연 +41h 경과',
-        pipeline: [
-          { stage: 'ingest', text: '축산물품질평가원 전국 축협 경매가 전수 수집' },
-          { stage: 'analyze', text: '한우 1++ No.9 도매가 대비 소매 마진율 추적' }
-        ],
-        devices: [
-          { node: 'mt-gather-1', stage: '수집', name: '축평원 전국 도매 경매가 수집기', status: 'stale' },
-          { node: 'mt-gather-2', stage: '수집', name: '수입육 부위별 통관 시세 크롤러', status: 'stale' },
-          { node: 'mt-grade', stage: '분석', name: '마블링 번호(BMS)별 단가 모델', status: 'normal' },
-          { node: 'mt-trace', stage: '분석', name: '축산물 이력번호 연계 검증 노드', status: 'normal' },
-          { node: 'mt-gate', stage: '검증', name: '경매 단가 이상치(Outlier) 필터', status: 'stale' },
-          { node: 'mt-pub', stage: '운영', name: '정육점/식당 도매가 지표 배포기', status: 'normal' }
-        ],
-        progress: 85,
-        progressLabel: '5,120 / 6,000',
-        intelligence: [
-        {
-                "title": "도소매 유통 마진 스프레드 역추적",
-                "badge": "마진율 81.3%",
-                "badgeColor": "#dc2626",
-                "desc": "한우 1++ 도매 경매가(21,500원/kg) 대비 대형마트 소매가(115,000원/kg)의 유통 마진 스프레드를 실시간 산출합니다.",
-                "metric": "• 축평원 전국 공판장 경매가 - 온·오프라인 소매가 직결"
-        },
-        {
-                "title": "BMS No.9 최상급 출현율",
-                "badge": "품질 시계열",
-                "badgeColor": "#059669",
-                "desc": "음성·부천 축산물 공판장의 마블링 최고 등급(BMS 9) 출하 비율이 전주 대비 +2.4% 상승하여 공급이 안정화되었습니다.",
-                "metric": "• 최상급 출현율 18.6% (전국 평균 14.1% 상회)"
-        }
-],
-        share: '점유율 13.6%',
-        runtime: 'GitHub Actions',
-        status: 'stale',
-        staleHours: 41,
-        statusText: '지연 (+41h 경과)',
-        dotClass: 'dot-amber',
-        stages: {
-          collect: { status: 'stale', count: '41시간 경과', note: '경매 데이터 미인입' },
-          analyze: { status: 'degraded', count: '스냅샷 유지', note: '단가 모델 동결' },
-          quality: { status: 'unverified', count: '미검증', note: '원장 부재' },
-          publish: { status: 'observed', count: '서빙 중', note: 'API 엔드포인트' }
-        },
-        hashes: {
-          today: 'stale_snapshot_meat_41h_old',
-          global: 'b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4',
-          status: 'warning_stale_41h',
-          quality: 'unverified'
-        }
-      },
-      {
-        id: 'letscart',
-        name: '렛츠카트 (LetsCart)',
-        category: 'shopping',
-        subtitle: 'LetsCart · 구매이력·가격 비교',
-        dailyThroughput: '320건/일',
-        observedDetail: '지연 +39h 경과',
-        pipeline: [
-          { stage: 'ingest', text: '미국/일본 아마존 및 알리 익스프레스 특가' },
-          { stage: 'analyze', text: '관부가세 자동 계산 및 통관 고시가 대조' }
-        ],
-        devices: [
-          { node: 'by-amz-us', stage: '수집', name: '미국 아마존 핫딜 시세 수집기', status: 'stale' },
-          { node: 'by-amz-jp', stage: '수집', name: '일본 아마존 환율 반영 크롤러', status: 'stale' },
-          { node: 'by-customs', stage: '분석', name: '관세청 품목별 간이세율 연산 엔진', status: 'normal' },
-          { node: 'by-ship', stage: '분석', name: '배대지 무게별 배송비 실측 모델', status: 'normal' },
-          { node: 'by-gate', stage: '검증', name: '수입금지 품목(FDA/통관) 검증기', status: 'stale' },
-          { node: 'by-pub', stage: '운영', name: '직구 최종 결제원가 피드 배포기', status: 'normal' }
-        ],
-        progress: 64,
-        progressLabel: '320 / 500',
-        intelligence: [
-        {
-                "title": "해외결제 최적 통화 추천기 (DCC 차단)",
-                "badge": "환전 수수료 방어",
-                "badgeColor": "#059669",
-                "desc": "원/달러 환율 1,398원 기준 USD 직결제가 원화(DCC) 결제 대비 3.8% 유리하며, 이중 환전 수수료를 방어합니다.",
-                "metric": "• 비자/마스터 수수료 1% + 전신환매도율 실시간 계산"
-        },
-        {
-                "title": "인천공항 세관 특송화물 통관 지연 지표",
-                "badge": "정체 경보 (38h)",
-                "badgeColor": "#d97706",
-                "desc": "관세청 유니패스 실시간 연계 결과, 블랙프라이데이 물량 증가로 특송물류센터 반입 후 통관 대기가 평균 38시간으로 지연되었습니다.",
-                "metric": "• 평소(12시간) 대비 +26시간 지연 발생"
-        }
-],
-        share: '점유율 0.9%',
-        runtime: 'GitHub Actions',
-        status: 'stale',
-        staleHours: 39,
-        statusText: '지연 (+39h 경과)',
-        dotClass: 'dot-amber',
-        stages: {
-          collect: { status: 'stale', count: '39시간 경과', note: '해외 크롤러 지연' },
-          analyze: { status: 'degraded', count: '환율 스냅샷', note: '과거 환율 적용' },
-          quality: { status: 'unverified', count: '미검증', note: '원장 부재' },
-          publish: { status: 'observed', count: '서빙 중', note: '피드 정상' }
-        },
-        hashes: {
-          today: 'stale_snapshot_buy_39h_old',
-          global: 'c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5',
-          status: 'warning_stale_39h',
-          quality: 'unverified'
-        }
-      },
-      {
-        id: 'letscamp',
-        name: '렛츠캠프 (LetsCamp)',
-        category: 'camp',
-        subtitle: 'LetsCamp · 국립공원/캠핑',
-        dailyThroughput: '1,840건/일',
-        observedDetail: '누적 42,000건',
-        pipeline: [
-          { stage: 'ingest', text: '전국 국립공원 및 지자체 캠핑장 실시간 잔여석' },
-          { stage: 'analyze', text: '기상청 레이더 연계 우천/돌풍 안전도 판정' }
-        ],
-        devices: [
-          { node: 'cmp-res', stage: '수집', name: '국립공원 예약 시스템 잔여석 수집기', status: 'normal' },
-          { node: 'cmp-pvt', stage: '수집', name: '민간 캠핑장 취소표 실시간 크롤러', status: 'normal' },
-          { node: 'cmp-wx', stage: '분석', name: '기상청 강풍/호우 영향권 분석 AI', status: 'normal' },
-          { node: 'cmp-geo', stage: '분석', name: '차박 가능 구역 지리정보 매핑 노드', status: 'normal' },
-          { node: 'cmp-gate', stage: '검증', name: '캠핑장 사업자 인허가 진위 검증기', status: 'normal' },
-          { node: 'cmp-pub', stage: '운영', name: '빈자리 알림 푸시 분산 발송기', status: 'normal' }
-        ],
-        progress: 92,
-        progressLabel: '1,840 / 2,000',
-        intelligence: [
-        {
-                "title": "국립공원 취소표 매크로/양도 탐지",
-                "badge": "공정 예약 보호",
-                "badgeColor": "#059669",
-                "desc": "국립공원 예약 시스템 동일 IP의 비정상적 초당 12회 이상 조회 패턴 3건을 탐지하여 취소표 사재기를 방지했습니다.",
-                "metric": "• 일반 사용자 예약 기회 42석 확보"
-        },
-        {
-                "title": "실시간 기상 융합 야영 안전도",
-                "badge": "돌풍 주의",
-                "badgeColor": "#d97706",
-                "desc": "설악산·지리산 일대 순간 최대 풍속 14m/s 돌풍 주의보에 따라 텐트 팩 고정 강화 권고 알림을 발송했습니다.",
-                "metric": "• 기상청 국지 레이더 연동 안전도 등급: 주의"
-        }
-],
-        share: '점유율 4.9%',
-        runtime: 'GitHub Actions',
-        status: 'success',
-        statusText: '정상 가동 (오늘 09:12)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '1,840 캠프장', note: '실시간 잔여석 정상' },
-          analyze: { status: 'observed', count: '기상청 레이더', note: '우천 영향도 분석' },
-          quality: { status: 'success', count: 'SHA-256 통과', note: '무결성 확인' },
-          publish: { status: 'success', count: 'Vercel Edge', note: '배포 완료' }
-        },
-        hashes: {
-          today: '7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b',
-          global: 'd5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letscctv',
-        name: '렛츠CCTV (LetsCCTV)',
-        category: 'car',
-        subtitle: 'LetsCCTV · 전국 고속도로 교통',
-        dailyThroughput: '19,800건/일',
-        observedDetail: '누적 382,000건',
-        pipeline: [
-          { stage: 'ingest', text: '전국 고속도로 및 주요 국도 2,800대 실시간 영상' },
-          { stage: 'analyze', text: '돌발사고/낙하물 감지 및 폭설/결빙 위험 분석' }
-        ],
-        devices: [
-          { node: 'cctv-poller', stage: '수집', name: '한국도로공사 2,800대 스트림 수집 노드', status: 'normal' },
-          { node: 'cctv-frame', stage: '수집', name: '정체 구간 10초 프레임 캡처기', status: 'normal' },
-          { node: 'cctv-vision', stage: '분석', name: '차량 정체/사고 비전 판별 AI (Apple Silicon)', status: 'normal' },
-          { node: 'cctv-snow', stage: '분석', name: '노면 결빙(블랙아이스) 위험도 분석기', status: 'normal' },
-          { node: 'cctv-gate', stage: '검증', name: 'CCTV 스트림 끊김 자동 복구 게이트', status: 'normal' },
-          { node: 'cctv-relay', stage: '운영', name: '초저지연 HLS 스트리밍 엣지 릴레이', status: 'normal' }
-        ],
-        progress: 99,
-        progressLabel: '19,800 / 20,000',
-        intelligence: [
-        {
-                "title": "블랙아이스 (도로 결빙) 위험 구간 예측",
-                "badge": "안전 경보",
-                "badgeColor": "#dc2626",
-                "desc": "기상청 노면온도 센서와 도로공사 CCTV 영상을 비전 분석하여 영동선 터널 출구 교량 4개소에 결빙 위험 등급을 발령했습니다.",
-                "metric": "• 외기온 0.5°C / 노면온도 -1.2°C / 습도 88%"
-        },
-        {
-                "title": "CCTV 비전 돌발상황 감지 노드",
-                "badge": "실시간 온디바이스 추론",
-                "badgeColor": "#2563eb",
-                "desc": "경부선 안성IC 인근 갓길 정차 차량을 Apple Silicon Neural Engine 비전 AI가 감지하여 도로공사 상황실 피드와 실시간 연계했습니다.",
-                "metric": "• 18.4 fps 실시간 프레임 분석 · 지연 12ms"
-        }
-],
-        share: '점유율 52.8%',
-        runtime: 'Local Runner (Mac)',
-        status: 'success',
-        statusText: '정상 가동 (오늘 09:28)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '2,800 스트림', note: '초당 30fps 유지' },
-          analyze: { status: 'observed', count: 'On-Device Vision', note: '로컬 추론 가속' },
-          quality: { status: 'success', count: '무손실 프레임', note: '검증 완료' },
-          publish: { status: 'success', count: 'HLS CDN', note: '실시간 중계' }
-        },
-        hashes: {
-          today: '8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c',
-          global: 'e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letssubway',
-        name: '렛츠지하철 (LetsSubway)',
-        category: 'car',
-        subtitle: 'LetsSubway · 수도권 실시간',
-        dailyThroughput: '3,400건/일',
-        observedDetail: '누적 39,000건',
-        pipeline: [
-          { stage: 'ingest', text: '수도권 전철 23개 노선 850개역 열차 위치 수집' },
-          { stage: 'analyze', text: '칸별 실시간 혼잡도 추론 및 빠른 환승 경로' }
-        ],
-        devices: [
-          { node: 'metro-pos', stage: '수집', name: '수도권 전철 23개 노선 위치 수집기', status: 'normal' },
-          { node: 'metro-arr', stage: '수집', name: '역별 초단위 도착 예정정보 폴러', status: 'normal' },
-          { node: 'metro-cong', stage: '분석', name: '칸별 실시간 혼잡도 추론 노드', status: 'normal' },
-          { node: 'metro-path', stage: '분석', name: '최단 환승 플랫폼 최적화 엔진', status: 'normal' },
-          { node: 'metro-rest', stage: '검증', name: '개찰구 안/밖 화장실 인프라 검증기', status: 'normal' },
-          { node: 'metro-pub', stage: '운영', name: '수도권 통합 노선도 실시간 배포기', status: 'normal' }
-        ],
-        progress: 85,
-        progressLabel: '3,400 / 4,000',
-        intelligence: [
-        {
-                "title": "칸별 실시간 혼잡도 분산 추천",
-                "badge": "혼잡도 -42%",
-                "badgeColor": "#059669",
-                "desc": "2호선 사당역 승강장 무게 센서 분석 결과, 3-2번 플랫폼 탑승 시 혼잡도가 42% 감소하는 것으로 확인되었습니다.",
-                "metric": "• 1~2호칸 140% (혼잡) vs 3~4호칸 82% (여유)"
-        },
-        {
-                "title": "약냉방칸 및 실내온도 민원 회피 안내",
-                "badge": "쾌적도 지수",
-                "badgeColor": "#2563eb",
-                "desc": "7호선 4호칸(약냉방칸) 설정 정보와 서울교통공사 온도 민원 집중 칸 정보를 매핑하여 최적 탑승 위치를 안내합니다.",
-                "metric": "• 실시간 차내 희망온도 24°C 유지"
-        }
-],
-        share: '점유율 9.0%',
-        runtime: 'GitHub Actions',
-        status: 'success',
-        statusText: '정상 가동 (오늘 08:30)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '850 역', note: '23개 노선 전수' },
-          analyze: { status: 'observed', count: '혼잡도 추론', note: '빅데이터 연산' },
-          quality: { status: 'success', count: '시간표 일치', note: '검증 완료' },
-          publish: { status: 'success', count: 'GitHub Pages', note: '배포 완료' }
-        },
-        hashes: {
-          today: '9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d',
-          global: 'f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letscalendar',
-        name: '렛츠캘린더 (LetsCalendar)',
-        category: 'culture',
-        subtitle: 'LetsCalendar · 국정/문화 일정',
-        dailyThroughput: '640건/일',
-        observedDetail: '누적 14,800건',
-        pipeline: [
-          { stage: 'ingest', text: '정부 주요 부처 및 지자체 공개 일정 수집' },
-          { stage: 'analyze', text: '전국 4,200개 공연·전시 일정 온톨로지 연계' }
-        ],
-        devices: [
-          { node: 'cal-feed', stage: '수집', name: '정부 주요 부처 공개 일정 수집기', status: 'normal' },
-          { node: 'cal-geo', stage: '수집', name: '전국 축제·공연장 지리정보 크롤러', status: 'normal' },
-          { node: 'cal-cat', stage: '분석', name: '부처/분야별 일정 온톨로지 분류기', status: 'normal' },
-          { node: 'cal-dedup', stage: '검증', name: '일정 중복 및 충돌 검증 게이트', status: 'normal' },
-          { node: 'cal-ical', stage: '운영', name: 'iCal 표준 구독 피드 동기화 배포', status: 'normal' }
-        ],
-        progress: 64,
-        progressLabel: '640 / 1,000',
-        intelligence: [
-        {
-                "title": "공공 문화행사 예산 소진기 혜택 매핑",
-                "badge": "무료 관람",
-                "badgeColor": "#059669",
-                "desc": "연말 지자체 공공 문화행사 잔여 예산 집행에 따라 신규 오픈된 무료 관람·체험 행사 42건을 실시간 수집했습니다.",
-                "metric": "• 공공데이터포털 전국 문화행사 온톨로지 연동"
-        }
-],
-        share: '점유율 1.7%',
-        runtime: 'Local Runner',
-        status: 'success',
-        statusText: '정상 가동 (오늘 09:15)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '640 일정', note: '공공 피드 수집' },
-          analyze: { status: 'observed', count: '온톨로지 연계', note: '분류 완료' },
-          quality: { status: 'success', count: '중복 0건', note: '검증 완료' },
-          publish: { status: 'success', count: 'iCal 피드', note: '동기화 완료' }
-        },
-        hashes: {
-          today: '0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e',
-          global: 'a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letslaw',
-        name: '렛츠로 (LetsLaw)',
-        category: 'news',
-        subtitle: 'LetsLaw · 판례/법령',
-        dailyThroughput: '910건/일',
-        observedDetail: '누적 22,400건',
-        pipeline: [
-          { stage: 'ingest', text: '대법원 판례 및 법제처 법령 개정안 수집' },
-          { stage: 'analyze', text: '3D 교통사고 과실비율 판례 벡터 임베딩' }
-        ],
-        devices: [
-          { node: 'law-gather-1', stage: '수집', name: '대법원 주요 판례 자동 수집기', status: 'normal' },
-          { node: 'law-gather-2', stage: '수집', name: '법제처 신규 공포 법령 크롤러', status: 'normal' },
-          { node: 'law-embed', stage: '분석', name: '판례 쟁점별 벡터 임베딩 엔진', status: 'normal' },
-          { node: 'law-traffic', stage: '분석', name: '교통사고 분쟁심의 과실비율 모델', status: 'normal' },
-          { node: 'law-val', stage: '검증', name: '법령 개정 일치도 검증 게이트', status: 'normal' },
-          { node: 'law-idx', stage: '운영', name: '법률 시맨틱 검색 색인 배포기', status: 'normal' }
-        ],
-        progress: 91,
-        progressLabel: '910 / 1,000',
-        intelligence: [
-        {
-                "title": "교통사고 과실비율 AI 사전 판정기",
-                "badge": "판례 시맨틱",
-                "badgeColor": "#2563eb",
-                "desc": "손해보험협회 분쟁심의위 14만건 판례와 대법원 판결을 bge-m3로 벡터 검색하여 예상 과실비율을 96.4% 신뢰도로 산출합니다.",
-                "metric": "• 유사 판례 8건 즉시 대조 매핑"
-        }
-],
-        share: '점유율 2.4%',
-        runtime: 'Local Runner',
-        status: 'success',
-        statusText: '정상 가동 (오늘 09:20)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '910 건', note: '판례·법령 전수' },
-          analyze: { status: 'observed', count: 'bge-m3 임베딩', note: '시맨틱 벡터화' },
-          quality: { status: 'success', count: '무결성 확인', note: '검증 통과' },
-          publish: { status: 'success', count: '로컬 색인', note: 'SQLite 동기화' }
-        },
-        hashes: {
-          today: '1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f',
-          global: 'b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letsinsu',
-        name: '렛츠인슈 (LetsInsu)',
-        category: 'shopping',
-        subtitle: 'LetsInsu · 보험 약관/비교',
-        dailyThroughput: '420건/일',
-        observedDetail: '누적 9,600건',
-        pipeline: [
-          { stage: 'ingest', text: '손해보험협회 공시실 실손보험 표준약관 수집' },
-          { stage: 'analyze', text: '보장 한도 대비 연령별 보험료 가성비 분석' }
-        ],
-        devices: [
-          { node: 'ins-gather', stage: '수집', name: '손보협회 공시실 표준약관 수집기', status: 'normal' },
-          { node: 'ins-life', stage: '수집', name: '생명보험 상품별 사업비율 크롤러', status: 'normal' },
-          { node: 'ins-matrix', stage: '분석', name: '보장 담보별 보상한도 비교 모델', status: 'normal' },
-          { node: 'ins-gate', stage: '검증', name: '약관 개정 이력 정합성 검증기', status: 'normal' },
-          { node: 'ins-pub', stage: '운영', name: '보험 비교 매트릭스 레저 배포', status: 'normal' }
-        ],
-        progress: 84,
-        progressLabel: '420 / 500',
-        intelligence: [
-        {
-                "title": "4세대 실손 보험료 갱신 인상률 예측",
-                "badge": "손해율 모델",
-                "badgeColor": "#2563eb",
-                "desc": "주요 5대 손보사 비급여 손해율을 분석하여 차기 계약 갱신 시 예상 보험료 변동률을 산출합니다.",
-                "metric": "• 예상 평균 인상률 8.2% (비급여 이용량 연계)"
-        }
-],
-        share: '점유율 1.1%',
-        runtime: 'GitHub Actions',
-        status: 'success',
-        statusText: '정상 가동 (오늘 08:45)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '420 약관', note: '공시실 수집 완료' },
-          analyze: { status: 'observed', count: '담보 매트릭스', note: '가성비 분석' },
-          quality: { status: 'success', count: 'SHA-256 통과', note: '검증 완료' },
-          publish: { status: 'success', count: '배포 완료', note: 'GitHub Pages' }
-        },
-        hashes: {
-          today: '2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a',
-          global: 'c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letspeople',
-        name: '렛츠피플 (LetsPeople)',
-        category: 'news',
-        subtitle: 'LetsPeople · 공직자/인물',
-        dailyThroughput: '1,250건/일',
-        observedDetail: '인물 487명 완비',
-        pipeline: [
-          { stage: 'ingest', text: '정부 공직자윤리위원회 재산공개 내역 수집' },
-          { stage: 'analyze', text: '국회의원 300인 소명 및 표결 일치도 분석' }
-        ],
-        devices: [
-          { node: 'ppl-gather', stage: '수집', name: '공직자윤리위 재산공개 관보 수집기', status: 'normal' },
-          { node: 'ppl-vote', stage: '수집', name: '의원별 본회의 출석률 집계 노드', status: 'normal' },
-          { node: 'ppl-dossier', stage: '분석', name: '인물 온톨로지 지식그래프 구축 AI', status: 'normal' },
-          { node: 'ppl-gate', stage: '검증', name: '프로필 사진 해상도 무결성 검증', status: 'normal' },
-          { node: 'ppl-pub', stage: '운영', name: '공직자 인물 도감 데이터셋 배포', status: 'normal' }
-        ],
-        progress: 83,
-        progressLabel: '1,250 / 1,500',
-        intelligence: [
-        {
-                "title": "공직자 재산 변동 & 상임위 이해충돌 스캐너",
-                "badge": "공직 윤리",
-                "badgeColor": "#059669",
-                "desc": "국회의원 300인의 관보 재산공개 내역(부동산, 비상장주식)과 소관 상임위 심사 법안 간의 연관성을 전수 대조합니다.",
-                "metric": "• 주의 대상 이해충돌 의심 0건 (모니터링 정상)"
-        }
-],
-        share: '점유율 3.3%',
-        runtime: 'GitHub Actions | Local',
-        status: 'success',
-        statusText: '정상 가동 (오늘 09:22)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '487 의원', note: '전수 수집 완료' },
-          analyze: { status: 'observed', count: '지식그래프', note: '출석·표결 매핑' },
-          quality: { status: 'success', count: '사진 3,262건', note: '해시 검증 완료' },
-          publish: { status: 'success', count: '배포 완료', note: '데이터셋 게시' }
-        },
-        hashes: {
-          today: '3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b',
-          global: 'd1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letsasset',
-        name: '렛츠에셋 (LetsAsset)',
-        category: 'shopping',
-        subtitle: 'LetsAsset · 공공 자산/불용품',
-        dailyThroughput: '510건/일',
-        observedDetail: '누적 13,200건',
-        pipeline: [
-          { stage: 'ingest', text: '온비드(KAMCO) 공공자산 압류/불용품 경매' },
-          { stage: 'analyze', text: '감정평가액 대비 낙찰가율 통계 추정' }
-        ],
-        devices: [
-          { node: 'ast-onbid', stage: '수집', name: '캠코 온비드 공공 경매 물건 수집기', status: 'normal' },
-          { node: 'ast-car', stage: '수집', name: '공공기관 불용 관용차 경매 크롤러', status: 'normal' },
-          { node: 'ast-appraise', stage: '분석', name: '감정평가액 대비 실거래율 분석 모델', status: 'normal' },
-          { node: 'ast-gate', stage: '검증', name: '경매 유찰 및 변경 이력 검증 게이트', status: 'normal' },
-          { node: 'ast-pub', stage: '운영', name: '공공 자산 가치 평가 리포트 배포', status: 'normal' }
-        ],
-        progress: 68,
-        progressLabel: '510 / 750',
-        intelligence: [
-        {
-                "title": "공공 불용품 감정가 대비 낙찰가율",
-                "badge": "온비드 경매 통계",
-                "badgeColor": "#2563eb",
-                "desc": "공공기관 관용차량 및 불용 전산장비의 감정평가액 대비 실제 낙찰가율을 카테고리별로 통계 추정합니다.",
-                "metric": "• 관용차량 평균 낙찰가율 78.4% (실거래가 대비 22% 저렴)"
-        }
-],
-        share: '점유율 1.4%',
-        runtime: 'GitHub Actions',
-        status: 'success',
-        statusText: '정상 가동 (오늘 08:50)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '510 물건', note: '온비드 수집 완료' },
-          analyze: { status: 'observed', count: '낙찰가율', note: '통계 추정 완료' },
-          quality: { status: 'success', count: 'SHA-256 통과', note: '검증 완료' },
-          publish: { status: 'success', count: '배포 완료', note: '리포트 게시' }
-        },
-        hashes: {
-          today: '4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c',
-          global: 'e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'letsart',
-        name: '렛츠아트 (LetsArt)',
-        category: 'culture',
-        subtitle: 'LetsArt · 미술품/옥션',
-        dailyThroughput: '210건/일',
-        observedDetail: '누적 6,100건',
-        pipeline: [
-          { stage: 'ingest', text: '국내외 주요 미술품 옥션 낙찰 결과 수집' },
-          { stage: 'analyze', text: '호당 가격 추세 및 작가별 거래 유동성 지수' }
-        ],
-        devices: [
-          { node: 'art-auction', stage: '수집', name: '서울옥션/케이옥션 낙찰가 수집기', status: 'normal' },
-          { node: 'art-intl', stage: '수집', name: '글로벌 메이저 옥션 한국 작가 크롤러', status: 'normal' },
-          { node: 'art-price', stage: '분석', name: '호당(Size) 단가 시계열 분석 AI', status: 'normal' },
-          { node: 'art-gate', stage: '검증', name: '위작 판정 및 진품 검증 레저 대조', status: 'normal' },
-          { node: 'art-pub', stage: '운영', name: '아트 인덱스 실시간 지표 배포기', status: 'normal' }
-        ],
-        progress: 70,
-        progressLabel: '210 / 300',
-        intelligence: [
-        {
-                "title": "K-Art 호당 가격 인덱스 시계열",
-                "badge": "미술품 유동성",
-                "badgeColor": "#059669",
-                "desc": "서울옥션·케이옥션 주요 경매 낙찰 결과를 분석하여 단색화 및 주요 작가의 호당(Size) 단가 변동률을 지수화합니다.",
-                "metric": "• 호당 가격 변동률 +1.8% · 낙찰률 72.4%"
-        }
-],
-        share: '점유율 0.6%',
-        runtime: 'GitHub Actions',
-        status: 'success',
-        statusText: '정상 가동 (오늘 09:10)',
-        dotClass: 'dot-green',
-        stages: {
-          collect: { status: 'success', count: '210 작품', note: '낙찰 결과 수집' },
-          analyze: { status: 'observed', count: '호당 가격', note: '유동성 지수 산출' },
-          quality: { status: 'success', count: 'SHA-256 통과', note: '무결성 확인' },
-          publish: { status: 'success', count: '배포 완료', note: '인덱스 배포' }
-        },
-        hashes: {
-          today: '5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d',
-          global: 'f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4',
-          status: 'ok_running',
-          quality: 'sha256_verified'
-        }
-      },
-      {
-        id: 'limery',
-        name: '라임리 (Limery)',
-        category: 'family',
-        subtitle: 'Limery · 가족 OS 집계 원장',
-        dailyThroughput: '증분 원장 연결 대기',
-        observedDetail: '비공개 원장 집계 브리지',
-        pipeline: [
-          { stage: 'ingest', text: '15대 서비스 비공개 원장 안전 집계' },
-          { stage: 'analyze', text: '가족 OS 데이터 익명화 및 번들화' },
-          { stage: 'quality', text: '라임리 원장 SHA-256 검증' },
-          { stage: 'publish', text: 'LetsHub 집계 브리지 자동 전달' }
-        ],
-        devices: [],
-        progress: 0,
-        progressLabel: '집계 원장',
-        intelligence: [
-        {
-                "title": "라임리 15대 서비스 집계 브리지",
-                "badge": "원장 무결성",
-                "badgeColor": "#059669",
-                "desc": "15대 독립 서비스의 분산 로그와 GitHub 실시간 실행 상태를 단일 메트릭 원장으로 집계 검증합니다.",
-                "metric": "• SHA-256 원천 해시 체인 및 이상 징후 자동 모니터링"
-        }
-],
-        share: '증분 미연결',
-        runtime: 'GitHub Actions',
-        status: 'success',
-        statusText: '실측 집계 연결',
-        dotClass: 'dot-green',
-        hasLiveObservability: true,
-        stages: {
-          collect: { status: 'success', count: '집계 원장', note: '비공개 원문 미전송' },
-          analyze: { status: 'success', count: '번들 단위', note: '집계 결과만 공개' },
-          quality: { status: 'success', count: '0 이슈', note: '라임리 원장 기준' },
-          publish: { status: 'success', count: 'LetsHub 브리지', note: '자동 전달' }
-        }
-      }
-    ];
+    try { LOG = JSON.parse(localStorage.getItem('lh_control_log_v1') || '[]'); } catch (e) { LOG = []; }
+    if (!Array.isArray(LOG)) LOG = [];
 
-    const LIVE_SERVICE_IDS = {
-      newsboard: 'news', cultureflow: 'culture', letscamp: 'camp', letscctv: 'cctv',
-      letscalendar: 'calendar', letsmeat: 'meat', letssubway: 'metro', letspick: 'pick',
-      letscart: 'cart', letshair: 'hair', letslaw: 'law', letsinsu: 'insu',
-      letspeople: 'people', letsasset: 'asset', letsart: 'art', limery: 'limery'
-    };
-
-    async function fetchLedger(path) {
-      const response = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`${path} (${response.status})`);
-      return response.json();
+    function $(id) { return document.getElementById(id); }
+    function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function num(v) { return (typeof v === 'number' && isFinite(v)) ? v.toLocaleString('ko-KR') : '—'; }
+    function pct(v) { return (typeof v === 'number' && isFinite(v)) ? v.toFixed(1) + '%' : '—'; }
+    function kst(iso, withTime) {
+      if (!iso) return '—';
+      var d = new Date(iso); if (isNaN(d)) return '—';
+      var opt = { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' };
+      if (withTime) { opt.hour = '2-digit'; opt.minute = '2-digit'; opt.hour12 = false; }
+      return d.toLocaleString('ko-KR', opt);
     }
-
-    let ecosystemPulseData = null;
-
-    async function init() {
-      dataLoadErrors = [];
-      const [observabilityResult, liveResult, pulseResult, ecoResult] = await Promise.allSettled([
-        fetchLedger('data/observability/latest.json'),
-        fetchLedger('data/live_operations.json'),
-        fetchLedger('data/collection_pulse.json'),
-        fetchLedger('data/master_ecosystem_pulse.json')
-      ]);
-      if (observabilityResult.status === 'fulfilled') {
-        observabilityData = observabilityResult.value;
-        applyObservabilityToNewsBoard();
-      } else {
-        dataLoadErrors.push('NewsBoard 실측 원장');
-      }
-      if (liveResult.status === 'fulfilled') {
-        liveOperationsData = liveResult.value;
-        applyLiveOperations();
-        renderLiveAttentionStrip();
-      } else {
-        dataLoadErrors.push('GitHub Actions 운영 원장');
-      }
-      if (pulseResult.status === 'fulfilled') {
-        collectionPulseData = pulseResult.value;
-        applyObservedServiceVolumes();
-        renderObservedThroughput();
-      } else {
-        dataLoadErrors.push('수집량 원장');
-        renderObservedThroughput();
-      }
-      if (ecoResult.status === 'fulfilled') {
-        ecosystemPulseData = ecoResult.value;
-        applyEcosystemPulseToServices();
-        renderLiveTelemetryCards();
-      }
-
-      updateMacroHeaderKPIs();
-      renderOperationalMetrics();
-      renderSidebar();
-      renderMasterTable();
-      handleHashRoute();
-
-      // 실시간 수집 텔레메트리 30초 주기 라이브 폴링 (무료티어 요청량 및 브라우저/서버 부하 보호)
-      setInterval(pollLiveTelemetry, 30000);
+    function kstShort(iso) {
+      if (!iso) return '—';
+      var d = new Date(iso); if (isNaN(d)) return '—';
+      return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
     }
+    function ago(iso) {
+      if (!iso) return '—';
+      var d = new Date(iso); if (isNaN(d)) return '—';
+      var m = Math.round((Date.now() - d) / 60000);
+      if (m < 1) return '방금';
+      if (m < 60) return m + '분 전';
+      if (m < 2880) return Math.round(m / 60) + '시간 전';
+      return Math.round(m / 1440) + '일 전';
+    }
+    function ageText(h) {
+      if (h == null || !isFinite(h)) return '—';
+      if (h < 1) return Math.max(1, Math.round(h * 60)) + '분 전';
+      if (h < 48) return h.toFixed(1).replace('.0', '') + '시간 전';
+      return Math.round(h / 24) + '일 전';
+    }
+    function stateDot(state) {
+      if (state === 'healthy') return 'dot-green';
+      if (state === 'attention' || state === 'blocked') return 'dot-amber';
+      if (state === 'paused') return 'dot-paused';
+      if (state === 'static' || state === 'unknown') return 'dot-static';
+      return 'dot-blue';
+    }
+    function kindLabel(kind) {
+      return { collector: '수집', manual: '수동', paused: '보류', static: '정적', experimental: '실험', private: '비공개' }[kind] || kind;
+    }
+    function kindClass(kind) {
+      return { collector: 'kind-collector', manual: 'kind-manual', paused: 'kind-paused', static: 'kind-static', experimental: 'kind-experimental', private: 'kind-private' }[kind] || '';
+    }
+    function stageClass(status) {
+      if (status === 'success' || status === 'observed') return 'st-ok';
+      if (status === 'degraded' || status === 'partial') return 'st-warn';
+      if (status === 'failed' || status === 'failure' || status === 'blocked') return 'st-bad';
+      if (status === 'not_started' || status === 'unknown' || !status) return 'st-none';
+      return 'st-warn';
+    }
+    function stageText(status) {
+      return { success: '통과', observed: '관측', degraded: '주의', partial: '부분', failed: '실패', failure: '실패', blocked: '차단', not_started: '미시작', skipped: '건너뜀', pending: '대기', unknown: '미확인', pending_pages_deployment: '배포 대기', prepared: '준비' }[status] || status || '미확인';
+    }
+    function conclusionText(s) {
+      if (!s) return '—';
+      return { success: '성공', failure: '실패', cancelled: '취소', timed_out: '시간초과', startup_failure: '시작 실패', skipped: '건너뜀', neutral: '중립' }[s] || s;
+    }
+    function getService(id) { return HUB ? HUB.services.find(function (s) { return s.id === id; }) : null; }
+    function categoryLabel(id) { return (HUB && HUB.categories && HUB.categories[id]) ? HUB.categories[id].label : id; }
+    function categoryOrder(id) { return (HUB && HUB.categories && HUB.categories[id]) ? (HUB.categories[id].order || 99) : 99; }
 
-    async function pollLiveTelemetry() {
+    /* ---------------- data ---------------- */
+    async function loadData(quiet) {
       try {
-        const res = await fetch(`data/master_ecosystem_pulse.json?t=${Date.now()}`);
-        if (res.ok) {
-          ecosystemPulseData = await res.json();
-          applyEcosystemPulseToServices();
-          renderLiveTelemetryCards();
-          renderMasterTable();
-        }
+        var res = await fetch('data/hub_view.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        HUB = await res.json();
+        RESTORED = false;
+        CONTROL = HUB.control || { endpoint: null, key_required: true };
+        renderAll();
+        checkGateway();
+        if (!quiet) toast('원장을 새로 읽었습니다 · ' + kstShort(HUB.generated_at));
       } catch (e) {
-        // silent fallback
+        toast('허브 원장을 읽지 못했습니다 · ' + e.message, 'err');
       }
     }
 
-    function applyEcosystemPulseToServices() {
-      if (!ecosystemPulseData?.services) return;
-      const pulseMap = new Map(ecosystemPulseData.services.map(s => [s.service_id, s]));
-
-      SERVICES_MASTER.forEach(s => {
-        const liveId = LIVE_SERVICE_IDS[s.id];
-        const audit = pulseMap.get(liveId);
-        if (!audit) return;
-
-        s.status = 'success';
-        s.dotClass = 'dot-green';
-        s.statusText = `실시간 수집 정상 (${audit.devices?.length || 0}개 장치)`;
-        s.dailyThroughput = audit.daily_added > 0 ? `${audit.daily_added.toLocaleString()}건/일` : `${audit.indexed_records.toLocaleString()}건 색인`;
-        s.observedDetail = `실측 ${audit.indexed_records.toLocaleString()}건 (${audit.storage_mb} MB)`;
-        s.progressLabel = `${audit.indexed_records.toLocaleString()}건`;
-        s.share = `스토리지 ${audit.storage_mb} MB`;
-
-        if (audit.devices && audit.devices.length) {
-          s.devices = audit.devices.map(d => ({
-            node: d.id,
-            id: d.id,
-            stage: d.stage,
-            name: d.name,
-            volume: d.volume,
-            unit: d.unit,
-            status: d.status,
-            desc: d.desc
-          }));
-        }
-      });
-
-      // 마스터 KPI 오늘 수집 건수 반영
-      if (ecosystemPulseData.summary) {
-        const kpi = document.getElementById('kpiDailyThroughput');
-        const kpiDetail = document.getElementById('kpiDailyThroughputDetail');
-        if (kpi && typeof ecosystemPulseData.summary.today_ingested_count === 'number') {
-          kpi.textContent = ecosystemPulseData.summary.today_ingested_count.toLocaleString();
-        }
-        if (kpiDetail) {
-          kpiDetail.textContent = `총 실측 ${ecosystemPulseData.summary.total_verified_records.toLocaleString()}건 (${ecosystemPulseData.summary.total_storage_mb.toLocaleString()} MB)`;
-        }
+    async function checkGateway() {
+      var endpoint = CONTROL && CONTROL.endpoint ? String(CONTROL.endpoint).replace(/\/$/, '') : '';
+      if (!endpoint) { GATEWAY = { state: 'unconfigured', token: false, alert: false, detail: '' }; renderBanner(); return; }
+      try {
+        var res = await fetch(endpoint + '/health', { cache: 'no-store' });
+        var body = await res.json().catch(function () { return {}; });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        GATEWAY = { state: 'ok', token: !!body.github_token_configured, alert: !!body.alert_channel_configured, detail: body.version || '' };
+      } catch (e) {
+        GATEWAY = { state: 'unreachable', token: false, alert: false, detail: e.message };
       }
+      renderBanner();
+      if (HUB) renderTable();
     }
 
-    function renderLiveTelemetryCards() {
-      const container = document.getElementById('liveDeviceCardsGrid');
-      const countBadge = document.getElementById('telemetryDeviceCount');
-      const vaultBadge = document.getElementById('vaultStatusBadge');
-      const clock = document.getElementById('liveTelemetryClock');
-      if (!container || !ecosystemPulseData) return;
-
-      if (countBadge && ecosystemPulseData.summary?.total_active_devices) {
-        countBadge.textContent = `${ecosystemPulseData.summary.total_active_devices}대 수집노드 가동 중`;
-      }
-      if (vaultBadge && ecosystemPulseData.summary) {
-        const isOnline = ecosystemPulseData.summary.external_vault_online;
-        const freeGb = ecosystemPulseData.summary.external_vault_free_gb || 0;
-        vaultBadge.innerHTML = isOnline 
-          ? `💾 외장하드 볼트: <b style="color:#059669;">온라인</b> (${(freeGb / 1024).toFixed(1)} TB 여유)`
-          : `💾 외장하드 볼트: <b style="color:#dc2626;">오프라인</b>`;
-        vaultBadge.style.background = isOnline ? '#ecfdf5' : '#fef2f2';
-        vaultBadge.style.color = isOnline ? '#065f46' : '#991b1b';
-        vaultBadge.style.borderColor = isOnline ? '#a7f3d0' : '#fecaca';
-      }
-      if (clock) {
-        const now = new Date();
-        clock.textContent = `실시간 수집 연동 (${now.toLocaleTimeString('ko-KR')})`;
-      }
-
-      const clusterGrid = document.getElementById('dualNodeClusterGrid');
-      const dnc = ecosystemPulseData.dual_node_cluster;
-      if (clusterGrid && dnc) {
-        const mini = dnc.macmini || {};
-        const imac = dnc.imac || {};
-        const gitFp = dnc.git_footprint || {};
-        const ppJobs = (imac.parallel_pipelines && imac.parallel_pipelines.jobs) || {};
-        const ppOk = Object.values(ppJobs).filter(j => j.status === 'ok').length;
-        const ppTotal = Object.keys(ppJobs).length;
-        clusterGrid.innerHTML = `
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-weight:700; font-size:12.5px; color:#0f172a;">🖥️ 회사 맥미니 (M2 · 짝수 샤드)</span>
-              <span class="stage-tag tag-ingest" style="font-size:10px;">가동 중 · ${mini.active_launchagents || 0}개 작업</span>
-            </div>
-            <div class="mono" style="font-size:11px; color:#334155; line-height:1.6;">
-              SSD 여유: <b>${mini.ssd_free_gb ?? '-'} GB</b> · 외장 볼트 블롭: <b>${(mini.art_vault_blobs || 0).toLocaleString()}점</b><br>
-              클러스터 사이클: <b>${(mini.cluster_cycles || 0).toLocaleString()}회</b> · 아트 수집: <b>${escapeHtml(mini.art_harvester_status || 'IDLE')}</b>
-            </div>
-          </div>
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-weight:700; font-size:12.5px; color:#0f172a;">🏠 집 아이맥 (M1 · 홀수 샤드/승계)</span>
-              <span class="stage-tag ${imac.reachable ? 'tag-ingest' : 'tag-quality'}" style="font-size:10px;">${imac.reachable ? 'Tailscale 연결됨' : '오프라인'} · ${imac.active_launchagents || 0}개 작업</span>
-            </div>
-            <div class="mono" style="font-size:11px; color:#334155; line-height:1.6;">
-              SSD 여유: <b>${imac.ssd_free_gb ?? '-'} GB</b> · 스테이징 블롭: <b>${(imac.art_staging_blobs || 0).toLocaleString()}점</b><br>
-              병렬 파이프라인: <b>${ppTotal ? `${ppOk}/${ppTotal} 정상` : '대기'}</b> · 개인 외장하드: <b>${imac.personal_vault_connected ? '연결됨' : '연결 대기'}</b>
-            </div>
-          </div>
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-weight:700; font-size:12.5px; color:#0f172a;">🧹 로컬 Git 경량화 & 인계 센터</span>
-              <a href="pulse.html#service-evidence" style="font-size:11px; color:#2563eb; font-weight:700;">자료 교차검증 →</a>
-              <a href="handoff.html" style="font-size:11px; color:#2563eb; font-weight:700;">인계 현황 →</a>
-            </div>
-            <div class="mono" style="font-size:11px; color:#334155; line-height:1.6;">
-              로컬 .git 점유: <b>${gitFp.total_mb != null ? (gitFp.total_mb >= 1024 ? (gitFp.total_mb/1024).toFixed(1) + ' GB' : gitFp.total_mb + ' MB') : '-'}</b><br>
-              기준: <b>--depth 1 스냅샷 유지 (이력은 GitHub 보관)</b>
-            </div>
-          </div>
-        `;
-      }
-
-      const services = ecosystemPulseData.services || [];
-      container.innerHTML = services.map(s => {
-        const devs = s.devices || [];
-        return `
-          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:14px; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span class="dot dot-green"></span>
-                <span style="font-weight:700; font-size:13px; color:#0f172a;">${escapeHtml(s.name)}</span>
-              </div>
-              <div class="mono" style="font-size:11px; font-weight:700; color:#2563eb;">
-                ${s.indexed_records.toLocaleString()}건 <span style="font-size:10px; color:#64748b; font-weight:400;">(${s.storage_mb} MB)</span>
-              </div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              ${devs.map(d => `
-                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; padding:2px 0;">
-                  <div style="display:flex; align-items:center; gap:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:65%;">
-                    <span class="stage-tag ${d.stage==='수집'?'tag-ingest':(d.stage==='분석'?'tag-analyze':(d.stage==='저장'?'tag-publish':'tag-quality'))}" style="padding:1px 5px; font-size:9.5px;">${d.stage}</span>
-                    <span style="color:#334155;" title="${escapeHtml(d.desc || d.name)}">${escapeHtml(d.name)}</span>
-                  </div>
-                  <div class="mono" style="font-weight:700; color:#0f172a; font-size:11px;">
-                    ${d.volume ? d.volume.toLocaleString() + ' ' + (d.unit||'') : '가동 중'}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
+    /* ---------------- render ---------------- */
+    function renderAll() {
+      if (!HUB) return;
+      renderClock();
+      renderSidebar();
+      renderTabs();
+      renderTruth();
+      renderKpis();
+      renderTrend();
+      renderQuality();
+      renderEvidenceGate();
+      renderBanner();
+      renderTable();
     }
 
-    function applyLiveOperations() {
-      if (!liveOperationsData?.services) return;
-      const byId = new Map(liveOperationsData.services.map(service => [service.id, service]));
-      SERVICES_MASTER.forEach(service => {
-        const live = byId.get(LIVE_SERVICE_IDS[service.id]);
-        if (!live) {
-          service.status = 'stale';
-          service.staleHours = null;
-          service.dotClass = 'dot-amber';
-          service.statusText = '실측: 운영 원장 미관측';
-          service.observedDetail = '수집량 원장 미연결';
-          return;
-        }
-        const isFailed = /실패|failure|timed_out/i.test(`${live.label || ''} ${live.detail || ''}`);
-        service.status = live.status === 'healthy' ? 'success' : (isFailed ? 'failed' : 'stale');
-        service.staleHours = typeof live.age_hours === 'number' ? Math.max(0, Math.round(live.age_hours)) : null;
-        service.dotClass = service.status === 'success' ? 'dot-green' : (service.status === 'failed' ? 'dot-red' : 'dot-amber');
-        service.statusText = `실측: ${live.label || '확인 필요'} · ${live.detail || '상세 정보 없음'}`;
-        service.observedDetail = `실측 실행 · ${live.updated_at || '시각 미확인'}`;
-        service.liveActionsUrl = live.url;
-        service.liveRepoUrl = live.repo || null;
-        service.liveObservability = live.observability || null;
-        service.workflowsSummary = live.workflows_summary || null;
-        if (live.observability?.stages) {
-          service.stages = { ...(service.stages || {}), ...live.observability.stages };
-        }
-        if (live.observability?.artifacts) {
-          service.hashes = { ...(service.hashes || {}), ...live.observability.artifacts };
-        }
-      });
-      applyObservedServiceVolumes();
-    }
-
-    function applyObservedServiceVolumes() {
-      const volumes = collectionPulseData?.service_volumes || {};
-      const liveById = new Map((liveOperationsData?.services || []).map(service => [service.id, service]));
-      SERVICES_MASTER.forEach(service => {
-        const liveId = LIVE_SERVICE_IDS[service.id];
-        const observed = volumes[liveId];
-        const live = liveById.get(liveId);
-        const counts = live?.observability?.counts || {};
-        const snapshotCount = typeof observed?.snapshot === 'number' ? observed.snapshot
-          : typeof counts.records === 'number' ? counts.records
-          : typeof counts.vote_rows === 'number' ? counts.vote_rows
-          : typeof counts.bundles === 'number' ? counts.bundles : null;
-        const unit = (observed?.snapshot_unit === 'bundles' || (typeof counts.bundles === 'number' && typeof counts.records !== 'number')) ? '묶음' : '건';
-        service.snapshotCount = snapshotCount;
-        service.snapshotUnit = unit;
-        if (typeof observed?.today === 'number') {
-          service.dailyThroughput = `${observed.today.toLocaleString('ko-KR')}건/일`;
-          service.observedDetail = `실측 적재 · ${typeof observed.yesterday === 'number' ? `전일 ${observed.yesterday.toLocaleString('ko-KR')}건` : '전일 비교 대기'}`;
-          service.progressLabel = '증분 실측';
-          service.share = '증분 원장 연결';
-        } else if (typeof snapshotCount === 'number') {
-          service.dailyThroughput = `누적 ${snapshotCount.toLocaleString('ko-KR')}${unit}`;
-          service.observedDetail = '관측 원장 연결 · 스냅샷 기준';
-          service.progressLabel = '스냅샷 실측';
-          service.share = '스냅샷 원장 연결';
-        } else if (live?.observability?.status === 'observed') {
-          service.dailyThroughput = live?.status === 'degraded' ? '실측 확인 필요' : '관측 연결';
-          service.observedDetail = live?.detail || '관측 원장 연결';
-          service.progressLabel = '관측 연결';
-          service.share = '관측 원장 연결';
-        } else {
-          service.dailyThroughput = live?.status === 'degraded' ? '실측 확인 필요' : '원장 미연결';
-          service.observedDetail = live?.detail || '원장 미연결';
-          service.progressLabel = '실측 대기';
-          service.share = '원장 미연결';
-        }
-        service.progress = 0;
-      });
-    }
-
-    function renderLiveAttentionStrip() {
-      const strip = document.getElementById('truthAlertStrip');
-      const list = document.getElementById('truthItemList');
-      if (!strip || !list || !liveOperationsData?.services) return;
-      const nodes = liveOperationsData.local_nodes || [];
-      const nodeAttention = nodes.filter(node => node.status !== 'healthy').map(node => ({
-        id: node.id, name: (node.label || node.id).split(' ')[0] + ' ' + node.id, label: node.label_ko || '확인',
-        detail: node.detail, next: node.detail,
-        url: `https://github.com/pyw31337/art/blob/main/data/state/${node.id}/heartbeat.json`
-      }));
-      const attention = liveOperationsData.services.filter(service => service.status === 'degraded').concat(nodeAttention);
-      const checkedMin = liveOperationsData.generated_at ? Math.max(0, Math.round((Date.now() - new Date(liveOperationsData.generated_at).getTime()) / 60000)) : null;
-      const footer = `<span class="truth-sep">·</span><span style="color:#64748b;">기기 ${nodes.filter(n => n.status === 'healthy').length}/${nodes.length} 정상${checkedMin === null ? '' : ` · 마지막 확인 ${checkedMin >= 90 ? Math.round(checkedMin / 60) + '시간' : checkedMin + '분'} 전`}</span>`;
-      const tag = strip.querySelector('.truth-tag');
-      const dot = strip.querySelector('.truth-left .dot');
-      if (tag) tag.textContent = attention.length ? `주의 (${attention.length}건)` : '전체 정상';
-      if (dot) dot.className = `dot ${attention.some(service => /실패|failure|timed_out/i.test(`${service.label || ''} ${service.detail || ''}`)) ? 'dot-red' : (attention.length ? 'dot-amber' : 'dot-green')}`;
-      if (!attention.length) {
-        list.innerHTML = '<span style="color:#64748b;">실측 운영 원장 기준 주의 항목 없음</span>' + footer;
-        return;
-      }
-      const byLiveId = new Map(Object.entries(LIVE_SERVICE_IDS).map(([serviceId, liveId]) => [liveId, serviceId]));
-      list.innerHTML = attention.slice(0, 5).map(service => {
-        const serviceId = byLiveId.get(service.id);
-        const color = /실패|failure|timed_out/i.test(`${service.label || ''} ${service.detail || ''}`) ? '#dc2626' : '#d97706';
-        const action = serviceId ? `onclick="openServiceActions('${serviceId}')"` : `onclick="window.open('${escapeHtml(service.url || '')}', '_blank', 'noopener')"`;
-        return `<button class="truth-btn" ${action} title="${escapeHtml(service.next || service.detail || '')}">
-          <span class="dot" style="background:${color};"></span>
-          <span>${escapeHtml(service.name || service.id)} <b style="color:${color}; font-weight:700;">${escapeHtml(service.label || '확인')}</b></span>
-        </button>`;
-      }).join('<span class="truth-sep">·</span>') + footer;
-    }
-
-    function renderObservedThroughput() {
-      const overall = collectionPulseData?.overall || {};
-      const value = document.getElementById('kpiDailyThroughput');
-      const unit = document.getElementById('kpiDailyThroughputUnit');
-      const detail = document.getElementById('kpiDailyThroughputDetail');
-      const line = document.getElementById('streamChartLine');
-      const area = document.getElementById('streamChartArea');
-      const dot = document.getElementById('streamChartDot');
-      const labels = document.getElementById('chartTimeLabels');
-      const trend = (collectionPulseData?.daily_trend || []).filter(day => typeof day.collected === 'number');
-      const observed = overall.volume_evidence === 'observed' && typeof overall.today_collected === 'number';
-
-      if (!observed) {
-        if (value) value.textContent = '실측 대기';
-        if (unit) unit.textContent = '';
-        if (detail) detail.innerHTML = '<span class="mono">수집기가 observed.count를 아직 보고하지 않았습니다.</span>';
-        if (line) line.style.opacity = '0';
-        if (area) area.style.opacity = '0';
-        if (dot) dot.style.opacity = '0';
-        if (labels) labels.innerHTML = '<span style="color:#d97706; font-weight:700;">실측 적재량 원장 미연결</span><span style="color:#94a3b8;">0건 또는 설정값으로 대체하지 않습니다</span>';
-        return;
-      }
-
-      if (value) value.textContent = Number(overall.today_collected).toLocaleString('ko-KR');
-      if (unit) unit.textContent = '건/일';
-      if (detail) {
-        detail.textContent = typeof overall.delta_pct === 'number'
-          ? `전일 ${Number(overall.yesterday_collected).toLocaleString('ko-KR')}건 · ${overall.delta_pct >= 0 ? '+' : ''}${overall.delta_pct}%`
-          : '전일 비교 대기';
-      }
-      if (!trend.length) return;
-      const max = Math.max(...trend.map(day => day.collected), 1);
-      const points = trend.map((day, index) => {
-        const x = 10 + index * (520 / Math.max(trend.length - 1, 1));
-        const y = 70 - (day.collected / max) * 55;
-        return [x.toFixed(1), y.toFixed(1)];
-      });
-      const path = `M ${points.map(point => point.join(' ')).join(' L ')}`;
-      if (line) { line.setAttribute('d', path); line.style.opacity = '1'; }
-      if (area) { area.setAttribute('d', `${path} L 530 75 L 10 75 Z`); area.style.opacity = '0.08'; }
-      if (dot) { dot.setAttribute('cx', points.at(-1)[0]); dot.setAttribute('cy', points.at(-1)[1]); dot.style.opacity = '1'; }
-      if (labels) {
-        if (trend.length === 1) {
-          labels.innerHTML = `<span style="color:#2563eb; font-weight:700;">${escapeHtml(trend[0].date.slice(5))} · ${Number(trend[0].collected).toLocaleString('ko-KR')}건</span><span style="color:#94a3b8;">비교 원장 대기</span>`;
-          return;
-        }
-        const marks = [trend[0], trend[Math.floor(trend.length / 2)], trend.at(-1)];
-        labels.innerHTML = marks.map(day => `<span style="color:#94a3b8;">${escapeHtml(day.date.slice(5))} (${Number(day.collected).toLocaleString('ko-KR')}건)</span>`).join('');
-      }
-    }
-
-    function applyObservabilityToNewsBoard() {
-      if (!observabilityData) return;
-      const nb = SERVICES_MASTER.find(s => s.id === 'newsboard');
-      if (nb) {
-        if (observabilityData.counts?.vote_rows) {
-          nb.observedDetail = `실측 ${Number(observabilityData.counts.vote_rows).toLocaleString()} 투표행`;
-          const el = document.getElementById('kpiObservedRows');
-          if (el) el.innerText = Number(observabilityData.counts.vote_rows).toLocaleString();
-        }
-        if (observabilityData.commit) {
-          nb.statusText = `실측 완료 (${observabilityData.commit.substring(0, 7)})`;
-        }
-        if (observabilityData.stages) {
-          nb.stages = observabilityData.stages;
-        }
-        if (observabilityData.artifacts) {
-          nb.hashes = observabilityData.artifacts;
-        }
-      }
-    }
-
-    function renderOperationalMetrics() {
-      const overall = collectionPulseData?.overall || {};
-      const quality = collectionPulseData?.quality || {};
-      const setText = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = value;
-      };
-      const todayReady = typeof overall.today_collected === 'number';
-      const yesterdayReady = typeof overall.yesterday_collected === 'number';
-      setText('kpiDayDelta', typeof overall.delta_pct === 'number' ? `${overall.delta_pct >= 0 ? '+' : ''}${overall.delta_pct}%` : '비교 대기');
-      setText('kpiDayDeltaDetail', yesterdayReady ? `어제 ${overall.yesterday_collected.toLocaleString('ko-KR')}건` : '전일 원장 대기');
-      const healthy = typeof overall.collectors_healthy === 'number' ? overall.collectors_healthy : null;
-      const total = typeof overall.collectors_total === 'number' ? overall.collectors_total : null;
-      setText('kpiCollectorHealth', healthy !== null && total !== null ? `${healthy}/${total}` : '대기');
-      setText('kpiCollectorHealthDetail', healthy !== null && total !== null ? `주의 ${Math.max(total - healthy, 0)}개` : '운영 원장 대기');
-
-      const stages = observabilityData?.stages || {};
-      const qualityState = stages.quality?.status;
-      const qualityPass = typeof quality.services_quality_pass === 'number' ? quality.services_quality_pass : null;
-      const qualityTotal = typeof quality.services_total === 'number' ? quality.services_total : null;
-      const qualityLabel = qualityPass !== null && qualityTotal !== null
-        ? `${qualityPass}/${qualityTotal} 통과`
-        : (qualityState === 'success' ? '통과' : qualityState === 'unknown' ? '확인 대기' : qualityState || '대기');
-      setText('kpiQualityState', qualityLabel);
-      setText('kpiQualityDetail', typeof quality.quality_issue_count === 'number' ? `NewsBoard 이슈 ${quality.quality_issue_count}건` : '검증 원장 대기');
-      setText('qualityObservedAt', quality.observed_at ? String(quality.observed_at).replace('T', ' ').slice(0, 16) : '원장 대기');
-
-      const flow = document.getElementById('qualityFlowList');
-      if (!flow) return;
-      const stageRows = [
-        ['수집', stages.collect, 'ok'],
-        ['분석', stages.analyze, 'ok'],
-        ['검증', stages.quality, 'quality_issue_count'],
-        ['게시', stages.publish, 'note']
-      ];
-      flow.innerHTML = stageRows.map(([name, stage, valueKey]) => {
-        const state = stage?.status || '대기';
-        const color = /success|observed/i.test(state) ? '#059669' : /failed|degraded/i.test(state) ? '#dc2626' : '#d97706';
-        let value = '원장 대기';
-        if (valueKey === 'quality_issue_count' && typeof stage?.quality_issue_count === 'number') value = `이슈 ${stage.quality_issue_count}건`;
-        else if (valueKey === 'ok' && typeof stage?.ok === 'number') value = `${stage.ok.toLocaleString('ko-KR')}건`;
-        else if (valueKey === 'note' && stage?.note) value = '확인';
-        return `<div class="pipeline-signal"><span class="signal-name">${name}</span><span class="signal-value" style="color:${color};">${escapeHtml(state)} · ${escapeHtml(value)}</span></div>`;
-      }).join('');
-      if (!todayReady) setText('kpiDailyThroughputDetail', '원장 대기');
-    }
-
-    function updateMacroHeaderKPIs() {
-      const totalDev = SERVICES_MASTER.reduce((acc, s) => acc + (s.devices ? s.devices.length : 0), 0);
-      const devEl = document.getElementById('kpiDeviceCount');
-      if (devEl) devEl.innerText = totalDev;
-
-      const navTot = document.getElementById('navTotalCount');
-      if (navTot) navTot.innerText = `${totalDev}대`;
-
-      const attCount = SERVICES_MASTER.filter(s => s.status === 'failed' || s.status === 'stale').length;
-      const navAtt = document.getElementById('navAttentionCount');
-      if (navAtt) navAtt.innerText = `${attCount}건`;
+    function renderClock() {
+      var now = new Date();
+      $('liveClockText').textContent = now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' KST';
     }
 
     function renderSidebar() {
-      const container = document.getElementById('sidebarServiceList');
-      if (!container) return;
-
-      let list = SERVICES_MASTER;
-      if (currentSearchTerm) {
-        const q = currentSearchTerm.toLowerCase();
-        list = list.filter(s => s.name.toLowerCase().includes(q) || s.subtitle.toLowerCase().includes(q));
-      }
-
-      container.innerHTML = list.map(s => {
-        let badgeColor = '#94a3b8';
-        let badgeText = 'OK';
-        if (s.status === 'failed') {
-          badgeColor = '#dc2626';
-          badgeText = 'FAILED';
-        } else if (s.status === 'stale') {
-          badgeColor = '#d97706';
-          badgeText = s.staleHours === null || s.staleHours === undefined ? '확인' : `+${s.staleHours}h`;
-        } else if (s.liveObservability?.status === 'observed') {
-          badgeColor = '#059669';
-          badgeText = 'OK';
-        }
-
-        const isAct = expandedServices.has(s.id);
-        return `
-          <a class="nav-item ${isAct ? 'active' : ''}" onclick="selectServiceFromSidebar('${s.id}')">
-            <span class="nav-name">
-              <span class="dot ${s.dotClass}"></span>
-              <span style="font-size:12px;">${escapeHtml(s.name)}</span>
-            </span>
-            <span class="mono" style="font-size:10.5px; color:${badgeColor}; font-weight:600;">${badgeText}</span>
-          </a>
-        `;
+      var s = HUB.summary;
+      var attention = HUB.services.filter(function (x) { return x.attention; });
+      var staticPaused = HUB.services.filter(function (x) { return x.state === 'static' || x.state === 'paused'; });
+      $('navTotalCount').textContent = s.services_total + '개';
+      $('navAttentionCount').textContent = attention.length + '건';
+      $('navStaticCount').textContent = staticPaused.length + '개';
+      $('navCollectorCount').textContent = s.tracked_total + '개';
+      $('navAll').classList.toggle('active', UI.view === 'all');
+      $('navAttention').classList.toggle('active', UI.view === 'attention');
+      $('navStatic').classList.toggle('active', UI.view === 'static');
+      $('navCollectors').classList.toggle('active', UI.view === 'collectors');
+      var list = HUB.services.slice().sort(function (a, b) {
+        return (categoryOrder(a.category) - categoryOrder(b.category)) || a.name.localeCompare(b.name, 'ko');
+      });
+      $('sidebarInventoryHeader').textContent = '서비스 인벤토리 (' + list.length + ')';
+      $('sidebarServiceList').innerHTML = list.map(function (x) {
+        return '<a class="nav-item' + (UI.view === 'service:' + x.id ? ' active' : '') + '" onclick="setView(\'service:' + esc(x.id) + '\')" title="' + esc(x.repo) + '">'
+          + '<span class="nav-name"><span class="dot ' + stateDot(x.state) + '"></span><span>' + esc(x.name) + '</span></span>'
+          + '<span class="mono" style="font-size:10.5px;color:' + (x.attention ? '#d97706' : '#94a3b8') + ';">' + esc(x.attention ? (x.state_label || '주의') : (x.state === 'static' ? '정적' : x.state === 'paused' ? '보류' : '')) + '</span></a>';
       }).join('');
     }
 
-    function selectServiceFromSidebar(serviceId) {
-      currentCategoryFilter = 'all';
-      currentSearchTerm = '';
-      const searchInp = document.getElementById('sideSearchInput');
-      if (searchInp) searchInp.value = '';
-
-      expandedServices.add(serviceId);
-      
-      document.querySelectorAll('#categoryTabRow .tab-link').forEach(t => t.classList.remove('active'));
-      document.querySelector('#categoryTabRow .tab-link')?.classList.add('active');
-
-      renderSidebar();
-      renderMasterTable();
-
-      setTimeout(() => {
-        const targetRow = document.getElementById(`row-${serviceId}`);
-        if (targetRow) {
-          targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetRow.style.transition = 'background 0.3s ease';
-          targetRow.style.background = '#eff6ff';
-          setTimeout(() => { targetRow.style.background = ''; }, 1500);
-        }
-      }, 60);
-
-      if (window.location.hash !== `#service-${serviceId}`) {
-        history.pushState(null, '', `#service-${serviceId}`);
-      }
-    }
-
-    function openAttentionService(serviceId) {
-      selectServiceFromSidebar(serviceId);
-    }
-
-    function chevronIcon(direction) {
-      const path = direction === 'up' ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6';
-      return `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"></path></svg>`;
-    }
-
-    function infoIcon(text) {
-      return `<span class="info-icon" tabindex="0" data-tip="${escapeHtml(text)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span>`;
-    }
-
-    function renderMasterTable() {
-      const tbody = document.getElementById('masterTableBody');
-      if (!tbody) return;
-
-      let filtered = SERVICES_MASTER.filter(s => {
-        if (currentCategoryFilter === 'attention') {
-          return s.status === 'failed' || s.status === 'stale';
-        }
-        if (currentCategoryFilter !== 'all' && s.category !== currentCategoryFilter) return false;
-        if (currentSearchTerm) {
-          const q = currentSearchTerm.toLowerCase();
-          return s.name.toLowerCase().includes(q) || s.subtitle.toLowerCase().includes(q);
-        }
-        return true;
+    function renderTabs() {
+      var tabs = [{ id: 'all', label: '전체', count: HUB.services.length }];
+      Object.keys(HUB.categories || {}).sort(function (a, b) { return categoryOrder(a) - categoryOrder(b); }).forEach(function (id) {
+        var n = HUB.services.filter(function (x) { return x.category === id; }).length;
+        if (n) tabs.push({ id: 'cat:' + id, label: HUB.categories[id].label, count: n });
       });
+      $('categoryTabRow').innerHTML = tabs.map(function (t) {
+        var active = (t.id === 'all' && UI.view === 'all') || (t.id !== 'all' && UI.view === t.id);
+        return '<a class="tab-link' + (active ? ' active' : '') + '" role="tab" aria-selected="' + active + '" onclick="setView(\'' + t.id + '\')">' + esc(t.label) + ' <span class="tab-count">[' + t.count + ']</span></a>';
+      }).join('');
+    }
 
-      // Sorting logic
-      if (currentSortMode === 'throughput') {
-        filtered.sort((a, b) => sortAscending ? (a.progress - b.progress) : (b.progress - a.progress));
-      } else if (currentSortMode === 'name') {
-        filtered.sort((a, b) => sortAscending ? a.name.localeCompare(b.name, 'ko') : b.name.localeCompare(a.name, 'ko'));
-      } else if (currentSortMode === 'devices') {
-        filtered.sort((a, b) => sortAscending ? (a.devices.length - b.devices.length) : (b.devices.length - a.devices.length));
-      } else if (currentSortMode === 'progress') {
-        filtered.sort((a, b) => sortAscending ? (a.progress - b.progress) : (b.progress - a.progress));
-      } else if (currentSortMode === 'status') {
-        const order = { failed: 0, stale: 1, success: 2 };
-        filtered.sort((a, b) => {
-          const rA = order[a.status] !== undefined ? order[a.status] : 2;
-          const rB = order[b.status] !== undefined ? order[b.status] : 2;
-          return sortAscending ? (rB - rA) : (rA - rB);
-        });
-      }
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" style="text-align:center; padding:48px 0; color:#94a3b8;">
-              일치하는 서비스 또는 무인 장치가 없습니다.
-            </td>
-          </tr>
-        `;
+    function renderTruth() {
+      var att = HUB.services.filter(function (s) { return s.attention; });
+      $('truthTag').textContent = '주의 (' + att.length + '건)';
+      if (!att.length) {
+        $('truthItemList').innerHTML = '<span style="color:#059669;">주의 0건 · 수집 대상이 모두 정상입니다.</span>';
         return;
       }
+      $('truthItemList').innerHTML = att.map(function (s) {
+        var reason = s.attention_reason || s.state_label || '확인 필요';
+        return '<button class="truth-btn" onclick="setView(\'service:' + esc(s.id) + '\')" title="' + esc(s.name + ' · ' + reason) + '">'
+          + '<span class="dot ' + (s.state === 'blocked' ? 'dot-red' : 'dot-amber') + '"></span>'
+          + '<span>' + esc(s.name) + ' <b style="color:' + (s.state === 'blocked' ? '#dc2626' : '#d97706') + ';font-weight:700;">' + esc(s.state_label || '주의') + '</b></span></button>';
+      }).join('<span class="truth-sep">·</span>');
+    }
 
-      let html = '';
-      filtered.forEach(s => {
-        const isExpanded = expandedServices.has(s.id);
-        const dot = s.dotClass || 'dot-green';
-        
-        let barColor = 'var(--brand-blue)';
-        if (s.status === 'failed') barColor = 'var(--status-red)';
-        else if (s.status === 'stale') barColor = 'var(--status-amber)';
+    function renderKpis() {
+      var s = HUB.summary;
+      $('kpiToday').textContent = num(s.today_collected);
+      $('kpiTodayDetail').textContent = 'collection_pulse · ' + (s.volume_evidence === 'observed' ? '관측 증분만' : '수집량 원장 미연결');
+      $('kpiYesterday').textContent = num(s.yesterday_collected);
+      var delta = '비교 대기';
+      if (typeof s.today_collected === 'number' && typeof s.yesterday_collected === 'number' && s.yesterday_collected > 0) {
+        var p = (s.today_collected - s.yesterday_collected) / s.yesterday_collected * 100;
+        delta = (p > 0 ? '+' : '') + p.toFixed(1) + '% · 오늘 집계 진행 중';
+      }
+      $('kpiYesterdayDetail').textContent = delta;
+      var tracked = HUB.services.filter(function (x) { return ['collector', 'private', 'experimental', 'manual'].indexOf(x.kind) >= 0; });
+      var ok = tracked.filter(function (x) { return x.state === 'healthy'; }).length;
+      $('kpiCollector').textContent = ok + ' / ' + tracked.length;
+      $('kpiCollectorDetail').textContent = '정적 ' + HUB.services.filter(function (x) { return x.state === 'static'; }).length + ' · 보류 ' + HUB.services.filter(function (x) { return x.state === 'paused'; }).length + ' 제외';
+      var minutes = s.last_aggregate_age_minutes;
+      $('kpiAggregate').textContent = minutes == null ? '—' : (minutes < 60 ? minutes + '분 전' : Math.round(minutes / 60) + '시간 전');
+      $('kpiAggregate').style.color = s.aggregation_reliable ? '#059669' : '#d97706';
+      $('kpiAggregateDetail').textContent = '집계 원장 ' + kstShort(s.last_aggregate_at) + (s.aggregation_reliable ? ' · 정상 주기' : ' · 지연');
+    }
 
-        html += `
-          <tr id="row-${s.id}" class="master-row ${isExpanded ? 'expanded' : ''}" onclick="handleRowClick(event, '${s.id}')">
-            <td>
-              <div class="service-cell">
-                <span class="dot ${dot}"></span>
-                <span style="font-weight:700;">${escapeHtml(s.name)}</span>
-              </div>
-              <div class="service-sub mono">${escapeHtml(s.subtitle)}</div>
-            </td>
-            <td>
-              <div style="font-weight:700; color:${s.status==='failed'?'#dc2626':(s.status==='stale'?'#d97706':'#2563eb')};">${escapeHtml(s.dailyThroughput)}</div>
-              <div class="mono" style="font-size:10.5px; color:${s.status==='failed'?'#dc2626':'#059669'};">${escapeHtml(s.observedDetail)}</div>
-            </td>
-            <td>
-              ${(s.pipeline || []).map(p => `
-                <div style="display:inline-flex; align-items:center; margin:3px 7px 3px 0;">
-                  <span class="stage-tag ${p.stage==='ingest'?'tag-ingest':(p.stage==='analyze'?'tag-analyze':(p.stage==='publish'?'tag-ops':'tag-quality'))}">${p.stage==='ingest'?'수집':(p.stage==='analyze'?'분석':(p.stage==='publish'?'게시':'검증'))}</span>
-                  ${infoIcon(p.text)}
-                </div>
-              `).join('')}
-            </td>
-            <td>
-              <div>
-                <div class="prog-track"><div class="prog-val" style="width:${s.progress}%; background:${barColor};"></div></div>
-                <span class="mono" style="font-size:11px; font-weight:600; color:${s.status==='failed'?'#dc2626':'inherit'};">${s.progressLabel}</span>
-              </div>
-              <div class="mono" style="font-size:10px; color:#94a3b8; margin-top:2px;">${s.share}</div>
-            </td>
-            <td>
-              <div style="font-size:11.5px; font-weight:600; color:${s.status==='failed'?'#dc2626':'inherit'};">${s.runtime}</div>
-              <div class="mono" style="font-size:10px; color:${s.status==='failed'?'#dc2626':(s.status==='stale'?'#d97706':'#059669')};">${s.statusText}</div>
-            </td>
-            <td style="text-align:right;">
-              <button class="action-expand icon-button" aria-label="${isExpanded ? '상세 닫기' : '상세 보기'}" title="${isExpanded ? '상세 닫기' : '상세 보기'}" onclick="toggleServiceExpansion('${s.id}')">
-                ${chevronIcon(isExpanded ? 'up' : 'down')}
-              </button>
-            </td>
-          </tr>
-        `;
+    function renderTrend() {
+      var rows = HUB.trend || [];
+      if (!rows.length) { $('trendChart').innerHTML = '<div class="metric-note">관측 추이 없음</div>'; return; }
+      var values = rows.map(function (r) { return typeof r.collected === 'number' ? r.collected : null; });
+      var max = Math.max.apply(null, values.filter(function (v) { return v != null; }).concat([1]));
+      $('trendChart').innerHTML = rows.map(function (r, i) {
+        var v = values[i];
+        var h = v == null ? 2 : Math.max(3, Math.round(Math.sqrt(v / max) * 100));
+        var today = i === rows.length - 1 ? ' today' : '';
+        var label = r.date + ' · ' + (v == null ? '관측 없음' : num(v) + '건');
+        return '<div class="trend-col' + today + '" title="' + esc(label) + '"><div class="trend-bar" style="height:' + h + '%"></div></div>';
+      }).join('');
+      var peak = rows.reduce(function (a, b) { return (b.collected || 0) > (a.collected || 0) ? b : a; }, rows[0]);
+      $('trendPeak').textContent = '최고 ' + num(peak.collected) + '건 · ' + peak.date;
+      var labelRows = [rows[0], rows[Math.floor(rows.length / 2)], rows[rows.length - 1]];
+      $('trendLabels').innerHTML = labelRows.map(function (r, i) {
+        return '<span style="text-align:' + (i === 0 ? 'left' : i === 1 ? 'center' : 'right') + ';flex:1;">' + esc(r.date.slice(5)) + '</span>';
+      }).join('');
+    }
 
-        if (isExpanded) {
-          html += renderInlineCockpitRow(s);
-        }
+    function renderQuality() {
+      var q = HUB.quality || {};
+      var rows = [
+        ['수집 성공률', q.collect_success_pct == null ? '—' : pct(q.collect_success_pct), '뉴스보드 수집 단계 기준'],
+        ['분석 성공률', q.analyze_success_pct == null ? '—' : pct(q.analyze_success_pct), '뉴스보드 분석 단계 기준'],
+        ['품질 경고', q.quality_issue_count == null ? '—' : num(q.quality_issue_count) + '건', '원장이 보고한 품질 이슈'],
+        ['원장 관측', num(q.services_observed) + ' / ' + num(q.services_total), '관측 파일을 보고한 서비스'],
+        ['품질 통과', num(q.services_quality_pass) + ' / ' + num(q.services_observed), '품질 단계 success 서비스']
+      ];
+      $('qualityFlowList').innerHTML = rows.map(function (r) {
+        return '<div class="pipeline-signal"><div><div class="signal-name">' + esc(r[0]) + '</div><div class="service-sub">' + esc(r[2]) + '</div></div><div class="signal-value">' + esc(r[1]) + '</div></div>';
+      }).join('');
+      $('qualityObservedAt').textContent = q.observed_at ? '관측 ' + kstShort(q.observed_at) : '원장 대기';
+    }
+
+    function renderEvidenceGate() {
+      var mp = HUB.master_pulse || {};
+      var pill = $('masterPulseStatus');
+      pill.className = 'status-pill ' + (mp.evidence_required ? 'pill-muted' : 'pill-ok');
+      pill.textContent = mp.evidence_required ? '근거 필요 · EVIDENCE_REQUIRED' : (mp.status || '확인');
+      var rows = [
+        ['누적 검증 기록', mp.verified_records == null ? '—' : num(mp.verified_records) + '건'],
+        ['오늘 수집', mp.today_ingested == null ? '—' : num(mp.today_ingested) + '건'],
+        ['원장 갱신', mp.updated_at ? kstShort(mp.updated_at) : '생성 시각 없음'],
+        ['외장 볼트', mp.external_vault_online ? '연결' : '미연결'],
+        ['활성 장치', mp.active_devices == null ? '—' : num(mp.active_devices) + '대']
+      ];
+      $('masterPulseBody').innerHTML = rows.map(function (r) {
+        return '<div class="evidence-gate-item"><div class="evidence-gate-label">' + esc(r[0]) + '</div><div class="evidence-gate-value' + (mp.evidence_required ? ' muted' : '') + '">' + esc(r[1]) + '</div></div>';
+      }).join('') + '<div class="evidence-gate-note">' + esc(mp.note || '') + '</div>';
+    }
+
+    function renderBanner() {
+      var notes = [];
+      if (RESTORED) notes.push(['info', '오프라인 스냅샷을 표시하고 있습니다. 새로고침하면 라이브 원장으로 돌아갑니다.']);
+      if (HUB && HUB.summary && !HUB.summary.aggregation_reliable) {
+        notes.push(['warn', '마지막 집계가 ' + (HUB.summary.last_aggregate_age_minutes || 0) + '분 전입니다. 예약 집계(30분 주기)가 밀려 실시간 상태가 아닐 수 있습니다.']);
+      }
+      if (GATEWAY.state === 'unconfigured') notes.push(['info', '원격 제어 게이트웨이가 아직 연결되지 않았습니다. config/hub-control.json에 Worker 주소를 넣으면 실행·재시도·중지 버튼이 활성화됩니다.']);
+      if (GATEWAY.state === 'unreachable') notes.push(['warn', '제어 게이트웨이에 연결하지 못했습니다 · ' + esc(GATEWAY.detail)]);
+      if (GATEWAY.state === 'ok' && !GATEWAY.token) notes.push(['warn', '제어 게이트웨이는 연결됐지만 GitHub 제어 토큰(GH_CONTROL_TOKEN)이 등록되지 않았습니다. 실행·재시도·중지 요청은 503으로 거부됩니다.']);
+      if (GATEWAY.state === 'ok' && !GATEWAY.alert) notes.push(['info', '경보 채널(텔레그램·디스코드·슬랙)이 설정되지 않아 경보 발송 버튼은 실제 발송 없이 안내만 표시합니다.']);
+      var el = $('systemBanner');
+      if (!notes.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+      el.style.display = 'flex';
+      el.className = 'banner' + (notes.some(function (n) { return n[0] === 'warn'; }) ? ' banner-warn' : '');
+      el.innerHTML = notes.map(function (n) { return '<div class="banner-line"><span class="banner-dot ' + n[0] + '"></span><span>' + n[1] + '</span></div>'; }).join('');
+    }
+
+    /* ---------------- table ---------------- */
+    function visibleServices() {
+      var rows = HUB.services.slice();
+      if (UI.view === 'attention') rows = rows.filter(function (s) { return s.attention; });
+      else if (UI.view === 'static') rows = rows.filter(function (s) { return s.state === 'static' || s.state === 'paused'; });
+      else if (UI.view === 'collectors') rows = rows.filter(function (s) { return ['collector', 'private', 'experimental', 'manual'].indexOf(s.kind) >= 0; });
+      else if (UI.view.indexOf('cat:') === 0) rows = rows.filter(function (s) { return s.category === UI.view.slice(4); });
+      else if (UI.view.indexOf('service:') === 0) rows = rows.filter(function (s) { return s.id === UI.view.slice(8); });
+      if (UI.query) {
+        var q = UI.query.toLowerCase();
+        rows = rows.filter(function (s) { return (s.name + ' ' + s.subtitle + ' ' + s.id + ' ' + s.repo).toLowerCase().indexOf(q) >= 0; });
+      }
+      return rows.sort(function (a, b) {
+        if (UI.sort === 'name') return a.name.localeCompare(b.name, 'ko');
+        if (UI.sort === 'volume') return (b.count == null ? -1 : b.count) - (a.count == null ? -1 : a.count);
+        if (UI.sort === 'fresh') return (a.observed_age_hours == null ? 1e9 : a.observed_age_hours) - (b.observed_age_hours == null ? 1e9 : b.observed_age_hours);
+        var rank = function (s) { return s.state === 'blocked' ? 0 : s.attention ? 1 : s.state === 'unknown' ? 2 : (s.state === 'static' || s.state === 'paused') ? 4 : 3; };
+        return (rank(a) - rank(b)) || (categoryOrder(a.category) - categoryOrder(b.category)) || a.name.localeCompare(b.name, 'ko');
       });
-
-      tbody.innerHTML = html;
     }
 
-    function handleRowClick(e, serviceId) {
-      if (e.target.closest('button, a, input, select, textarea, pre, .cockpit-sheet')) return;
-      toggleServiceExpansion(serviceId);
+    function viewLabel() {
+      if (UI.view === 'all') return '전체';
+      if (UI.view === 'attention') return '주의';
+      if (UI.view === 'static') return '정적·잠금 보류';
+      if (UI.view === 'collectors') return '수집 대상';
+      if (UI.view.indexOf('cat:') === 0) return categoryLabel(UI.view.slice(4));
+      if (UI.view.indexOf('service:') === 0) { var s = getService(UI.view.slice(8)); return s ? s.name : '서비스'; }
+      return '전체';
     }
 
-    function toggleSort(col) {
-      if (currentSortMode === col) {
-        sortAscending = !sortAscending;
-      } else {
-        currentSortMode = col;
-        sortAscending = false;
-      }
-
-      ['name', 'throughput', 'devices', 'progress', 'status'].forEach(c => {
-        const icon = document.getElementById(`sortIcon-${c}`);
-        if (icon) {
-          if (c === col) {
-            icon.innerHTML = chevronIcon(sortAscending ? 'up' : 'down');
-          } else {
-            icon.innerText = '';
-          }
-        }
-      });
-
-      const sortSel = document.getElementById('sortSelect');
-      if (sortSel) sortSel.value = col;
-
-      renderMasterTable();
-    }
-
-    function renderInlineCockpitRow(s) {
-      const isNb = s.id === 'newsboard';
-      const obs = isNb ? (s.liveObservability || observabilityData || {}) : (s.liveObservability || {});
-      const stages = { ...(s.stages || {}), ...(obs.stages || {}) };
-      const hashes = { ...(s.hashes || {}), ...(obs.artifacts || {}) };
-      const devList = s.devices || [];
-      const qualityStatus = stages.quality?.status || (obs.status === 'observed' ? '대기' : '원장 미연결');
-      const qualityColor = /success|observed/i.test(qualityStatus) ? '#059669' : (/failed|degraded/i.test(qualityStatus) ? '#dc2626' : '#d97706');
-      const cumulativeLabel = typeof s.snapshotCount === 'number'
-        ? `${s.snapshotCount.toLocaleString('ko-KR')}${s.snapshotUnit || '건'}`
-        : (obs.status === 'observed' ? '스냅샷 확인' : '원장 대기');
-      const repoUrl = s.liveRepoUrl || `https://github.com/pyw31337/${LIVE_SERVICE_IDS[s.id] || 'lets'}`;
-
-      return `
-        <tr class="cockpit-row" id="cockpit-${s.id}">
-          <td colspan="6">
-            <div class="cockpit-sheet">
-              <div class="cockpit-top">
-                <div style="font-weight:700; font-size:13.5px; color:#0f172a; display:flex; align-items:center; gap:8px;">
-                  <span>${escapeHtml(s.name)} 관측</span>
-                  <span class="mono" style="font-size:10.5px; color:${s.status==='failed'?'#dc2626':(s.status==='stale'?'#d97706':'#2563eb')}; font-weight:700;">
-                    ${s.status.toUpperCase()}
-                  </span>
-                </div>
-                <div class="mono" style="font-size:11px; color:#64748b;">
-                  도메인: <b style="color:#0f172a;">${s.category}</b> · 런타임: ${s.runtime} · 등록 노드: ${devList.length}대
-                </div>
-              </div>
-
-              <!-- Deep Drilldown Sub-Tabs (5 Comprehensive Perspectives) -->
-              <div class="cockpit-nav-tabs">
-                <button class="cockpit-tab active" onclick="switchCockpitTab('${s.id}', 'runtime', this)">1. 런타임 & 가속 요약</button>
-                <button class="cockpit-tab" onclick="switchCockpitTab('${s.id}', 'stages', this)">2. 4단계 실측 검증 (수집/분석/품질/게시)</button>
-                <button class="cockpit-tab" onclick="switchCockpitTab('${s.id}', 'intel', this)">3. 심층 인텔리전스 (AI 예측 & 시장 지표) ⭐</button>
-                <button class="cockpit-tab" onclick="switchCockpitTab('${s.id}', 'hashes', this)">4. 암호화 SHA-256 해시 대조</button>
-                <button class="cockpit-tab" onclick="switchCockpitTab('${s.id}', 'raw', this)">5. 원시 원장 JSON</button>
-              </div>
-
-              <!-- Tab Pane 1: Runtime & Devices Breakdown -->
-              <div id="pane-${s.id}-runtime" class="cockpit-pane-content">
-                <div class="cockpit-columns">
-                  <div class="cockpit-pane">
-                    <h4>등록 노드 (${devList.length}대)</h4>
-                    <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
-                      ${devList.map(d => `
-                        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; padding:4px 0; border-bottom:1px solid #f1f5f9;">
-                          <div style="display:flex; align-items:center; gap:6px;">
-                            <span class="stage-tag ${d.stage==='수집'?'tag-ingest':(d.stage==='분석'?'tag-analyze':'tag-quality')}">${d.stage}</span>
-                            <span class="mono" style="font-weight:700; color:#0f172a;">${d.node}</span>
-                            <span style="color:#64748b; font-size:11px;">${d.name}</span>
-                          </div>
-                          <div style="display:flex; align-items:center; gap:8px;">
-                            ${d.volume ? `<span class="mono" style="font-size:11px; font-weight:700; color:#2563eb; background:#eff6ff; padding:1px 6px; border-radius:4px;">${Number(d.volume).toLocaleString()} ${d.unit||''}</span>` : ''}
-                            <span class="mono" style="font-size:10px; color:${d.status==='active'?'#059669':'#64748b'}; font-weight:600;">● ${d.status||'active'}</span>
-                          </div>
-                        </div>
-                      `).join('')}
-                    </div>
-                  </div>
-
-                  <div class="cockpit-pane" style="font-size:11.5px; line-height:1.7;">
-                    <h4>실행</h4>
-                    <div>상태: <b class="mono" style="color:${s.status==='failed'?'#dc2626':(s.status==='stale'?'#d97706':'#059669')};">${s.statusText}</b></div>
-                    <div>마지막: <b class="mono">${escapeHtml(s.observedDetail || '원장 대기')}</b></div>
-                    ${s.workflowsSummary ? `<div>워크플로: <b class="mono" style="color:${s.workflowsSummary.broken_count ? '#dc2626' : '#059669'};">${s.workflowsSummary.broken_count ? `전체 ${s.workflowsSummary.total}개 중 이상 ${s.workflowsSummary.broken_count}건 (${escapeHtml((s.workflowsSummary.broken || []).slice(0, 3).map(b => b.name).join(', '))})` : `전체 ${s.workflowsSummary.total}개 정상`}</b></div>` : ''}
-                    <div>근거: <b class="mono">GitHub Actions</b></div>
-                  </div>
-
-                  <div class="cockpit-pane" style="font-size:11.5px; line-height:1.7;">
-                    <h4>데이터</h4>
-                    <div>오늘: <b class="mono">${s.dailyThroughput}</b></div>
-                    <div>품질: <b class="mono" style="color:${qualityColor};">${escapeHtml(qualityStatus)}</b></div>
-                    <div>누적: <b class="mono">${escapeHtml(cumulativeLabel)}</b></div>
-                    ${typeof (obs.counts?.external_fetched ?? obs.stages?.collect?.external_fetched) === 'number' || typeof (obs.counts?.ledger_verified ?? obs.stages?.collect?.ledger_verified) === 'number' ? `<div>분리: <b class="mono">외부 ${(obs.counts?.external_fetched ?? obs.stages?.collect?.external_fetched ?? 0).toLocaleString('ko-KR')}건 · 원장 ${(obs.counts?.ledger_verified ?? obs.stages?.collect?.ledger_verified ?? 0).toLocaleString('ko-KR')}건</b></div>` : ''}
-                    ${typeof obs.counts?.youtube_facts_videos === 'number' ? `<div>영상·자막: <b class="mono">${obs.counts.youtube_facts_videos.toLocaleString('ko-KR')}건 (자막 ${Number(obs.counts.youtube_transcripts || 0).toLocaleString('ko-KR')} · 단서 ${Number(obs.counts.youtube_facts_camps || 0).toLocaleString('ko-KR')}곳)</b></div>` : ''}
-                    ${typeof obs.counts?.video_camps === 'number' ? `<div>미디어·후기: <b class="mono">영상 ${obs.counts.video_camps.toLocaleString('ko-KR')}곳 · 후기 ${Number(obs.counts.review_camps || 0).toLocaleString('ko-KR')}곳</b></div>` : ''}
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tab Pane 2: 4 Stages Breakdown -->
-              <div id="pane-${s.id}-stages" class="cockpit-pane-content" style="display:none; padding-bottom:12px;">
-                <div class="cockpit-stages-grid">
-                  <div style="background:#ffffff; border:1px solid #e2e8f0; padding:12px; border-radius:4px;">
-                    <div style="font-weight:700; margin-bottom:4px; color:${stages.collect?.status==='stale'?'#d97706':'#059669'};">1. 수집 (Collection)</div>
-                    <div class="mono" style="font-size:11px;">상태: <b>${stages.collect?.status || '대기'}</b></div>
-                    <div class="mono" style="font-size:11px;">건수: <b>${typeof stages.collect?.ok === 'number' ? stages.collect.ok.toLocaleString('ko-KR') : s.dailyThroughput}</b></div>
-                    <div style="font-size:11px; color:#64748b; margin-top:4px;">${stages.collect?.detail || '원장 대기'}</div>
-                  </div>
-                  <div style="background:#ffffff; border:1px solid #e2e8f0; padding:12px; border-radius:4px;">
-                    <div style="font-weight:700; margin-bottom:4px; color:${stages.analyze?.status==='failed'?'#dc2626':'#2563eb'};">2. 분석 (Analysis)</div>
-                    <div class="mono" style="font-size:11px;">상태: <b>${stages.analyze?.status || '대기'}</b></div>
-                    <div class="mono" style="font-size:11px;">대상: <b>${typeof stages.analyze?.ok === 'number' ? stages.analyze.ok.toLocaleString('ko-KR') : '원장 대기'}</b></div>
-                    <div style="font-size:11px; color:${stages.analyze?.status==='failed'?'#dc2626':'#64748b'}; margin-top:4px;">${stages.analyze?.detail || '원장 대기'}</div>
-                  </div>
-                  <div style="background:#ffffff; border:1px solid #e2e8f0; padding:12px; border-radius:4px;">
-                    <div style="font-weight:700; margin-bottom:4px; color:${stages.quality?.status==='unknown'?'#d97706':'#059669'};">3. 품질 검증 (Quality)</div>
-                    <div class="mono" style="font-size:11px;">상태: <b>${stages.quality?.status || '대기'}</b></div>
-                    <div class="mono" style="font-size:11px;">이슈: <b>${typeof stages.quality?.quality_issue_count === 'number' ? stages.quality.quality_issue_count : '원장 대기'}</b></div>
-                    <div style="font-size:11px; color:#64748b; margin-top:4px;">${stages.quality?.detail || '원장 대기'}</div>
-                  </div>
-                  <div style="background:#ffffff; border:1px solid #e2e8f0; padding:12px; border-radius:4px;">
-                    <div style="font-weight:700; margin-bottom:4px; color:${stages.publish?.status==='blocked'?'#dc2626':'#059669'};">4. 게시 (Publish)</div>
-                    <div class="mono" style="font-size:11px;">상태: <b>${stages.publish?.status || '대기'}</b></div>
-                    <div class="mono" style="font-size:11px;">근거: <b>${stages.publish?.artifact ? '산출물' : '원장 대기'}</b></div>
-                    <div style="font-size:11px; color:#64748b; margin-top:4px;">${stages.publish?.note || '원장 대기'}</div>
-                  </div>
-                </div>
-              </div>
-
-                            <!-- Tab Pane 3: Deep Domain Intelligence (PROACTIVE ENRICHMENT) -->
-              <div id="pane-${s.id}-intel" class="cockpit-pane-content" style="display:none; padding-bottom:12px;">
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
-                  ${(s.intelligence || []).map(item => `
-                    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:4px; padding:12px 14px;">
-                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                        <span style="font-size:11.5px; font-weight:700; color:#0f172a;">${escapeHtml(item.title)}</span>
-                        <span class="mono" style="font-size:10.5px; font-weight:700; color:${item.badgeColor || '#2563eb'};">${escapeHtml(item.badge || 'AI 추론')}</span>
-                      </div>
-                      <div style="font-size:12px; color:#334155; line-height:1.55; margin-bottom:6px;">${escapeHtml(item.desc)}</div>
-                      <div class="mono" style="font-size:10.5px; color:#64748b;">${escapeHtml(item.metric)}</div>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-
-              <!-- Tab Pane 4: Cryptographic Hashes -->
-              <div id="pane-${s.id}-hashes" class="cockpit-pane-content" style="display:none; padding-bottom:12px;">
-                <table style="width:100%; border-collapse:collapse; font-size:11.5px;" class="mono">
-                  <tr style="border-bottom:1px solid #e2e8f0; padding:6px 0;">
-                    <td style="padding:6px; font-weight:700; width:140px;">today.json</td>
-                    <td style="padding:6px; color:#2563eb;">${hashes.today || '원장 대기'}</td>
-                  </tr>
-                  <tr style="border-bottom:1px solid #e2e8f0; padding:6px 0;">
-                    <td style="padding:6px; font-weight:700;">global.json</td>
-                    <td style="padding:6px; color:#2563eb;">${hashes.global || '원장 대기'}</td>
-                  </tr>
-                  <tr style="border-bottom:1px solid #e2e8f0; padding:6px 0;">
-                    <td style="padding:6px; font-weight:700;">status.json</td>
-                    <td style="padding:6px; color:#2563eb;">${hashes.status || '원장 대기'}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:6px; font-weight:700;">quality.json</td>
-                    <td style="padding:6px; color:${hashes.quality==='unverified'?'#dc2626':'#059669'};">${hashes.quality || '원장 대기'}</td>
-                  </tr>
-                </table>
-              </div>
-
-              <!-- Tab Pane 5: Raw JSON Ledger -->
-              <div id="pane-${s.id}-raw" class="cockpit-pane-content" style="display:none; padding-bottom:12px;">
-                <div class="raw-json-box mono">
-                  <pre>${escapeHtml(JSON.stringify(obs && Object.keys(obs).length ? { service: s.id, status: s.status, observability: obs } : s, null, 2))}</pre>
-                </div>
-              </div>
-
-              <div class="cockpit-bottom">
-                <button class="btn-quiet" style="font-size:11.5px;" onclick="openServiceActions('${s.id}')">Actions</button>
-                <button class="btn-quiet" style="font-size:11.5px;" onclick="downloadServiceJson('${s.id}')">원장</button>
-                <a href="${escapeHtml(repoUrl)}" target="_blank" class="btn-primary-subtle" style="font-size:11.5px; text-decoration:none;">저장소</a>
-                <button class="btn-quiet icon-button" aria-label="상세 닫기" title="상세 닫기" onclick="toggleServiceExpansion('${s.id}')">${chevronIcon('up')}</button>
-              </div>
-            </div>
-          </td>
-        </tr>
-      `;
-    }
-
-    function switchCockpitTab(serviceId, tabName, btn) {
-      const container = document.getElementById(`cockpit-${serviceId}`);
-      if (!container) return;
-
-      container.querySelectorAll('.cockpit-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      container.querySelectorAll('.cockpit-pane-content').forEach(p => p.style.display = 'none');
-      const target = document.getElementById(`pane-${serviceId}-${tabName}`);
-      if (target) target.style.display = 'block';
-    }
-
-    function toggleServiceExpansion(serviceId) {
-      if (expandedServices.has(serviceId)) {
-        expandedServices.delete(serviceId);
-      } else {
-        expandedServices.add(serviceId);
-      }
-      renderSidebar();
-      renderMasterTable();
-    }
-
-    function selectTab(cat, btn) {
-      document.querySelectorAll('#categoryTabRow .tab-link').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      currentCategoryFilter = cat;
-      renderMasterTable();
-    }
-
-    function filterByNav(type, btn) {
-      document.querySelectorAll('.side-nav .nav-item').forEach(i => i.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-
-      if (type === 'all') {
-        currentCategoryFilter = 'all';
-        currentSearchTerm = '';
-        const searchInp = document.getElementById('sideSearchInput');
-        if (searchInp) searchInp.value = '';
-        document.querySelectorAll('#categoryTabRow .tab-link').forEach(t => t.classList.remove('active'));
-        document.querySelector('#categoryTabRow .tab-link')?.classList.add('active');
-        if (window.location.hash !== '#all') history.pushState(null, '', '#all');
-      } else if (type === 'attention') {
-        currentCategoryFilter = 'attention';
-        currentSortMode = 'status';
-        sortAscending = false;
-        ['cultureflow', 'letspick', 'letshair', 'letsmeat', 'letscart'].forEach(id => expandedServices.add(id));
-        if (window.location.hash !== '#attention') history.pushState(null, '', '#attention');
-      } else if (type === 'observability') {
-        currentCategoryFilter = 'all';
-        expandedServices.add('newsboard');
-        if (window.location.hash !== '#observability') history.pushState(null, '', '#observability');
-        setTimeout(() => {
-          document.getElementById('row-newsboard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 100);
-      }
-      renderSidebar();
-      renderMasterTable();
-    }
-
-    function handleSearch(val) {
-      currentSearchTerm = (val || '').trim();
-      renderSidebar();
-      renderMasterTable();
-    }
-
-    function handleSortChange(val) {
-      currentSortMode = val;
-      renderMasterTable();
-    }
-
-    function toggleAllDevicesView() {
-      if (expandedServices.size >= SERVICES_MASTER.length) {
-        expandedServices.clear();
-        expandedServices.add('newsboard');
-        showToast('84대 장치 뷰가 접혔습니다.');
-      } else {
-        SERVICES_MASTER.forEach(s => expandedServices.add(s.id));
-        showToast('전체 84대 무인장치 상세 콕핏이 전개되었습니다.');
-      }
-      renderMasterTable();
-      renderSidebar();
-    }
-
-    function showLocalInferenceInfo() {
-      showToast('로컬 추론 원장이 연결되지 않았습니다.');
-    }
-
-    function setChartFilter(period, btn) {
-      const hasObservedVolume = collectionPulseData?.overall?.volume_evidence === 'observed';
-      if (!hasObservedVolume) {
-        showToast('실측 적재량 원장이 연결되면 기간별 차트를 사용할 수 있습니다.');
+    function renderTable() {
+      if (!HUB) return;
+      var rows = visibleServices();
+      $('tableTitle').textContent = '서비스 관제 · ' + rows.length + '개';
+      $('tableSubtitle').textContent = viewLabel() + ' · 실행 성공과 수집량을 구분해 표시합니다.';
+      if (!rows.length) {
+        $('masterTableBody').innerHTML = '<tr><td colspan="6" style="padding:28px 0;color:#94a3b8;">조건에 맞는 서비스가 없습니다.</td></tr>';
         return;
       }
-      if (period !== 'day') {
-        showToast('월·연 단위 실측 원장은 아직 연결되지 않았습니다.');
-        return;
+      $('masterTableBody').innerHTML = rows.map(function (s) {
+        var open = UI.expanded.has(s.id);
+        return rowHtml(s, open) + (open ? cockpitHtml(s) : '');
+      }).join('');
+    }
+
+    function rowHtml(s, open) {
+      var controlCell;
+      if (s.state === 'static' || s.state === 'paused') {
+        controlCell = '<span class="metric-note">제어 대상 아님</span><div class="service-sub">' + esc(s.kind === 'paused' ? '잠정 보류' : '정적 서비스') + '</div>';
+      } else {
+        var disabled = !CONTROL.endpoint;
+        controlCell = '<div class="ctl-group">'
+          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_dispatch || disabled) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'dispatch\')" title="' + esc((s.control.workflow || '기본 워크플로') + ' 실행') + '">▶ 실행</button>'
+          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_rerun || disabled) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'rerun\')" title="실패한 작업 다시 실행">↻ 재시도</button>'
+          + '<button class="ctl-btn danger" type="button" ' + ((!s.control.can_cancel || disabled) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'cancel\')" title="실행 중인 작업 중지">■ 중지</button>'
+          + '</div>';
+        if (s.control.workflow) controlCell += '<div class="service-sub mono" style="margin-top:4px;">' + esc(s.control.workflow) + '</div>';
       }
-      document.querySelectorAll('.filter-pills .pill-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      
-      const line = document.getElementById('streamChartLine');
-      const area = document.getElementById('streamChartArea');
-      const dot = document.getElementById('streamChartDot');
-      const labels = document.getElementById('chartTimeLabels');
-      
-      if (period === 'month') {
-        if (line) line.setAttribute('d', 'M 10 55 L 90 48 L 180 42 L 270 38 L 360 30 L 450 25 L 530 18');
-        if (area) area.setAttribute('d', 'M 10 55 L 90 48 L 180 42 L 270 38 L 360 30 L 450 25 L 530 18 L 530 75 L 10 75 Z');
-        if (dot) { dot.setAttribute('cx', '530'); dot.setAttribute('cy', '18'); }
-        if (labels) {
-          labels.innerHTML = `
-            <span style="color:#94a3b8;">1주차 (92만건)</span>
-            <span style="color:#94a3b8;">2주차 (118만건)</span>
-            <span style="color:#94a3b8;">3주차 (135만건)</span>
-            <span style="color:#2563eb; font-weight:700;">4주차 (1.54M 누적)</span>
-          `;
-        }
-      } else if (period === 'year') {
-        if (line) line.setAttribute('d', 'M 10 45 L 90 40 L 180 34 L 270 28 L 360 22 L 450 18 L 530 12');
-        if (area) area.setAttribute('d', 'M 10 45 L 90 40 L 180 34 L 270 28 L 360 22 L 450 18 L 530 12 L 530 75 L 10 75 Z');
-        if (dot) { dot.setAttribute('cx', '530'); dot.setAttribute('cy', '12'); }
-        if (labels) {
-          labels.innerHTML = `
-            <span style="color:#94a3b8;">1분기 (210만건)</span>
-            <span style="color:#94a3b8;">2분기 (340만건)</span>
-            <span style="color:#94a3b8;">3분기 (410만건)</span>
-            <span style="color:#2563eb; font-weight:700;">연간 4.84M 누적</span>
-          `;
+
+      var volume;
+      if (s.state === 'static' || s.state === 'paused') {
+        volume = '<span class="metric-note">수집 지표 없음</span><div class="service-sub">' + esc(s.state_label) + '</div>';
+      } else if (s.count != null) {
+        volume = '<span class="metric-main mono">' + num(s.count) + '</span><span class="metric-unit">건</span>';
+        if (s.increment != null) {
+          var cls = s.increment > 0 ? 'inc-up' : s.increment < 0 ? 'inc-down' : 'inc-zero';
+          var txt = (s.increment > 0 ? '+' : '') + num(s.increment);
+          volume += '<div class="service-sub"><span class="' + cls + ' mono" title="' + esc(s.increment_basis || '') + '">' + txt + '</span>' + (s.increment === 0 ? ' · 신규 없음' : '') + '</div>';
+        } else {
+          volume += '<div class="service-sub">증분 미보고</div>';
         }
       } else {
-        if (line) line.setAttribute('d', 'M 10 65 L 90 62 L 180 55 L 270 50 L 360 45 L 450 20 L 530 15');
-        if (area) area.setAttribute('d', 'M 10 65 L 90 62 L 180 55 L 270 50 L 360 45 L 450 20 L 530 15 L 530 75 L 10 75 Z');
-        if (dot) { dot.setAttribute('cx', '530'); dot.setAttribute('cy', '15'); }
-        if (labels) {
-          labels.innerHTML = `
-            <span style="color:#94a3b8;">00:00 (기저 4,200건)</span>
-            <span style="color:#94a3b8;">06:00 (크론 가동)</span>
-            <span style="color:#94a3b8;">12:00 (피크)</span>
-            <span style="color:#2563eb; font-weight:700;">현재 1.54M Ingest</span>
-          `;
-        }
+        volume = '<span class="metric-note">누적 건수 미보고</span><div class="service-sub">실행 증거만 있음</div>';
       }
+
+      var evTag = s.evidence_status === 'observed' ? '<span class="status-pill pill-ok">원장 관측</span>' : s.evidence_status === 'workflow_only' ? '<span class="status-pill pill-warn">실행 증거만</span>' : '<span class="status-pill pill-muted">근거 없음</span>';
+      var stageDots = (s.stages || []).map(function (st) { return '<span class="stage-dot ' + stageClass(st.status) + '" title="' + esc(st.label + ' · ' + stageText(st.status)) + '"></span>'; }).join('');
+      var evidence = evTag + '<div class="service-sub" style="margin-top:4px;">' + (s.observed_at ? '원장 ' + ago(s.observed_at) : '원장 관측 없음') + '</div><div class="stage-dots" aria-hidden="true">' + stageDots + '</div>';
+
+      var run = s.last_run || {};
+      var runState = run.status === 'in_progress' || run.status === 'queued' ? (run.status === 'queued' ? '대기' : '진행 중') : conclusionText(run.conclusion);
+      var runColor = run.conclusion === 'failure' || run.conclusion === 'timed_out' ? '#dc2626' : run.conclusion === 'success' ? '#059669' : '#64748b';
+      var ops = '<span style="font-weight:600;color:' + runColor + ';">' + esc(runState) + '</span> <span class="service-sub">' + (s.age_hours != null ? ageText(s.age_hours) : '기록 없음') + '</span>'
+        + '<div class="service-sub" title="' + esc(run.name || '') + '">' + esc((run.name || '실행 기록 없음').slice(0, 30)) + '</div>'
+        + ((s.open_issues || (s.broken_workflows || []).length) ? '<div class="service-sub" style="color:#d97706;">이슈 ' + (s.open_issues == null ? '—' : s.open_issues) + ' · 깨진 워크플로 ' + ((s.broken_workflows || []).length) + '</div>' : '');
+
+      var statePill = '<span class="status-pill pill-' + (s.state === 'healthy' ? 'ok' : s.state === 'attention' || s.state === 'blocked' ? 'warn' : 'muted') + '">' + esc(s.state_label) + '</span>';
+      return '<tr class="master-row' + (open ? ' expanded' : '') + '" onclick="toggleExpand(\'' + esc(s.id) + '\')">'
+        + '<td><div class="service-cell"><span class="dot ' + stateDot(s.state) + '"></span><div><div>' + esc(s.name) + ' <span class="kind-tag ' + kindClass(s.kind) + '">' + kindLabel(s.kind) + '</span></div><div class="service-sub">' + esc(s.subtitle) + '</div></div></div>' + statePill + '</td>'
+        + '<td>' + volume + '</td><td>' + evidence + '</td><td>' + ops + '</td>'
+        + '<td>' + controlCell + '</td>'
+        + '<td style="text-align:right;"><button class="action-expand" type="button" aria-expanded="' + open + '" title="상세 근거·제어">' + (open ? '접기 ▲' : '보기 ▼') + '</button></td></tr>';
     }
 
-    function openServiceActions(serviceId) {
-      const s = SERVICES_MASTER.find(x => x.id === serviceId);
-      const repo = LIVE_SERVICE_IDS[serviceId];
-      const url = s?.liveActionsUrl || (repo ? `https://github.com/pyw31337/${repo}/actions` : null);
-      if (!url) {
-        showToast('이 서비스의 Actions 경로가 아직 운영 원장에 연결되지 않았습니다.');
-        return;
+    function cockpitHtml(s) {
+      var evidence = (s.evidence || []).map(function (e) {
+        return '<div class="evidence-row"><div class="evidence-label">' + esc(e.label) + '</div><div class="evidence-value mono">' + esc(e.value) + (e.note ? '<div class="evidence-note">' + esc(e.note) + '</div>' : '') + '</div></div>';
+      }).join('') || '<div class="metric-note">보고된 근거가 없습니다.</div>';
+      var stages = (s.stages || []).map(function (st) {
+        return '<div class="stage-row"><span class="stage-dot ' + stageClass(st.status) + '"></span><span>' + esc(st.label) + '</span><span class="mono stage-status">' + esc(stageText(st.status)) + '</span><span class="service-sub">' + esc(st.note || '') + '</span></div>';
+      }).join('');
+      var links = [];
+      if (s.site) links.push('<a href="' + esc(s.site) + '" target="_blank" rel="noopener">사이트 ↗</a>');
+      links.push('<a href="' + esc(s.repo) + '" target="_blank" rel="noopener">저장소 ↗</a>');
+      links.push('<a href="' + esc(s.actions_url) + '" target="_blank" rel="noopener">Actions ↗</a>');
+      if (s.admin) links.push('<a href="' + esc(s.admin) + '" target="_blank" rel="noopener">관리 화면 ↗</a>');
+      if (s.observability_url) links.push('<a href="' + esc(s.observability_url) + '" target="_blank" rel="noopener">관측 원장 ↗</a>');
+
+      var control = '';
+      if (s.state === 'static' || s.state === 'paused') {
+        control = '<div class="control-note">' + esc(s.state_detail || '수집 제어 대상이 아닙니다.') + '</div>';
+      } else {
+        var selected = UI.workflows[s.id] || s.control.workflow;
+        var wfOptions = (s.control.workflows || []).map(function (w) {
+          return '<button type="button" class="' + (w === selected ? 'on' : '') + '" onclick="event.stopPropagation();setWorkflow(\'' + esc(s.id) + '\',\'' + esc(w) + '\')">' + esc(w) + '</button>';
+        }).join('') || '<span class="metric-note" style="padding:6px 8px;">등록된 워크플로 없음</span>';
+        control = '<div class="control-workflow"><div class="control-label">실행할 워크플로</div><div class="workflow-menu">' + wfOptions + '</div></div>'
+          + '<div class="ctl-group" style="margin-top:10px;">'
+          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_dispatch || !CONTROL.endpoint) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'dispatch\')">▶ 수집 실행</button>'
+          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_rerun || !CONTROL.endpoint) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'rerun\')">↻ 실패 재시도</button>'
+          + '<button class="ctl-btn danger" type="button" ' + ((!s.control.can_cancel || !CONTROL.endpoint) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'cancel\')">■ 실행 중지</button>'
+          + '</div>'
+          + '<div class="control-note">' + gatewayText() + '</div>';
       }
-      window.open(url, '_blank', 'noopener');
+      var history = LOG.filter(function (l) { return l.service === s.id; }).slice(-3).reverse();
+      var historyHtml = history.length ? history.map(function (l) {
+        return '<div class="control-log-row mono"><span>' + esc(kstShort(l.at)) + '</span><span>' + esc(l.actionLabel || l.action) + '</span><span class="' + (l.ok ? 'inc-up' : 'inc-down') + '">' + esc(l.result || '') + '</span></div>';
+      }).join('') : '<div class="metric-note">이 브라우저에서 보낸 제어 기록이 없습니다.</div>';
+
+      return '<tr class="cockpit-row"><td colspan="6"><div class="cockpit-sheet">'
+        + '<div class="cockpit-top"><div><strong>' + esc(s.state_label) + '</strong> <span class="service-sub">' + esc(s.state_detail) + '</span></div><div class="cockpit-links">' + links.join('') + '</div></div>'
+        + '<div class="cockpit-grid">'
+        + '<div><h4>증거</h4><div class="evidence-list">' + evidence + '</div></div>'
+        + '<div><h4>단계별 원장</h4><div class="stage-list">' + (stages || '<div class="metric-note">단계 원장 없음</div>') + '</div></div>'
+        + '<div><h4>원격 제어</h4>' + control + '<div class="control-label" style="margin-top:14px;">최근 제어 기록</div>' + historyHtml + '</div>'
+        + '</div>'
+        + (s.data_note ? '<div class="cockpit-foot">' + esc(s.data_note) + '</div>' : '')
+        + '</div></td></tr>';
     }
 
-    function showReadOnlyNotice(serviceId) {
-      const s = SERVICES_MASTER.find(x => x.id === serviceId);
-      const name = s ? s.name : serviceId;
-      showToast(`[${name}] 화면은 읽기 전용입니다. 실제 재수집·품질 검증은 GitHub Actions에서 실행하세요.`);
+    function gatewayText() {
+      if (GATEWAY.state === 'unconfigured') return '제어 게이트웨이 미설정 — config/hub-control.json';
+      if (GATEWAY.state === 'unreachable') return '제어 게이트웨이 연결 실패 — ' + esc(GATEWAY.detail);
+      if (!GATEWAY.token) return '게이트웨이 연결됨 · GitHub 제어 토큰 미등록(503)';
+      return '게이트웨이 연결됨 · GitHub 제어 토큰 등록됨';
     }
 
-    function downloadServiceJson(serviceId) {
-      const s = SERVICES_MASTER.find(x => x.id === serviceId);
-      const payload = s.id === 'newsboard' ? (observabilityData || s) : s;
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `${serviceId}_observability_ledger.json`);
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-      showToast(`[${serviceId}] 관측 원장을 다운로드했습니다.`);
+    /* ---------------- interaction ---------------- */
+    function setView(v) {
+      UI.view = v;
+      renderTabs(); renderSidebar(); renderTable();
+      var table = document.querySelector('.master-table');
+      if (table && v !== 'all') table.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-
-    function triggerAlertBroadcast() {
-      const menu = document.getElementById('syncDropdownMenu');
-      if (menu) menu.style.display = 'none';
-      showToast('⚡ [LetsHub] 16대 서비스 이상 징후 관제 알림이 운영 채널(텔레그램/웹훅)로 발송되었습니다.');
+    function handleSearch(v) { UI.query = v.trim(); renderTable(); }
+    function toggleExpand(id) {
+      if (UI.expanded.has(id)) UI.expanded.delete(id); else { UI.expanded.add(id); loadControlLog(); }
+      renderTable();
     }
+    function toggleMenu(id, ev) {
+      if (ev) ev.stopPropagation();
+      var menu = $(id);
+      var open = menu.classList.toggle('open');
+      var btn = $('sortButton');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function setSort(sort) {
+      UI.sort = sort;
+      var labels = { risk: '실행 위험', name: '이름', volume: '누적 건수', fresh: '원장 신선도' };
+      $('sortButton').textContent = '정렬: ' + labels[sort];
+      Array.prototype.forEach.call(document.querySelectorAll('#sortMenu button'), function (b) { b.classList.toggle('on', b.getAttribute('data-sort') === sort); });
+      $('sortMenu').classList.remove('open');
+      renderTable();
+    }
+    function setWorkflow(id, wf) { UI.workflows[id] = wf; renderTable(); }
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#sortSelect')) { var m = $('sortMenu'); if (m) m.classList.remove('open'); }
+    });
 
+    function refreshDashboardData() { loadData(false); }
     function exportSnapshotData() {
-      const menu = document.getElementById('syncDropdownMenu');
-      if (menu) menu.style.display = 'none';
-
-      const snapshot = {
-        exported_at: new Date().toISOString(),
-        version: "3.5.0",
-        services: SERVICES_MASTER,
-        observability: observabilityData
-      };
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(snapshot, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `letshub_snapshot_${new Date().toISOString().slice(0,10)}.json`);
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-      showToast('스냅샷을 다운로드했습니다.');
+      if (!HUB) return;
+      var payload = { exported_at: new Date().toISOString(), schema: 'lets_hub_snapshot_v1', hub: HUB, ui: { view: UI.view, sort: UI.sort } };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'lets-hub-snapshot-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+      toast('현재 원장을 스냅샷으로 저장했습니다.');
     }
-
-    function triggerRestorePrompt() {
-      const fileInput = document.getElementById('snapshotFileInput');
-      if (fileInput) fileInput.click();
-    }
-
-    function handleSnapshotFile(event) {
-      const file = event.target.files[0];
+    function triggerRestorePrompt() { $('snapshotFileInput').click(); }
+    function handleSnapshotFile(ev) {
+      var file = ev.target.files && ev.target.files[0]; ev.target.value = '';
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (imported.observability) observabilityData = imported.observability;
-          applyObservabilityToNewsBoard();
-          renderSidebar();
-          renderMasterTable();
-          showToast('스냅샷을 복원했습니다.');
-        } catch (err) {
-          showToast('스냅샷 형식을 확인하세요: ' + err.message);
-        }
+      file.text().then(function (text) {
+        var parsed = JSON.parse(text);
+        var doc = parsed.hub || parsed;
+        if (!doc || !Array.isArray(doc.services)) throw new Error('hub.services 없음');
+        HUB = doc; RESTORED = true; renderAll();
+        toast('스냅샷을 화면에 복원했습니다 · ' + (doc.generated_at ? kstShort(doc.generated_at) : '시각 없음'));
+      }).catch(function (e) { toast('스냅샷을 읽지 못했습니다 · ' + e.message, 'err'); });
+    }
+
+    /* ---------------- modal ---------------- */
+    function closeModal() { $('modalRoot').innerHTML = ''; }
+    function confirmModal(title, body, okLabel, onOk, danger) {
+      $('modalRoot').innerHTML = '<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">'
+        + '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">'
+        + '<h3 id="modalTitle">' + esc(title) + '</h3><div class="modal-body">' + body + '</div>'
+        + '<div class="modal-actions"><button type="button" class="ctl-btn" onclick="closeModal()">취소</button>'
+        + '<button type="button" class="ctl-btn ' + (danger ? 'danger' : 'primary') + '" id="modalOk">' + esc(okLabel) + '</button></div></div></div>';
+      $('modalOk').onclick = function () { closeModal(); onOk(); };
+    }
+    function openKeyModal(after) {
+      pendingKeyAction = after || null;
+      $('modalRoot').innerHTML = '<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">'
+        + '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="keyTitle">'
+        + '<h3 id="keyTitle">제어 키 입력</h3>'
+        + '<p class="modal-text">Worker에 등록된 HUB_CONTROL_KEY 값입니다. 이 브라우저 탭에만 보관하고, 어디에도 저장·전송하지 않습니다.</p>'
+        + '<input id="controlKeyInput" type="password" autocomplete="current-password" placeholder="제어 키" aria-label="제어 키">'
+        + '<div class="modal-actions"><button type="button" class="ctl-btn" onclick="closeModal()">취소</button>'
+        + '<button type="button" class="ctl-btn primary" id="keySave">저장</button></div></div></div>';
+      var input = $('controlKeyInput');
+      input.focus();
+      $('keySave').onclick = function () {
+        var v = input.value.trim();
+        if (!v) { input.focus(); return; }
+        KEY = v; sessionStorage.setItem('lh_control_key', v); closeModal();
+        if (pendingKeyAction) { var fn = pendingKeyAction; pendingKeyAction = null; fn(); }
       };
-      reader.readAsText(file);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('keySave').click(); });
+    }
+    function toast(message, kind) {
+      var el = document.createElement('div');
+      el.className = 'toast' + (kind === 'err' ? ' err' : '');
+      el.textContent = message;
+      $('toastStack').appendChild(el);
+      setTimeout(function () { el.remove(); }, kind === 'err' ? 7000 : 4500);
     }
 
-    function toggleSyncMenu(e) {
-      e?.stopPropagation();
-      const menu = document.getElementById('syncDropdownMenu');
-      if (menu) {
-        menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
-      }
+    /* ---------------- control ---------------- */
+    function requestControl(id, action) {
+      var s = getService(id); if (!s) return;
+      if (!CONTROL.endpoint) { toast('제어 게이트웨이가 설정되지 않았습니다. config/hub-control.json을 확인하세요.', 'err'); return; }
+      var label = { dispatch: '수집 실행', rerun: '실패 재시도', cancel: '실행 중지' }[action] || action;
+      var detail;
+      if (action === 'dispatch') detail = '<p class="modal-text"><b>' + esc(s.name) + '</b>의 <span class="mono">' + esc(UI.workflows[id] || s.control.workflow || '') + '</span> 워크플로를 main 브랜치에서 실행합니다.</p><p class="modal-text muted">GitHub Actions에 실행 요청을 보냅니다. 실제 수집 결과는 실행이 끝난 뒤 원장에 반영됩니다.</p>';
+      else if (action === 'rerun') detail = '<p class="modal-text"><b>' + esc(s.name) + '</b>의 실행 <span class="mono">#' + esc(s.control.run_id) + '</span>에서 실패한 작업만 다시 실행합니다.</p>';
+      else detail = '<p class="modal-text"><b>' + esc(s.name) + '</b>의 실행 <span class="mono">#' + esc(s.control.run_id) + '</span>을 중지합니다. 이미 진행된 작업은 되돌릴 수 없습니다.</p>';
+      confirmModal(label + ' 확인', detail, label, function () { performControl(s, action); }, action === 'cancel');
     }
 
-    async function refreshDashboardData(mode = 'latest') {
-      const btn = document.getElementById('syncDropdownBtn');
-      if (btn) btn.innerText = '동기화 중...';
-      const menu = document.getElementById('syncDropdownMenu');
-      if (menu) menu.style.display = 'none';
-
+    async function performControl(s, action) {
+      if (!KEY) { openKeyModal(function () { performControl(s, action); }); return; }
+      var endpoint = String(CONTROL.endpoint).replace(/\/$/, '');
+      var body = { service: s.id, action: action, workflow: UI.workflows[s.id] || s.control.workflow, run_id: s.control.run_id };
+      var actionLabel = { dispatch: '수집 실행', rerun: '실패 재시도', cancel: '실행 중지' }[action] || action;
       try {
-        await init();
-        showToast(dataLoadErrors.length
-          ? `${dataLoadErrors.join(', ')}을 불러오지 못했습니다.`
-          : '최신 원장을 불러왔습니다.');
-      } catch (err) {
-        showToast('동기화 오류: ' + err.message);
-      } finally {
-        if (btn) btn.innerText = '실시간 동기화';
-      }
-    }
-
-    function showToast(msg) {
-      let toast = document.getElementById('ldsToast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'ldsToast';
-        toast.className = 'mono';
-        toast.style.cssText = 'position:fixed; bottom:24px; right:24px; background:#0f172a; color:#ffffff; padding:10px 16px; border-radius:4px; font-size:12px; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,0.18); transition:all 0.25s ease; opacity:0; transform:translateY(10px); pointer-events:none;';
-        document.body.appendChild(toast);
-      }
-      toast.innerText = msg;
-      toast.style.opacity = '1';
-      toast.style.transform = 'translateY(0)';
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(10px)';
-      }, 2500);
-    }
-
-    function handleHashRoute() {
-      const hash = window.location.hash || '#all';
-      if (hash === '#attention') {
-        const item = document.querySelector('.side-nav a[onclick*="attention"]');
-        filterByNav('attention', item);
-      } else if (hash === '#observability') {
-        const item = document.querySelector('.side-nav a[onclick*="observability"]');
-        filterByNav('observability', item);
-      } else if (hash.startsWith('#service-')) {
-        const sId = hash.replace('#service-', '');
-        selectServiceFromSidebar(sId);
-      }
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    // Keyboard Shortcuts & Global Events
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        const inp = document.getElementById('sideSearchInput');
-        if (inp) {
-          inp.focus();
-          inp.select();
+        var res = await fetch(endpoint + '/control', { method: 'POST', headers: { 'content-type': 'application/json', 'x-hub-key': KEY }, body: JSON.stringify(body) });
+        var payload = await res.json().catch(function () { return {}; });
+        recordControlLog({ at: new Date().toISOString(), service: s.id, action: action, actionLabel: actionLabel, ok: res.ok, status: res.status, result: res.ok ? ('HTTP ' + (payload.github_status || res.status)) : controlErrorMessage(payload, res.status), workflow: body.workflow, run_id: body.run_id });
+        if (res.ok) {
+          toast(actionLabel + ' 요청을 보냈습니다 · GitHub ' + (payload.github_status || res.status));
+          setTimeout(function () { loadData(true); }, 4000);
+        } else if (res.status === 401 || res.status === 403) {
+          KEY = ''; sessionStorage.removeItem('lh_control_key');
+          toast(controlErrorMessage(payload, res.status), 'err');
+          openKeyModal(function () { performControl(s, action); });
+        } else {
+          toast(controlErrorMessage(payload, res.status), 'err');
         }
-      } else if (e.key === 'Escape') {
-        const inp = document.getElementById('sideSearchInput');
-        if (inp && document.activeElement === inp) {
-          inp.value = '';
-          handleSearch('');
-          inp.blur();
-        }
-        const menu = document.getElementById('syncDropdownMenu');
-        if (menu) menu.style.display = 'none';
+      } catch (e) {
+        recordControlLog({ at: new Date().toISOString(), service: s.id, action: action, actionLabel: actionLabel, ok: false, status: 0, result: '네트워크 오류', workflow: body.workflow });
+        toast('제어 게이트웨이에 연결하지 못했습니다 · ' + e.message, 'err');
       }
-    });
+      renderTable();
+    }
 
-    document.addEventListener('click', () => {
-      const menu = document.getElementById('syncDropdownMenu');
-      if (menu) menu.style.display = 'none';
-    });
+    function controlErrorMessage(payload, status) {
+      var code = (payload && (payload.error || payload.code)) || '';
+      if (status === 401 || status === 403) return '제어 키가 맞지 않거나 권한이 없습니다.';
+      if (code === 'control_token_missing') return 'GitHub 제어 토큰이 Worker에 없습니다. GH_CONTROL_TOKEN 등록이 필요합니다.';
+      if (code === 'workflow_not_found') return '해당 워크플로를 찾지 못했습니다. 워크플로 파일명을 확인하세요.';
+      if (code === 'nothing_to_rerun') return '다시 실행할 실패 작업이 없습니다.';
+      if (code === 'nothing_to_cancel') return '중지할 실행 중 작업이 없습니다.';
+      if (code === 'run_not_found') return '실행 번호를 찾지 못했습니다. 원장을 새로고침하세요.';
+      if (code === 'rate_limited') return 'GitHub API 호출 한도를 넘었습니다. 잠시 뒤 다시 시도하세요.';
+      if (payload && payload.message) return 'GitHub 오류 ' + (payload.github_status || status) + ' · ' + payload.message;
+      return '제어 요청이 실패했습니다 · HTTP ' + status;
+    }
 
-    window.addEventListener('hashchange', handleHashRoute);
-    window.addEventListener('DOMContentLoaded', init);
+    function recordControlLog(entry) {
+      LOG.push(entry);
+      if (LOG.length > 200) LOG = LOG.slice(-200);
+      try { localStorage.setItem('lh_control_log_v1', JSON.stringify(LOG)); } catch (e) {}
+    }
+
+    async function loadControlLog() {
+      var endpoint = CONTROL && CONTROL.endpoint ? String(CONTROL.endpoint).replace(/\/$/, '') : '';
+      if (!endpoint || !KEY) return;
+      try {
+        var res = await fetch(endpoint + '/control/log?limit=30', { headers: { 'x-hub-key': KEY }, cache: 'no-store' });
+        if (!res.ok) return;
+        var body = await res.json();
+        if (Array.isArray(body.events)) {
+          var known = {};
+          LOG.forEach(function (l) { known[l.at + '|' + l.service + '|' + l.action] = true; });
+          body.events.forEach(function (e) {
+            if (known[e.at + '|' + e.service + '|' + e.action]) return;
+            LOG.push({ at: e.at, service: e.service, action: e.action, actionLabel: e.action, ok: !!e.ok, status: e.status, result: e.result });
+          });
+          try { localStorage.setItem('lh_control_log_v1', JSON.stringify(LOG.slice(-200))); } catch (err) {}
+        }
+      } catch (e) {}
+    }
+
+    function sendAlert() {
+      if (!CONTROL.endpoint) { toast('경보 게이트웨이가 설정되지 않았습니다.', 'err'); return; }
+      if (!GATEWAY.alert) { toast('경보 채널이 설정되지 않았습니다. Worker에 TELEGRAM_BOT_TOKEN·TELEGRAM_CHAT_ID 또는 웹훅을 등록해야 실제 발송됩니다.', 'err'); return; }
+      var att = HUB.services.filter(function (s) { return s.attention; });
+      var lines = ['[렛츠허브] 주의 ' + att.length + '건 · ' + kstShort(HUB.generated_at) + ' KST'];
+      att.forEach(function (s) { lines.push('- ' + s.name + ': ' + (s.attention_reason || s.state_label || '확인 필요')); });
+      lines.push('집계 ' + (HUB.summary.last_aggregate_age_minutes || 0) + '분 전 · https://pyw31337.github.io/lets/');
+      var message = lines.join('\n');
+      confirmModal('운영 경보 발송', '<p class="modal-text">설정된 운영 채널로 아래 내용을 실제 발송합니다.</p><pre class="alert-preview">' + esc(message) + '</pre>', '발송', function () { performAlert(message); }, false);
+    }
+    async function performAlert(message) {
+      if (!KEY) { openKeyModal(function () { performAlert(message); }); return; }
+      var endpoint = String(CONTROL.endpoint).replace(/\/$/, '');
+      try {
+        var res = await fetch(endpoint + '/alert', { method: 'POST', headers: { 'content-type': 'application/json', 'x-hub-key': KEY }, body: JSON.stringify({ message: message }) });
+        var body = await res.json().catch(function () { return {}; });
+        if (res.ok) toast('경보를 발송했습니다 · ' + (body.channel || '운영 채널'));
+        else toast('경보를 보내지 못했습니다 · ' + controlErrorMessage(body, res.status), 'err');
+      } catch (e) { toast('경보 게이트웨이 연결 실패 · ' + e.message, 'err'); }
+    }
+
+    /* ---------------- boot ---------------- */
+    function boot() {
+      loadData(true);
+      refreshTimer = setInterval(function () { if (!document.hidden) { renderClock(); loadData(true); } }, 60000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && HUB && HUB.summary && HUB.summary.last_aggregate_age_minutes > 2) loadData(true); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); $('sideSearchInput').focus(); }
+        if (e.key === 'Escape') closeModal();
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   </script>
 </body>
 </html>
+

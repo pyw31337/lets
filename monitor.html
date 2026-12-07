@@ -20,12 +20,15 @@
   .top .l { display:flex; align-items:center; gap:12px; }
   .live { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--green); }
   .live i { width:8px; height:8px; border-radius:50%; background:var(--green); animation:pulse 1.6s infinite; }
-  .live.off { color:var(--faint); } .live.off i { background:var(--faint); animation:none; } .live.bad { color:var(--red); } .live.bad i { background:var(--red); }
+  .live.off { color:var(--faint); } .live.off i { background:var(--faint); animation:none; } .live.bad { color:var(--red); } .live.bad i { background:var(--red); } .live.warn { color:var(--amber); } .live.warn i { background:var(--amber); animation:none; }
   @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(5,150,105,.5)} 70%{box-shadow:0 0 0 8px rgba(5,150,105,0)} 100%{box-shadow:0 0 0 0 rgba(5,150,105,0)} }
-  .ctl { display:flex; gap:8px; align-items:center; color:var(--muted); font-size:12px; }
+  .ctl { display:flex; gap:8px; align-items:center; color:var(--muted); font-size:12px; flex-wrap:wrap; }
   button.b { font:inherit; font-size:12px; font-weight:600; padding:6px 12px; border:1px solid var(--line2); background:#fff; border-radius:8px; cursor:pointer; color:var(--text2); }
   button.b:hover { border-color:var(--brand); color:var(--brand); }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-top:20px; }
+  .banner { margin:16px 0 0; padding:10px 14px; border-left:3px solid #f59e0b; background:#fffbeb; font-size:12px; line-height:1.6; border-radius:0 8px 8px 0; display:none; }
+  .banner.show { display:block; }
+  .banner.info { border-left-color:#93c5fd; background:#f8fafc; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:20px; }
   .kpi { background:var(--card); border-radius:12px; padding:14px 16px; }
   .kpi .l { font-size:11px; color:var(--muted); } .kpi .v { font-size:28px; font-weight:800; color:var(--text); letter-spacing:-.03em; line-height:1.15; } .kpi .d { font-size:11px; color:var(--faint); margin-top:2px; }
   .kpi.bad .v { color:var(--red); } .kpi.warn .v { color:var(--amber); } .kpi.ok .v { color:var(--green); }
@@ -34,17 +37,23 @@
   .chip.on { background:var(--text); color:#fff; border-color:var(--text); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
   .svc { border:1px solid var(--line2); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; background:#fff; }
-  .svc.attn { border-color:#fcd9a0; background:#fffbf3; } .svc.bad { border-color:#fecaca; background:#fff7f7; }
+  .svc.attn { border-color:#fcd9a0; background:#fffbf3; } .svc.bad { border-color:#fecaca; background:#fff7f7; } .svc.quiet { background:#fcfcfd; }
   .svc h3 { font-size:15px; font-weight:800; color:var(--text); display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--line); color:var(--muted); white-space:nowrap; }
-  .tag.ok { background:#dcfce7; color:#166534; } .tag.warn { background:#fef3c7; color:#92400e; } .tag.bad { background:#fee2e2; color:#991b1b; }
+  .tag.ok { background:#dcfce7; color:#166534; } .tag.warn { background:#fef3c7; color:#92400e; } .tag.bad { background:#fee2e2; color:#991b1b; } .tag.mute { background:#f1f5f9; color:#64748b; }
   .svc .meta { font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; gap:2px 12px; }
   .svc .meta b { color:var(--text2); font-weight:600; }
   .kv { display:flex; flex-wrap:wrap; gap:6px 18px; }
   .kv div { font-size:11px; color:var(--muted); } .kv b { display:block; font-size:16px; color:var(--text); letter-spacing:-.02em; }
   .seg { display:flex; height:6px; border-radius:3px; overflow:hidden; background:var(--line); } .seg i { display:block; height:100%; }
   .iss { font-size:12px; color:var(--text2); padding-left:12px; position:relative; } .iss::before { content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:50%; background:var(--amber); } .iss.high::before { background:var(--red); }
-  .acts { display:flex; gap:12px; margin-top:auto; font-size:12px; font-weight:600; }
+  .acts { display:flex; gap:10px; margin-top:auto; font-size:12px; font-weight:600; flex-wrap:wrap; align-items:center; }
+  .acts a { color:var(--brand); }
+  .control-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .cbtn { font:inherit; font-size:11.5px; font-weight:600; padding:5px 10px; border:1px solid var(--line2); background:#fff; border-radius:999px; color:var(--text2); cursor:pointer; display:inline-flex; align-items:center; gap:3px; }
+  .cbtn:hover:not(:disabled) { border-color:var(--brand); color:var(--brand); }
+  .cbtn:disabled { opacity:.42; cursor:not-allowed; }
+  .cbtn.danger:hover:not(:disabled) { border-color:var(--red); color:var(--red); }
   .cols { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; align-items:start; } @media(max-width:1000px){ .cols{ grid-template-columns:1fr; } }
   .feed { border:1px solid var(--line2); border-radius:14px; overflow:hidden; max-height:640px; overflow-y:auto; }
   .ev { display:grid; grid-template-columns:78px 14px 1fr; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); font-size:12.5px; }
@@ -54,6 +63,17 @@
   .wrap { border:1px solid var(--line2); border-radius:14px; overflow:auto; }
   .empty { padding:22px; color:var(--faint); text-align:center; }
   .foot { margin-top:36px; padding-top:14px; border-top:1px solid var(--line2); font-size:11.5px; color:var(--faint); }
+  .modal-backdrop { position:fixed; inset:0; z-index:100000; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .modal { background:#fff; border-radius:16px; width:min(460px,100%); padding:24px; box-shadow:0 30px 80px -30px rgba(15,23,42,.5); }
+  .modal h3 { font-size:18px; font-weight:800; color:var(--text); margin-bottom:10px; letter-spacing:-.02em; }
+  .modal p { font-size:12.5px; line-height:1.65; color:var(--text2); margin-bottom:8px; }
+  .modal input { width:100%; height:44px; border:1.5px solid var(--line2); border-radius:9px; padding:0 12px; font:inherit; font-size:14px; margin-top:4px; }
+  .modal input:focus { outline:none; border-color:var(--brand); }
+  .modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+  .toast-stack { position:fixed; right:20px; bottom:20px; z-index:100001; display:flex; flex-direction:column; gap:8px; max-width:min(400px,calc(100vw - 32px)); }
+  .toast { background:#0f172a; color:#fff; padding:10px 14px; border-radius:8px; font-size:12px; line-height:1.5; box-shadow:0 10px 30px -12px rgba(15,23,42,.5); }
+  .toast.err { background:#7f1d1d; }
+  @media(max-width:520px){ body{padding:20px 18px 60px;} .grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -61,8 +81,9 @@
     <div class="l"><h1>실시간 관제</h1><span class="live" id="live"><i></i><span id="liveTxt">연결 중</span></span></div>
     <div class="ctl"><span id="stamp">—</span><button class="b" id="btnAuto" type="button">자동 새로고침 켜짐</button><button class="b" id="btnNow" type="button">지금 새로고침</button><a href="index.html">← 허브</a> · <a href="pulse.html">수집 펄스</a> · <a href="handoff.html">인계 센터</a></div>
   </div>
-  <p style="margin-top:6px;color:var(--muted)">모든 서비스의 운영 상태·수집 결과·점검 항목·로그를 한곳에서 봐요. 서비스 상태는 60초마다 각 서비스의 공개 상태 파일을 직접 읽고, 실행 기록은 30분 간격으로 집계돼요.</p>
+  <p style="margin-top:6px;color:var(--muted)">모든 서비스의 운영 상태·수집 결과·점검 항목·로그를 한곳에서 봐요. 상태는 <b>집계 원장(live_operations.json)</b>과 각 서비스의 공개 상태 파일을 60초마다 다시 읽고, 마지막 집계가 얼마나 지났는지 함께 표시합니다.</p>
 
+  <div class="banner" id="banner"></div>
   <div class="kpis" id="kpis"></div>
 
   <h2>서비스 <small id="svcCount"></small></h2>
@@ -82,7 +103,10 @@
     </div>
   </div>
 
-  <p class="foot">수치는 각 서비스가 저장소의 실제 파일을 열어 센 실측값(data/admin/status.json)과 GitHub Actions 실행 기록을 그대로 옮긴 거예요. 받지 못한 값은 비워 두고, 채워 넣지 않아요. 이 화면은 읽기 전용이며 비밀값이 없어요.</p>
+  <p class="foot">수치는 각 서비스가 저장소의 실제 파일을 열어 센 실측값(data/admin/status.json)과 GitHub Actions 실행 기록을 그대로 옮긴 거예요. 받지 못한 값은 비워 두고, 채워 넣지 않아요. 정적·잠정 보류 서비스는 수집 지표에서 제외해 표시합니다. 이 화면에는 비밀값이 없고, 제어 키는 브라우저 탭에만 보관해요.</p>
+
+  <div id="modalRoot"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -91,32 +115,40 @@
   var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var num = function (v) { return v == null ? "—" : Number(v).toLocaleString("ko-KR"); };
   function ago(iso) { var d = new Date(iso); if (!iso || isNaN(d)) return "—"; var m = Math.round((Date.now() - d) / 60000); if (m < 1) return "방금"; if (m < 60) return m + "분 전"; if (m < 2880) return Math.round(m / 60) + "시간 전"; return Math.round(m / 1440) + "일 전"; }
+  function ageText(h) { if (h == null || !isFinite(h)) return "—"; if (h < 1) return Math.max(1, Math.round(h * 60)) + "분 전"; if (h < 48) return h.toFixed(1).replace(".0", "") + "시간 전"; return Math.round(h / 24) + "일 전"; }
   function kst(iso) { var d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); }
   function get(url) { return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; }); }
   var json = function (u) { return get(u).then(function (r) { return r.json(); }); };
+  function toast(message, kind) {
+    var el = document.createElement("div"); el.className = "toast" + (kind === "err" ? " err" : ""); el.textContent = message;
+    $("#toastStack").appendChild(el); setTimeout(function () { el.remove(); }, kind === "err" ? 7000 : 4500);
+  }
 
   var OWN = [
     ["인물 원본(약력·직위·정당·사진)", "렛츠피플", "뉴스보드(정리본 보기)·라임리"], ["국회 법안·표결", "뉴스보드 → 렛츠로가 읽기", "렛츠로·렛츠피플(의원 연결)"],
     ["법령·판례·전관 법률 자료", "렛츠로", "렛츠인슈·렛츠에셋(전관)"], ["보험 약관·청구 규칙·금감원 공지", "렛츠인슈", "렛츠로(교차 링크)"],
     ["주식·공시·부호·재무", "렛츠에셋", "뉴스보드(시장 페이지)·렛츠피플(재산 연결)"], ["부동산 실거래·전월세", "렛츠에셋", "라임리(자산)·뉴스보드"],
     ["미술·문학 작품", "렛츠아트", "렛츠피플(작가 연결)"], ["가격·장보기 상품", "렛츠카트", "라임리(가계)"], ["정육·식자재 가격", "렛츠미트", "렛츠카트"],
-    ["대중교통·화장실·시설", "렛츠메트로", "라임리(동선)"], ["공연·전시·영화 일정", "컬처플로우", "라임리·렛츠캘린더"]
+    ["대중교통·화장실·시설", "렛츠메트로(잠정 보류)", "라임리(동선)"], ["공연·전시·영화 일정", "컬처플로우", "라임리·렛츠캘린더"]
   ];
-  var S = { live: null, admin: null, log: [], runs: [], direct: {}, filter: "all", logFilter: "all", auto: true, timer: null, last: 0, fails: 0 };
+  var S = { hub: null, admin: null, log: [], runs: [], direct: {}, filter: "all", logFilter: "all", auto: true, timer: null, last: 0, fails: 0, gateway: { state: "unknown", token: false, alert: false }, key: sessionStorage.getItem("lh_control_key") || "" };
+  var pending = null;
 
-  function levelOf(svc) {
-    var d = S.direct[svc.id] || null, a = d && d.ok ? d : (S.adminById[svc.id] || null);
-    return { a: a, live: svc };
+  function stateOf(svc) {
+    if (svc.state === "static" || svc.state === "paused") return "mute";
+    if (svc.state === "healthy") return "ok";
+    if (svc.state === "blocked") return "bad";
+    return "warn";
   }
   function build() {
-    var live = S.live || { services: [], incidents: [] }, admin = S.admin || { services: [] };
-    S.adminById = {}; admin.services.forEach(function (s) { S.adminById[s.id] = s; });
-    return live.services.map(function (svc) {
+    var hub = S.hub || { services: [] };
+    S.adminById = {};
+    ((S.admin || {}).services || []).forEach(function (s) { S.adminById[s.id] = s; });
+    return hub.services.map(function (svc) {
       var direct = S.direct[svc.id], a = (direct && direct.ok) ? direct : S.adminById[svc.id];
       var hasStd = !!(a && a.ok);
-      var health = svc.status === "healthy" ? "ok" : (svc.status === "blocked" ? "bad" : "warn");
-      var level = hasStd ? a.level : null;
-      var attn = health !== "ok" || (hasStd && level !== "ok");
+      var health = stateOf(svc);
+      var attn = !!svc.attention || (hasStd && a.level !== "ok");
       return { svc: svc, a: hasStd ? a : null, hasStd: hasStd, health: health, attn: attn, bad: health === "bad" || (hasStd && a.high > 0) };
     });
   }
@@ -126,36 +158,50 @@
     return '<div class="seg" title="정상 ' + ok + ' · 갱신 늦음 ' + stale + ' · 비었거나 없음 ' + bad + '"><i style="width:' + 100 * ok / t + '%;background:#34d399"></i><i style="width:' + 100 * stale / t + '%;background:#fbbf24"></i><i style="width:' + 100 * bad / t + '%;background:#f87171"></i></div>';
   }
   function card(x) {
-    var s = x.svc, a = x.a, run = s.latest_run || {}, cls = x.bad ? "bad" : (x.attn ? "attn" : "");
-    var privateRun = s.actions_source;
-    var execution = run.conclusion ? ({ success: "성공", failure: "실패", cancelled: "취소" }[run.conclusion] || run.conclusion) : (run.status || "—");
-    var runInfo = privateRun ? (run.updated_at ? execution + " · " + ago(run.updated_at) : "집계 원장만 표시") : execution;
-    var tag = x.health === "ok" ? '<span class="tag ok">정상</span>' : '<span class="tag ' + (x.health === "bad" ? "bad" : "warn") + '">' + esc(s.label || s.status) + "</span>";
+    var s = x.svc, a = x.a, run = s.last_run || {}, cls = x.bad ? "bad" : (x.attn ? "attn" : (x.health === "mute" ? "quiet" : ""));
+    var execution = run.status === "in_progress" ? "진행 중" : run.status === "queued" ? "대기" : (run.conclusion ? ({ success: "성공", failure: "실패", cancelled: "취소", timed_out: "시간초과", skipped: "건너뜀", startup_failure: "시작 실패" }[run.conclusion] || run.conclusion) : "—");
+    var runInfo = execution + (s.age_hours != null ? " · " + ageText(s.age_hours) : "");
+    var tag = x.health === "ok" ? '<span class="tag ok">' + esc(s.state_label || "정상") + "</span>" : x.health === "bad" ? '<span class="tag bad">' + esc(s.state_label || "차단") + "</span>" : x.health === "warn" ? '<span class="tag warn">' + esc(s.state_label || "주의") + "</span>" : '<span class="tag mute">' + esc(s.state_label || "정적") + "</span>";
     var kv = a && a.kpis && a.kpis.length ? '<div class="kv">' + a.kpis.slice(0, 3).map(function (k) { return "<div>" + esc(k.label) + "<b>" + num(k.value) + (k.unit ? '<small style="font-size:11px;color:var(--muted)"> ' + esc(k.unit) + "</small>" : "") + "</b></div>"; }).join("") + "</div>" : "";
     var iss = a && a.issues ? a.issues.filter(function (i) { return i.severity === "high" || i.severity === "medium"; }).slice(0, 2).map(function (i) { return '<div class="iss ' + esc(i.severity) + '">' + esc(i.title) + "</div>"; }).join("") : "";
-    var std = a ? '<span class="tag ' + (a.level === "ok" ? "ok" : "warn") + '" title="이 서비스가 직접 센 상태">자체 점검 ' + (a.level === "ok" ? "정상" : "주의 " + ((a.high || 0) + (a.medium || 0))) + "</span>" : '<span class="tag" title="data/admin/status.json 없음">표준 상태 파일 없음</span>';
+    var std = a ? '<span class="tag ' + (a.level === "ok" ? "ok" : "warn") + '" title="이 서비스가 직접 센 상태">자체 점검 ' + (a.level === "ok" ? "정상" : "주의 " + ((a.high || 0) + (a.medium || 0))) + "</span>" : '<span class="tag mute" title="data/admin/status.json 없음">표준 상태 파일 없음</span>';
+    var note = (s.state === "static" || s.state === "paused") ? '<div style="font-size:12px;color:var(--muted)">' + esc(s.state_detail || "") + "</div>" : (s.attention_reason && !a ? '<div style="font-size:12px;color:var(--muted)">' + esc(String(s.attention_reason).slice(0, 120)) + "</div>" : "");
+
+    var controls = "";
+    if (s.state !== "static" && s.state !== "paused") {
+      var dis = !S.hub.control || !S.hub.control.endpoint;
+      controls = '<div class="control-row">'
+        + '<button class="cbtn" type="button" ' + ((!s.control.can_dispatch || dis) ? "disabled" : "") + ' data-act="dispatch" data-id="' + esc(s.id) + '">▶ 수집 실행</button>'
+        + '<button class="cbtn" type="button" ' + ((!s.control.can_rerun || dis) ? "disabled" : "") + ' data-act="rerun" data-id="' + esc(s.id) + '">↻ 실패 재시도</button>'
+        + '<button class="cbtn danger" type="button" ' + ((!s.control.can_cancel || dis) ? "disabled" : "") + ' data-act="cancel" data-id="' + esc(s.id) + '">■ 중지</button>'
+        + '</div>';
+    }
+
     return '<div class="svc ' + cls + '"><h3><span>' + esc(s.name) + "</span>" + tag + "</h3>"
-      + '<div class="meta"><span>마지막 실행 <b>' + esc(runInfo) + '</b></span><span><b>' + esc(s.age_hours != null ? (s.age_hours < 48 ? Math.round(s.age_hours) + "시간 전" : Math.round(s.age_hours / 24) + "일 전") : "—") + '</b>' + (privateRun ? " 원장 갱신" : " 갱신") + '</span>' + (privateRun ? "" : '<span>열린 이슈 <b>' + num(s.open_issues) + '</b></span>') + '</div>'
-      + std + kv + (a ? seg(a.datasets) : "") + iss
-      + (s.detail && !a ? '<div style="font-size:12px;color:var(--muted)">' + esc(String(s.detail).slice(0, 110)) + "</div>" : "")
-      + '<div class="acts">' + (x.a || x.svc ? '<a href="' + esc((a && a.admin_url) || ("https://pyw31337.github.io/" + s.id + "/admin/")) + '" target="_blank" rel="noopener">관리 화면 ↗</a>' : "") + '<a href="' + esc(s.repo) + '" target="_blank" rel="noopener">저장소 ↗</a><a href="' + esc(s.url) + '" target="_blank" rel="noopener">Actions ↗</a></div></div>';
+      + '<div class="meta"><span>마지막 실행 <b>' + esc(runInfo) + '</b></span><span>원장 <b>' + esc(s.observed_at ? ago(s.observed_at) : "관측 없음") + '</b></span>' + (s.open_issues != null ? '<span>열린 이슈 <b>' + num(s.open_issues) + '</b></span>' : "") + '</div>'
+      + std + kv + (a ? seg(a.datasets) : "") + iss + note + controls
+      + '<div class="acts">' + (a ? '<a href="' + esc(a.admin_url) + '" target="_blank" rel="noopener">관리 화면 ↗</a>' : "") + '<a href="' + esc(s.repo) + '" target="_blank" rel="noopener">저장소 ↗</a><a href="' + esc(s.actions_url) + '" target="_blank" rel="noopener">Actions ↗</a>' + (s.observability_url ? '<a href="' + esc(s.observability_url) + '" target="_blank" rel="noopener">원장 ↗</a>' : "") + "</div></div>";
   }
   function renderKpis(rows) {
-    var live = S.live || {}, ov = live.overall || {}, std = rows.filter(function (r) { return r.hasStd; }).length;
+    var hub = S.hub || {}, sum = hub.summary || {};
+    var tracked = rows.filter(function (r) { return ["collector", "private", "experimental", "manual"].indexOf(r.svc.kind) >= 0; });
     var high = rows.reduce(function (n, r) { return n + (r.a ? (r.a.high || 0) : 0); }, 0);
     var since = Date.now() - 864e5, fails = (S.runs || []).filter(function (r) { return /FAIL/i.test(r.status || "") && new Date(r.completed_at) > since; }).length;
-    var k = [["정상 서비스", rows.filter(function (r) { return r.health === "ok"; }).length + " / " + rows.length, ov.status === "attention" ? "warn" : "ok", ov.label || ""],
+    var min = sum.last_aggregate_age_minutes;
+    var k = [
+      ["정상 서비스", tracked.filter(function (r) { return r.health === "ok"; }).length + " / " + tracked.length, "ok", "정적·보류 " + rows.filter(function (r) { return r.health === "mute"; }).length + "곳 제외"],
       ["확인 필요", rows.filter(function (r) { return r.attn; }).length, rows.some(function (r) { return r.bad; }) ? "bad" : "warn", "실행 상태 또는 자체 점검이 정상이 아님"],
-      ["자체 점검 보유", std + " / " + rows.length, std < rows.length ? "warn" : "ok", "공통 /admin 상태 파일(data/admin/status.json)"],
+      ["마지막 집계", min == null ? "—" : (min < 60 ? min + "분 전" : Math.round(min / 60) + "시간 전"), sum.aggregation_reliable ? "ok" : "warn", kst(sum.last_aggregate_at) + " · " + (sum.aggregation_reliable ? "정상 주기" : "지연")],
+      ["자체 점검 보유", rows.filter(function (r) { return r.hasStd; }).length + " / " + rows.length, "ok", "공통 /admin 상태 파일"],
       ["높음 점검 항목", high, high ? "bad" : "ok", "자체 점검에서 높음으로 분류된 항목 합계"],
-      ["24시간 실패 실행", fails, fails ? "warn" : "ok", "automation_runs 기록 기준"],
-      ["열린 사고(허브)", (live.incidents || []).length, (live.incidents || []).length ? "warn" : "ok", "live_operations.incidents"]];
+      ["24시간 실패 실행", fails, fails ? "warn" : "ok", "automation_runs 기록 기준"]
+    ];
     $("#kpis").innerHTML = k.map(function (x) { return '<div class="kpi ' + x[2] + '"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + esc(x[3]) + "</div></div>"; }).join("");
   }
   function renderGrid(rows) {
-    var f = S.filter, shown = rows.filter(function (r) { return f === "all" || (f === "attn" && r.attn) || (f === "nostd" && !r.hasStd) || (f === "std" && r.hasStd); });
+    var f = S.filter, shown = rows.filter(function (r) { return f === "all" || (f === "attn" && r.attn) || (f === "std" && r.hasStd) || (f === "nostd" && !r.hasStd) || (f === "quiet" && r.health === "mute"); });
     shown.sort(function (a, b) { return (b.bad - a.bad) || (b.attn - a.attn) || a.svc.name.localeCompare(b.svc.name, "ko"); });
-    $("#chips").innerHTML = [["all", "전체 " + rows.length], ["attn", "확인 필요 " + rows.filter(function (r) { return r.attn; }).length], ["std", "자체 점검 있음 " + rows.filter(function (r) { return r.hasStd; }).length], ["nostd", "자체 점검 없음 " + rows.filter(function (r) { return !r.hasStd; }).length]]
+    $("#chips").innerHTML = [["all", "전체 " + rows.length], ["attn", "확인 필요 " + rows.filter(function (r) { return r.attn; }).length], ["quiet", "정적·보류 " + rows.filter(function (r) { return r.health === "mute"; }).length], ["std", "자체 점검 있음 " + rows.filter(function (r) { return r.hasStd; }).length], ["nostd", "자체 점검 없음 " + rows.filter(function (r) { return !r.hasStd; }).length]]
       .map(function (c) { return '<button class="chip ' + (f === c[0] ? "on" : "") + '" data-f="' + c[0] + '">' + c[1] + "</button>"; }).join("");
     $("#svcCount").textContent = shown.length + "곳 표시";
     $("#grid").innerHTML = shown.map(card).join("") || '<div class="empty">조건에 맞는 서비스가 없어요.</div>';
@@ -163,8 +209,8 @@
   function feedItems() {
     var items = [];
     (S.log || []).forEach(function (e) { items.push({ at: e.at, sev: e.severity, svc: e.service, title: e.title, detail: e.detail, k: "log" }); });
-    ((S.live || {}).incidents || []).forEach(function (i) { items.push({ at: i.updated_at, sev: i.severity === "high" ? "high" : "medium", svc: i.service, title: i.title, detail: (i.why || "") + (i.action ? " · " + i.action : ""), href: i.href, k: "incident" }); });
-    (S.runs || []).slice(-60).forEach(function (r) { if (/FAIL/i.test(r.status || "")) items.push({ at: r.completed_at, sev: "medium", svc: r.service_id, title: (r.workflow || "실행") + " 실패", detail: r.note || "", k: "run" }); });
+    ((S.hub || {}).incidents || []).forEach(function (i) { items.push({ at: i.updated_at, sev: i.severity === "high" ? "high" : "medium", svc: i.service, title: i.title, detail: (i.why || "") + (i.action ? " · " + i.action : ""), href: i.href, k: "incident" }); });
+    (S.runs || []).slice(-80).forEach(function (r) { if (/FAIL/i.test(r.status || "")) items.push({ at: r.completed_at, sev: "medium", svc: r.service_id, title: (r.workflow || "실행") + " 실패", detail: r.note || "", k: "run" }); });
     return items.filter(function (i) { return i.at; }).sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
   }
   function renderFeed() {
@@ -180,18 +226,39 @@
   }
   function setLive(state, txt) { var el = $("#live"); el.className = "live " + state; $("#liveTxt").textContent = txt; }
 
-  function refresh(full) {
-    var t0 = Date.now();
+  function renderBanner() {
+    var b = $("#banner"), notes = [];
+    if (S.hub && S.hub.summary && !S.hub.summary.aggregation_reliable) notes.push("집계가 " + (S.hub.summary.last_aggregate_age_minutes || 0) + "분 전입니다. 예약 집계(30분 주기)가 밀려 실시간 상태가 아닐 수 있어요.");
+    if (S.gateway.state === "unconfigured") notes.push("원격 제어 게이트웨이가 연결되지 않았습니다. config/hub-control.json에 Worker 주소를 넣으면 실행·재시도·중지가 활성화됩니다.");
+    if (S.gateway.state === "unreachable") notes.push("제어 게이트웨이 연결 실패 · " + S.gateway.detail);
+    if (S.gateway.state === "ok" && !S.gateway.token) notes.push("제어 게이트웨이는 연결됐지만 GitHub 제어 토큰(GH_CONTROL_TOKEN)이 없어 실행·재시도·중지가 503으로 거부됩니다.");
+    b.className = "banner" + (notes.length ? " show" : "") + (notes.some(function (n) { return /없|실패|지연/.test(n); }) ? "" : " info");
+    b.innerHTML = notes.map(function (n) { return "<div>" + esc(n) + "</div>"; }).join("");
+  }
+
+  async function checkGateway() {
+    var endpoint = (S.hub && S.hub.control && S.hub.control.endpoint) ? String(S.hub.control.endpoint).replace(/\/$/, "") : "";
+    if (!endpoint) { S.gateway = { state: "unconfigured" }; renderBanner(); return; }
+    try {
+      var r = await fetch(endpoint + "/health", { cache: "no-store" });
+      var j = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      S.gateway = { state: "ok", token: !!j.github_token_configured, alert: !!j.alert_channel_configured };
+    } catch (e) { S.gateway = { state: "unreachable", detail: e.message }; }
+    renderBanner();
+  }
+
+  function refresh() {
     var jobs = [
-      json("data/live_operations.json").then(function (v) { S.live = v; }),
+      json("data/hub_view.json").then(function (v) { S.hub = v; }),
       json("data/hub/admin_status.json").then(function (v) { S.admin = v; }).catch(function () { S.admin = S.admin || { services: [] }; }),
       get("data/hub/ops_log.jsonl").then(function (r) { return r.text(); }).then(function (t) { S.log = t.split("\n").filter(Boolean).map(function (l) { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); }).catch(function () { S.log = S.log || []; }),
       json("data/automation_runs.json").then(function (v) { S.runs = v.runs || []; }).catch(function () { S.runs = S.runs || []; })
     ];
     return Promise.all(jobs).then(function () {
-      // 각 서비스의 공개 상태 파일을 직접 읽어(60초마다) 집계 지연 없이 보여 준다. 못 읽는 서비스(파일 없음·CORS)는 집계본을 쓴다.
-      return Promise.all((S.live.services || []).map(function (svc) {
-        var site = "https://pyw31337.github.io/" + svc.id + "/";
+      return Promise.all((S.hub.services || []).map(function (svc) {
+        if (svc.state === "static" || svc.state === "paused" || !svc.admin) { delete S.direct[svc.id]; return Promise.resolve(); }
+        var site = svc.site.replace(/\/$/, "") + "/";
         return json(site + "data/admin/status.json").then(function (d) {
           var issues = (d.issues || []);
           S.direct[svc.id] = { ok: true, id: svc.id, level: (d.overall || {}).level, high: (d.overall || {}).high || 0, medium: (d.overall || {}).medium || 0, generated_at: d.generated_at, admin_url: site + "admin/",
@@ -202,18 +269,69 @@
       }));
     }).then(function () {
       S.last = Date.now(); S.fails = 0;
-      var age = S.live && S.live.generated_at ? (Date.now() - new Date(S.live.generated_at)) / 60000 : null;
-      setLive(age != null && age > 65 ? "bad" : "", age != null && age > 65 ? "집계가 " + Math.round(age) + "분째 갱신되지 않아요" : "실시간");
-      $("#stamp").textContent = "새로고침 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + " · 집계 " + (S.live ? ago(S.live.generated_at) : "—");
-      render();
+      var age = S.hub && S.hub.summary ? S.hub.summary.last_aggregate_age_minutes : null;
+      setLive(age != null && age > 65 ? "warn" : "", age != null && age > 65 ? "집계 " + Math.round(age) + "분 지연" : "실시간");
+      $("#stamp").textContent = "새로고침 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + " · 집계 " + (S.hub && S.hub.summary ? ago(S.hub.summary.last_aggregate_at) : "—");
+      render(); renderBanner(); checkGateway();
     }).catch(function () { S.fails++; setLive("bad", "데이터를 받지 못했어요"); });
   }
   function schedule() { clearInterval(S.timer); if (S.auto) S.timer = setInterval(function () { if (!document.hidden) refresh(); }, 60000); }
-  $("#btnNow").addEventListener("click", function () { refresh(true); });
+
+  /* ---- control ---- */
+  function closeModal() { $("#modalRoot").innerHTML = ""; }
+  function confirmModal(title, body, okLabel, onOk, danger) {
+    $("#modalRoot").innerHTML = '<div class="modal-backdrop" data-close="1"><div class="modal" role="dialog" aria-modal="true"><h3>' + esc(title) + "</h3><div>" + body + '</div><div class="modal-actions"><button type="button" class="b" data-close="1">취소</button><button type="button" class="b" id="modalOk" style="' + (danger ? "border-color:#dc2626;color:#dc2626;" : "background:#0f172a;color:#fff;border-color:#0f172a;") + '">' + esc(okLabel) + "</button></div></div></div>";
+    $("#modalOk").onclick = function () { closeModal(); onOk(); };
+  }
+  function keyModal(after) {
+    pending = after || null;
+    $("#modalRoot").innerHTML = '<div class="modal-backdrop" data-close="1"><div class="modal" role="dialog" aria-modal="true"><h3>제어 키 입력</h3><p>Worker에 등록된 HUB_CONTROL_KEY 값입니다. 이 브라우저 탭에만 보관합니다.</p><input id="ck" type="password" autocomplete="current-password" aria-label="제어 키"><div class="modal-actions"><button type="button" class="b" data-close="1">취소</button><button type="button" class="b" id="ckSave" style="background:#0f172a;color:#fff;border-color:#0f172a;">저장</button></div></div></div>';
+    var input = $("#ck"); input.focus();
+    $("#ckSave").onclick = function () { var v = input.value.trim(); if (!v) return; S.key = v; sessionStorage.setItem("lh_control_key", v); closeModal(); if (pending) { var f = pending; pending = null; f(); } };
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") $("#ckSave").click(); });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close]")) closeModal();
+  });
+  function actionLabel(a) { return { dispatch: "수집 실행", rerun: "실패 재시도", cancel: "실행 중지" }[a] || a; }
+  function requestControl(id, action) {
+    var svc = (S.hub.services || []).find(function (s) { return s.id === id; }); if (!svc) return;
+    var label = actionLabel(action), body;
+    if (action === "dispatch") body = "<p><b>" + esc(svc.name) + "</b>의 <span class='mono'>" + esc(svc.control.workflow || "") + "</span> 워크플로를 main 브랜치에서 실행합니다.</p>";
+    else if (action === "rerun") body = "<p><b>" + esc(svc.name) + "</b> 실행 <span class='mono'>#" + esc(svc.control.run_id) + "</span>의 실패한 작업을 다시 실행합니다.</p>";
+    else body = "<p><b>" + esc(svc.name) + "</b> 실행 <span class='mono'>#" + esc(svc.control.run_id) + "</span>을 중지합니다. 되돌릴 수 없습니다.</p>";
+    confirmModal(label + " 확인", body, label, function () { performControl(svc, action); }, action === "cancel");
+  }
+  async function performControl(svc, action) {
+    if (!S.key) { keyModal(function () { performControl(svc, action); }); return; }
+    var endpoint = String(S.hub.control.endpoint).replace(/\/$/, "");
+    try {
+      var r = await fetch(endpoint + "/control", { method: "POST", headers: { "content-type": "application/json", "x-hub-key": S.key }, body: JSON.stringify({ service: svc.id, action: action, workflow: svc.control.workflow, run_id: svc.control.run_id }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (r.ok) { toast(actionLabel(action) + " 요청을 보냈습니다 · GitHub " + (j.github_status || r.status)); setTimeout(refresh, 4000); }
+      else if (r.status === 401 || r.status === 403) { S.key = ""; sessionStorage.removeItem("lh_control_key"); toast("제어 키가 맞지 않습니다. 다시 입력해 주세요.", "err"); keyModal(function () { performControl(svc, action); }); }
+      else toast(errorMessage(j, r.status), "err");
+    } catch (e) { toast("제어 게이트웨이 연결 실패 · " + e.message, "err"); }
+  }
+  function errorMessage(j, status) {
+    var c = (j && (j.error || j.code)) || "";
+    if (c === "control_token_missing") return "GitHub 제어 토큰이 Worker에 없습니다. GH_CONTROL_TOKEN 등록이 필요합니다.";
+    if (c === "workflow_not_found") return "워크플로를 찾지 못했습니다.";
+    if (c === "nothing_to_rerun") return "다시 실행할 실패 작업이 없습니다.";
+    if (c === "nothing_to_cancel") return "중지할 실행 중 작업이 없습니다.";
+    if (c === "run_not_found") return "실행 번호를 찾지 못했습니다.";
+    if (j && j.message) return "GitHub 오류 " + (j.github_status || status) + " · " + j.message;
+    return "제어 요청이 실패했습니다 · HTTP " + status;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (b && !b.disabled) requestControl(b.getAttribute("data-id"), b.getAttribute("data-act"));
+  });
+
+  $("#btnNow").addEventListener("click", function () { refresh(); });
   $("#btnAuto").addEventListener("click", function () { S.auto = !S.auto; this.textContent = "자동 새로고침 " + (S.auto ? "켜짐" : "꺼짐"); setLive(S.auto ? "" : "off", S.auto ? "실시간" : "일시 정지"); schedule(); });
   document.addEventListener("click", function (e) { var c = e.target.closest("[data-f]"), l = e.target.closest("[data-l]"); if (c) { S.filter = c.getAttribute("data-f"); render(); } if (l) { S.logFilter = l.getAttribute("data-l"); render(); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - S.last > 60000) refresh(); });
-  S.adminById = {};
   refresh().then(schedule);
 })();
 </script>

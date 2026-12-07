@@ -8,6 +8,8 @@ Missing evidence stays null so the dashboard shows an unverified state.
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -205,6 +207,11 @@ def main() -> int:
     }
     (DATA / "collection_pulse.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"collection pulse: {len(services)} services, volume={result['overall']['volume_evidence']}")
+    # 허브 화면이 쓰는 단일 뷰를 같은 회차에 만든다(수집 원장과 표시가 어긋나지 않게).
+    try:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_hub_view.py")], check=False, timeout=120)
+    except Exception as exc:
+        print(f"hub_view build skipped: {exc}")
     return 0
 
 

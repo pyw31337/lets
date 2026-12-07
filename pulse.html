@@ -70,6 +70,7 @@
   .status-healthy { color: var(--green); }
   .status-stale { color: var(--amber); }
   .status-failed { color: var(--red); }
+  .status-muted { color: var(--faint); }
   .linkage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 12px; }
   .linkage-card { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .linkage-title { font-weight: 600; color: var(--text); }
@@ -118,10 +119,14 @@
   <script>
     async function load() {
       try {
-        const resp = await fetch('data/collection_pulse.json');
-        if (!resp.ok) throw new Error('fetch failed');
-        const d = await resp.json();
-        render(d);
+        const [pulseRes, hubRes] = await Promise.all([
+          fetch('data/collection_pulse.json', { cache: 'no-store' }),
+          fetch('data/hub_view.json', { cache: 'no-store' }).catch(() => null),
+        ]);
+        if (!pulseRes.ok) throw new Error('fetch failed');
+        const d = await pulseRes.json();
+        const hub = hubRes && hubRes.ok ? await hubRes.json() : null;
+        render(d, hub);
       } catch (e) {
         document.getElementById('updated').textContent = '데이터 로드 실패';
         console.error(e);
@@ -138,21 +143,28 @@
       degraded: '주의', partial: '부분 완료', skipped: '건너뜀', unknown: '미확인',
       not_implemented: '미구현', pending: '대기' };
 
-    function render(d) {
+    function render(d, hub) {
       const o = d.overall || {};
       const quality = d.quality || {};
       const trend = d.daily_trend || [];
       const day = trend.at(-1)?.date;
       const todayStages = (d.daily_stage_evidence || {})[day] || {};
       const services = d.services || [];
-      document.getElementById('updated').textContent = localTime(d.generated_at) + ' KST 기준';
+      const hubServices = (hub && hub.services) || [];
+      const hubById = Object.fromEntries(hubServices.map((s) => [s.id, s]));
+      const tracked = hubServices.filter((s) => ['collector', 'private', 'experimental', 'manual'].includes(s.kind));
+      const trackedIds = new Set(tracked.map((s) => s.id));
+      const trackHealthy = tracked.filter((s) => s.state === 'healthy').length;
+      const min = hub?.summary?.last_aggregate_age_minutes;
+      document.getElementById('updated').textContent = localTime(d.generated_at) + ' KST 기준 · 집계 ' + (min == null ? '—' : (min < 60 ? min + '분' : Math.round(min / 60) + '시간') + ' 전');
       const weekNote = o.week_comparable_services
         ? `동일한 ${num(o.week_comparable_services)}개 서비스 · 전주 ${num(o.week_previous)}건${o.week_delta_pct == null ? '' : ' · ' + (o.week_delta_pct > 0 ? '+' : '') + num(o.week_delta_pct) + '%'}`
         : '비교 가능한 14일 관측 자료 부족';
       const kpis = [
-        ['오늘 관측 수집', num(o.today_collected), `전일 관측 ${num(o.yesterday_collected)}건`],
+        ['오늘 관측 수집', num(o.today_collected), `전일 관측 ${num(o.yesterday_collected)}건 · 증분 보고만`],
         ['최근 완료 7일 수집', num(o.week_current), weekNote],
-        ['정상 수집기', `${num(o.collectors_healthy)} / ${num(o.collectors_total)}`, '최근 운영 상태 기준'],
+        ['정상 수집기', `${trackHealthy} / ${tracked.length}`, '정적·잠정 보류 ' + (hubServices.length - tracked.length) + '곳 제외'],
+        ['마지막 집계', min == null ? '—' : (min < 60 ? min + '분 전' : Math.round(min / 60) + '시간 전'), hub?.summary?.aggregation_reliable ? '집계 원장 정상 주기' : '집계 지연 · 표시값이 오래됐수 있음'],
         ['품질 통과 보고', `${num(quality.services_quality_pass)} / ${num(quality.services_observed)}`, '관측 원장을 확인한 서비스 기준'],
       ];
       document.getElementById('kpis').innerHTML = kpis.map(([label, value, note]) =>
@@ -166,29 +178,32 @@
 
       const highest = Math.max(...trend.map((row) => row.collected ?? 0), 1);
       document.getElementById('chart').innerHTML = '<div class="chart-bars">' + trend.map((row, index) => {
-        const height = Math.round((row.collected ?? 0) / highest * 100);
+        const height = row.collected == null ? 0 : Math.max(3, Math.round(Math.sqrt(row.collected / highest) * 100));
         const label = row.collected == null ? '관측 없음' : num(row.collected) + '건';
         const current = index === trend.length - 1 ? 'today' : '';
         return `<div style="flex:1; display:flex; flex-direction:column; align-items:center" title="${esc(row.date)} ${label}">
           <div class="bar ${current}" style="height:${height}%"></div><div class="bar-label">${esc(row.date?.slice(8))}</div></div>`;
-      }).join('') + '</div>';
+      }).join('') + '</div><p class="faint" style="margin-top:6px;font-size:11px;">막대 높이는 제곱근 축입니다(최고 ' + num(highest) + '건). 관측 보고가 없는 날은 표시하지 않습니다.</p>';
 
       document.getElementById('funnel').innerHTML = Object.entries(stages).map(([id, label]) => {
-        const reports = Object.values(todayStages).filter((row) => row[id] && row[id] !== 'unknown').length;
-        const succeeded = Object.values(todayStages).filter((row) => row[id] === 'success' || row[id] === 'observed').length;
-        const width = services.length ? Math.round(100 * reports / services.length) : 0;
+        const rows = Object.keys(todayStages).filter((sid) => trackedIds.has(sid)).map((sid) => todayStages[sid]);
+        const reports = rows.filter((row) => row[id] && row[id] !== 'unknown').length;
+        const succeeded = rows.filter((row) => row[id] === 'success' || row[id] === 'observed').length;
+        const width = tracked.length ? Math.round(100 * reports / tracked.length) : 0;
         return `<div class="funnel-row"><span class="funnel-label">${label}</span><div class="funnel-track"><div class="funnel-fill" style="width:${width}%;background:#2563eb"></div></div><span class="mono">${reports ? num(succeeded) + ' / ' + num(reports) : '—'}</span></div>`;
-      }).join('') + '<p class="faint">값은 완료·관측을 보고한 서비스 수 / 단계 상태를 보고한 서비스 수입니다.</p>';
+      }).join('') + '<p class="faint">값은 완료·관측을 보고한 수집 대상 서비스 수 / 단계 상태를 보고한 서비스 수입니다.</p>';
 
       const volume = d.service_volumes || {};
       const rows = services.map((s) => {
+        const h = hubById[s.id] || {};
         const stagesToday = todayStages[s.id] || {};
-        const lastObserved = s.observability?.observed_at;
-        const statusClass = s.status === 'healthy' ? 'status-healthy' : 'status-stale';
-        const coverage = Object.keys(stages).map((stage) => `<td>${esc(stageLabels[stagesToday[stage]] || '—')}</td>`).join('');
-        return `<tr><td><strong>${esc(s.name)}</strong></td><td class="${statusClass}">${esc(s.label || s.status)}</td>
-          <td class="mono">${num(volume[s.id]?.today)}</td><td class="mono">${num(volume[s.id]?.yesterday)}</td>
-          ${coverage}<td class="faint">${localTime(lastObserved)}</td></tr>`;
+        const lastObserved = s.observability?.observed_at || h.observed_at;
+        const quiet = h.state === 'static' || h.state === 'paused';
+        const statusClass = quiet ? 'status-muted' : h.state === 'healthy' ? 'status-healthy' : (h.state === 'attention' || h.state === 'blocked') ? 'status-stale' : '';
+        const coverage = Object.keys(stages).map((stage) => `<td>${quiet ? '—' : esc(stageLabels[stagesToday[stage]] || '—')}</td>`).join('');
+        return `<tr><td><strong>${esc(s.name)}</strong>${quiet ? ' <span class="faint">· 수집 없음</span>' : ''}</td><td class="${statusClass}">${esc(h.state_label || s.label || s.status)}</td>
+          <td class="mono">${quiet ? '—' : num(volume[s.id]?.today)}</td><td class="mono">${quiet ? '—' : num(volume[s.id]?.yesterday)}</td>
+          ${coverage}<td class="faint">${quiet ? '—' : localTime(lastObserved)}</td></tr>`;
       }).join('');
       document.getElementById('matrix').innerHTML = `<div style="overflow-x:auto"><table>
         <thead><tr><th>서비스</th><th>운영</th><th>오늘</th><th>전일</th><th>수집</th><th>분석</th><th>품질</th><th>발행</th><th>원장 시각 KST</th></tr></thead>

@@ -19,7 +19,7 @@ DEV_ROOT = ROOT.parent
 
 REPOS = [
     "law", "insu", "family_os_web", "CultureFlow", "camp", "calendar",
-    "metro", "cctv", "meat", "cart", "buy", "asset", "news",
+    "metro", "cctv", "meat", "cart", "asset", "news",
     "people", "art", "hair", "pick", "lets",
 ]
 

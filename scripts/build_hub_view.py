@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Build one honest, data-driven view for the LetsHub pages.
+
+The hub used to render a hand-written service array. This builder reads the
+public operational ledgers that the GitHub Actions jobs already publish and
+merges them with the canonical service registry, so the page can only show
+what an artifact actually supports.
+
+Output: data/hub_view.json
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+KST = timezone(timedelta(hours=9))
+REGISTRY = json.loads((ROOT / "config" / "hub_registry.json").read_text(encoding="utf-8"))
+
+
+def load(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def parse_time(value):
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def hours_since(value, now):
+    stamp = parse_time(value)
+    if not stamp:
+        return None
+    return round((now - stamp).total_seconds() / 3600, 2)
+
+
+def first_number(mapping, keys):
+    if not isinstance(mapping, dict):
+        return None
+    for key in keys:
+        value = mapping.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return int(value)
+    return None
+
+
+def record_count(observation, metrics=None, service_id=None):
+    counts = (observation or {}).get("counts") or {}
+    value = first_number(counts, [
+        "records", "vote_rows", "articles", "items", "total", "works", "people",
+        "salons", "stations", "events", "documents", "bundles",
+    ])
+    ingested = first_number(metrics or {}, ["받은 행", "원장 확인"])
+    # 뉴스보드의 counts는 기사 총량이 아니라 사건 품질 표본이라 누적 건수로 쓰지 않는다.
+    if service_id == "news":
+        ingested = None
+    if ingested is not None and (value is None or ingested > value):
+        value = ingested
+    unit = "records"
+    return value, unit
+
+
+def snapshot_increment(service_id, history, now):
+    rows = ((history.get("services") or {}).get(service_id) or {})
+    dated = []
+    for day, row in rows.items():
+        count = row.get("count") if isinstance(row, dict) else None
+        if isinstance(count, (int, float)):
+            dated.append((day, int(count)))
+    dated.sort()
+    today = now.astimezone(KST).date().isoformat()
+    dated = [row for row in dated if row[0] <= today]
+    if len(dated) < 2:
+        return None, None
+    (prev_day, prev_count), (last_day, last_count) = dated[-2], dated[-1]
+    return last_count - prev_count, f"{prev_day} → {last_day}"
+
+
+def stage_rows(observation):
+    stages = (observation or {}).get("stages") or {}
+    rows = []
+    for key, label in (("collect", "수집"), ("analyze", "분석"), ("quality", "품질"), ("publish", "게시")):
+        stage = stages.get(key)
+        if not isinstance(stage, dict):
+            rows.append({"id": key, "label": label, "status": "not_started", "ok": None, "note": None})
+            continue
+        note = None
+        if isinstance(stage.get("ok"), (int, float)):
+            note = f"{int(stage['ok']):,}건"
+        if key == "quality" and stage.get("quality_issue_count") is not None:
+            note = f"경고 {int(stage['quality_issue_count']):,}건"
+        if key == "analyze" and stage.get("detail"):
+            note = str(stage["detail"])[:60]
+        rows.append({
+            "id": key,
+            "label": label,
+            "status": stage.get("status") or "unknown",
+            "ok": stage.get("ok") if isinstance(stage.get("ok"), (int, float)) else None,
+            "note": note,
+        })
+    return rows
+
+
+def build_evidence(service, live, volume, snapshot_delta, snapshot_basis, metrics=None):
+    observation = (live or {}).get("observability") or {}
+    count, unit = record_count(observation, metrics, service.get("id"))
+    if count is None and volume.get("snapshot") is not None:
+        count, unit = int(volume["snapshot"]), volume.get("snapshot_unit") or "records"
+    increment = None
+    increment_basis = None
+    if isinstance(volume.get("today"), (int, float)):
+        increment = int(volume["today"])
+        increment_basis = "오늘 관측 증분(collection_pulse)"
+    elif isinstance((observation.get("counts") or {}).get("increment"), (int, float)):
+        increment = int(observation["counts"]["increment"])
+        increment_basis = "수집기가 보고한 증분(observability)"
+    elif snapshot_delta is not None:
+        increment = int(snapshot_delta)
+        increment_basis = f"일별 원장 차이({snapshot_basis})"
+    evidence = []
+    if count is not None:
+        evidence.append({"label": "누적 기록", "value": f"{count:,}건"})
+    if increment is not None:
+        evidence.append({"label": "증분", "value": f"{increment:+,}건", "note": increment_basis})
+    stages = stage_rows(observation)
+    for stage in stages:
+        if stage["status"] in {"not_started", "unknown", "skipped"}:
+            continue
+        evidence.append({
+            "label": stage["label"],
+            "value": stage["status"],
+            "note": stage["note"],
+        })
+    run = (live or {}).get("latest_run") or {}
+    if run:
+        evidence.append({
+            "label": "최근 실행",
+            "value": run.get("name") or "—",
+            "note": " · ".join(
+                str(part) for part in [
+                    run.get("status") if run.get("status") in {"queued", "in_progress"} else run.get("conclusion") or "결과 미확인",
+                    f"{hours_since((live or {}).get('updated_at'), datetime.now(timezone.utc)) or 0:.1f}시간 전" if (live or {}).get("updated_at") else None,
+                ] if part
+            ),
+        })
+    if observation.get("observed_at"):
+        evidence.append({"label": "원장 관측", "value": observation["observed_at"][:16].replace("T", " ") + "Z"})
+    if (live or {}).get("open_issues"):
+        evidence.append({"label": "열린 이슈", "value": f"{live['open_issues']}건"})
+    broken = ((live or {}).get("workflows_summary") or {}).get("broken_count")
+    if broken:
+        evidence.append({"label": "깨진 워크플로", "value": f"{broken}개"})
+    for key, value in (metrics or {}).items():
+        if key in {"식별자 없음", "중복 식별자", "받은 행"}:
+            continue
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            evidence.append({"label": key, "value": f"{int(value):,}"})
+        elif isinstance(value, str) and len(evidence) < 12:
+            evidence.append({"label": key, "value": value[:40]})
+    return evidence, count, unit, increment, increment_basis, stages
+
+
+def main() -> int:
+    now = datetime.now(timezone.utc)
+    live_doc = load(DATA / "live_operations.json", {})
+    live_by_id = {row.get("id"): row for row in live_doc.get("services", []) if row.get("id")}
+    pulse = load(DATA / "collection_pulse.json", {})
+    volumes = pulse.get("service_volumes") or {}
+    history = load(DATA / "observability" / "snapshot_history.json", {})
+    master = load(DATA / "master_ecosystem_pulse.json", {})
+    evidence_doc = load(DATA / "service_evidence.json", {})
+    remediation = load(DATA / "observability" / "remediation_history.json", {})
+
+    services = []
+    for entry in REGISTRY.get("services", []):
+        sid = entry["id"]
+        live = live_by_id.get(sid) or {}
+        observation = live.get("observability") or {}
+        metrics = ((evidence_doc.get("services") or {}).get(sid) or {}).get("metrics") or {}
+        volume = volumes.get(sid) or {}
+        snapshot_delta, snapshot_basis = snapshot_increment(sid, history, now)
+        evidence, count, unit, increment, increment_basis, stages = build_evidence(
+            entry, live, volume, snapshot_delta, snapshot_basis, metrics
+        )
+        kind = entry.get("kind") or "collector"
+        base_status = live.get("status")
+        attention = False
+        if kind == "paused":
+            state, label = "paused", entry.get("state_label") or "잠정 보류"
+        elif kind == "static":
+            state, label = "static", entry.get("state_label") or "정적 서비스(수집 없음)"
+        elif kind == "manual":
+            state, label = "manual", entry.get("state_label") or "수동 수집"
+            attention = base_status == "degraded"
+        elif base_status == "healthy":
+            state, label = "healthy", live.get("label") or "정상"
+        elif base_status == "blocked":
+            state, label, attention = "blocked", live.get("label") or "차단", True
+        elif base_status == "degraded":
+            state, label, attention = "attention", live.get("label") or "주의", True
+        else:
+            state, label = "unknown", "관측 없음"
+        if kind == "experimental" and state == "healthy":
+            state, label = "experimental", entry.get("state_label") or "실험 파이프라인"
+        if kind in {"static", "paused"}:
+            increment = None
+            increment_basis = None
+            evidence = [row for row in evidence if row.get("label") != "증분"]
+
+        run = live.get("latest_run") or {}
+        run_url = run.get("url") or ""
+        run_id = None
+        if "/runs/" in run_url:
+            tail = run_url.rsplit("/runs/", 1)[-1].split("/")[0]
+            run_id = int(tail) if tail.isdigit() else None
+        control = {
+            "workflow": entry.get("primary_workflow"),
+            "workflows": entry.get("workflows") or [],
+            "run_id": run_id,
+            "run_status": run.get("status"),
+            "run_conclusion": run.get("conclusion"),
+            "can_dispatch": bool(entry.get("primary_workflow")) and kind not in {"paused", "static"},
+            "can_rerun": bool(run_id) and run.get("conclusion") in {"failure", "timed_out", "cancelled", "startup_failure"},
+            "can_cancel": bool(run_id) and run.get("status") in {"queued", "in_progress", "waiting"},
+        }
+
+        services.append({
+            "id": sid,
+            "name": entry.get("name") or sid,
+            "repo": entry.get("repo") or f"{REGISTRY.get('owner', 'pyw31337')}/{sid}",
+            "category": entry.get("category") or "portfolio",
+            "kind": kind,
+            "subtitle": entry.get("subtitle") or "",
+            "state": state,
+            "state_label": label,
+            "state_detail": entry.get("state_detail") or live.get("detail") or "",
+            "attention": attention,
+            "attention_reason": (live.get("detail") if attention else None),
+            "count": count,
+            "unit": unit,
+            "increment": increment,
+            "increment_basis": increment_basis,
+            "today": volume.get("today"),
+            "yesterday": volume.get("yesterday"),
+            "volume_mode": volume.get("volume_mode"),
+            "observed_at": observation.get("observed_at") or volume.get("observed_at"),
+            "observed_age_hours": observation.get("age_hours") if observation.get("age_hours") is not None else hours_since(observation.get("observed_at"), now),
+            "last_run": {
+                "name": run.get("name"),
+                "status": run.get("status"),
+                "conclusion": run.get("conclusion"),
+                "url": run_url or None,
+                "failed_steps": run.get("failed_steps") or [],
+            },
+            "updated_at": live.get("updated_at"),
+            "age_hours": live.get("age_hours"),
+            "open_issues": live.get("open_issues"),
+            "broken_workflows": ((live.get("workflows_summary") or {}).get("broken") or []),
+            "stages": stages,
+            "evidence": evidence,
+            "evidence_status": "observed" if observation.get("status") == "observed" else ("workflow_only" if live else "none"),
+            "observability_url": observation.get("url"),
+            "site": entry.get("site"),
+            "admin": entry.get("admin"),
+            "actions_url": f"https://github.com/{entry.get('repo')}/actions",
+            "data_note": entry.get("data_note"),
+            "control": control,
+        })
+
+    counts = {state: 0 for state in ("healthy", "attention", "blocked", "paused", "static", "manual", "experimental", "unknown")}
+    for svc in services:
+        counts[svc["state"]] = counts.get(svc["state"], 0) + 1
+    tracked = [svc for svc in services if svc["kind"] in {"collector", "private", "experimental", "manual"}]
+    attention = [svc for svc in services if svc["attention"]]
+    overall = pulse.get("overall") or {}
+    generated = now.astimezone(KST).isoformat()
+    live_generated = live_doc.get("generated_at")
+    live_age_min = None
+    parsed_live = parse_time(live_generated)
+    if parsed_live:
+        live_age_min = round((now - parsed_live).total_seconds() / 60)
+
+    master_summary = master.get("summary") or {}
+    verified = master_summary.get("total_verified_records")
+    master_status = master_summary.get("status") or "EVIDENCE_REQUIRED"
+    evidence_required = (not master.get("generated_at") and not master.get("last_updated")) or verified in (0, None)
+    if evidence_required:
+        master_status = "EVIDENCE_REQUIRED"
+
+    output = {
+        "schema": "lets_hub_view_v1",
+        "generated_at": generated,
+        "sources": {
+            "live_operations": live_generated,
+            "live_operations_age_minutes": live_age_min,
+            "collection_pulse": pulse.get("generated_at"),
+            "master_pulse": master.get("last_updated"),
+            "service_evidence": evidence_doc.get("generatedAt"),
+        },
+        "summary": {
+            "services_total": len(services),
+            "tracked_total": len(tracked),
+            "counts": counts,
+            "attention_count": len(attention),
+            "attention_ids": [svc["id"] for svc in attention],
+            "today_collected": overall.get("today_collected"),
+            "yesterday_collected": overall.get("yesterday_collected"),
+            "week_current": overall.get("week_current"),
+            "week_previous": overall.get("week_previous"),
+            "collectors_healthy": overall.get("collectors_healthy"),
+            "collectors_total": overall.get("collectors_total"),
+            "last_aggregate_at": live_generated,
+            "last_aggregate_age_minutes": live_age_min,
+            "aggregation_reliable": live_age_min is not None and live_age_min <= 65,
+            "volume_evidence": overall.get("volume_evidence"),
+        },
+        "master_pulse": {
+            "status": master_status,
+            "evidence_required": evidence_required,
+            "updated_at": master.get("last_updated"),
+            "verified_records": verified,
+            "today_ingested": master_summary.get("today_ingested_count"),
+            "health_score": master_summary.get("ecosystem_health_score"),
+            "external_vault_online": master_summary.get("external_vault_online"),
+            "active_devices": master_summary.get("total_active_devices"),
+            "note": "0건이거나 생성 시각이 없으면 초록이 아니라 근거 필요(EVIDENCE_REQUIRED)로 표시합니다.",
+        },
+        "trend": pulse.get("daily_trend") or [],
+        "quality": pulse.get("quality") or {},
+        "incidents": live_doc.get("incidents") or [],
+        "warnings": live_doc.get("warnings") or [],
+        "remediation": {
+            "events": len(remediation.get("events") or []),
+            "last_status": (remediation.get("events") or [{}])[-1].get("status") if remediation.get("events") else None,
+        },
+        "categories": REGISTRY.get("categories") or {},
+        "services": services,
+        "control": load(ROOT / "config" / "hub-control.json", {"endpoint": None, "key_required": True}),
+    }
+    (DATA / "hub_view.json").write_text(json.dumps(output, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"hub_view.json: {len(services)} services, attention={len(attention)}, live_age={live_age_min}min")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

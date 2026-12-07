@@ -1,42 +1,49 @@
-# Let's Master Control Hub (렛츠 통합 관제 대시보드)
+# 렛츠허브 (Let's Hub)
 
-**Let's Master Control Hub (`pyw31337/lets`)**는 `pyw31337` 산하 서비스의 최근 GitHub Actions 실행·실패·이슈·신선도를 보여주는 **중앙 운영 관제 대시보드**입니다. 등록된 장치 수와 실제 실행 수를 구분하며, 실측 이벤트가 없으면 정상 가동으로 표시하지 않습니다.
+`pyw31337/lets`는 `pyw31337` 산하 서비스의 **실제 운영 원장을 그대로 보여주는 관제 허브**입니다. 화면에 보이는 서비스 목록·상태·수집량·증분은 손으로 적은 배열이 아니라 다음 파일에서 계산합니다.
 
-## 🌐 주요 관제 기능
+| 파일 | 쓰는 곳 |
+|---|---|
+| `config/hub_registry.json` | 서비스 단일 목록(이름·저장소·분류·수집 방식·실행 가능 워크플로) |
+| `data/live_operations.json` | GitHub Actions 실행·실패·이슈·신선도 |
+| `data/collection_pulse.json` | 수집기가 보고한 오늘/전일 증분과 단계 상태 |
+| `data/master_ecosystem_pulse.json` | 생태계 원장 증거(0이면 `EVIDENCE_REQUIRED`) |
+| `data/service_evidence.json` | 서비스가 직접 발행한 원본 행·원장 수 |
+| `data/hub_view.json` | 위 파일을 합쳐 화면이 읽는 단일 뷰(`scripts/build_hub_view.py`) |
 
-### 기기 인계 센터
+## 화면
 
-회사 Mac mini에서 집 아이맥 M1으로 로컬 자동화를 옮기는 실행 화면입니다.
+- **`index.html`** — 서비스 관제 매트릭스. 상태·수집량·증분·증거 상태·마지막 실행·원격 제어 버튼.
+- **`monitor.html`** — 서비스 카드, 자체 점검, 운영 로그, 제어 버튼.
+- **`pulse.html`** — 14일 관측 수집량, 단계별 통과, 서비스별 수집기 현황, 교차검증.
+- **`handoff.html`** — 회사 Mac mini → 집 아이맥 M1 인계 센터.
+- **`showcase/`** — 디자인 시안.
 
-- [아이맥 M1 인계 센터](https://pyw31337.github.io/lets/handoff.html)
-- 이전 대상 launchd 13개 · 로컬 런타임 61.4GB · 시크릿 이름 체크리스트 · 심박(macmini-health) 연동 확인
-- 마스터 스크립트 `scripts/migrate_to_imac_m1.sh` (export / import / verify / secrets / retire)
-- 실행 패키지 `packages/lets-imac-m1-handoff.tar.gz` · 런북 `docs/IMAC_M1_HANDOFF.md`
+## 표시 원칙
 
-### 디자인 리뉴얼 시안
+1. **실행 성공은 수집량이 아닙니다.** 워크플로가 성공해도 원장이 건수를 보고하지 않으면 "누적 미보고 / 실행 증거만"으로 표시합니다.
+2. **0을 초록으로 칠하지 않습니다.** `master_ecosystem_pulse`가 0건이거나 생성 시각이 없으면 회색 `근거 필요(EVIDENCE_REQUIRED)`입니다.
+3. **집계 신선도를 1급 지표로 표시합니다.** `live_operations.json`의 생성 시각과 "마지막 집계 N분 전"을 모든 화면에 노출합니다.
+4. **정적·잠정 보류 서비스를 구분합니다.**
+   - `metro` — 실시간 위치정보 수급 불가로 **잠정 보류**
+   - `hair` — **추가 수집 없음(정적)**
+   - `pick`·`all`·`yasu`·`source-lens` — 정적 서비스(수집 없음)
+   - `music` — 로컬 아이맥 수동 수집
+5. **쇼핑·가격 원장은 렛츠카트가 단일 담당합니다.** 중복 추적을 두지 않습니다.
+6. 기본 브라우저 UI(`<select>`, `alert`, `confirm`, `prompt`, 기본 체크박스)를 쓰지 않고 허브 자체 컴포넌트를 씁니다.
 
-실제 `master_ecosystem_pulse.json`을 읽는 비교용 쇼케이스를 먼저 제공합니다.
+## 원격 제어 (L2)
 
-- [관제 대시보드 디자인 시안 쇼케이스](https://pyw31337.github.io/lets/showcase/)
-- A안: 운영 흐름 중심
-- B안: 품질 상승 중심
-- C안: 원장 탐색 중심
+허브의 **실행·재시도·중지** 버튼은 정적 Pages에 토큰을 두지 않기 위해 Cloudflare Worker 게이트웨이(`workers/lets-control`)를 거칩니다. Worker는 서버 측 허용목록에 있는 서비스·워크플로만 GitHub API로 호출하고, 모든 요청은 `x-hub-key`로 보호합니다.
 
-1. **데일리 수집 & 품질관리 자동화 현황 흐름 (핵심 시각화)**:
-   - 14일간의 일일 수집량 추이(바 차트) + 7일 이동평균선 + 품질 건강점수 SVG 시계열 복합 차트.
-   - 6대 핵심 서비스별 원장 규모 비중(도넛 차트).
-2. **이상징후 감시**:
-   - `ZERO_DROP`·`FLAT_CURVE`를 실측 실행 이벤트 기준으로 감시하며, 이벤트가 없으면 `UNVERIFIED_NO_RUN_EVENTS`로 표시합니다.
-3. **6대 플래그십 코어 관제**:
-   - **렛츠피플 (`pyw31337/people`)**: 인물 17.1만명, 미디어/PD/작가 전 생애 연대기 & 케미스트리, 역사 거장
-   - **렛츠로 (`pyw31337/law`)**: 법률·판례 4.3만건, 한문철식 교통사고 3D 시뮬레이터, 계약서 독소조항 AI 스캐너
-   - **렛츠인슈 (`pyw31337/insu`)**: 46개년 전수 약관 2.8만건, 손해사정 면책 반박기, 자동차보험 합의금 계산기
-   - **렛츠에셋 (`pyw31337/asset`)**: 100년 금융 시계열 15.8만 노드, 10대 위기 몬테카를로 스트레스 테스터, 3단계 절세 가이드
-   - **렛츠아트 (`pyw31337/art`)**: 세계 명화 1.8만점, 고전 문학 6.2천편, 3D 액자 시뮬레이터, 큐레이터 도상학
-   - **컬처플로우 (`pyw31337/culture`)**: 공연/전시/뮤지컬 1.4만건, KOFIC/KOPIS 연계
-4. **확장 패밀리 서비스군 통합 매핑**:
-   - 전국캠핑(`camp`), 도로CCTV(`cctv`), 헤어뷰티(`hair`), 모여라달력(`calendar`), 렛츠픽(`pick`), 렛츠바이(`buy`), 미트플레이스(`meat`), 수도권지하철(`subway`), 렛츠뉴스(`news`), **렛츠뮤직(`music`)**.
-5. **관리자(Admin) 권한 모드**:
-   - 마스터 패스워드 인증을 통한 파이프라인 수동 즉시 강제 트리거 및 이상징후 임계치(Threshold) 조정 지원.
-6. **디자인 테마**:
-   - 정갈하고 선명한 **프리미엄 라이트(Light Theme)** 기반 UI/UX.
+- 설정 방법: [`docs/LETS_CONTROL_SETUP.md`](docs/LETS_CONTROL_SETUP.md)
+- 게이트웨이가 없거나 GitHub 제어 토큰이 없으면 버튼은 비활성이거나 `503 control_token_missing`을 숨기지 않고 표시합니다.
+
+## 생성
+
+```bash
+python3 scripts/build_hub_view.py        # data/hub_view.json
+python3 scripts/build_worker_registry.py # Worker 허용목록
+```
+
+`live-ops.yml`의 `aggregate_collection_pulse.py`와 `daily_ingest.yml`의 `daily_ecosystem_aggregator.py`가 같은 회차에 `build_hub_view.py`를 호출합니다. 워크플로 커밋 목록에 `data/hub_view.json`·`data/master_ecosystem_pulse.json`을 넣는 패치는 [`docs/WORKFLOW_PATCH_20261207.md`](docs/WORKFLOW_PATCH_20261207.md)에 있습니다.

@@ -48,7 +48,12 @@
       "schedule_kind": "interval",
       "interval_sec": 1800,
       "run_at_load": false,
-      "depends": ["Developer/newsboard-local (55G)", "SSH 별칭 github-newsboard", "python venv", "local.env"],
+      "depends": [
+        "Developer/newsboard-local (55G)",
+        "SSH 별칭 github-newsboard",
+        "python venv",
+        "local.env"
+      ],
       "migrate": "manual",
       "migrate_label": "수동(SSD 복사)",
       "verify": "launchctl list | grep newsboard-ai  ·  ~/Developer/newsboard-local/logs/run-*.log 마지막 줄",
@@ -64,7 +69,10 @@
       "schedule": "매시 45분",
       "schedule_kind": "calendar",
       "run_at_load": false,
-      "depends": ["Developer/newsboard-local (55G)", "python venv"],
+      "depends": [
+        "Developer/newsboard-local (55G)",
+        "python venv"
+      ],
       "migrate": "manual",
       "migrate_label": "수동(SSD 복사)",
       "verify": "gh api 'repos/pyw31337/news/commits?sha=data&path=overlay/latest.json&per_page=1'",
@@ -80,7 +88,9 @@
       "schedule": "매시 12분·42분",
       "schedule_kind": "calendar",
       "run_at_load": false,
-      "depends": ["Developer/newsboard-local (55G)"],
+      "depends": [
+        "Developer/newsboard-local (55G)"
+      ],
       "migrate": "manual",
       "migrate_label": "수동(SSD 복사)",
       "verify": "ls -lt ~/Developer/newsboard-local/logs/dispatch.err | head -1",
@@ -96,7 +106,10 @@
       "schedule": "매시 20분 · 로그인 시",
       "schedule_kind": "calendar",
       "run_at_load": true,
-      "depends": ["Developer/newsboard-local (55G)", "local.env 공공 API 키"],
+      "depends": [
+        "Developer/newsboard-local (55G)",
+        "local.env 공공 API 키"
+      ],
       "migrate": "manual",
       "migrate_label": "수동(SSD 복사)",
       "verify": "ls -lt ~/Developer/newsboard-local/gov/logs/launchd.out.log | head -1",
@@ -112,7 +125,11 @@
       "schedule": "매시 20분 · 로그인 시",
       "schedule_kind": "calendar",
       "run_at_load": true,
-      "depends": ["Developer/newsboard-local (55G)", "python venv", "local.env"],
+      "depends": [
+        "Developer/newsboard-local (55G)",
+        "python venv",
+        "local.env"
+      ],
       "migrate": "manual",
       "migrate_label": "수동(SSD 복사)",
       "verify": "gh api 'repos/pyw31337/news/commits?sha=data&path=reporters_local.json&per_page=1'",
@@ -128,7 +145,9 @@
       "schedule": "매일 02:50",
       "schedule_kind": "calendar",
       "run_at_load": false,
-      "depends": ["Developer/newsboard-local (55G)"],
+      "depends": [
+        "Developer/newsboard-local (55G)"
+      ],
       "migrate": "manual",
       "migrate_label": "수동(SSD 복사)",
       "verify": "ls -lt ~/Developer/newsboard-local/pol/logs/launchd.out.log | head -1",
@@ -145,7 +164,12 @@
       "schedule_kind": "interval",
       "interval_sec": 900,
       "run_at_load": false,
-      "depends": ["~/.letscamp (5.6G)", "Apple Vision 판독기(Swift 바이너리)", "Ollama qwen2.5vl:3b", "Node 22+"],
+      "depends": [
+        "~/.letscamp (5.6G)",
+        "Apple Vision 판독기(Swift 바이너리)",
+        "Ollama qwen2.5vl:3b",
+        "Node 22+"
+      ],
       "migrate": "installer",
       "migrate_label": "재설치 스크립트",
       "verify": "node ~/.letscamp/camp/local/macmini/nightshift.mjs --dry-run",
@@ -162,7 +186,11 @@
       "schedule_kind": "interval",
       "interval_sec": 900,
       "run_at_load": true,
-      "depends": ["Developer/calendar", "Library/Application Support/Moyeora (86M)", "키체인 사진 분석 토큰"],
+      "depends": [
+        "Developer/calendar",
+        "Library/Application Support/Moyeora (86M)",
+        "키체인 사진 분석 토큰"
+      ],
       "migrate": "installer",
       "migrate_label": "백업→복원(calendar)",
       "verify": "zsh ~/Developer/calendar/tools/mac-automation/status.sh",
@@ -178,7 +206,11 @@
       "schedule": "매일 02:20",
       "schedule_kind": "calendar",
       "run_at_load": false,
-      "depends": ["Developer/calendar", "Ollama llama3.2:1b", "MOYEORA_CULTURE_PUSH"],
+      "depends": [
+        "Developer/calendar",
+        "Ollama llama3.2:1b",
+        "MOYEORA_CULTURE_PUSH"
+      ],
       "migrate": "installer",
       "migrate_label": "백업→복원(calendar)",
       "verify": "ls -lt ~/Library/Logs/Moyeora/culture-intelligence.log | head -1",
@@ -194,7 +226,11 @@
       "schedule": "하루 3회 · 평일 18:37 · 주말 3회",
       "schedule_kind": "calendar",
       "run_at_load": false,
-      "depends": ["Developer/CultureFlow (cultureflow-ai-test 사본)", "8종 공연·영화 API 키", "Node"],
+      "depends": [
+        "Developer/CultureFlow (cultureflow-ai-test 사본)",
+        "8종 공연·영화 API 키",
+        "Node"
+      ],
       "migrate": "installer",
       "migrate_label": "백업→복원(calendar)",
       "verify": "ls -lt ~/Developer/CultureFlow/logs/launchd-local-scheduler.out.log | head -1",
@@ -210,7 +246,9 @@
       "schedule": "매일 07:30",
       "schedule_kind": "calendar",
       "run_at_load": false,
-      "depends": ["Developer/CultureFlow"],
+      "depends": [
+        "Developer/CultureFlow"
+      ],
       "migrate": "installer",
       "migrate_label": "백업→복원(calendar)",
       "verify": "ls -lt ~/Developer/CultureFlow/logs/launchd-update-watch.out.log | head -1",
@@ -227,7 +265,10 @@
       "schedule_kind": "interval",
       "interval_sec": 1800,
       "run_at_load": true,
-      "depends": ["~/.cctv-ops (418M)", "cctv 저장소"],
+      "depends": [
+        "~/.cctv-ops (418M)",
+        "cctv 저장소"
+      ],
       "migrate": "installer",
       "migrate_label": "재설치 스크립트",
       "verify": "launchctl print gui/$(id -u)/com.pyw31337.letsview.playback-addresses | head -20",
@@ -243,7 +284,11 @@
       "schedule": "매일 09:35",
       "schedule_kind": "calendar",
       "run_at_load": false,
-      "depends": ["Developer/limery", "Library/Application Support/Limery (273M)", "렛츠캘린더(live-lets)"],
+      "depends": [
+        "Developer/limery",
+        "Library/Application Support/Limery (273M)",
+        "렛츠캘린더(live-lets)"
+      ],
       "migrate": "installer",
       "migrate_label": "재설치 스크립트",
       "verify": "tail -5 \"$HOME/Library/Application Support/Limery/daily-family-review/last-run.log\"",
@@ -255,7 +300,9 @@
       "path": "Developer/newsboard-local",
       "size": "55G",
       "size_gb": 55,
-      "required_by": ["뉴스보드 6개 작업"],
+      "required_by": [
+        "뉴스보드 6개 작업"
+      ],
       "transfer": "SSD (필수)",
       "note": "코드 사본은 비공개 저장소 newsboard-local-handoff에 있지만, venv·local.env·upload-queue·data 체크아웃은 여기에만 있습니다. 55G 중 대부분은 news data 브랜치 체크아웃과 대기열입니다."
     },
@@ -263,7 +310,9 @@
       "path": ".letscamp",
       "size": "5.6G",
       "size_gb": 5.6,
-      "required_by": ["렛츠캠핑 nightshift"],
+      "required_by": [
+        "렛츠캠핑 nightshift"
+      ],
       "transfer": "SSD 권장",
       "note": "install.sh가 전용 클론을 다시 만들지만, 진행 이어하기 상태·avoid.txt·holidays.txt·env는 SSD로 넘기는 편이 안전합니다."
     },
@@ -271,7 +320,9 @@
       "path": "Library/Application Support/Moyeora",
       "size": "86M",
       "size_gb": 0.09,
-      "required_by": ["모여라 사진 분석·문화 AI"],
+      "required_by": [
+        "모여라 사진 분석·문화 AI"
+      ],
       "transfer": "SSD (필수)",
       "note": "얼굴 학습 데이터와 사진 분석 상태가 들어 있습니다. 재생성 불가."
     },
@@ -279,7 +330,9 @@
       "path": ".cctv-ops",
       "size": "418M",
       "size_gb": 0.42,
-      "required_by": ["CCTV 재생 주소 갱신"],
+      "required_by": [
+        "CCTV 재생 주소 갱신"
+      ],
       "transfer": "재생성 가능",
       "note": "install-playback-address-refresh.sh가 전용 클론을 새로 만듭니다."
     },
@@ -287,7 +340,9 @@
       "path": "Library/Application Support/Limery",
       "size": "273M",
       "size_gb": 0.27,
-      "required_by": ["라임리 가족 관계 분석"],
+      "required_by": [
+        "라임리 가족 관계 분석"
+      ],
       "transfer": "SSD 권장",
       "note": "source 클론은 다시 받을 수 있지만 reports(검토 기록)는 여기에만 쌓입니다."
     },
@@ -295,7 +350,9 @@
       "path": "Developer/news",
       "size": "1.3M",
       "size_gb": 0.0013,
-      "required_by": ["수동 작업"],
+      "required_by": [
+        "수동 작업"
+      ],
       "transfer": "Git 클론",
       "note": "저장소 코드만 있는 얕은 체크아웃. 다시 클론하면 됩니다."
     },
@@ -303,29 +360,94 @@
       "path": "Developer/family_os_web",
       "size": "1.9M",
       "size_gb": 0.0019,
-      "required_by": ["라임리(레거시 경로)"],
+      "required_by": [
+        "라임리(레거시 경로)"
+      ],
       "transfer": "Git 클론",
       "note": "라임리 프로젝트 경로가 ~/Developer/limery로 바뀌었습니다. 새 기기에서는 limery로 클론하세요."
     }
   ],
   "repos": [
-    { "name": "CultureFlow", "url": "https://github.com/pyw31337/cultureflow-ai-test.git", "role": "문화 수집 로컬 작업트리(비공개 사본)" },
-    { "name": "art", "url": "https://github.com/pyw31337/art.git", "role": "렛츠아트(명화·문학)" },
-    { "name": "asset", "url": "https://github.com/pyw31337/asset.git", "role": "렛츠에셋(금융 시계열)" },
-    { "name": "buy", "url": "https://github.com/pyw31337/buy.git", "role": "렛츠바이(기기 내 구매내역을 유지하고 렛츠카트 상품·가격 원장을 소비하는 별도 클라이언트)" },
-    { "name": "calendar", "url": "https://github.com/pyw31337/calendar.git", "role": "모여라 달력 + 맥 자동화 백업·복원 도구" },
-    { "name": "camp", "url": "https://github.com/pyw31337/camp.git", "role": "렛츠캠핑(맥미니 nightshift 원본 포함)" },
-    { "name": "cctv", "url": "https://github.com/pyw31337/cctv.git", "role": "CCTV 뷰어(주소 갱신 설치 스크립트 포함)" },
-    { "name": "cultureflow-ai-test", "url": "https://github.com/pyw31337/cultureflow-ai-test.git", "role": "컬처플로우 파이프라인 사본" },
-    { "name": "hair", "url": "https://github.com/pyw31337/hair.git", "role": "렛츠헤어" },
-    { "name": "insu", "url": "https://github.com/pyw31337/insu.git", "role": "렛츠인슈(약관)" },
-    { "name": "law", "url": "https://github.com/pyw31337/law.git", "role": "렛츠로(법률·판례)" },
-    { "name": "lets", "url": "https://github.com/pyw31337/lets.git", "role": "렛츠허브 관제(이 인계 센터)" },
-    { "name": "limery", "url": "https://github.com/pyw31337/limery.git", "role": "라임리 + 22개 launchd 템플릿·키 내보내기" },
-    { "name": "meat", "url": "https://github.com/pyw31337/meat.git", "role": "미트플레이스" },
-    { "name": "metro", "url": "https://github.com/pyw31337/metro.git", "role": "수도권 지하철" },
-    { "name": "people", "url": "https://github.com/pyw31337/people.git", "role": "렛츠피플(인물 아카이브)" },
-    { "name": "pick", "url": "https://github.com/pyw31337/pick.git", "role": "렛츠픽(추출 도구)" }
+    {
+      "name": "CultureFlow",
+      "url": "https://github.com/pyw31337/cultureflow-ai-test.git",
+      "role": "문화 수집 로컬 작업트리(비공개 사본)"
+    },
+    {
+      "name": "art",
+      "url": "https://github.com/pyw31337/art.git",
+      "role": "렛츠아트(명화·문학)"
+    },
+    {
+      "name": "asset",
+      "url": "https://github.com/pyw31337/asset.git",
+      "role": "렛츠에셋(금융 시계열)"
+    },
+    {
+      "name": "calendar",
+      "url": "https://github.com/pyw31337/calendar.git",
+      "role": "모여라 달력 + 맥 자동화 백업·복원 도구"
+    },
+    {
+      "name": "camp",
+      "url": "https://github.com/pyw31337/camp.git",
+      "role": "렛츠캠핑(맥미니 nightshift 원본 포함)"
+    },
+    {
+      "name": "cctv",
+      "url": "https://github.com/pyw31337/cctv.git",
+      "role": "CCTV 뷰어(주소 갱신 설치 스크립트 포함)"
+    },
+    {
+      "name": "cultureflow-ai-test",
+      "url": "https://github.com/pyw31337/cultureflow-ai-test.git",
+      "role": "컬처플로우 파이프라인 사본"
+    },
+    {
+      "name": "hair",
+      "url": "https://github.com/pyw31337/hair.git",
+      "role": "렛츠헤어"
+    },
+    {
+      "name": "insu",
+      "url": "https://github.com/pyw31337/insu.git",
+      "role": "렛츠인슈(약관)"
+    },
+    {
+      "name": "law",
+      "url": "https://github.com/pyw31337/law.git",
+      "role": "렛츠로(법률·판례)"
+    },
+    {
+      "name": "lets",
+      "url": "https://github.com/pyw31337/lets.git",
+      "role": "렛츠허브 관제(이 인계 센터)"
+    },
+    {
+      "name": "limery",
+      "url": "https://github.com/pyw31337/limery.git",
+      "role": "라임리 + 22개 launchd 템플릿·키 내보내기"
+    },
+    {
+      "name": "meat",
+      "url": "https://github.com/pyw31337/meat.git",
+      "role": "미트플레이스"
+    },
+    {
+      "name": "metro",
+      "url": "https://github.com/pyw31337/metro.git",
+      "role": "수도권 지하철"
+    },
+    {
+      "name": "people",
+      "url": "https://github.com/pyw31337/people.git",
+      "role": "렛츠피플(인물 아카이브)"
+    },
+    {
+      "name": "pick",
+      "url": "https://github.com/pyw31337/pick.git",
+      "role": "렛츠픽(추출 도구)"
+    }
   ],
   "secrets": [
     {
@@ -333,10 +455,22 @@
       "title": "GitHub 로그인·SSH",
       "where": "macOS 키체인 · ~/.ssh",
       "items": [
-        { "name": "gh CLI 인증", "detail": "키체인 항목 gh:github.com. 새 기기에서 `gh auth login`(repo·workflow)" },
-        { "name": "~/.ssh/config 의 Host github-newsboard", "detail": "뉴스보드가 git@github-newsboard:pyw31337/news.git 로 push합니다. IdentityFile 이름과 키 쌍을 함께 옮겨야 합니다." },
-        { "name": "~/.ssh/id_ed25519_limery 등 개인 키", "detail": "라임리 문서 기준. 키 파일은 SSD/AirDrop으로만 옮기고 Git에 넣지 않습니다." },
-        { "name": "git credential helper(osxkeychain)", "detail": "HTTPS push용 자격증명. `gh auth setup-git`로 새로 연결" }
+        {
+          "name": "gh CLI 인증",
+          "detail": "키체인 항목 gh:github.com. 새 기기에서 `gh auth login`(repo·workflow)"
+        },
+        {
+          "name": "~/.ssh/config 의 Host github-newsboard",
+          "detail": "뉴스보드가 git@github-newsboard:pyw31337/news.git 로 push합니다. IdentityFile 이름과 키 쌍을 함께 옮겨야 합니다."
+        },
+        {
+          "name": "~/.ssh/id_ed25519_limery 등 개인 키",
+          "detail": "라임리 문서 기준. 키 파일은 SSD/AirDrop으로만 옮기고 Git에 넣지 않습니다."
+        },
+        {
+          "name": "git credential helper(osxkeychain)",
+          "detail": "HTTPS push용 자격증명. `gh auth setup-git`로 새로 연결"
+        }
       ]
     },
     {
@@ -344,14 +478,38 @@
       "title": "뉴스보드 로컬(local.env)",
       "where": "~/Developer/newsboard-local/local.env",
       "items": [
-        { "name": "NAVER_CLIENT_ID · NAVER_CLIENT_SECRET", "detail": "네이버 뉴스 수집" },
-        { "name": "DATA_GO_KR_KEY", "detail": "공공데이터포털" },
-        { "name": "KAKAO_REST_KEY", "detail": "지도·장소" },
-        { "name": "DART_API_KEY · ECOS_API_KEY · ASSEMBLY_KEY · LAW_OC", "detail": "공시·경제·국회·법령" },
-        { "name": "ARCHIVE_KEY", "detail": "아카이브 접근" },
-        { "name": "LLM_API_KEY · LLM_ENDPOINT · LLM_MODEL", "detail": "LLM 백엔드(없으면 Ollama/Apple 온디바이스로 대체)" },
-        { "name": "MEDIA_R2_SEC", "detail": "미디어 R2 업로드 자격증명" },
-        { "name": "NB_REMOTE", "detail": "git@github-newsboard:... 형태의 원격 주소(별칭 포함)" }
+        {
+          "name": "NAVER_CLIENT_ID · NAVER_CLIENT_SECRET",
+          "detail": "네이버 뉴스 수집"
+        },
+        {
+          "name": "DATA_GO_KR_KEY",
+          "detail": "공공데이터포털"
+        },
+        {
+          "name": "KAKAO_REST_KEY",
+          "detail": "지도·장소"
+        },
+        {
+          "name": "DART_API_KEY · ECOS_API_KEY · ASSEMBLY_KEY · LAW_OC",
+          "detail": "공시·경제·국회·법령"
+        },
+        {
+          "name": "ARCHIVE_KEY",
+          "detail": "아카이브 접근"
+        },
+        {
+          "name": "LLM_API_KEY · LLM_ENDPOINT · LLM_MODEL",
+          "detail": "LLM 백엔드(없으면 Ollama/Apple 온디바이스로 대체)"
+        },
+        {
+          "name": "MEDIA_R2_SEC",
+          "detail": "미디어 R2 업로드 자격증명"
+        },
+        {
+          "name": "NB_REMOTE",
+          "detail": "git@github-newsboard:... 형태의 원격 주소(별칭 포함)"
+        }
       ]
     },
     {
@@ -359,9 +517,18 @@
       "title": "렛츠캠핑(.letscamp/env)",
       "where": "~/.letscamp/env",
       "items": [
-        { "name": "LOCAL_VLM_MODEL", "detail": "qwen2.5vl:3b 등 판독 모델 이름(비밀값 아님)" },
-        { "name": "R2_ACCESS_KEY_ID · R2_SECRET_ACCESS_KEY · R2_ACCOUNT_ID", "detail": "썸네일·사진 업로드에 쓰는 경우" },
-        { "name": "SUPABASE_URL · SUPABASE_ANON_KEY", "detail": "캠핑장 DB 접근" }
+        {
+          "name": "LOCAL_VLM_MODEL",
+          "detail": "qwen2.5vl:3b 등 판독 모델 이름(비밀값 아님)"
+        },
+        {
+          "name": "R2_ACCESS_KEY_ID · R2_SECRET_ACCESS_KEY · R2_ACCOUNT_ID",
+          "detail": "썸네일·사진 업로드에 쓰는 경우"
+        },
+        {
+          "name": "SUPABASE_URL · SUPABASE_ANON_KEY",
+          "detail": "캠핑장 DB 접근"
+        }
       ]
     },
     {
@@ -369,11 +536,26 @@
       "title": "라임리(~/.limery/env · config.local.js)",
       "where": "~/.limery/env · assets/config.local.js · ~/.wrangler/config/default.toml",
       "items": [
-        { "name": "SUPABASE_SERVICE_ROLE_KEY · SUPABASE_ANON_KEY · FAMILY_ID", "detail": "가족 DB" },
-        { "name": "LIMERY_SYNC_STATUS_TOKEN", "detail": "수집 상태 읽기" },
-        { "name": "R2 계정 키 3종", "detail": "사진·원본 보관" },
-        { "name": "Cloudflare API 토큰", "detail": "wrangler 설정 파일 안" },
-        { "name": "GPG passphrase", "detail": "keys-import-from-github.sh 복원에 필요. 구글 Keep(2FA)에 보관 중인지 확인" }
+        {
+          "name": "SUPABASE_SERVICE_ROLE_KEY · SUPABASE_ANON_KEY · FAMILY_ID",
+          "detail": "가족 DB"
+        },
+        {
+          "name": "LIMERY_SYNC_STATUS_TOKEN",
+          "detail": "수집 상태 읽기"
+        },
+        {
+          "name": "R2 계정 키 3종",
+          "detail": "사진·원본 보관"
+        },
+        {
+          "name": "Cloudflare API 토큰",
+          "detail": "wrangler 설정 파일 안"
+        },
+        {
+          "name": "GPG passphrase",
+          "detail": "keys-import-from-github.sh 복원에 필요. 구글 Keep(2FA)에 보관 중인지 확인"
+        }
       ]
     },
     {
@@ -381,9 +563,18 @@
       "title": "모여라·사진 분석",
       "where": "키체인 · ~/Library/Application Support/Moyeora",
       "items": [
-        { "name": "사진 분석 토큰", "detail": "키체인 항목. setup-media-analysis-worker.sh로 재발급 가능" },
-        { "name": "맥 백업 암호", "detail": "backup.sh --print-passphrase 로 확인해 따로 보관" },
-        { "name": "저장소별 .env", "detail": "backup.sh --with-secrets 가 AES-256으로 함께 담습니다" }
+        {
+          "name": "사진 분석 토큰",
+          "detail": "키체인 항목. setup-media-analysis-worker.sh로 재발급 가능"
+        },
+        {
+          "name": "맥 백업 암호",
+          "detail": "backup.sh --print-passphrase 로 확인해 따로 보관"
+        },
+        {
+          "name": "저장소별 .env",
+          "detail": "backup.sh --with-secrets 가 AES-256으로 함께 담습니다"
+        }
       ]
     },
     {
@@ -391,27 +582,83 @@
       "title": "렛츠허브 경보·Actions",
       "where": "config/alert.env · GitHub Secrets",
       "items": [
-        { "name": "TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID", "detail": "관제 경보" },
-        { "name": "DISCORD_WEBHOOK_URL · SLACK_WEBHOOK_URL", "detail": "웹훅(선택)" },
-        { "name": "LETS_STATUS_TOKEN", "detail": "다른 저장소 Actions 읽기용(클라우드에 있음, 이전 불필요)" },
-        { "name": "저장소별 Actions 시크릿", "detail": "camp 18 · news 13 · cctv 10 · calendar 1 · metro 6 · meat 1 · culture 8종 — GitHub에 그대로 있으므로 계정만 유지되면 재등록 불필요" }
+        {
+          "name": "TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID",
+          "detail": "관제 경보"
+        },
+        {
+          "name": "DISCORD_WEBHOOK_URL · SLACK_WEBHOOK_URL",
+          "detail": "웹훅(선택)"
+        },
+        {
+          "name": "LETS_STATUS_TOKEN",
+          "detail": "다른 저장소 Actions 읽기용(클라우드에 있음, 이전 불필요)"
+        },
+        {
+          "name": "저장소별 Actions 시크릿",
+          "detail": "camp 18 · news 13 · cctv 10 · calendar 1 · metro 6 · meat 1 · culture 8종 — GitHub에 그대로 있으므로 계정만 유지되면 재등록 불필요"
+        }
       ]
     }
   ],
   "github_actions": {
     "note": "GitHub Actions는 모두 GitHub 클라우드 러너에서 돌기 때문에 맥미니·아이맥과 무관하게 계속 실행됩니다. 인계 대상은 '로컬에서만 도는 13개'와 '로컬 산출물을 기다리는 심박 점검'뿐입니다.",
     "repos": [
-      { "name": "camp", "workflows": 33, "cron": 24 },
-      { "name": "news", "workflows": 29, "cron": 27 },
-      { "name": "cctv", "workflows": 24, "cron": 17 },
-      { "name": "calendar", "workflows": 17, "cron": 7 },
-      { "name": "limery", "workflows": 16, "cron": 7 },
-      { "name": "lets", "workflows": 4, "cron": 2 },
-      { "name": "culture", "workflows": 4, "cron": 1 },
-      { "name": "metro", "workflows": 4, "cron": 1 },
-      { "name": "meat", "workflows": 4, "cron": 6 },
-      { "name": "cultureflow-ai-test", "workflows": 3, "cron": 1 },
-      { "name": "나머지 13개 저장소", "workflows": 20, "cron": 7 }
+      {
+        "name": "camp",
+        "workflows": 33,
+        "cron": 24
+      },
+      {
+        "name": "news",
+        "workflows": 29,
+        "cron": 27
+      },
+      {
+        "name": "cctv",
+        "workflows": 24,
+        "cron": 17
+      },
+      {
+        "name": "calendar",
+        "workflows": 17,
+        "cron": 7
+      },
+      {
+        "name": "limery",
+        "workflows": 16,
+        "cron": 7
+      },
+      {
+        "name": "lets",
+        "workflows": 4,
+        "cron": 2
+      },
+      {
+        "name": "culture",
+        "workflows": 4,
+        "cron": 1
+      },
+      {
+        "name": "metro",
+        "workflows": 4,
+        "cron": 1
+      },
+      {
+        "name": "meat",
+        "workflows": 4,
+        "cron": 6
+      },
+      {
+        "name": "cultureflow-ai-test",
+        "workflows": 3,
+        "cron": 1
+      },
+      {
+        "name": "나머지 13개 저장소",
+        "workflows": 20,
+        "cron": 7
+      }
     ],
     "checked_at": "2026-11-26 KST",
     "method": "gh api repos/pyw31337/{repo}/actions/workflows + 각 워크플로 파일의 cron 구문 집계"
@@ -422,10 +669,21 @@
     "path": ".github/workflows/macmini-watch.yml",
     "schedule": "매시 25분 (:25)",
     "script": "scripts/macmini_health.py",
-    "thresholds": { "warn_hours": 6, "fail_hours": 36 },
+    "thresholds": {
+      "warn_hours": 6,
+      "fail_hours": 36
+    },
     "artifacts": [
-      { "kind": "journalists", "path": "reporters_local.json", "produced_by": "com.pyw31337.newsboard-journalists" },
-      { "kind": "overlay", "path": "overlay/latest.json", "produced_by": "com.pyw31337.newsboard-analyze" }
+      {
+        "kind": "journalists",
+        "path": "reporters_local.json",
+        "produced_by": "com.pyw31337.newsboard-journalists"
+      },
+      {
+        "kind": "overlay",
+        "path": "overlay/latest.json",
+        "produced_by": "com.pyw31337.newsboard-analyze"
+      }
     ],
     "note": "이 워크플로는 맥미니에 직접 접속하지 못합니다. data 브랜치에 마지막으로 올라온 산출물 시각을 심박으로 봅니다. 호스트 이름이 바뀌어도 경로가 같으면 그대로 동작하므로, 아이맥에서 같은 두 작업이 돌면 됩니다.",
     "live_check": "https://api.github.com/repos/pyw31337/news/commits?sha=data&path={path}&per_page=1"
@@ -538,14 +796,68 @@
     }
   ],
   "files": [
-    { "id": "migrate", "title": "migrate_to_imac_m1.sh", "path": "scripts/migrate_to_imac_m1.sh", "kind": "master", "desc": "export / import / verify / secrets / retire 한 파일. 맥미니와 아이맥 양쪽에서 씁니다." },
-    { "id": "restore", "title": "restore_on_new_pc.sh", "path": "bundle/restore_on_new_pc.sh", "kind": "existing", "desc": "런타임 설치·저장소 클론·plist 경로 치환·등록까지 하는 기존 복원 엔진(273줄)." },
-    { "id": "oneclick", "title": "one_click_restore.command", "path": "bundle/one_click_restore.command", "kind": "existing", "desc": "Finder에서 더블클릭하면 위 엔진을 실행합니다." },
-    { "id": "runtime", "title": "sync_local_runtimes.sh", "path": "scripts/sync_local_runtimes.sh", "kind": "existing", "desc": "비-Git 대용량 런타임을 SSD로 export/import(rsync)." },
-    { "id": "bundle", "title": "ecosystem_handoff_bundle.sh", "path": "scripts/ecosystem_handoff_bundle.sh", "kind": "existing", "desc": "맥미니에서 plist·crontab·Ollama·저장소·런타임 목록을 다시 뽑습니다." },
-    { "id": "package", "title": "lets-imac-m1-handoff 패키지", "path": "packages/lets-imac-m1-handoff.tar.gz", "kind": "archive", "desc": "plist 13개·스크립트·문서·매니페스트를 한 파일로 묶은 실행 패키지." },
-    { "id": "doc", "title": "인계 실행 문서", "path": "docs/IMAC_M1_HANDOFF.md", "kind": "doc", "desc": "이 화면과 같은 내용의 터미널용 런북(전체 목록·주의·검증)." },
-    { "id": "limery", "title": "라임리 마이그레이션 매뉴얼", "path": "https://github.com/pyw31337/limery/blob/main/docs/MIGRATION_NEW_MACHINE.md", "kind": "external", "desc": "라임리 22개 launchd·키 내보내기/가져오기(GPG) 절차." },
-    { "id": "macauto", "title": "캘린더 맥 자동화 백업·복원", "path": "https://github.com/pyw31337/calendar/blob/main/tools/mac-automation/README.md", "kind": "external", "desc": "모여라·컬처플로우·CCTV 설정을 비밀값까지 백업/복원." }
+    {
+      "id": "migrate",
+      "title": "migrate_to_imac_m1.sh",
+      "path": "scripts/migrate_to_imac_m1.sh",
+      "kind": "master",
+      "desc": "export / import / verify / secrets / retire 한 파일. 맥미니와 아이맥 양쪽에서 씁니다."
+    },
+    {
+      "id": "restore",
+      "title": "restore_on_new_pc.sh",
+      "path": "bundle/restore_on_new_pc.sh",
+      "kind": "existing",
+      "desc": "런타임 설치·저장소 클론·plist 경로 치환·등록까지 하는 기존 복원 엔진(273줄)."
+    },
+    {
+      "id": "oneclick",
+      "title": "one_click_restore.command",
+      "path": "bundle/one_click_restore.command",
+      "kind": "existing",
+      "desc": "Finder에서 더블클릭하면 위 엔진을 실행합니다."
+    },
+    {
+      "id": "runtime",
+      "title": "sync_local_runtimes.sh",
+      "path": "scripts/sync_local_runtimes.sh",
+      "kind": "existing",
+      "desc": "비-Git 대용량 런타임을 SSD로 export/import(rsync)."
+    },
+    {
+      "id": "bundle",
+      "title": "ecosystem_handoff_bundle.sh",
+      "path": "scripts/ecosystem_handoff_bundle.sh",
+      "kind": "existing",
+      "desc": "맥미니에서 plist·crontab·Ollama·저장소·런타임 목록을 다시 뽑습니다."
+    },
+    {
+      "id": "package",
+      "title": "lets-imac-m1-handoff 패키지",
+      "path": "packages/lets-imac-m1-handoff.tar.gz",
+      "kind": "archive",
+      "desc": "plist 13개·스크립트·문서·매니페스트를 한 파일로 묶은 실행 패키지."
+    },
+    {
+      "id": "doc",
+      "title": "인계 실행 문서",
+      "path": "docs/IMAC_M1_HANDOFF.md",
+      "kind": "doc",
+      "desc": "이 화면과 같은 내용의 터미널용 런북(전체 목록·주의·검증)."
+    },
+    {
+      "id": "limery",
+      "title": "라임리 마이그레이션 매뉴얼",
+      "path": "https://github.com/pyw31337/limery/blob/main/docs/MIGRATION_NEW_MACHINE.md",
+      "kind": "external",
+      "desc": "라임리 22개 launchd·키 내보내기/가져오기(GPG) 절차."
+    },
+    {
+      "id": "macauto",
+      "title": "캘린더 맥 자동화 백업·복원",
+      "path": "https://github.com/pyw31337/calendar/blob/main/tools/mac-automation/README.md",
+      "kind": "external",
+      "desc": "모여라·컬처플로우·CCTV 설정을 비밀값까지 백업/복원."
+    }
   ]
 }

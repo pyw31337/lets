@@ -2,7 +2,7 @@ const serviceNames = {
   news: '뉴스보드', culture: '컬처플로우', pick: '렛츠픽', hair: '렛츠헤어', meat: '렛츠미트',
   cart: '렛츠카트', camp: '렛츠캠프', cctv: 'CCTV', metro: '메트로 라이브',
   calendar: '모여라 달력', law: '렛츠로', insu: '렛츠인슈', people: '렛츠피플',
-  asset: '렛츠자산', art: '렛츠아트', buy: '렛츠바이', limery: '라임리',
+  asset: '렛츠자산', art: '렛츠아트', limery: '라임리',
 };
 
 const number = new Intl.NumberFormat('ko-KR');
