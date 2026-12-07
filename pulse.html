@@ -155,7 +155,8 @@
       const tracked = hubServices.filter((s) => ['collector', 'private', 'experimental', 'manual'].includes(s.kind));
       const trackedIds = new Set(tracked.map((s) => s.id));
       const trackHealthy = tracked.filter((s) => s.state === 'healthy').length;
-      const min = hub?.summary?.last_aggregate_age_minutes;
+      const aggIso = hub?.summary?.last_aggregate_at;
+      const min = aggIso ? Math.max(0, Math.round((Date.now() - new Date(aggIso).getTime()) / 60000)) : null;
       document.getElementById('updated').textContent = localTime(d.generated_at) + ' KST 기준 · 집계 ' + (min == null ? '—' : (min < 60 ? min + '분' : Math.round(min / 60) + '시간') + ' 전');
       const weekNote = o.week_comparable_services
         ? `동일한 ${num(o.week_comparable_services)}개 서비스 · 전주 ${num(o.week_previous)}건${o.week_delta_pct == null ? '' : ' · ' + (o.week_delta_pct > 0 ? '+' : '') + num(o.week_delta_pct) + '%'}`
@@ -164,7 +165,7 @@
         ['오늘 관측 수집', num(o.today_collected), `전일 관측 ${num(o.yesterday_collected)}건 · 증분 보고만`],
         ['최근 완료 7일 수집', num(o.week_current), weekNote],
         ['정상 수집기', `${trackHealthy} / ${tracked.length}`, '정적·잠정 보류 ' + (hubServices.length - tracked.length) + '곳 제외'],
-        ['마지막 집계', min == null ? '—' : (min < 60 ? min + '분 전' : Math.round(min / 60) + '시간 전'), hub?.summary?.aggregation_reliable ? '집계 원장 정상 주기' : '집계 지연 · 표시값이 오래됐수 있음'],
+        ['마지막 집계', min == null ? '—' : (min < 60 ? min + '분 전' : Math.round(min / 60) + '시간 전'), min != null && min <= 65 ? '집계 원장 정상 주기' : '집계 지연 · 표시값이 오래됐을 수 있음'],
         ['품질 통과 보고', `${num(quality.services_quality_pass)} / ${num(quality.services_observed)}`, '관측 원장을 확인한 서비스 기준'],
       ];
       document.getElementById('kpis').innerHTML = kpis.map(([label, value, note]) =>

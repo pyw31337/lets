@@ -131,6 +131,13 @@
     ["미술·문학 작품", "렛츠아트", "렛츠피플(작가 연결)"], ["가격·장보기 상품", "렛츠카트", "라임리(가계)"], ["정육·식자재 가격", "렛츠미트", "렛츠카트"],
     ["대중교통·화장실·시설", "렛츠메트로(잠정 보류)", "라임리(동선)"], ["공연·전시·영화 일정", "컬처플로우", "라임리·렛츠캘린더"]
   ];
+  function aggAgeMinutes() {
+    var sum = S.hub && S.hub.summary;
+    if (!sum || !sum.last_aggregate_at) return null;
+    var d = new Date(sum.last_aggregate_at);
+    if (isNaN(d)) return null;
+    return Math.max(0, Math.round((Date.now() - d) / 60000));
+  }
   var S = { hub: null, admin: null, control: { endpoint: null }, log: [], runs: [], direct: {}, filter: "all", logFilter: "all", auto: true, timer: null, last: 0, fails: 0, gateway: { state: "unknown", token: false, alert: false }, key: sessionStorage.getItem("lh_control_key") || "" };
   var pending = null;
 
@@ -188,11 +195,12 @@
     var tracked = rows.filter(function (r) { return ["collector", "private", "experimental", "manual"].indexOf(r.svc.kind) >= 0; });
     var high = rows.reduce(function (n, r) { return n + (r.a ? (r.a.high || 0) : 0); }, 0);
     var since = Date.now() - 864e5, fails = (S.runs || []).filter(function (r) { return /FAIL/i.test(r.status || "") && new Date(r.completed_at) > since; }).length;
-    var min = sum.last_aggregate_age_minutes;
+    var min = aggAgeMinutes();
+    var reliable = min != null && min <= 65;
     var k = [
       ["정상 서비스", tracked.filter(function (r) { return r.health === "ok"; }).length + " / " + tracked.length, "ok", "정적·보류 " + rows.filter(function (r) { return r.health === "mute"; }).length + "곳 제외"],
       ["확인 필요", rows.filter(function (r) { return r.attn; }).length, rows.some(function (r) { return r.bad; }) ? "bad" : "warn", "허브 주의 " + rows.filter(function (r) { return r.attn; }).length + " · 자체 점검 주의 " + rows.filter(function (r) { return r.selfWarn; }).length],
-      ["마지막 집계", min == null ? "—" : (min < 60 ? min + "분 전" : Math.round(min / 60) + "시간 전"), sum.aggregation_reliable ? "ok" : "warn", kst(sum.last_aggregate_at) + " · " + (sum.aggregation_reliable ? "정상 주기" : "지연")],
+      ["마지막 집계", min == null ? "—" : (min < 60 ? min + "분 전" : Math.round(min / 60) + "시간 전"), reliable ? "ok" : "warn", kst(sum.last_aggregate_at) + " · " + (reliable ? "정상 주기" : "지연")],
       ["자체 점검 보유", rows.filter(function (r) { return r.hasStd; }).length + " / " + rows.length, "ok", "공통 /admin 상태 파일"],
       ["높음 점검 항목", high, high ? "bad" : "ok", "자체 점검에서 높음으로 분류된 항목 합계"],
       ["24시간 실패 실행", fails, fails ? "warn" : "ok", "automation_runs 기록 기준"]
@@ -229,7 +237,8 @@
 
   function renderBanner() {
     var b = $("#banner"), notes = [];
-    if (S.hub && S.hub.summary && !S.hub.summary.aggregation_reliable) notes.push("집계가 " + (S.hub.summary.last_aggregate_age_minutes || 0) + "분 전입니다. 예약 집계(30분 주기)가 밀려 실시간 상태가 아닐 수 있어요.");
+    var aggMin = aggAgeMinutes();
+    if (aggMin != null && aggMin > 65) notes.push("집계가 " + aggMin + "분 전입니다. 예약 집계(30분 주기)가 밀려 실시간 상태가 아닐 수 있어요.");
     if (S.gateway.state === "unconfigured") notes.push("원격 제어 게이트웨이가 연결되지 않았습니다. config/hub-control.json에 Worker 주소를 넣으면 실행·재시도·중지가 활성화됩니다.");
     if (S.gateway.state === "unreachable") notes.push("제어 게이트웨이 연결 실패 · " + S.gateway.detail);
     if (S.gateway.state === "ok" && !S.gateway.token) notes.push("제어 게이트웨이는 연결됐지만 GitHub 제어 토큰(GH_CONTROL_TOKEN)이 없어 실행·재시도·중지가 503으로 거부됩니다.");
@@ -272,7 +281,7 @@
       }));
     }).then(function () {
       S.last = Date.now(); S.fails = 0;
-      var age = S.hub && S.hub.summary ? S.hub.summary.last_aggregate_age_minutes : null;
+      var age = aggAgeMinutes();
       setLive(age != null && age > 65 ? "warn" : "", age != null && age > 65 ? "집계 " + Math.round(age) + "분 지연" : "실시간");
       $("#stamp").textContent = "새로고침 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + " · 집계 " + (S.hub && S.hub.summary ? ago(S.hub.summary.last_aggregate_at) : "—");
       render(); renderBanner(); checkGateway();
