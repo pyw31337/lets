@@ -621,13 +621,19 @@
     document.querySelectorAll('.lauth-btn.is-user').forEach((b) => b.classList.toggle('has-unread', A.unread > 0));
   }
 
+  /** 머리말 요소를 지정해 통합 바를 붙인다 — 머리말 자체를 덮어쓰지 않고 안에 슬롯을 만든다 */
   A.mount = function (selector) {
     const els = typeof selector === 'string' ? document.querySelectorAll(selector) : [selector];
     els.forEach((el) => {
       if (!el || el.dataset.letsMounted) return;
       el.dataset.letsMounted = '1';
-      el.setAttribute('data-lets-account', '');
-      el.classList.add('lauth-slot');
+      let slot = el.querySelector(':scope > [data-lets-account]');
+      if (!slot) {
+        slot = document.createElement('div');
+        slot.setAttribute('data-lets-account', '');
+        el.appendChild(slot);
+      }
+      slot.classList.add('lauth-slot');
     });
     paintBar();
   };
@@ -687,11 +693,20 @@
     host = trySel(HOSTS[A.app] || 'header');
     if (!host) for (const sel of FALLBACK_HEADERS) { host = trySel(sel); if (host) break; }
     if (!host) return false;
-    const row = innerOf(host);
+    let row = innerOf(host);
+    const cs = getComputedStyle(row);
+    if (cs.display === 'block' && row === host) {
+      // 한 줄 flex 행을 못 찾으면 머리말 안 우측에 절대 위치로 붙인다
+      const flexKid = [...row.querySelectorAll('*')].find((el) => {
+        const c = getComputedStyle(el); const r = el.getBoundingClientRect();
+        return (c.display === 'flex' || c.display === 'grid') && r.width > row.offsetWidth * 0.6 && r.height < 160;
+      });
+      if (flexKid) row = flexKid;
+    }
     const slot = document.createElement('div');
     slot.className = 'lauth-slot';
     slot.setAttribute('data-lets-account', '');
-    const actions = row.querySelector('[class*="actions"], [class*="tools"]');
+    const actions = row.querySelector('[class*="actions"], [class*="tools"], [class*="util"], .act, .hd-act, [class*="account"], [class*="profile"]');
     if (actions && actions !== row && actions.children.length < 12) actions.appendChild(slot);
     else row.appendChild(slot);
     paintBar();
