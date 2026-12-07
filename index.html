@@ -1307,7 +1307,14 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         HUB = await res.json();
         RESTORED = false;
-        CONTROL = HUB.control || { endpoint: null, key_required: true };
+        // 제어 주소는 config/hub-control.json에서 런타임에 읽는다. 주소를 바꿀 때
+        // hub_view.json을 다시 만들지 않아도 다음 새로고침에 반영된다.
+        var cfg = null;
+        try {
+          var cfgRes = await fetch('config/hub-control.json?t=' + Date.now(), { cache: 'no-store' });
+          if (cfgRes.ok) cfg = await cfgRes.json();
+        } catch (e) { cfg = null; }
+        CONTROL = { endpoint: (cfg && cfg.endpoint) || (HUB.control || {}).endpoint || null, key_required: true };
         renderAll();
         checkGateway();
         if (!quiet) toast('원장을 새로 읽었습니다 · ' + kstShort(HUB.generated_at));
@@ -1579,7 +1586,7 @@
         + ((s.open_issues || (s.broken_workflows || []).length) ? '<div class="service-sub" style="color:#d97706;">이슈 ' + (s.open_issues == null ? '—' : s.open_issues) + ' · 깨진 워크플로 ' + ((s.broken_workflows || []).length) + '</div>' : '');
 
       var statePill = '<span class="status-pill pill-' + (s.state === 'healthy' ? 'ok' : s.state === 'attention' || s.state === 'blocked' ? 'warn' : 'muted') + '">' + esc(s.state_label) + '</span>';
-      return '<tr class="master-row' + (open ? ' expanded' : '') + '" onclick="toggleExpand(\'' + esc(s.id) + '\')">'
+      return '<tr class="master-row' + (open ? ' expanded' : '') + '" data-service="' + esc(s.id) + '" onclick="toggleExpand(\'' + esc(s.id) + '\')">'
         + '<td><div class="service-cell"><span class="dot ' + stateDot(s.state) + '"></span><div><div>' + esc(s.name) + ' <span class="kind-tag ' + kindClass(s.kind) + '">' + kindLabel(s.kind) + '</span></div><div class="service-sub">' + esc(s.subtitle) + '</div></div></div>' + statePill + '</td>'
         + '<td>' + volume + '</td><td>' + evidence + '</td><td>' + ops + '</td>'
         + '<td>' + controlCell + '</td>'

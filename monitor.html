@@ -131,7 +131,7 @@
     ["미술·문학 작품", "렛츠아트", "렛츠피플(작가 연결)"], ["가격·장보기 상품", "렛츠카트", "라임리(가계)"], ["정육·식자재 가격", "렛츠미트", "렛츠카트"],
     ["대중교통·화장실·시설", "렛츠메트로(잠정 보류)", "라임리(동선)"], ["공연·전시·영화 일정", "컬처플로우", "라임리·렛츠캘린더"]
   ];
-  var S = { hub: null, admin: null, log: [], runs: [], direct: {}, filter: "all", logFilter: "all", auto: true, timer: null, last: 0, fails: 0, gateway: { state: "unknown", token: false, alert: false }, key: sessionStorage.getItem("lh_control_key") || "" };
+  var S = { hub: null, admin: null, control: { endpoint: null }, log: [], runs: [], direct: {}, filter: "all", logFilter: "all", auto: true, timer: null, last: 0, fails: 0, gateway: { state: "unknown", token: false, alert: false }, key: sessionStorage.getItem("lh_control_key") || "" };
   var pending = null;
 
   function stateOf(svc) {
@@ -169,7 +169,7 @@
 
     var controls = "";
     if (s.state !== "static" && s.state !== "paused") {
-      var dis = !S.hub.control || !S.hub.control.endpoint;
+      var dis = !S.control.endpoint;
       controls = '<div class="control-row">'
         + '<button class="cbtn" type="button" ' + ((!s.control.can_dispatch || dis) ? "disabled" : "") + ' data-act="dispatch" data-id="' + esc(s.id) + '">▶ 수집 실행</button>'
         + '<button class="cbtn" type="button" ' + ((!s.control.can_rerun || dis) ? "disabled" : "") + ' data-act="rerun" data-id="' + esc(s.id) + '">↻ 실패 재시도</button>'
@@ -237,7 +237,7 @@
   }
 
   async function checkGateway() {
-    var endpoint = (S.hub && S.hub.control && S.hub.control.endpoint) ? String(S.hub.control.endpoint).replace(/\/$/, "") : "";
+    var endpoint = S.control.endpoint ? String(S.control.endpoint).replace(/\/$/, "") : "";
     if (!endpoint) { S.gateway = { state: "unconfigured" }; renderBanner(); return; }
     try {
       var r = await fetch(endpoint + "/health", { cache: "no-store" });
@@ -251,11 +251,13 @@
   function refresh() {
     var jobs = [
       json("data/hub/hub_view.json").catch(function () { return json("data/hub_view.json"); }).then(function (v) { S.hub = v; }),
+      fetch("config/hub-control.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) { S.config = c; }),
       json("data/hub/admin_status.json").then(function (v) { S.admin = v; }).catch(function () { S.admin = S.admin || { services: [] }; }),
       get("data/hub/ops_log.jsonl").then(function (r) { return r.text(); }).then(function (t) { S.log = t.split("\n").filter(Boolean).map(function (l) { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); }).catch(function () { S.log = S.log || []; }),
       json("data/automation_runs.json").then(function (v) { S.runs = v.runs || []; }).catch(function () { S.runs = S.runs || []; })
     ];
     return Promise.all(jobs).then(function () {
+      S.control = { endpoint: (S.config && S.config.endpoint) || (S.hub && S.hub.control && S.hub.control.endpoint) || null };
       return Promise.all((S.hub.services || []).map(function (svc) {
         if (svc.state === "static" || svc.state === "paused" || !svc.admin) { delete S.direct[svc.id]; return Promise.resolve(); }
         var site = svc.site.replace(/\/$/, "") + "/";
@@ -304,7 +306,7 @@
   }
   async function performControl(svc, action) {
     if (!S.key) { keyModal(function () { performControl(svc, action); }); return; }
-    var endpoint = String(S.hub.control.endpoint).replace(/\/$/, "");
+    var endpoint = String(S.control.endpoint).replace(/\/$/, "");
     try {
       var r = await fetch(endpoint + "/control", { method: "POST", headers: { "content-type": "application/json", "x-hub-key": S.key }, body: JSON.stringify({ service: svc.id, action: action, workflow: svc.control.workflow, run_id: svc.control.run_id }) });
       var j = await r.json().catch(function () { return {}; });
