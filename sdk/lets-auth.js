@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261208b';
+  const VERSION = '20261209a';
 
   const APPS = {
     lets: '렛츠허브', news: '뉴스보드', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',

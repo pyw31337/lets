@@ -500,3 +500,12 @@ html[data-theme="dark"] .lauth-modal img { filter: none; }
 /* 머리말이 flex 행이 아닐 때를 위한 마지막 안전장치 */
 .lauth-slot { margin-left: auto; }
 .lauth-slot:first-child { margin-left: 0; }
+
+/* 뉴스보드 — 다크에서 흰 알약이 반전되지 않게 */
+html[data-theme="dark"][data-lets-app="news"] .topnav a.on { background: rgba(255, 255, 255, .14); color: #eef2fb; }
+html[data-theme="dark"][data-lets-app="news"] .days button.on,
+html[data-theme="dark"][data-lets-app="news"] .zoom button.on,
+html[data-theme="dark"][data-lets-app="news"] .filters button.on { background: #2b3348; color: #eef2fb; border-color: #2b3348; }
+html[data-theme="dark"][data-lets-app="news"] .chip.person,
+html[data-theme="dark"][data-lets-app="news"] .chip.place,
+html[data-theme="dark"][data-lets-app="news"] .chip.org { background: #242b3e; }
