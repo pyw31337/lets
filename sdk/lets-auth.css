@@ -184,6 +184,17 @@ html.lauth-lock { overflow: hidden; }
 .lauth-empty b { display: block; font-size: 13.5px; font-weight: 700; }
 .lauth-empty p { margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: var(--lauth-mut); }
 
+
+/* 서비스별 '내 화면' 링크 — 마이페이지 안에서 */
+.lauth-svc { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 20px 14px; border-bottom: 1px solid var(--lauth-line); }
+.lauth-svc-a {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px;
+  border: 1px solid var(--lauth-line2); border-radius: 999px; color: var(--lauth-ink2);
+  font-size: 12px; font-weight: 650; text-decoration: none; transition: border-color .16s, color .16s;
+}
+.lauth-svc-a:hover { border-color: var(--lauth-ink2); color: var(--lauth-ink); }
+.lauth-svc-a .go { width: 12px; height: 12px; opacity: .6; }
+
 /* ───────────────────────── 폼·버튼 */
 .lauth-form { display: grid; gap: 10px; }
 .lauth-lb { display: grid; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--lauth-mut); letter-spacing: .01em; }

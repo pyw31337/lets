@@ -30,6 +30,18 @@
     all: '올', cart: '렛츠카트', metro: '메트로',
   };
 
+  /* 서비스별 '내 화면' — 마이페이지 안에서 바로 연다 */
+  const SERVICE_LINKS = {
+    lets: [['내 활동 전체', 'https://pyw31337.github.io/lets/me.html']],
+    music: [['취향 분석', 'https://pyw31337.github.io/music/taste.html'], ['내 플레이리스트', 'https://pyw31337.github.io/music/playlists.html'], ['감상 통계', 'https://pyw31337.github.io/music/stats.html']],
+    art: [['내 컬렉션', 'https://pyw31337.github.io/art/collection.html'], ['화면·액자 설정', 'https://pyw31337.github.io/art/settings.html']],
+    cart: [['렛츠카트 허브', 'https://pyw31337.github.io/cart/']],
+    asset: [['관심·비교', 'https://pyw31337.github.io/asset/compare.html']],
+    people: [['인물·관계', 'https://pyw31337.github.io/people/relations.html']],
+    insu: [['보험 비교', 'https://pyw31337.github.io/insu/compare.html']],
+    news: [['아카이브', 'https://pyw31337.github.io/news/']],
+  };
+
   const APP = (function () {
     const a = document.documentElement.getAttribute('data-lets-app');
     if (a && APPS[a]) return a;
@@ -588,9 +600,9 @@
     if (!u) {
       return `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
     }
-    return BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" title="내 활동">
+    return BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" title="마이페이지 — 내 활동·알림·설정">
       <span class="lauth-av">${esc((u.name || u.email || '?').trim().slice(0, 1).toUpperCase())}</span>
-      <span class="lauth-bn">${esc(u.name || '내 계정')}</span></button>`;
+      <span class="lauth-bn">마이페이지</span></button>`;
   }
 
   function paintBar() {
@@ -857,8 +869,15 @@
     </div>`;
   }
 
+  function serviceLinks() {
+    const links = SERVICE_LINKS[A.app] || [];
+    if (!links.length) return '';
+    return `<div class="lauth-svc">${links.map(([label, href]) =>
+      `<a class="lauth-svc-a" href="${esc(href)}">${esc(label)}${svg('arrow', 'go')}</a>`).join('')}</div>`;
+  }
+
   async function paintActivityTab(body) {
-    body.innerHTML = currentActions() + `
+    body.innerHTML = currentActions() + serviceLinks() + `
       <div class="lauth-subtabs" role="tablist">
         ${[['views', '최근 본'], ['likes', '좋아요'], ['comments', '댓글'], ['saved', '나중에']].map(([k, l]) =>
           `<button type="button" role="tab" data-sub="${k}" aria-selected="${activitySub === k}">${l}</button>`).join('')}
