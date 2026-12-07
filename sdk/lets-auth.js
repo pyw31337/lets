@@ -646,7 +646,7 @@
     people: '.lp-head-in, .head-in, header',
     insu: '.v3-header .in, .v3-header, .site-head, header',
     law: '.hd-in, .hd, header',
-    asset: '.hdr-in, .hdr, header',
+    asset: '.hdr .wrap, .hdr .hd, .hdr, header',
     music: '.top-in, header',
     art: '.la-header, header',
     calendar: '.app-header, header',
@@ -655,7 +655,7 @@
     camp: 'header',
     meat: '.masthead .header-utilities, .masthead, header',
     pick: '.site-header .in, .site-header, header',
-    hair: '.aside-header-bar, header',
+    hair: '.tenant-bar, .aside-header-bar, header',
     all: '.nav__actions, #nav, header',
     cart: 'header, .topbar',
     metro: 'header',
@@ -707,8 +707,10 @@
     const slot = document.createElement('div');
     slot.className = 'lauth-slot';
     slot.setAttribute('data-lets-account', '');
-    const actions = row.querySelector('[class*="actions"], [class*="tools"], [class*="util"], .act, .hd-act, [class*="account"], [class*="profile"]');
-    if (actions && actions !== row && actions.children.length < 12) actions.appendChild(slot);
+    const rowW = row.offsetWidth || 1;
+    const actions = [...row.querySelectorAll('[class*="actions"], [class*="tools"], [class*="util"], .act, .hd-act, [class*="account"], [class*="profile"]')]
+      .find((el) => el.offsetWidth > 0 && el.offsetWidth < rowW * 0.45 && el.children.length < 12);
+    if (actions && actions !== row) actions.appendChild(slot);
     else row.appendChild(slot);
     paintBar();
     return true;
