@@ -2,6 +2,11 @@
 
 `.github/workflows/*.yml`은 GitHub 앱 토큰에 `workflows` 권한이 없으면 `git push`가 거부됩니다. 이번 커밋에서 워크플로를 직접 수정하지 못했다면 아래 두 파일을 그대로 반영해 주세요. 스크립트(`scripts/*.py`)는 이미 수정되어 있어 워크플로가 호출만 하면 됩니다.
 
+## 0. 현재 상태 (2026-12-07)
+
+- `data/hub/hub_view.json`은 `live-ops.yml`의 기존 `git add ... data/hub/` 경로에 포함되어 **워크플로 수정 없이도** 매 30분 집계에 커밋됩니다.
+- 따라서 아래 패치 중 필요한 것은 **master_ecosystem_pulse.json의 일별 커밋**입니다. 이 파일이 커밋되지 않아 생태계 원장 증거가 12-03에 멈춰 있습니다.
+
 ## 1. `.github/workflows/daily_ingest.yml`
 
 `Run Master Ecosystem Aggregator` 단계 마지막에 `build_hub_view.py`를 추가하고, 커밋 목록에 `master_ecosystem_pulse.json`·`collection_pulse.json`·`hub_view.json`을 넣습니다.

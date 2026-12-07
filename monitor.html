@@ -250,7 +250,7 @@
 
   function refresh() {
     var jobs = [
-      json("data/hub_view.json").then(function (v) { S.hub = v; }),
+      json("data/hub/hub_view.json").catch(function () { return json("data/hub_view.json"); }).then(function (v) { S.hub = v; }),
       json("data/hub/admin_status.json").then(function (v) { S.admin = v; }).catch(function () { S.admin = S.admin || { services: [] }; }),
       get("data/hub/ops_log.jsonl").then(function (r) { return r.text(); }).then(function (t) { S.log = t.split("\n").filter(Boolean).map(function (l) { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); }).catch(function () { S.log = S.log || []; }),
       json("data/automation_runs.json").then(function (v) { S.runs = v.runs || []; }).catch(function () { S.runs = S.runs || []; })

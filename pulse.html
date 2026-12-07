@@ -121,7 +121,7 @@
       try {
         const [pulseRes, hubRes] = await Promise.all([
           fetch('data/collection_pulse.json', { cache: 'no-store' }),
-          fetch('data/hub_view.json', { cache: 'no-store' }).catch(() => null),
+          fetch('data/hub/hub_view.json', { cache: 'no-store' }).catch(() => fetch('data/hub_view.json', { cache: 'no-store' })).catch(() => null),
         ]);
         if (!pulseRes.ok) throw new Error('fetch failed');
         const d = await pulseRes.json();

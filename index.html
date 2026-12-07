@@ -1209,7 +1209,7 @@
       </table>
 
       <div class="hub-footer">
-        <div><b>자료</b> · <a href="data/hub_view.json" target="_blank" rel="noopener">hub_view.json</a> · <a href="data/live_operations.json" target="_blank" rel="noopener">live_operations.json</a> · <a href="data/collection_pulse.json" target="_blank" rel="noopener">collection_pulse.json</a> · <a href="data/master_ecosystem_pulse.json" target="_blank" rel="noopener">master_ecosystem_pulse.json</a></div>
+        <div><b>자료</b> · <a href="data/hub/hub_view.json" target="_blank" rel="noopener">hub_view.json</a> · <a href="data/live_operations.json" target="_blank" rel="noopener">live_operations.json</a> · <a href="data/collection_pulse.json" target="_blank" rel="noopener">collection_pulse.json</a> · <a href="data/master_ecosystem_pulse.json" target="_blank" rel="noopener">master_ecosystem_pulse.json</a></div>
         <div id="footerNote">실행 성공은 수집량이 아니며, 누적 건수는 각 서비스 원장이 보고한 값만 표시합니다. 정적·잠정 보류 서비스는 수집 지표에서 제외합니다.</div>
       </div>
     </main>
@@ -1302,7 +1302,8 @@
     /* ---------------- data ---------------- */
     async function loadData(quiet) {
       try {
-        var res = await fetch('data/hub_view.json?t=' + Date.now(), { cache: 'no-store' });
+        var res = await fetch('data/hub/hub_view.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) res = await fetch('data/hub_view.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         HUB = await res.json();
         RESTORED = false;

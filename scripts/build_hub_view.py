@@ -347,7 +347,11 @@ def main() -> int:
         "services": services,
         "control": load(ROOT / "config" / "hub-control.json", {"endpoint": None, "key_required": True}),
     }
-    (DATA / "hub_view.json").write_text(json.dumps(output, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    payload = json.dumps(output, ensure_ascii=False, indent=1) + "\n"
+    (DATA / "hub_view.json").write_text(payload, encoding="utf-8")
+    # live-ops.yml은 data/hub/ 를 커밋하므로, 워크플로 수정 권한이 없어도 매 집계 회차에
+    # 화면용 뷰가 함께 배포되도록 같은 내용을 이 경로에도 쓴다.
+    (DATA / "hub" / "hub_view.json").write_text(payload, encoding="utf-8")
     print(f"hub_view.json: {len(services)} services, attention={len(attention)}, live_age={live_age_min}min")
     return 0
 

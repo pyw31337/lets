@@ -9,7 +9,7 @@
 | `data/collection_pulse.json` | 수집기가 보고한 오늘/전일 증분과 단계 상태 |
 | `data/master_ecosystem_pulse.json` | 생태계 원장 증거(0이면 `EVIDENCE_REQUIRED`) |
 | `data/service_evidence.json` | 서비스가 직접 발행한 원본 행·원장 수 |
-| `data/hub_view.json` | 위 파일을 합쳐 화면이 읽는 단일 뷰(`scripts/build_hub_view.py`) |
+| `data/hub/hub_view.json` | 위 파일을 합쳐 화면이 읽는 단일 뷰(`scripts/build_hub_view.py`). `live-ops.yml`이 `data/hub/`를 커밋하므로 워크플로 수정 없이도 매 집계에 갱신됩니다. |
 
 ## 화면
 
