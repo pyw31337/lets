@@ -1416,6 +1416,11 @@
         });
         mo.observe(document.body, { childList: true, subtree: true });
         setTimeout(() => mo.disconnect(), 25000);
+        // React 가 슬롯을 다시 그리며 비워 두는 경우를 채운다
+        [1500, 3500, 6000].forEach((ms) => setTimeout(() => {
+          const empty = [...document.querySelectorAll('[data-lets-account]')].some((el) => !el.firstChild);
+          if (empty) paintBar();
+        }, ms));
       }
     } else {
       autoMount();
