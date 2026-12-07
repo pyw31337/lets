@@ -1,18 +1,31 @@
-/* 렛츠 통합 계정 허브 (lets-account)
-   pyw31337.github.io/* 의 모든 서비스가 함께 쓰는 계정·개인화 백엔드.
+/* 렛츠 통합 계정 허브 (lets-account) — v2 (2026-12-08)
+   pyw31337.github.io/* 의 모든 서비스가 함께 쓰는 계정·개인화·활동 백엔드.
 
    - 이메일 회원가입·로그인·로그아웃, 프로필·비밀번호 변경, 계정 삭제
    - 구글·네이버·카카오 OAuth 2.0 (환경변수에 키가 있으면 자동 활성화)
    - 공통 환경설정(테마·글자 크기) 동기화
-   - 좋아요/싫어요(반응), 나만의 플레이리스트·컬렉션 서버 저장
-   - 세션은 Bearer 토큰(해시 저장). 교차 출처(pages.dev ↔ github.io)에서
-     서드파티 쿠키가 막히는 브라우저에서도 동작하도록 쿠키를 쓰지 않는다.
+   - 좋아요/싫어요(반응) + 콘텐츠 메타데이터(제목·이미지·이동 URL)
+   - 최근 본 기록(recent_views) · 댓글/메모(comments) · 북마크(bookmarks)
+   - 알림(notifications) · 서비스별 알림 설정(notification_prefs) · 웹 푸시 구독(push_subscriptions)
+   - 통합 활동(내 기록 전체) · 내보내기(JSON) · 세션 관리
+   - 나만의 플레이리스트·컬렉션 서버 저장
 
-   라우팅: src/app.js 의 route() 참고. D1 바인딩 이름은 DB.
+   세션은 Bearer 토큰(해시 저장). 교차 출처(pages.dev ↔ github.io)에서
+   서드파티 쿠키가 막히는 브라우저에서도 동작하도록 쿠키를 쓰지 않는다.
+   라우팅: route() 참고. D1 바인딩 이름은 DB.
 */
 const JSONH = { 'content-type': 'application/json; charset=utf-8' };
 const SES_DAYS = 90;
 const MAX_BODY = 256 * 1024;
+
+/* 서비스 키 — SDK 가 data-lets-app / 경로 첫 조각으로 보낸다 */
+const APPS = [
+  'lets', 'news', 'people', 'insu', 'law', 'asset', 'music', 'art', 'calendar',
+  'cctv', 'culture', 'camp', 'meat', 'pick', 'hair', 'all', 'cart', 'metro',
+];
+const VIEWS_KEEP = 300;          // 사용자당 최근 본 보관 수
+const COMMENTS_MAX = 2000;       // 댓글 길이
+const NOTIFY_MAX = 10000;        // 사용자당 알림 보관 수
 
 export default {
   async fetch(req, env, ctx) {
@@ -43,7 +56,7 @@ function corsHeaders(origin) {
     || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
   const h = {
     'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
-    'Access-Control-Allow-Headers': 'Authorization,Content-Type,If-None-Match',
+    'Access-Control-Allow-Headers': 'Authorization,Content-Type,If-None-Match,X-Lets-Key',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   };
@@ -57,9 +70,10 @@ async function route(req, env, url, ctx) {
   const m = req.method;
 
   if (p === '/' || p === '/health') {
-    return json({ ok: true, service: 'lets-account', db: !!env.DB, time: new Date().toISOString() });
+    return json({ ok: true, service: 'lets-account', version: 2, db: !!env.DB, time: new Date().toISOString() });
   }
   if (p === '/auth/providers' && m === 'GET') return providers(env);
+  if (p === '/meta/apps' && m === 'GET') return json({ apps: APPS });
 
   /* OAuth 시작·콜백 */
   let mm = p.match(/^\/auth\/(google|naver|kakao)$/);
@@ -68,12 +82,12 @@ async function route(req, env, url, ctx) {
   if (mm && m === 'GET') return oauthCallback(env, mm[1], url, req);
 
   /* 이메일 계정 */
-  if (p === '/auth/signup' && m === 'POST') return signup(env, await body(req));
+  if (p === '/auth/signup' && m === 'POST') return signup(env, await body(req), req);
   if (p === '/auth/login' && m === 'POST') return login(env, await body(req), req);
   if (p === '/auth/logout' && m === 'POST') return logout(env, req);
   if (p === '/auth/me' && m === 'GET') {
     const u = await requireUser(env, req);
-    return json({ user: publicUser(u), settings: await getSettings(env, u.id), providers: await linkedProviders(env, u.id) });
+    return json({ user: publicUser(u), settings: await getSettings(env, u.id), providers: await linkedProviders(env, u.id), apps: APPS });
   }
   if (p === '/auth/me' && m === 'PATCH') {
     const u = await requireUser(env, req);
@@ -112,6 +126,100 @@ async function route(req, env, url, ctx) {
     return bulkReactions(env, u, await body(req));
   }
 
+  /* 최근 본 */
+  if (p === '/me/views' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return listViews(env, u, url);
+  }
+  if (p === '/me/views' && m === 'POST') {
+    const u = await requireUser(env, req);
+    return putView(env, u, await body(req));
+  }
+  if (p === '/me/views' && m === 'DELETE') {
+    const u = await requireUser(env, req);
+    return clearViews(env, u, url);
+  }
+
+  /* 댓글·메모 */
+  if (p === '/me/comments' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return listComments(env, u, url);
+  }
+  if (p === '/me/comments' && m === 'POST') {
+    const u = await requireUser(env, req);
+    return addComment(env, u, await body(req));
+  }
+  mm = p.match(/^\/me\/comments\/([\w-]{4,48})$/);
+  if (mm) {
+    const u = await requireUser(env, req);
+    if (m === 'PATCH' || m === 'PUT') return editComment(env, u, mm[1], await body(req));
+    if (m === 'DELETE') return deleteComment(env, u, mm[1]);
+  }
+
+  /* 북마크(나중에 보기) */
+  if (p === '/me/bookmarks' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return listBookmarks(env, u, url);
+  }
+  if (p === '/me/bookmarks' && m === 'PUT') {
+    const u = await requireUser(env, req);
+    return putBookmark(env, u, await body(req));
+  }
+  if (p === '/me/bookmarks' && m === 'DELETE') {
+    const u = await requireUser(env, req);
+    return deleteBookmark(env, u, url);
+  }
+
+  /* 알림 */
+  if (p === '/me/notifications' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return listNotifications(env, u, url);
+  }
+  if (p === '/me/notifications/unread' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return unreadCount(env, u);
+  }
+  if (p === '/me/notifications/read' && m === 'POST') {
+    const u = await requireUser(env, req);
+    return markRead(env, u, await body(req));
+  }
+  if (p === '/me/notifications' && m === 'DELETE') {
+    const u = await requireUser(env, req);
+    return clearNotifications(env, u, url);
+  }
+  if (p === '/me/notify-prefs' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return getNotifyPrefs(env, u);
+  }
+  if (p === '/me/notify-prefs' && (m === 'PUT' || m === 'PATCH')) {
+    const u = await requireUser(env, req);
+    return putNotifyPrefs(env, u, await body(req));
+  }
+  if (p === '/me/push' && (m === 'GET' || m === 'POST' || m === 'DELETE')) {
+    const u = await requireUser(env, req);
+    if (m === 'GET') return pushInfo(env, u);
+    if (m === 'POST') return pushSubscribe(env, u, await body(req));
+    return pushUnsubscribe(env, u, url, await body(req).catch(() => ({})));
+  }
+
+  /* 내보내기·세션·활동 */
+  if (p === '/me/export' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return exportData(env, u);
+  }
+  if (p === '/me/sessions' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return listSessions(env, u);
+  }
+  if (p === '/me/sessions/revoke' && m === 'POST') {
+    const u = await requireUser(env, req);
+    return revokeSessions(env, u, await body(req));
+  }
+  if (p === '/me/activity' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return activityFeed(env, u, url);
+  }
+
   /* 플레이리스트·컬렉션 */
   if (p === '/me/playlists' && m === 'GET') {
     const u = await requireUser(env, req);
@@ -143,8 +251,11 @@ async function route(req, env, url, ctx) {
   /* 내 활동 요약 */
   if (p === '/me/stats' && m === 'GET') {
     const u = await requireUser(env, req);
-    return myStats(env, u);
+    return myStats(env, u, url);
   }
+
+  /* 다른 서비스·자동화가 알림을 넣는 내부 엔드포인트 */
+  if (p === '/notify' && m === 'POST') return internalNotify(env, req);
 
   return error(404, 'not_found', '없는 주소입니다.');
 }
@@ -212,7 +323,7 @@ async function newSession(env, userId, req) {
   const hash = await sha256hex(token);
   const exp = new Date(Date.now() + SES_DAYS * 864e5).toISOString();
   await env.DB.prepare('INSERT INTO sessions (token_hash,user_id,created_at,expires_at,ua) VALUES (?,?,?,?,?)')
-    .bind(hash, userId, now(), exp, (req.headers.get('User-Agent') || '').slice(0, 180)).run();
+    .bind(hash, userId, now(), exp, (req && req.headers ? req.headers.get('User-Agent') || '' : '').slice(0, 180)).run();
   return { token, expires_at: exp };
 }
 async function requireUser(env, req) {
@@ -236,7 +347,7 @@ function normEmail(v) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) error(400, 'bad_email', '이메일 주소를 확인해 주세요.');
   return e;
 }
-async function signup(env, b) {
+async function signup(env, b, req) {
   const email = normEmail(b.email);
   const password = String(b.password || '');
   if (password.length < 8) error(400, 'weak_password', '비밀번호는 8자 이상으로 정해 주세요.');
@@ -249,7 +360,7 @@ async function signup(env, b) {
     .bind(id, email, await hashPassword(password), name, t, t).run();
   await env.DB.prepare('INSERT INTO settings (user_id,theme,font_scale,updated_at) VALUES (?,?,?,?)')
     .bind(id, 'light', 'md', t).run();
-  const ses = await newSession(env, id, new Request('https://x/'));
+  const ses = await newSession(env, id, req);
   const u = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(id).first();
   return json({ user: publicUser(u), ...ses, settings: { theme: 'light', font_scale: 'md' } }, 201);
 }
@@ -290,15 +401,12 @@ async function deleteAccount(env, u, b) {
     const pw = String(b.password || '');
     if (!(await verifyPassword(pw, u.pw_hash))) error(401, 'bad_password', '비밀번호가 맞지 않습니다. 계정을 지우려면 비밀번호를 넣어 주세요.');
   }
-  const stmts = [
-    ['DELETE FROM playlist_items WHERE playlist_id IN (SELECT id FROM playlists WHERE user_id=?)', u.id],
-    ['DELETE FROM playlists WHERE user_id=?', u.id],
-    ['DELETE FROM reactions WHERE user_id=?', u.id],
-    ['DELETE FROM settings WHERE user_id=?', u.id],
-    ['DELETE FROM oauth_accounts WHERE user_id=?', u.id],
-    ['DELETE FROM sessions WHERE user_id=?', u.id],
-    ['DELETE FROM users WHERE id=?', u.id],
-  ].map(([sql, v]) => env.DB.prepare(sql).bind(v));
+  const tables = ['playlist_items WHERE playlist_id IN (SELECT id FROM playlists WHERE user_id=?)', 'playlists WHERE user_id=?',
+    'reactions WHERE user_id=?', 'recent_views WHERE user_id=?', 'comments WHERE user_id=?', 'bookmarks WHERE user_id=?',
+    'notifications WHERE user_id=?', 'notification_prefs WHERE user_id=?', 'push_subscriptions WHERE user_id=?',
+    'settings WHERE user_id=?', 'oauth_accounts WHERE user_id=?', 'sessions WHERE user_id=?'];
+  const stmts = tables.map((t) => env.DB.prepare('DELETE FROM ' + t).bind(u.id));
+  stmts.push(env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id));
   await env.DB.batch(stmts);
   return json({ ok: true, deleted: true });
 }
@@ -325,37 +433,427 @@ async function putSettings(env, u, b) {
   return json({ settings: await getSettings(env, u.id) });
 }
 
+/* ---------------------------------------------------------------- 공통 정규화 */
+function normApp(v, fallback) {
+  const a = String(v || '').trim().toLowerCase();
+  return APPS.includes(a) ? a : (fallback || 'music');
+}
+/** 콘텐츠 한 건의 메타데이터. URL 은 https/http 또는 같은 출처 경로만 */
+function itemMeta(b, app) {
+  const item = String(b.item || b.item_id || '').slice(0, 300);
+  const rel = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  let target = rel(b.target_url || b.url, 900);
+  if (target && !/^https?:\/\//.test(target)) {
+    if (target.startsWith('/')) target = 'https://pyw31337.github.io' + target;
+    else target = '';
+  }
+  return {
+    app,
+    item,
+    title: rel(b.title || b.item_title, 200),
+    subtitle: rel(b.subtitle || b.desc, 300),
+    image: rel(b.image_url || b.image, 900),
+    target,
+  };
+}
+
 /* ---------------------------------------------------------------- 반응 */
-const APPS = ['music', 'art'];
-function normApp(v) { return APPS.includes(v) ? v : 'music'; }
 async function listReactions(env, u, url) {
+  const scopeAll = url.searchParams.get('scope') === 'all' || url.searchParams.get('app') === 'all';
   const app = normApp(url.searchParams.get('app'));
-  const rs = await env.DB.prepare('SELECT item_id,value,updated_at FROM reactions WHERE user_id=? AND app=? ORDER BY updated_at DESC')
-    .bind(u.id, app).all();
-  return json({ app, items: (rs.results || []).map((r) => ({ item: r.item_id, value: r.value, at: r.updated_at })) });
+  const lim = Math.min(Number(url.searchParams.get('limit')) || 500, 2000);
+  const rs = scopeAll
+    ? await env.DB.prepare(`SELECT app,item_id,value,title,subtitle,image_url,target_url,updated_at FROM reactions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?`).bind(u.id, lim).all()
+    : await env.DB.prepare(`SELECT app,item_id,value,title,subtitle,image_url,target_url,updated_at FROM reactions WHERE user_id=? AND app=? ORDER BY updated_at DESC LIMIT ?`).bind(u.id, app, lim).all();
+  return json({
+    app: scopeAll ? 'all' : app,
+    items: (rs.results || []).map((r) => ({
+      app: r.app, item: r.item_id, value: r.value, title: r.title || '', subtitle: r.subtitle || '',
+      image: r.image_url || '', target_url: r.target_url || '', at: r.updated_at,
+    })),
+  });
 }
 async function putReaction(env, u, b) {
   const app = normApp(b.app);
-  const item = String(b.item || b.item_id || '').slice(0, 200);
-  if (!item) error(400, 'bad_item', '곡이나 작품을 찾을 수 없습니다.');
+  const meta = itemMeta(b, app);
+  if (!meta.item) error(400, 'bad_item', '곡이나 작품을 찾을 수 없습니다.');
   const value = b.value === -1 ? -1 : b.value === 0 ? 0 : 1;
   if (value === 0) {
-    await env.DB.prepare('DELETE FROM reactions WHERE user_id=? AND app=? AND item_id=?').bind(u.id, app, item).run();
-    return json({ ok: true, item, value: 0 });
+    await env.DB.prepare('DELETE FROM reactions WHERE user_id=? AND app=? AND item_id=?').bind(u.id, app, meta.item).run();
+    return json({ ok: true, item: meta.item, value: 0 });
   }
-  await env.DB.prepare('INSERT INTO reactions (user_id,app,item_id,value,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(user_id,app,item_id) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at')
-    .bind(u.id, app, item, value, now()).run();
-  return json({ ok: true, item, value });
+  await env.DB.prepare(`INSERT INTO reactions (user_id,app,item_id,value,title,subtitle,image_url,target_url,updated_at)
+      VALUES (?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(user_id,app,item_id) DO UPDATE SET value=excluded.value,
+        title=CASE WHEN excluded.title<>'' THEN excluded.title ELSE reactions.title END,
+        subtitle=CASE WHEN excluded.subtitle<>'' THEN excluded.subtitle ELSE reactions.subtitle END,
+        image_url=CASE WHEN excluded.image_url<>'' THEN excluded.image_url ELSE reactions.image_url END,
+        target_url=CASE WHEN excluded.target_url<>'' THEN excluded.target_url ELSE reactions.target_url END,
+        updated_at=excluded.updated_at`)
+    .bind(u.id, app, meta.item, value, meta.title, meta.subtitle, meta.image, meta.target, now()).run();
+  return json({ ok: true, item: meta.item, value });
 }
 async function bulkReactions(env, u, b) {
   const app = normApp(b.app);
   const items = Array.isArray(b.items) ? b.items.slice(0, 3000) : [];
   if (!items.length) return json({ ok: true, merged: 0 });
-  const stmts = items.filter((x) => x && x.item).map((x) => env.DB.prepare(
-    'INSERT INTO reactions (user_id,app,item_id,value,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(user_id,app,item_id) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at')
-    .bind(u.id, app, String(x.item).slice(0, 200), x.value === -1 ? -1 : 1, now()));
+  const stmts = items.filter((x) => x && (x.item || x.item_id)).map((x) => env.DB.prepare(
+    `INSERT INTO reactions (user_id,app,item_id,value,title,subtitle,image_url,target_url,updated_at) VALUES (?,?,?,?,?,?,?,?,?)
+     ON CONFLICT(user_id,app,item_id) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at`)
+    .bind(u.id, app, String(x.item || x.item_id).slice(0, 300), x.value === -1 ? -1 : 1,
+      String(x.title || '').slice(0, 200), String(x.subtitle || '').slice(0, 300),
+      String(x.image || x.image_url || '').slice(0, 900), String(x.target_url || '').slice(0, 900), now()));
   for (let i = 0; i < stmts.length; i += 40) await env.DB.batch(stmts.slice(i, i + 40));
   return json({ ok: true, merged: stmts.length });
+}
+
+/* ---------------------------------------------------------------- 최근 본 */
+async function putView(env, u, b) {
+  const app = normApp(b.app);
+  const meta = itemMeta(b, app);
+  if (!meta.item) error(400, 'bad_item', '무엇을 보았는지 알 수 없습니다.');
+  const t = now();
+  await env.DB.prepare(`INSERT INTO recent_views (user_id,app,item_id,title,subtitle,image_url,target_url,viewed_at)
+      VALUES (?,?,?,?,?,?,?,?)
+      ON CONFLICT(user_id,app,item_id) DO UPDATE SET title=CASE WHEN excluded.title<>'' THEN excluded.title ELSE recent_views.title END,
+        subtitle=CASE WHEN excluded.subtitle<>'' THEN excluded.subtitle ELSE recent_views.subtitle END,
+        image_url=CASE WHEN excluded.image_url<>'' THEN excluded.image_url ELSE recent_views.image_url END,
+        target_url=CASE WHEN excluded.target_url<>'' THEN excluded.target_url ELSE recent_views.target_url END,
+        viewed_at=excluded.viewed_at`)
+    .bind(u.id, app, meta.item, meta.title, meta.subtitle, meta.image, meta.target, t).run();
+  // 오래된 기록은 사용자당 VIEWS_KEEP 건만 남긴다
+  const n = await env.DB.prepare('SELECT COUNT(*) AS c FROM recent_views WHERE user_id=?').bind(u.id).first();
+  if (n && n.c > VIEWS_KEEP) {
+    await env.DB.prepare(`DELETE FROM recent_views WHERE user_id=? AND item_id IN (
+        SELECT item_id FROM recent_views WHERE user_id=? AND app=? ORDER BY viewed_at ASC LIMIT ?)`)
+      .bind(u.id, u.id, app, Math.max(0, n.c - VIEWS_KEEP)).run();
+  }
+  return json({ ok: true, viewed_at: t });
+}
+async function listViews(env, u, url) {
+  const scopeAll = url.searchParams.get('scope') === 'all' || url.searchParams.get('app') === 'all';
+  const app = normApp(url.searchParams.get('app'));
+  const lim = Math.min(Number(url.searchParams.get('limit')) || 50, 500);
+  const rs = scopeAll
+    ? await env.DB.prepare('SELECT * FROM recent_views WHERE user_id=? ORDER BY viewed_at DESC LIMIT ?').bind(u.id, lim).all()
+    : await env.DB.prepare('SELECT * FROM recent_views WHERE user_id=? AND app=? ORDER BY viewed_at DESC LIMIT ?').bind(u.id, app, lim).all();
+  return json({ items: (rs.results || []).map(viewOut) });
+}
+function viewOut(r) {
+  return { app: r.app, item: r.item_id, title: r.title || '', subtitle: r.subtitle || '', image: r.image_url || '', target_url: r.target_url || '', at: r.viewed_at };
+}
+async function clearViews(env, u, url) {
+  const app = url.searchParams.get('app');
+  if (app && app !== 'all') {
+    await env.DB.prepare('DELETE FROM recent_views WHERE user_id=? AND app=?').bind(u.id, normApp(app)).run();
+  } else {
+    await env.DB.prepare('DELETE FROM recent_views WHERE user_id=?').bind(u.id).run();
+  }
+  return json({ ok: true });
+}
+
+/* ---------------------------------------------------------------- 댓글·메모 */
+async function listComments(env, u, url) {
+  const item = url.searchParams.get('item');
+  const lim = Math.min(Number(url.searchParams.get('limit')) || 50, 500);
+  let rs;
+  if (item) {
+    rs = await env.DB.prepare('SELECT * FROM comments WHERE user_id=? AND app=? AND item_id=? ORDER BY created_at DESC LIMIT ?')
+      .bind(u.id, normApp(url.searchParams.get('app')), String(item).slice(0, 300), lim).all();
+  } else if (url.searchParams.get('scope') === 'all' || url.searchParams.get('app') === 'all') {
+    rs = await env.DB.prepare('SELECT * FROM comments WHERE user_id=? ORDER BY created_at DESC LIMIT ?').bind(u.id, lim).all();
+  } else {
+    rs = await env.DB.prepare('SELECT * FROM comments WHERE user_id=? AND app=? ORDER BY created_at DESC LIMIT ?')
+      .bind(u.id, normApp(url.searchParams.get('app')), lim).all();
+  }
+  return json({ items: (rs.results || []).map(commentOut) });
+}
+function commentOut(r) {
+  return {
+    id: r.id, app: r.app, item: r.item_id, title: r.item_title || '', target_url: r.target_url || '',
+    body: r.body, created_at: r.created_at, updated_at: r.updated_at,
+  };
+}
+async function addComment(env, u, b) {
+  const app = normApp(b.app);
+  const meta = itemMeta(b, app);
+  const text = String(b.body || '').trim().slice(0, COMMENTS_MAX);
+  if (!meta.item) error(400, 'bad_item', '어느 콘텐츠에 남길지 알 수 없습니다.');
+  if (!text) error(400, 'empty', '내용을 입력해 주세요.');
+  const id = uid('c_');
+  const t = now();
+  await env.DB.prepare('INSERT INTO comments (id,user_id,app,item_id,item_title,target_url,body,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)')
+    .bind(id, u.id, app, meta.item, meta.title, meta.target, text, t, t).run();
+  const row = await env.DB.prepare('SELECT * FROM comments WHERE id=?').bind(id).first();
+  return json({ comment: commentOut(row) }, 201);
+}
+async function ownComment(env, u, id) {
+  const row = await env.DB.prepare('SELECT * FROM comments WHERE id=? AND user_id=?').bind(id, u.id).first();
+  if (!row) error(404, 'no_comment', '댓글을 찾을 수 없습니다.');
+  return row;
+}
+async function editComment(env, u, id, b) {
+  const row = await ownComment(env, u, id);
+  const text = String(b.body == null ? row.body : b.body).trim().slice(0, COMMENTS_MAX);
+  if (!text) error(400, 'empty', '내용을 입력해 주세요.');
+  await env.DB.prepare('UPDATE comments SET body=?, updated_at=? WHERE id=?').bind(text, now(), id).run();
+  return json({ comment: { ...commentOut(row), body: text, updated_at: now() } });
+}
+async function deleteComment(env, u, id) {
+  await ownComment(env, u, id);
+  await env.DB.prepare('DELETE FROM comments WHERE id=?').bind(id).run();
+  return json({ ok: true });
+}
+
+/* ---------------------------------------------------------------- 북마크 */
+async function listBookmarks(env, u, url) {
+  const scopeAll = url.searchParams.get('scope') === 'all' || url.searchParams.get('app') === 'all';
+  const lim = Math.min(Number(url.searchParams.get('limit')) || 100, 500);
+  const rs = scopeAll
+    ? await env.DB.prepare('SELECT * FROM bookmarks WHERE user_id=? ORDER BY created_at DESC LIMIT ?').bind(u.id, lim).all()
+    : await env.DB.prepare('SELECT * FROM bookmarks WHERE user_id=? AND app=? ORDER BY created_at DESC LIMIT ?').bind(u.id, normApp(url.searchParams.get('app')), lim).all();
+  return json({ items: (rs.results || []).map((r) => ({
+    app: r.app, item: r.item_id, title: r.title || '', subtitle: r.subtitle || '',
+    image: r.image_url || '', target_url: r.target_url || '', at: r.created_at,
+  })) });
+}
+async function putBookmark(env, u, b) {
+  const app = normApp(b.app);
+  const meta = itemMeta(b, app);
+  if (!meta.item) error(400, 'bad_item', '무엇을 담을지 알 수 없습니다.');
+  const value = b.value === 0 || b.value === false ? 0 : 1;
+  if (!value) {
+    await env.DB.prepare('DELETE FROM bookmarks WHERE user_id=? AND app=? AND item_id=?').bind(u.id, app, meta.item).run();
+    return json({ ok: true, item: meta.item, value: 0 });
+  }
+  await env.DB.prepare(`INSERT INTO bookmarks (user_id,app,item_id,title,subtitle,image_url,target_url,created_at) VALUES (?,?,?,?,?,?,?,?)
+      ON CONFLICT(user_id,app,item_id) DO UPDATE SET title=CASE WHEN excluded.title<>'' THEN excluded.title ELSE bookmarks.title END,
+        subtitle=CASE WHEN excluded.subtitle<>'' THEN excluded.subtitle ELSE bookmarks.subtitle END,
+        image_url=CASE WHEN excluded.image_url<>'' THEN excluded.image_url ELSE bookmarks.image_url END,
+        target_url=CASE WHEN excluded.target_url<>'' THEN excluded.target_url ELSE bookmarks.target_url END`)
+    .bind(u.id, app, meta.item, meta.title, meta.subtitle, meta.image, meta.target, now()).run();
+  return json({ ok: true, item: meta.item, value: 1 });
+}
+async function deleteBookmark(env, u, url) {
+  const item = url.searchParams.get('item');
+  if (item) {
+    await env.DB.prepare('DELETE FROM bookmarks WHERE user_id=? AND app=? AND item_id=?').bind(u.id, normApp(url.searchParams.get('app')), String(item).slice(0, 300)).run();
+  } else {
+    await env.DB.prepare('DELETE FROM bookmarks WHERE user_id=?').bind(u.id).run();
+  }
+  return json({ ok: true });
+}
+
+/* ---------------------------------------------------------------- 알림 */
+async function listNotifications(env, u, url) {
+  const lim = Math.min(Number(url.searchParams.get('limit')) || 30, 200);
+  const unreadOnly = url.searchParams.get('unread') === '1';
+  const app = url.searchParams.get('app');
+  const cond = ['user_id=?'];
+  const args = [u.id];
+  if (unreadOnly) cond.push('read_at IS NULL');
+  if (app && app !== 'all') { cond.push('app=?'); args.push(normApp(app)); }
+  args.push(lim);
+  const rs = await env.DB.prepare(`SELECT * FROM notifications WHERE ${cond.join(' AND ')} ORDER BY created_at DESC LIMIT ?`).bind(...args).all();
+  return json({ items: (rs.results || []).map(notifOut) });
+}
+function notifOut(r) {
+  return {
+    id: r.id, app: r.app, kind: r.kind || '', title: r.title || '', body: r.body || '',
+    target_url: r.target_url || '', image: r.image_url || '', read: !!r.read_at, created_at: r.created_at,
+  };
+}
+async function unreadCount(env, u) {
+  const r = await env.DB.prepare('SELECT COUNT(*) AS c FROM notifications WHERE user_id=? AND read_at IS NULL').bind(u.id).first();
+  const byApp = await env.DB.prepare('SELECT app, COUNT(*) AS c FROM notifications WHERE user_id=? AND read_at IS NULL GROUP BY app').bind(u.id).all();
+  return json({ unread: (r && r.c) || 0, by_app: (byApp.results || []) });
+}
+async function markRead(env, u, b) {
+  if (b && b.all) {
+    await env.DB.prepare('UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL').bind(now(), u.id).run();
+    return json({ ok: true, all: true });
+  }
+  const ids = Array.isArray(b && b.ids) ? b.ids.slice(0, 300).map(String) : [];
+  if (!ids.length) return json({ ok: true, updated: 0 });
+  const stmts = ids.map((id) => env.DB.prepare('UPDATE notifications SET read_at=? WHERE id=? AND user_id=?').bind(now(), id, u.id));
+  await env.DB.batch(stmts);
+  return json({ ok: true, updated: stmts.length });
+}
+async function clearNotifications(env, u, url) {
+  const id = url.searchParams.get('id');
+  if (id) await env.DB.prepare('DELETE FROM notifications WHERE id=? AND user_id=?').bind(id, u.id).run();
+  else await env.DB.prepare('DELETE FROM notifications WHERE user_id=?').bind(u.id).run();
+  return json({ ok: true });
+}
+
+const PREF_DEFAULT = { inapp: true, email: false, push: false };
+async function getNotifyPrefs(env, u) {
+  const rs = await env.DB.prepare('SELECT app,inapp,email,push,updated_at FROM notification_prefs WHERE user_id=?').bind(u.id).all();
+  const apps = {};
+  for (const a of APPS) apps[a] = { ...PREF_DEFAULT };
+  for (const r of rs.results || []) apps[r.app] = { inapp: !!r.inapp, email: !!r.email, push: !!r.push, updated_at: r.updated_at };
+  return json({ defaults: PREF_DEFAULT, apps });
+}
+async function putNotifyPrefs(env, u, b) {
+  const app = normApp(b.app, '*');
+  const cur = (await env.DB.prepare('SELECT inapp,email,push FROM notification_prefs WHERE user_id=? AND app=?').bind(u.id, app).first()) || PREF_DEFAULT;
+  const pick = (v, d) => (v === undefined || v === null ? (d ? 1 : 0) : (v ? 1 : 0));
+  const inapp = pick(b.inapp, cur.inapp), email = pick(b.email, cur.email), push = pick(b.push, cur.push);
+  await env.DB.prepare(`INSERT INTO notification_prefs (user_id,app,inapp,email,push,updated_at) VALUES (?,?,?,?,?,?)
+      ON CONFLICT(user_id,app) DO UPDATE SET inapp=excluded.inapp,email=excluded.email,push=excluded.push,updated_at=excluded.updated_at`)
+    .bind(u.id, app, inapp, email, push, now()).run();
+  return getNotifyPrefs(env, u);
+}
+
+/* 웹 푸시 구독 — 실제 발송은 서버 키(VAPID)와 발송 워커가 맡는다 */
+const VAPID_PUBLIC = (env) => env.VAPID_PUBLIC_KEY || '';
+async function pushInfo(env, u) {
+  const rs = await env.DB.prepare('SELECT id,endpoint,ua,created_at,last_ok_at FROM push_subscriptions WHERE user_id=? ORDER BY created_at DESC LIMIT 20').bind(u.id).all();
+  return json({
+    enabled: !!VAPID_PUBLIC(env),
+    key: VAPID_PUBLIC(env),
+    items: (rs.results || []).map((r) => ({ id: r.id, host: hostOf(r.endpoint), created_at: r.created_at, last_ok_at: r.last_ok_at })),
+  });
+}
+function hostOf(endpoint) { try { return new URL(endpoint).host; } catch (e) { return ''; } }
+async function pushSubscribe(env, u, b) {
+  const s = b.subscription || b;
+  const endpoint = String((s && s.endpoint) || '').slice(0, 900);
+  const keys = (s && s.keys) || {};
+  const p256dh = String(keys.p256dh || s.p256dh || '').slice(0, 300);
+  const auth = String(keys.auth || s.auth || '').slice(0, 200);
+  if (!/^https:\/\//.test(endpoint) || !p256dh || !auth) error(400, 'bad_subscription', '푸시 구독 정보가 올바르지 않습니다.');
+  await env.DB.prepare('DELETE FROM push_subscriptions WHERE endpoint=?').bind(endpoint).run();
+  await env.DB.prepare('INSERT INTO push_subscriptions (id,user_id,endpoint,p256dh,auth,ua,created_at) VALUES (?,?,?,?,?,?,?)')
+    .bind(uid('ps_'), u.id, endpoint, p256dh, auth, String(b.ua || '').slice(0, 200), now()).run();
+  return json({ ok: true });
+}
+async function pushUnsubscribe(env, u, url, b) {
+  const endpoint = String((b && b.endpoint) || url.searchParams.get('endpoint') || '').slice(0, 900);
+  if (endpoint) await env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id=? AND endpoint=?').bind(u.id, endpoint).run();
+  else await env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id=?').bind(u.id).run();
+  return json({ ok: true });
+}
+
+/** 내부 알림 발송 — 다른 자동화(워크플로·스케줄러)가 X-Lets-Key 로 호출한다.
+    body: { app, title, body, url, image, kind, user_id|email|all, force, dedupe_key }
+    → { created, skipped, push:[{endpoint,p256dh,auth,payload}] } */
+async function internalNotify(env, req) {
+  const key = req.headers.get('X-Lets-Key') || '';
+  const want = env.NOTIFY_SECRET || env.AUTH_SECRET || '';
+  if (!want || key !== want) error(401, 'bad_key', '알림 발송 키가 맞지 않습니다.');
+  const b = await body(req);
+  const app = normApp(b.app);
+  const title = String(b.title || '').slice(0, 200);
+  if (!title) error(400, 'bad_title', '알림 제목이 필요합니다.');
+  const text = String(b.body || '').slice(0, 1000);
+  const target = String(b.url || b.target_url || '').slice(0, 900);
+  const image = String(b.image || b.image_url || '').slice(0, 900);
+  const kind = String(b.kind || 'info').slice(0, 40);
+  const dedupe = String(b.dedupe_key || '').slice(0, 200);
+  const t = now();
+
+  let users = [];
+  if (b.user_id) users = [{ id: String(b.user_id) }];
+  else if (b.email) {
+    const r = await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(String(b.email).toLowerCase()).first();
+    users = r ? [{ id: r.id }] : [];
+  } else if (b.all) {
+    const r = await env.DB.prepare('SELECT id FROM users ORDER BY created_at DESC LIMIT 500').all();
+    users = r.results || [];
+  } else error(400, 'no_target', '받을 사람(user_id·email·all)을 정해 주세요.');
+  if (!users.length) return json({ ok: true, created: 0, skipped: 0, push: [] });
+
+  const prefs = {};
+  const prefRows = await env.DB.prepare('SELECT user_id,app,inapp,email,push FROM notification_prefs WHERE app=?').bind(app).all();
+  for (const r of prefRows.results || []) prefs[r.user_id] = r;
+
+  const push = [];
+  let created = 0, skipped = 0;
+  const stmts = [];
+  for (const uu of users) {
+    const pref = prefs[uu.id] || PREF_DEFAULT;
+    if (!pref.inapp && !b.force) { skipped++; continue; }
+    if (dedupe) {
+      const dup = await env.DB.prepare('SELECT id FROM notifications WHERE user_id=? AND dedupe_key=?').bind(uu.id, dedupe).first();
+      if (dup) { skipped++; continue; }
+    }
+    stmts.push(env.DB.prepare('INSERT INTO notifications (id,user_id,app,kind,title,body,target_url,image_url,dedupe_key,created_at) VALUES (?,?,?,?,?,?,?,?,?,?)')
+      .bind(uid('n_'), uu.id, app, kind, title, text, target, image, dedupe, t));
+    created++;
+    if (pref.push) {
+      const subs = await env.DB.prepare('SELECT endpoint,p256dh,auth FROM push_subscriptions WHERE user_id=?').bind(uu.id).all();
+      for (const s of subs.results || []) push.push({ endpoint: s.endpoint, p256dh: s.p256dh, auth: s.auth, payload: { title, body: text, url: target, image, app, kind } });
+    }
+  }
+  for (let i = 0; i < stmts.length; i += 40) await env.DB.batch(stmts.slice(i, i + 40));
+
+  // 보관 상한
+  const n = await env.DB.prepare('SELECT COUNT(*) AS c FROM notifications WHERE user_id IN (SELECT id FROM users ORDER BY created_at DESC LIMIT 500)').first().catch(() => null);
+  if (n && n.c > NOTIFY_MAX * 100) { /* 안전장치 — 실제 정리는 사용자 단위 */ }
+  return json({ ok: true, created, skipped, push });
+}
+
+/* ---------------------------------------------------------------- 내보내기·세션·활동 */
+async function exportData(env, u) {
+  const [reactions, views, comments, bookmarks, notifications, playlists, settings] = await Promise.all([
+    env.DB.prepare('SELECT * FROM reactions WHERE user_id=?').bind(u.id).all(),
+    env.DB.prepare('SELECT * FROM recent_views WHERE user_id=? ORDER BY viewed_at DESC').bind(u.id).all(),
+    env.DB.prepare('SELECT * FROM comments WHERE user_id=? ORDER BY created_at DESC').bind(u.id).all(),
+    env.DB.prepare('SELECT * FROM bookmarks WHERE user_id=? ORDER BY created_at DESC').bind(u.id).all(),
+    env.DB.prepare('SELECT * FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 2000').bind(u.id).all(),
+    env.DB.prepare('SELECT id,app,name,desc,created_at,updated_at FROM playlists WHERE user_id=?').bind(u.id).all(),
+    getSettings(env, u.id),
+  ]);
+  return json({
+    exported_at: now(),
+    user: publicUser(u),
+    settings,
+    reactions: reactions.results || [],
+    views: views.results || [],
+    comments: comments.results || [],
+    bookmarks: bookmarks.results || [],
+    notifications: notifications.results || [],
+    playlists: playlists.results || [],
+  });
+}
+async function listSessions(env, u) {
+  const rs = await env.DB.prepare('SELECT token_hash,created_at,expires_at,ua FROM sessions WHERE user_id=? ORDER BY created_at DESC LIMIT 50').bind(u.id).all();
+  return json({ items: (rs.results || []).map((r) => ({
+    id: String(r.token_hash).slice(0, 12),
+    current: r.token_hash === u.ses_hash,
+    ua: r.ua || '', created_at: r.created_at, expires_at: r.expires_at,
+  })) });
+}
+async function revokeSessions(env, u, b) {
+  if (b && b.all_others) {
+    const r = await env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>?').bind(u.id, u.ses_hash || '').run();
+    return json({ ok: true, removed: (r.meta && r.meta.changes) || 0 });
+  }
+  if (b && b.all) {
+    await env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(u.id).run();
+    return json({ ok: true, removed: 'all' });
+  }
+  const id = String((b && b.id) || '').slice(0, 12);
+  if (!id) error(400, 'bad_id', '세션을 찾을 수 없습니다.');
+  await env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND substr(token_hash,1,12)=?').bind(u.id, id).run();
+  return json({ ok: true });
+}
+async function activityFeed(env, u, url) {
+  const lim = Math.min(Number(url.searchParams.get('limit')) || 60, 300);
+  const [v, r, c, bm] = await Promise.all([
+    env.DB.prepare('SELECT * FROM recent_views WHERE user_id=? ORDER BY viewed_at DESC LIMIT ?').bind(u.id, lim).all(),
+    env.DB.prepare('SELECT * FROM reactions WHERE user_id=? AND value=1 ORDER BY updated_at DESC LIMIT ?').bind(u.id, lim).all(),
+    env.DB.prepare('SELECT * FROM comments WHERE user_id=? ORDER BY created_at DESC LIMIT ?').bind(u.id, lim).all(),
+    env.DB.prepare('SELECT * FROM bookmarks WHERE user_id=? ORDER BY created_at DESC LIMIT ?').bind(u.id, lim).all(),
+  ]);
+  const feed = [
+    ...(v.results || []).map((x) => ({ kind: 'view', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, at: x.viewed_at })),
+    ...(r.results || []).map((x) => ({ kind: 'like', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, at: x.updated_at })),
+    ...(c.results || []).map((x) => ({ kind: 'comment', app: x.app, item: x.item_id, title: x.item_title, subtitle: x.body, image: '', target_url: x.target_url, at: x.created_at, id: x.id })),
+    ...(bm.results || []).map((x) => ({ kind: 'bookmark', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, at: x.created_at })),
+  ].sort((a, b2) => String(b2.at).localeCompare(String(a.at))).slice(0, lim);
+  return json({ items: feed });
 }
 
 /* ---------------------------------------------------------------- 플레이리스트 */
@@ -429,12 +927,21 @@ async function removeItem(env, u, id, item) {
   await env.DB.prepare('UPDATE playlists SET updated_at=? WHERE id=?').bind(now(), id).run();
   return json({ ok: true });
 }
-async function myStats(env, u) {
+async function myStats(env, u, url) {
+  const app = normApp(url && url.searchParams.get('app'));
   const r = await env.DB.prepare(`SELECT
       (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=1) AS likes,
       (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=-1) AS dislikes,
-      (SELECT COUNT(*) FROM playlists WHERE user_id=?) AS playlists`).bind(u.id, u.id, u.id).first();
-  return json({ stats: r });
+      (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=1 AND app=?) AS likes_here,
+      (SELECT COUNT(*) FROM playlists WHERE user_id=?) AS playlists,
+      (SELECT COUNT(*) FROM recent_views WHERE user_id=?) AS views,
+      (SELECT COUNT(*) FROM comments WHERE user_id=?) AS comments,
+      (SELECT COUNT(*) FROM bookmarks WHERE user_id=?) AS bookmarks,
+      (SELECT COUNT(*) FROM notifications WHERE user_id=? AND read_at IS NULL) AS unread,
+      (SELECT COUNT(*) FROM recent_views WHERE user_id=? AND app=?) AS views_here,
+      (SELECT COUNT(*) FROM comments WHERE user_id=? AND app=?) AS comments_here`)
+    .bind(u.id, u.id, u.id, app, u.id, u.id, u.id, u.id, u.id, u.id, app, u.id, app).first();
+  return json({ app, stats: r });
 }
 
 /* ---------------------------------------------------------------- OAuth */
@@ -474,14 +981,13 @@ async function linkedProviders(env, userId) {
   return (r.results || []).map((x) => x.provider);
 }
 function baseUrl(env, url) { return (env.PUBLIC_BASE || url.origin).replace(/\/$/, ''); }
-function signState(env, payload) {
-  const data = b64url(new TextEncoder().encode(JSON.stringify(payload)));
-  const sig = hmac(env.AUTH_SECRET || 'dev-secret', data);
-  return data + '.' + sig;
-}
 async function hmac(secret, data) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return b64url(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data)));
+}
+async function makeState(env, payload) {
+  const data = b64url(new TextEncoder().encode(JSON.stringify(payload)));
+  return data + '.' + await hmac(env.AUTH_SECRET || 'dev-secret', data);
 }
 async function readState(env, state) {
   const [data, sig] = String(state || '').split('.');
@@ -495,7 +1001,7 @@ function safeRedirect(v) {
   if (/^https:\/\/pyw31337\.github\.io(\/|$)/.test(d)) return d;
   if (/^https:\/\/[a-z0-9-]+\.pages\.dev(\/|$)/.test(d)) return d;
   if (/^http:\/\/localhost(:\d+)?(\/|$)/.test(d)) return d;
-  return 'https://pyw31337.github.io/music/';
+  return 'https://pyw31337.github.io/lets/';
 }
 async function oauthStart(env, name, url) {
   const c = PROVIDERS[name];
@@ -503,11 +1009,9 @@ async function oauthStart(env, name, url) {
     return json({ error: { code: 'provider_disabled', message: `${name} 로그인이 아직 설정되지 않았습니다.` } }, 409);
   }
   const redirect = safeRedirect(url.searchParams.get('redirect'));
-  const state = signState(env, { p: name, r: redirect, n: b64url(crate(8)), t: Date.now() });
+  const state = await makeState(env, { p: name, r: redirect, n: b64url(crate(8)), t: Date.now() });
   const cb = `${baseUrl(env, url)}/auth/${name}/callback`;
-  const q = new URLSearchParams({
-    client_id: env[c.idEnv], redirect_uri: cb, response_type: 'code', state,
-  });
+  const q = new URLSearchParams({ client_id: env[c.idEnv], redirect_uri: cb, response_type: 'code', state });
   if (c.scope) q.set('scope', c.scope);
   return Response.redirect(c.auth + '?' + q.toString(), 302);
 }
@@ -515,8 +1019,8 @@ async function oauthCallback(env, name, url, req) {
   const c = PROVIDERS[name];
   const code = url.searchParams.get('code');
   const st = await readState(env, url.searchParams.get('state'));
-  if (!code) return oauthDone(env, safeRedirect(st && st.r), { error: 'cancelled' });
-  if (!st || st.p !== name) return oauthDone(env, 'https://pyw31337.github.io/music/', { error: 'state' });
+  if (!code) return oauthDone(safeRedirect(st && st.r), { error: 'cancelled' });
+  if (!st || st.p !== name) return oauthDone('https://pyw31337.github.io/lets/', { error: 'state' });
   const cb = `${baseUrl(env, url)}/auth/${name}/callback`;
   const form = new URLSearchParams({
     grant_type: 'authorization_code', client_id: env[c.idEnv], client_secret: env[c.secretEnv],
@@ -525,11 +1029,11 @@ async function oauthCallback(env, name, url, req) {
   const tr = await fetch(c.token, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: form });
   const tj = await tr.json().catch(() => ({}));
   const access = tj.access_token;
-  if (!access) return oauthDone(env, safeRedirect(st.r), { error: 'token' });
+  if (!access) return oauthDone(safeRedirect(st.r), { error: 'token' });
   const ur = await fetch(c.userinfo, { headers: { Authorization: 'Bearer ' + access, Accept: 'application/json' } });
   const uj = await ur.json().catch(() => ({}));
   const prof = profileOf(name, uj);
-  if (!prof.id) return oauthDone(env, safeRedirect(st.r), { error: 'profile' });
+  if (!prof.id) return oauthDone(safeRedirect(st.r), { error: 'profile' });
 
   let link = await env.DB.prepare('SELECT user_id FROM oauth_accounts WHERE provider=? AND provider_uid=?').bind(name, prof.id).first();
   let userId = link && link.user_id;
@@ -548,12 +1052,11 @@ async function oauthCallback(env, name, url, req) {
   await env.DB.prepare('INSERT INTO oauth_accounts (provider,provider_uid,user_id,email,linked_at) VALUES (?,?,?,?,?) ON CONFLICT(provider,provider_uid) DO UPDATE SET user_id=excluded.user_id,email=excluded.email')
     .bind(name, prof.id, userId, prof.email || '', t).run();
   const ses = await newSession(env, userId, req);
-  return oauthDone(env, safeRedirect(st.r), { token: ses.token, provider: name });
+  return oauthDone(safeRedirect(st.r), { token: ses.token, provider: name });
 }
-function oauthDone(env, redirect, params) {
+function oauthDone(redirect, params) {
   const u = new URL(redirect);
-  const q = new URLSearchParams(params);
-  u.hash = 'lets-auth?' + q.toString();
+  u.hash = 'lets-auth?' + new URLSearchParams(params).toString();
   return Response.redirect(u.toString(), 302);
 }
 function profileOf(name, j) {

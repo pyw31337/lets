@@ -1,5 +1,6 @@
--- lets-account D1 스키마 (2026-12-08)
+-- lets-account D1 스키마 (v2 · 2026-12-08)
 -- D1 데이터베이스: lets-account (e173e760-1e0a-4b94-8e76-f267e164e94b)
+-- 새 DB 라면 이 파일을 그대로 실행한다. 기존 DB 는 migrations/2026-12-08-v2.sql 을 쓴다.
 
 CREATE TABLE IF NOT EXISTS users (
   id         TEXT PRIMARY KEY,
@@ -38,15 +39,107 @@ CREATE TABLE IF NOT EXISTS settings (
   updated_at TEXT NOT NULL
 );
 
+-- 좋아요·싫어요 (서비스 app × 콘텐츠 item_id) + 콘텐츠 메타데이터
 CREATE TABLE IF NOT EXISTS reactions (
   user_id    TEXT NOT NULL,
-  app        TEXT NOT NULL,                   -- music | art
+  app        TEXT NOT NULL,
   item_id    TEXT NOT NULL,
   value      INTEGER NOT NULL,                -- 1 좋아요 · -1 싫어요
+  title      TEXT NOT NULL DEFAULT '',
+  subtitle   TEXT NOT NULL DEFAULT '',
+  image_url  TEXT NOT NULL DEFAULT '',
+  target_url TEXT NOT NULL DEFAULT '',
   updated_at TEXT NOT NULL,
   PRIMARY KEY (user_id, app, item_id)
 );
 CREATE INDEX IF NOT EXISTS idx_reactions_user ON reactions(user_id, app, updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_reactions_all ON reactions(user_id, updated_at DESC);
+
+-- 최근 본 기록 — 같은 콘텐츠는 한 행으로 두고 viewed_at 만 갱신
+CREATE TABLE IF NOT EXISTS recent_views (
+  user_id    TEXT NOT NULL,
+  app        TEXT NOT NULL,
+  item_id    TEXT NOT NULL,
+  title      TEXT NOT NULL DEFAULT '',
+  subtitle   TEXT NOT NULL DEFAULT '',
+  image_url  TEXT NOT NULL DEFAULT '',
+  target_url TEXT NOT NULL DEFAULT '',
+  viewed_at  TEXT NOT NULL,
+  PRIMARY KEY (user_id, app, item_id)
+);
+CREATE INDEX IF NOT EXISTS idx_views_user ON recent_views(user_id, viewed_at DESC);
+CREATE INDEX IF NOT EXISTS idx_views_app ON recent_views(user_id, app, viewed_at DESC);
+
+-- 댓글·메모 — 내가 남긴 기록(비공개). 콘텐츠로 바로 이동하는 target_url 을 함께 둔다
+CREATE TABLE IF NOT EXISTS comments (
+  id         TEXT PRIMARY KEY,
+  user_id    TEXT NOT NULL,
+  app        TEXT NOT NULL,
+  item_id    TEXT NOT NULL,
+  item_title TEXT NOT NULL DEFAULT '',
+  target_url TEXT NOT NULL DEFAULT '',
+  body       TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_comments_user ON comments(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_comments_item ON comments(user_id, app, item_id, created_at DESC);
+
+-- 북마크(나중에 보기)
+CREATE TABLE IF NOT EXISTS bookmarks (
+  user_id    TEXT NOT NULL,
+  app        TEXT NOT NULL,
+  item_id    TEXT NOT NULL,
+  title      TEXT NOT NULL DEFAULT '',
+  subtitle   TEXT NOT NULL DEFAULT '',
+  image_url  TEXT NOT NULL DEFAULT '',
+  target_url TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, app, item_id)
+);
+CREATE INDEX IF NOT EXISTS idx_bookmarks_user ON bookmarks(user_id, created_at DESC);
+
+-- 인앱 알림
+CREATE TABLE IF NOT EXISTS notifications (
+  id         TEXT PRIMARY KEY,
+  user_id    TEXT NOT NULL,
+  app        TEXT NOT NULL,
+  kind       TEXT NOT NULL DEFAULT 'info',
+  title      TEXT NOT NULL DEFAULT '',
+  body       TEXT NOT NULL DEFAULT '',
+  target_url TEXT NOT NULL DEFAULT '',
+  image_url  TEXT NOT NULL DEFAULT '',
+  dedupe_key TEXT NOT NULL DEFAULT '',
+  read_at    TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_notif_user ON notifications(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_notif_unread ON notifications(user_id, read_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_notif_dedupe ON notifications(user_id, dedupe_key) WHERE dedupe_key <> '';
+
+-- 서비스별 알림 수신 설정
+CREATE TABLE IF NOT EXISTS notification_prefs (
+  user_id    TEXT NOT NULL,
+  app        TEXT NOT NULL,                 -- 서비스 키 또는 '*' (모든 서비스 기본값)
+  inapp      INTEGER NOT NULL DEFAULT 1,
+  email      INTEGER NOT NULL DEFAULT 0,
+  push       INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, app)
+);
+
+-- 웹 푸시 구독 (발송은 VAPID 키를 가진 워커·워크플로가 한다)
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+  id         TEXT PRIMARY KEY,
+  user_id    TEXT NOT NULL,
+  endpoint   TEXT NOT NULL UNIQUE,
+  p256dh     TEXT NOT NULL,
+  auth       TEXT NOT NULL,
+  ua         TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  last_ok_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_push_user ON push_subscriptions(user_id);
 
 CREATE TABLE IF NOT EXISTS playlists (
   id         TEXT PRIMARY KEY,
