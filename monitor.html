@@ -148,8 +148,9 @@
       var direct = S.direct[svc.id], a = (direct && direct.ok) ? direct : S.adminById[svc.id];
       var hasStd = !!(a && a.ok);
       var health = stateOf(svc);
-      var attn = !!svc.attention || (hasStd && a.level !== "ok");
-      return { svc: svc, a: hasStd ? a : null, hasStd: hasStd, health: health, attn: attn, bad: health === "bad" || (hasStd && a.high > 0) };
+      var attn = !!svc.attention;
+      var selfWarn = hasStd && a.level !== "ok";
+      return { svc: svc, a: hasStd ? a : null, hasStd: hasStd, health: health, attn: attn, selfWarn: selfWarn, bad: health === "bad" || (hasStd && a.high > 0) };
     });
   }
   function seg(ds) {
@@ -158,7 +159,7 @@
     return '<div class="seg" title="정상 ' + ok + ' · 갱신 늦음 ' + stale + ' · 비었거나 없음 ' + bad + '"><i style="width:' + 100 * ok / t + '%;background:#34d399"></i><i style="width:' + 100 * stale / t + '%;background:#fbbf24"></i><i style="width:' + 100 * bad / t + '%;background:#f87171"></i></div>';
   }
   function card(x) {
-    var s = x.svc, a = x.a, run = s.last_run || {}, cls = x.bad ? "bad" : (x.attn ? "attn" : (x.health === "mute" ? "quiet" : ""));
+    var s = x.svc, a = x.a, run = s.last_run || {}, cls = x.bad ? "bad" : ((x.attn || x.selfWarn) ? "attn" : (x.health === "mute" ? "quiet" : ""));
     var execution = run.status === "in_progress" ? "진행 중" : run.status === "queued" ? "대기" : (run.conclusion ? ({ success: "성공", failure: "실패", cancelled: "취소", timed_out: "시간초과", skipped: "건너뜀", startup_failure: "시작 실패" }[run.conclusion] || run.conclusion) : "—");
     var runInfo = execution + (s.age_hours != null ? " · " + ageText(s.age_hours) : "");
     var tag = x.health === "ok" ? '<span class="tag ok">' + esc(s.state_label || "정상") + "</span>" : x.health === "bad" ? '<span class="tag bad">' + esc(s.state_label || "차단") + "</span>" : x.health === "warn" ? '<span class="tag warn">' + esc(s.state_label || "주의") + "</span>" : '<span class="tag mute">' + esc(s.state_label || "정적") + "</span>";
@@ -190,7 +191,7 @@
     var min = sum.last_aggregate_age_minutes;
     var k = [
       ["정상 서비스", tracked.filter(function (r) { return r.health === "ok"; }).length + " / " + tracked.length, "ok", "정적·보류 " + rows.filter(function (r) { return r.health === "mute"; }).length + "곳 제외"],
-      ["확인 필요", rows.filter(function (r) { return r.attn; }).length, rows.some(function (r) { return r.bad; }) ? "bad" : "warn", "실행 상태 또는 자체 점검이 정상이 아님"],
+      ["확인 필요", rows.filter(function (r) { return r.attn; }).length, rows.some(function (r) { return r.bad; }) ? "bad" : "warn", "허브 주의 " + rows.filter(function (r) { return r.attn; }).length + " · 자체 점검 주의 " + rows.filter(function (r) { return r.selfWarn; }).length],
       ["마지막 집계", min == null ? "—" : (min < 60 ? min + "분 전" : Math.round(min / 60) + "시간 전"), sum.aggregation_reliable ? "ok" : "warn", kst(sum.last_aggregate_at) + " · " + (sum.aggregation_reliable ? "정상 주기" : "지연")],
       ["자체 점검 보유", rows.filter(function (r) { return r.hasStd; }).length + " / " + rows.length, "ok", "공통 /admin 상태 파일"],
       ["높음 점검 항목", high, high ? "bad" : "ok", "자체 점검에서 높음으로 분류된 항목 합계"],
@@ -199,9 +200,9 @@
     $("#kpis").innerHTML = k.map(function (x) { return '<div class="kpi ' + x[2] + '"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + esc(x[3]) + "</div></div>"; }).join("");
   }
   function renderGrid(rows) {
-    var f = S.filter, shown = rows.filter(function (r) { return f === "all" || (f === "attn" && r.attn) || (f === "std" && r.hasStd) || (f === "nostd" && !r.hasStd) || (f === "quiet" && r.health === "mute"); });
-    shown.sort(function (a, b) { return (b.bad - a.bad) || (b.attn - a.attn) || a.svc.name.localeCompare(b.svc.name, "ko"); });
-    $("#chips").innerHTML = [["all", "전체 " + rows.length], ["attn", "확인 필요 " + rows.filter(function (r) { return r.attn; }).length], ["quiet", "정적·보류 " + rows.filter(function (r) { return r.health === "mute"; }).length], ["std", "자체 점검 있음 " + rows.filter(function (r) { return r.hasStd; }).length], ["nostd", "자체 점검 없음 " + rows.filter(function (r) { return !r.hasStd; }).length]]
+    var f = S.filter, shown = rows.filter(function (r) { return f === "all" || (f === "attn" && r.attn) || (f === "selfwarn" && r.selfWarn) || (f === "std" && r.hasStd) || (f === "nostd" && !r.hasStd) || (f === "quiet" && r.health === "mute"); });
+    shown.sort(function (a, b) { return (b.bad - a.bad) || (b.attn - a.attn) || (b.selfWarn - a.selfWarn) || a.svc.name.localeCompare(b.svc.name, "ko"); });
+    $("#chips").innerHTML = [["all", "전체 " + rows.length], ["attn", "확인 필요 " + rows.filter(function (r) { return r.attn; }).length], ["selfwarn", "자체 점검 주의 " + rows.filter(function (r) { return r.selfWarn; }).length], ["quiet", "정적·보류 " + rows.filter(function (r) { return r.health === "mute"; }).length], ["std", "자체 점검 있음 " + rows.filter(function (r) { return r.hasStd; }).length], ["nostd", "자체 점검 없음 " + rows.filter(function (r) { return !r.hasStd; }).length]]
       .map(function (c) { return '<button class="chip ' + (f === c[0] ? "on" : "") + '" data-f="' + c[0] + '">' + c[1] + "</button>"; }).join("");
     $("#svcCount").textContent = shown.length + "곳 표시";
     $("#grid").innerHTML = shown.map(card).join("") || '<div class="empty">조건에 맞는 서비스가 없어요.</div>';
