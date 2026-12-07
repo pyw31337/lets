@@ -1499,7 +1499,7 @@
       }
       if (GATEWAY.state === 'unconfigured') notes.push(['info', '원격 제어 게이트웨이가 아직 연결되지 않았습니다. config/hub-control.json에 Worker 주소를 넣으면 실행·재시도·중지 버튼이 활성화됩니다.']);
       if (GATEWAY.state === 'unreachable') notes.push(['warn', '제어 게이트웨이에 연결하지 못했습니다 · ' + esc(GATEWAY.detail)]);
-      if (GATEWAY.state === 'ok' && !GATEWAY.token) notes.push(['warn', '제어 게이트웨이는 연결됐지만 GitHub 제어 토큰(GH_CONTROL_TOKEN)이 등록되지 않았습니다. 실행·재시도·중지 요청은 503으로 거부됩니다.']);
+      if (GATEWAY.state === 'ok' && !GATEWAY.token) notes.push(['warn', '제어 게이트웨이는 연결됐지만 GitHub 제어 토큰(GH_CONTROL_TOKEN)이 등록되지 않았습니다. 실행·재시도·중지 버튼은 비활성입니다.']);
       if (GATEWAY.state === 'ok' && !GATEWAY.alert) notes.push(['info', '경보 채널(텔레그램·디스코드·슬랙)이 설정되지 않아 경보 발송 버튼은 실제 발송 없이 안내만 표시합니다.']);
       var el = $('systemBanner');
       if (!notes.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
