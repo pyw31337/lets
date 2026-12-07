@@ -35,7 +35,7 @@
     lets: [['내 활동 전체', 'https://pyw31337.github.io/lets/me.html']],
     music: [['취향 분석', 'https://pyw31337.github.io/music/taste.html'], ['내 플레이리스트', 'https://pyw31337.github.io/music/playlists.html'], ['감상 통계', 'https://pyw31337.github.io/music/stats.html']],
     art: [['내 컬렉션', 'https://pyw31337.github.io/art/collection.html'], ['화면·액자 설정', 'https://pyw31337.github.io/art/settings.html']],
-    cart: [['렛츠카트 허브', 'https://pyw31337.github.io/cart/']],
+    cart: [['내 장바구니·관심', 'https://pyw31337.github.io/cart/my/'], ['가격 트래커', 'https://pyw31337.github.io/cart/tracker/'], ['렛츠카트 허브', 'https://pyw31337.github.io/cart/hub/']],
     asset: [['관심·비교', 'https://pyw31337.github.io/asset/compare.html']],
     people: [['인물·관계', 'https://pyw31337.github.io/people/relations.html']],
     insu: [['보험 비교', 'https://pyw31337.github.io/insu/compare.html']],
@@ -110,6 +110,7 @@
     root.setAttribute('data-theme-pref', pref);
     root.setAttribute('data-fs', A.settings.font_scale || 'md');
     root.style.colorScheme = dark ? 'dark' : 'light';
+    root.classList.toggle('dark', dark);   // .dark 클래스를 쓰는 서비스(컬처플로우 등)와도 맞춘다
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) {
       const light = root.getAttribute('data-lets-themecolor') || m.getAttribute('content') || '#ffffff';
