@@ -632,29 +632,68 @@
     paintBar();
   };
 
-  const HEADERS = [
-    '[data-lets-slot]', '.la-header', '.top-in', '.topbar', '.v3-header', '.site-header', '.app-header',
-    '.hdr', 'header', 'nav[role="navigation"]',
-  ];
+  /* 서비스별 머리말 — 각 서비스의 실제 머리말 안쪽 행에 붙인다 */
+  const HOSTS = {
+    lets: '.top-actions, .topbar, header',
+    news: '.top .in, .top-in, .top, header',
+    people: '.lp-head-in, .head-in, header',
+    insu: '.v3-header .in, .v3-header, .site-head, header',
+    law: '.hd-in, .hd, header',
+    asset: '.hdr-in, .hdr, header',
+    music: '.top-in, header',
+    art: '.la-header, header',
+    calendar: '.app-header, header',
+    cctv: '.header-inner, #header, header',
+    culture: 'header',
+    camp: 'header',
+    meat: '.masthead .header-utilities, .masthead, header',
+    pick: '.site-header .in, .site-header, header',
+    hair: '.aside-header-bar, header',
+    all: '.nav__actions, #nav, header',
+    cart: 'header, .topbar',
+    metro: 'header',
+  };
+  const FALLBACK_HEADERS = ['.la-header', '.top-in', '.lp-head-in', '.head-in', '.header-inner', '.topbar', '.v3-header', '.site-header', '.app-header', '.hdr', '.hd', 'header', 'nav[role="navigation"]'];
+
+  function visible(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 240 && r.height > 0 && r.height < 220;
+  }
+
+  /** <header> 안의 실제 한 줄 행으로 내려간다 (감싸는 div 를 잘못 고르지 않게) */
+  function innerOf(host) {
+    let el = host;
+    for (let i = 0; i < 3; i++) {
+      const kids = [...el.children].filter((c) => c.offsetHeight > 0);
+      if (kids.length === 1 && kids[0].offsetWidth > el.offsetWidth * 0.6) { el = kids[0]; continue; }
+      const row = kids.find((c) => /(^|[-_])(in|inner|wrap|row|actions|tools)($|[-_])/.test(c.className || '') && c.offsetWidth > el.offsetWidth * 0.6);
+      if (row && row !== el) { el = row; continue; }
+      break;
+    }
+    return el;
+  }
+
   function autoMount() {
     if (document.querySelector('[data-lets-account]')) return true;
     let host = null;
-    for (const sel of HEADERS) {
-      const cands = document.querySelectorAll(sel);
-      for (const c of cands) {
-        if (c.closest('.lauth-modal')) continue;
-        const r = c.getBoundingClientRect ? c.getBoundingClientRect() : { height: 0 };
-        if (r.height > 0 && r.height < 220 && c.offsetWidth > 240) { host = c; break; }
+    const trySel = (sel) => {
+      for (const c of document.querySelectorAll(sel)) {
+        if (c.closest('.lauth-modal') || c.hasAttribute('data-lets-account')) continue;
+        if (visible(c)) return c;
       }
-      if (host) break;
-    }
+      return null;
+    };
+    host = trySel(HOSTS[A.app] || 'header');
+    if (!host) for (const sel of FALLBACK_HEADERS) { host = trySel(sel); if (host) break; }
     if (!host) return false;
+    const row = innerOf(host);
     const slot = document.createElement('div');
     slot.className = 'lauth-slot';
     slot.setAttribute('data-lets-account', '');
-    const actions = host.querySelector('.top-actions') || host.querySelector('[class*="actions"]') || host.querySelector('[class*="tools"]');
-    if (actions) actions.appendChild(slot);
-    else host.appendChild(slot);
+    const actions = row.querySelector('[class*="actions"], [class*="tools"]');
+    if (actions && actions !== row && actions.children.length < 12) actions.appendChild(slot);
+    else row.appendChild(slot);
     paintBar();
     return true;
   }
