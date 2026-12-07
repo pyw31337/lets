@@ -682,7 +682,7 @@
   }
 
   function autoMount() {
-    if (document.querySelector('[data-lets-account]')) return true;
+    if (document.querySelector('[data-lets-account]')) { paintBar(); return true; }
     let host = null;
     const trySel = (sel) => {
       for (const c of document.querySelectorAll(sel)) {
@@ -1402,8 +1402,21 @@
     // React 로 그려지는 앱(컬처플로우·캘린더 등)은 하이드레이션 뒤에 붙여야 안전하다
     const reactApp = !!document.querySelector('#root, #__next, [data-reactroot]');
     if (reactApp) {
-      setTimeout(() => { if (!document.querySelector('[data-lets-account]') && !autoMount()) floatingLauncher(); }, 1400);
-      setTimeout(() => { if (!document.querySelector('[data-lets-account]')) { if (!autoMount()) floatingLauncher(); } }, 3600);
+      const late = () => { if (!autoMount()) floatingLauncher(); paintBar(); };
+      setTimeout(late, 1000);
+      setTimeout(late, 2200);
+      setTimeout(late, 4000);
+      window.addEventListener('load', () => setTimeout(late, 400));
+      // 늦게 그려지는 머리말(캘린더 선택 화면 등)도 잡는다 — 25초 동안만 지켜본다
+      if ('MutationObserver' in window) {
+        let queued = false;
+        const mo = new MutationObserver(() => {
+          if (queued) return; queued = true;
+          setTimeout(() => { queued = false; if (!document.querySelector('[data-lets-account]')) late(); }, 500);
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+        setTimeout(() => mo.disconnect(), 25000);
+      }
     } else {
       autoMount();
     }
