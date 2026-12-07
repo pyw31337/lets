@@ -483,3 +483,16 @@ html[data-theme="light"][data-lets-app="cctv"] { color-scheme: dark; }
 
 /* 다크 모드에서 사진·영상이 지나치게 밝지 않게 */
 html[data-theme="dark"] .lauth-modal img { filter: none; }
+
+/* 좁은 머리말 — 슬롯을 아바타 하나로 접어 머리말이 두 줄로 넘지 않게 한다 */
+@media (max-width: 760px) {
+  .lauth-slot .lauth-bell { display: none; }
+  .lauth-slot .lauth-btn.is-user { position: relative; width: 32px; height: 32px; padding: 0; justify-content: center; border-color: color-mix(in srgb, currentColor 18%, transparent); }
+  .lauth-slot .lauth-btn.is-user .lauth-av { width: 26px; height: 26px; }
+  .lauth-slot .lauth-btn.is-user .lauth-bn { display: none; }
+  .lauth-slot .lauth-btn.is-user.has-unread::after {
+    content: ""; position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border-radius: 50%;
+    background: #e5484d; box-shadow: 0 0 0 2px var(--lauth-bg);
+  }
+}
+@media (max-width: 420px) { .lauth-slot .lauth-btn { padding: 0 9px; } }

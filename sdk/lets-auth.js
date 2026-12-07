@@ -617,6 +617,8 @@
       if (A.unread > 0) { d.hidden = false; d.textContent = A.unread > 99 ? '99+' : String(A.unread); }
       else d.hidden = true;
     });
+    // 좁은 화면에서는 종 대신 아바타에 점으로 표시한다
+    document.querySelectorAll('.lauth-btn.is-user').forEach((b) => b.classList.toggle('has-unread', A.unread > 0));
   }
 
   A.mount = function (selector) {
