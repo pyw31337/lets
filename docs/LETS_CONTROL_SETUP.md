@@ -9,7 +9,7 @@
 둘 중 하나라도 없으면 허브는 숨기지 않고 그대로 표시합니다.
 
 - Worker 미배포: `config/hub-control.json`의 `endpoint`가 `null` → 버튼 비활성
-- Worker 배포, PAT 없음: `/health`가 `github_token_configured: false` → 버튼 클릭 시 `503 control_token_missing`
+- 게이트웨이 연결, PAT 없음: `/health`가 `github_token_configured: false` → 버튼 비활성 + 상단 배너 안내
 
 ---
 
@@ -22,17 +22,30 @@
 5. **Repository access** → `Only select repositories` → 아래 저장소 선택
 
    ```
-   news culture pick hair meat cart camp cctv metro calendar law insu
-   people asset art music limery all yasu source-lens cultureflow-ai-test
+   news culture meat cart camp cctv calendar law insu people asset art
+   limery cultureflow-ai-test
    ```
 
 6. **Permissions**:
    - `Actions` → **Read and write** (필수)
    - `Contents` → **Read-only** (워크플로 파일 확인용)
    - `Metadata` → Read-only (자동 포함)
-7. Generate token → `github_pat_...` 값을 복사합니다. 이 값은 한 번만 보이므로 바로 Worker secret에 넣습니다.
+7. Generate token → `github_pat_...` 값을 복사합니다. 이 값은 한 번만 보이므로 바로 Pages 환경변수에 넣습니다.
 
-> `pick`·`hair`·`metro`·`all`·`yasu`·`source-lens`는 정적/보류로 버튼이 비활성이지만, 나중에 상태가 바뀔 수 있어 포함해 두는 편이 안전합니다. `buy`는 렛츠카트로 통합되어 제외합니다.
+### PAT를 게이트웨이에 등록
+
+**대시보드**: Cloudflare → Workers & Pages → `lets-control` → **Settings → Environment variables → Production** → `GH_CONTROL_TOKEN`을 **Secret**으로 추가 → 저장 → **Deployments**에서 최신 배포를 다시 실행(또는 아래 wrangler 명령).
+
+**wrangler**:
+
+```bash
+npx wrangler pages secret put GH_CONTROL_TOKEN --project-name lets-control
+# github_pat_... 붙여넣기
+```
+
+등록 후 `https://lets-control.pages.dev/health`가 `github_token_configured: true`이면 허브의 실행·재시도·중지 버튼이 활성화됩니다.
+
+> 정적·잠정 보류 서비스(`pick`·`hair`·`metro`·`all`·`yasu`·`source-lens`)와 수동 수집(`music`)은 실행할 워크플로가 없어 PAT 대상에서 제외합니다. 쇼핑·가격 원장은 렛츠카트가 단일 담당합니다.
 
 ---
 
@@ -59,7 +72,7 @@ cd workers/lets-control
 npx wrangler login          # 브라우저에서 Cloudflare 계정 승인
 npx wrangler deploy         # https://lets-control.<subdomain>.workers.dev 주소가 출력됨
 npx wrangler secret put GH_CONTROL_TOKEN   # 위에서 만든 github_pat_... 붙여넣기
-npx wrangler secret put HUB_CONTROL_KEY    # 아래 명령으로 만든 제어 키 붙여넣기
+npx wrangler secret put HUB_CONTROL_KEY    # 제어 키(이미 Pages에 등록됨)
 ```
 
 제어 키 생성:
@@ -77,7 +90,7 @@ npx wrangler secret put TELEGRAM_CHAT_ID
 npx wrangler secret put ALERT_WEBHOOK_URL
 ```
 
-제어 이력을 Worker KV에 남기려면(선택):
+제어 이력을 서버(KV)에 남기려면(선택, 현재 미설정 — 허브는 브라우저 로컬 이력을 표시):
 
 ```bash
 npx wrangler kv namespace create CONTROL_LOG
