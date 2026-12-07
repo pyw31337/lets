@@ -291,6 +291,10 @@ def main() -> int:
         live_age_min = round((now - parsed_live).total_seconds() / 60)
 
     master_summary = master.get("summary") or {}
+    tracked_kinds = {"collector", "private", "experimental", "manual"}
+    tracked_services = [svc for svc in services if svc.get("kind") in tracked_kinds]
+    reported_services = [svc for svc in tracked_services if isinstance(svc.get("count"), (int, float))]
+    reported_total = sum(svc["count"] for svc in reported_services)
     verified = master_summary.get("total_verified_records")
     master_status = master_summary.get("status") or "EVIDENCE_REQUIRED"
     evidence_required = (not master.get("generated_at") and not master.get("last_updated")) or verified in (0, None)
@@ -333,7 +337,10 @@ def main() -> int:
             "health_score": master_summary.get("ecosystem_health_score"),
             "external_vault_online": master_summary.get("external_vault_online"),
             "active_devices": master_summary.get("total_active_devices"),
-            "note": "0건이거나 생성 시각이 없으면 초록이 아니라 근거 필요(EVIDENCE_REQUIRED)로 표시합니다.",
+            "live_reported_services": len(reported_services),
+            "live_reported_records": reported_total,
+            "live_services_total": len(tracked_services),
+            "note": "일별 master_ecosystem_pulse가 0이거나 생성 시각이 없으면 초록이 아니라 근거 필요(EVIDENCE_REQUIRED)로 표시합니다. 아래 '서비스 원장 보고'는 각 서비스가 지금 보고한 누적 기록의 합(중복 포함 가능)입니다.",
         },
         "trend": pulse.get("daily_trend") or [],
         "quality": pulse.get("quality") or {},

@@ -965,7 +965,7 @@
     .trend-labels span { flex: 1; }
     .evidence-gate { border-top: 1px solid #f1f5f9; padding: 22px 0 26px; margin-bottom: 28px; }
     .evidence-gate-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-    .evidence-gate-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .evidence-gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
     .evidence-gate-item { min-width: 0; }
     .evidence-gate-label { font-size: 11px; color: #64748b; }
     .evidence-gate-value { font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px; letter-spacing: -.02em; overflow-wrap: anywhere; }
@@ -1478,7 +1478,8 @@
       pill.className = 'status-pill ' + (mp.evidence_required ? 'pill-muted' : 'pill-ok');
       pill.textContent = mp.evidence_required ? '근거 필요 · EVIDENCE_REQUIRED' : (mp.status || '확인');
       var rows = [
-        ['누적 검증 기록', mp.verified_records == null ? '—' : num(mp.verified_records) + '건'],
+        ['일별 검증 기록', mp.verified_records == null ? '—' : num(mp.verified_records) + '건'],
+        ['서비스 원장 보고', mp.live_reported_services == null ? '—' : num(mp.live_reported_services) + ' / ' + num(mp.live_services_total) + '곳'],
         ['오늘 수집', mp.today_ingested == null ? '—' : num(mp.today_ingested) + '건'],
         ['원장 갱신', mp.updated_at ? kstShort(mp.updated_at) : '생성 시각 없음'],
         ['외장 볼트', mp.external_vault_online ? '연결' : '미연결'],
