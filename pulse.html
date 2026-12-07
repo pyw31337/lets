@@ -119,7 +119,7 @@
     .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .kpi { padding:15px 14px 15px 0; }
     .kpi + .kpi { padding-left:14px; }
-    .kpi:nth-child(3) { border-left:0; padding-left:0; }
+    .kpi:nth-child(3), .kpi:nth-child(5) { border-left:0; padding-left:0; }
     .kpi:nth-child(n+3) { border-top:1px solid var(--line); }
     .kpi-value { font-size:24px; }
     h2 { font-size:16.5px; }
@@ -150,7 +150,7 @@
   </div>
   <p class="lead">원장에 기록된 수집량과 단계별 검증 결과를 확인합니다. 값이 없는 날은 비워 둡니다.</p>
 
-  <div class="row" id="kpis"></div>
+  <div class="kpis" id="kpis"></div>
   <div class="alert-strip" id="alerts"></div>
 
   <div class="two">
