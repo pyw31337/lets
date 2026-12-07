@@ -1,16 +1,16 @@
 {
   "schema": "lets_observability_validation_v1",
-  "generated_at": "2026-12-07T02:04:44.932859+00:00",
+  "generated_at": "2026-12-07T04:47:54.339754+00:00",
   "services": [
     {
       "service_id": "news",
       "url": "https://raw.githubusercontent.com/pyw31337/news/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-07T01:50:20+00:00",
-      "run_id": "47730724698",
+      "observed_at": "2026-12-07T04:19:48+00:00",
+      "run_id": "47747567854",
       "counts": {
         "issues": 10,
-        "sources": 199,
+        "sources": 192,
         "entities": 36,
         "global_issues": 12,
         "quality_issues": 10
@@ -21,58 +21,89 @@
     {
       "service_id": "art",
       "url": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-07T01:34:24.369033+00:00",
-      "run_id": "art-20261207T013424Z",
+      "status": "degraded",
+      "observed_at": "2026-12-07T04:42:13.061257+00:00",
+      "run_id": "art-20261207T044213Z",
       "counts": {
-        "records": 65693,
-        "increment": 0,
+        "records": 66143,
+        "increment": 450,
         "by_source": {
           "curated": 34,
           "cma": 4878,
           "aic": 2609,
           "met": 11048,
-          "wd": 25969,
+          "wd": 26119,
           "nga": 5422,
-          "eu": 4800,
-          "si": 4800,
+          "eu": 4950,
+          "si": 4950,
           "emu": 6133
         },
-        "images_on_r2": 31897,
-        "with_voice_audio": 52,
-        "with_wikipedia": 946,
-        "with_videos": 9101,
+        "images_on_r2": 33260,
+        "with_voice_audio": 50,
+        "with_wikipedia": 948,
+        "with_videos": 9267,
         "museums": 176,
         "museums_50plus": 136,
-        "photos": 35466,
+        "photos": 35613,
         "by_genre": {
-          "modern": 9408,
-          "painting": 36080,
-          "print": 2981,
+          "modern": 9507,
+          "painting": 36334,
+          "print": 3041,
           "object": 11180,
-          "sculpture": 1335,
-          "photo_art": 4709,
-          "photo": 34147,
+          "sculpture": 1345,
+          "photo_art": 4736,
+          "photo": 34294,
           "contemporary": 1319
         },
         "themes": 76,
         "topics": 119
       },
-      "collect": "success",
+      "collect": "partial",
       "quality": "success"
     },
     {
       "service_id": "asset",
       "url": "https://raw.githubusercontent.com/pyw31337/asset/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-07T00:19:01.749081+00:00",
-      "run_id": "asset-20261207T001901Z",
+      "observed_at": "2026-12-07T04:35:14.859555+00:00",
+      "run_id": "asset-20261207T043514Z",
       "counts": {
-        "records": 66,
-        "increment": 0
+        "records": 12458,
+        "increment": 0,
+        "datasets": 11,
+        "disclosures": 500,
+        "listed_companies": 2602,
+        "insider_reports": 792,
+        "rich_people": 300,
+        "apartment_complexes": 1527,
+        "apartment_coords": 358,
+        "rent_regions": 221,
+        "jeonse_over_100": 56,
+        "lawyers": 1004,
+        "ethics_review": 5135,
+        "stories": 56,
+        "market_cap_krw": 4589174700000000,
+        "insider_net_krw": 7306763266845,
+        "world_bank_rows": 66,
+        "quality_issues": 2,
+        "by_dataset": {
+          "disclosures": 500,
+          "fundamentals": 2602,
+          "insider": 792,
+          "rich": 300,
+          "prime-land": 300,
+          "rent": 221,
+          "apt-info": 1527,
+          "market": null,
+          "trades": null,
+          "lawyers": 1004,
+          "ethics": 5135,
+          "stories": 56,
+          "krx": 21
+        }
       },
       "collect": "success",
-      "quality": "success"
+      "quality": "attention"
     },
     {
       "service_id": "law",
@@ -123,10 +154,18 @@
       "service_id": "cctv",
       "url": "https://raw.githubusercontent.com/pyw31337/cctv/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-06T21:02:30.402756+00:00",
-      "run_id": "cctv-20261206T210230Z",
+      "observed_at": "2026-12-07T04:37:41.201605+00:00",
+      "run_id": "cctv-20261207T043741Z",
       "counts": {
-        "records": 20130
+        "records": 20130,
+        "active": 14438,
+        "with_coords": 20130,
+        "duplicate_ids": 0,
+        "recently_verified_in_app": 14853,
+        "verified_retention_rate": 0.7379,
+        "canary_checked": 66,
+        "canary_failed": 29,
+        "quality_issues": 5
       },
       "collect": "success",
       "quality": "success"
@@ -135,8 +174,8 @@
       "service_id": "meat",
       "url": "https://raw.githubusercontent.com/pyw31337/meat/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-06T19:01:34.302665+00:00",
-      "run_id": "meat-20261206T190134Z",
+      "observed_at": "2026-12-07T03:12:09.961151+00:00",
+      "run_id": "meat-20261207T031209Z",
       "counts": {
         "records": 793,
         "unique_records": 793,
@@ -152,18 +191,18 @@
       "service_id": "camp",
       "url": "https://raw.githubusercontent.com/pyw31337/camp/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-06T01:54:57.216118+00:00",
-      "run_id": "camp-20261206T015457Z",
+      "observed_at": "2026-12-07T02:04:36.765677+00:00",
+      "run_id": "camp-20261207T020436Z",
       "counts": {
-        "records": 7820,
-        "facts": 308657,
+        "records": 7821,
+        "facts": 308170,
         "increment": null,
         "video_camps": 2862,
-        "video_playable": 23573,
-        "review_camps": 3025,
-        "youtube_facts_videos": 4056,
+        "video_playable": 23575,
+        "review_camps": 3027,
+        "youtube_facts_videos": 4528,
         "youtube_transcripts": 647,
-        "youtube_facts_camps": 174
+        "youtube_facts_camps": 185
       },
       "collect": "success",
       "quality": "degraded"
@@ -172,10 +211,18 @@
       "service_id": "culture",
       "url": "https://raw.githubusercontent.com/pyw31337/culture/main/public/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-07T00:14:23.555571+00:00",
-      "run_id": "culture-20261207T001423Z",
+      "observed_at": "2026-12-07T04:39:26.127933+00:00",
+      "run_id": "culture-20261207T043926Z",
       "counts": {
-        "records": 8405
+        "records": 8405,
+        "increment": 0,
+        "decline": 0,
+        "previous_records": 8405,
+        "undated": 3720,
+        "ending_within_7d": 873,
+        "duplicate_title_venue": 228,
+        "quality_warnings": 296,
+        "analysis_issues": 7
       },
       "collect": "success",
       "quality": "degraded"
@@ -243,10 +290,17 @@
       "service_id": "calendar",
       "url": "https://raw.githubusercontent.com/pyw31337/calendar/main/public-vite/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-07T00:24:30.326598+00:00",
-      "run_id": "calendar-20261207T002430Z",
+      "observed_at": "2026-12-07T04:40:37.828923+00:00",
+      "run_id": "calendar-20261207T044037Z",
       "counts": {
-        "records": 7575
+        "records": 7509,
+        "increment": 0,
+        "previous_records": 7575,
+        "calendar_items": 7447,
+        "upcoming": 3924,
+        "expired": 3401,
+        "duplicates": 67,
+        "analysis_issues": 6
       },
       "collect": "success",
       "quality": "success"
@@ -276,8 +330,8 @@
       "service_id": "limery",
       "url": "https://pyw31337.github.io/lets/data/observability/limery_latest.json",
       "status": "observed",
-      "observed_at": "2026-12-06T15:57:26.882304+00:00",
-      "run_id": "limery-20261206T155726Z",
+      "observed_at": "2026-12-07T00:38:34.772663+00:00",
+      "run_id": "limery-20261207T003834Z",
       "counts": {
         "bundles": 29,
         "files": 68,
@@ -302,7 +356,7 @@
       "quality": "degraded"
     }
   ],
-  "observed": 16,
+  "observed": 15,
   "not_configured": 0,
-  "degraded": 1
+  "degraded": 2
 }

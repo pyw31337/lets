@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-07T02:05:45+00:00",
+ "generated_at": "2026-12-07T04:48:47+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-07T01:56:36+00:00",
-   "age_hours": 0.2,
+   "generated_at": "2026-12-07T02:52:37+00:00",
+   "age_hours": 1.9,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -20,7 +20,7 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 66572,
+     "value": 66565,
      "unit": "명"
     }
    ],
@@ -45,7 +45,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-07T02:19:33.290585+09:00",
+    "last_success_at": "2026-12-07T10:59:50.739740+09:00",
     "stages": {
      "collect": "success",
      "analyze": "observed",
@@ -53,7 +53,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 143598405
+   "storage_bytes": 147141218
   },
   {
    "id": "asset",
@@ -64,12 +64,12 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-07T00:20:45+00:00",
-   "age_hours": 1.8,
+   "generated_at": "2026-12-07T04:35:36+00:00",
+   "age_hours": 0.2,
    "level": "ok",
    "high": 0,
    "medium": 0,
-   "low": 0,
+   "low": 1,
    "kpis": [
     {
      "label": "DART 공시",
@@ -108,17 +108,25 @@
     "stale": 0,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "low",
+     "key": "analyze-quality",
+     "title": "분석 단계가 품질 경고를 남겼어요",
+     "detail": "2건 — 원장을 분석한 결과예요. 아래 ‘분석 품질 경고’ 카드에서 항목을 확인하세요."
+    }
+   ],
    "pipeline": {
-    "last_success_at": "2026-12-07T00:19:01.749081+00:00",
+    "last_success_at": "2026-12-07T04:35:14.859555+00:00",
     "stages": {
      "collect": "success",
-     "analyze": "not_started",
-     "quality": "success",
-     "publish": "success"
+     "analyze": "success",
+     "quality": "attention",
+     "publish": "success",
+     "macro": "success"
     }
    },
-   "storage_bytes": 155789012
+   "storage_bytes": 155883573
   },
   {
    "id": "law",
@@ -130,7 +138,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T20:29:47+00:00",
-   "age_hours": 5.6,
+   "age_hours": 8.3,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -190,7 +198,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T20:28:53+00:00",
-   "age_hours": 5.6,
+   "age_hours": 8.3,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -244,10 +252,10 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-07T01:34:26+00:00",
-   "age_hours": 0.5,
-   "level": "notice",
-   "high": 0,
+   "generated_at": "2026-12-07T04:42:14+00:00",
+   "age_hours": 0.1,
+   "level": "attention",
+   "high": 1,
    "medium": 5,
    "low": 2,
    "kpis": [],
@@ -258,6 +266,12 @@
     "missing": 0
    },
    "issues": [
+    {
+     "severity": "high",
+     "key": "source-met",
+     "title": "MET 수집 실패",
+     "detail": "요청 실패 4회 (403 차단 4회)"
+    },
     {
      "severity": "medium",
      "key": "rights-unverified",
@@ -286,25 +300,19 @@
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1273MB"
-    },
-    {
-     "severity": "low",
-     "key": "voice-gap",
-     "title": "녹음된 음성 도슨트가 적음",
-     "detail": "52점 / 65693점"
+     "detail": "1280MB"
     }
    ],
    "pipeline": {
     "last_success_at": null,
     "stages": {
-     "collect": "success",
+     "collect": "partial",
      "analyze": "success",
      "quality": "success",
      "publish": "success"
     }
    },
-   "storage_bytes": 1272676475
+   "storage_bytes": 1279882037
   },
   {
    "id": "news",
@@ -324,8 +332,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-06T19:01:51+00:00",
-   "age_hours": 7.1,
+   "generated_at": "2026-12-07T03:12:30+00:00",
+   "age_hours": 1.6,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -363,11 +371,11 @@
      "severity": "medium",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 90시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 98시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-06T19:01:34.302665+00:00",
+    "last_success_at": "2026-12-07T03:12:09.961151+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -387,7 +395,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-04T06:58:42+00:00",
-   "age_hours": 67.1,
+   "age_hours": 69.8,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -449,7 +457,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T20:29:01+00:00",
-   "age_hours": 5.6,
+   "age_hours": 8.3,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -517,7 +525,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-06T20:36:12+00:00",
-   "age_hours": 5.5,
+   "age_hours": 8.2,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -569,9 +577,97 @@
    "name": "컬처플로우",
    "site": "https://pyw31337.github.io/culture/",
    "admin_url": "https://pyw31337.github.io/culture/admin/",
-   "http": 404,
-   "ok": false,
-   "error": "HTTP 404"
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-07T04:39:26+00:00",
+   "age_hours": 0.2,
+   "level": "attn",
+   "high": 0,
+   "medium": 5,
+   "low": 2,
+   "kpis": [
+    {
+     "label": "게시 일정",
+     "value": 8405,
+     "unit": "건"
+    },
+    {
+     "label": "7일 내 종료",
+     "value": 873,
+     "unit": "건"
+    },
+    {
+     "label": "30일 내 종료",
+     "value": 3361,
+     "unit": "건"
+    },
+    {
+     "label": "품질 경고",
+     "value": 296,
+     "unit": "건"
+    },
+    {
+     "label": "중복 의심",
+     "value": 228,
+     "unit": "건"
+    }
+   ],
+   "datasets": {
+    "total": 4,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "low",
+     "key": "past",
+     "title": "종료일이 지난 일정이 게시되고 있어요",
+     "detail": "25건 — 생성 단계의 종료일 필터를 통과한 항목이에요."
+    },
+    {
+     "severity": "medium",
+     "key": "dup",
+     "title": "같은 제목·장소가 두 번 이상 있어요",
+     "detail": "228건 — 출처가 다른 같은 일정일 수 있어 화면에서 중복 노출됩니다."
+    },
+    {
+     "severity": "medium",
+     "key": "coords",
+     "title": "좌표가 없어 지도에 못 놓는 일정",
+     "detail": "928건 — 위치 검색·지도 화면에서 빠집니다."
+    },
+    {
+     "severity": "low",
+     "key": "undated",
+     "title": "날짜를 읽을 수 없는 일정",
+     "detail": "3720건 — 상시·기간 미정 항목. 일정 목록에서 날짜 없이 표시됩니다."
+    },
+    {
+     "severity": "medium",
+     "key": "quality",
+     "title": "품질 경고가 남아 있어요",
+     "detail": "outOfSeason 148, unknownPrice 143, bracketLocationMismatch 3, invalidDate 2"
+    },
+    {
+     "severity": "medium",
+     "key": "health-stale",
+     "title": "수집기 상태 리포트가 오래됐어요",
+     "detail": "마지막 생성 103일 전 — 수집기 신선도를 이 값으로 판단할 수 없어요."
+    }
+   ],
+   "pipeline": {
+    "last_success_at": "2026-12-07T04:39:26.127933+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "degraded",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": null
   },
   {
    "id": "camp",
@@ -587,18 +683,193 @@
    "name": "렛츠CCTV",
    "site": "https://pyw31337.github.io/cctv/",
    "admin_url": "https://pyw31337.github.io/cctv/admin/",
-   "http": 404,
-   "ok": false,
-   "error": "HTTP 404"
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-07T04:37:42+00:00",
+   "age_hours": 0.2,
+   "level": "attn",
+   "high": 2,
+   "medium": 1,
+   "low": 2,
+   "kpis": [
+    {
+     "label": "카탈로그 카메라",
+     "value": 20130,
+     "unit": "대"
+    },
+    {
+     "label": "최근 앱 내 재생 확인",
+     "value": 14853,
+     "unit": "대"
+    },
+    {
+     "label": "카나리 검사",
+     "value": 66,
+     "unit": "대"
+    },
+    {
+     "label": "카나리 실패",
+     "value": 29,
+     "unit": "대"
+    },
+    {
+     "label": "분석 품질 경고",
+     "value": 5,
+     "unit": "건"
+    }
+   ],
+   "datasets": {
+    "total": 5,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "low",
+     "key": "dup-urls",
+     "title": "같은 재생주소를 쓰는 카메라",
+     "detail": "21건 — 한 스트림이 여러 이름으로 중복 등록됐을 수 있어요."
+    },
+    {
+     "severity": "high",
+     "key": "bad-url",
+     "title": "재생주소가 비었거나 형식이 잘못된 카메라",
+     "detail": "456건 — 재생할 수 없는 목록이에요."
+    },
+    {
+     "severity": "low",
+     "key": "placeholder-url",
+     "title": "주소에 빈 값(null·%25)이 섞인 카메라",
+     "detail": "273건 — 원천 데이터의 인코딩 오류로 보여요."
+    },
+    {
+     "severity": "high",
+     "key": "canary",
+     "title": "핵심 카나리 재생이 실패하고 있어요",
+     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 66대 중 실패 29대"
+    },
+    {
+     "severity": "medium",
+     "key": "region-fail",
+     "title": "절반 이상 실패한 지역이 있어요",
+     "detail": "daejeon 100%, dokdo 100%, jeju 75%"
+    }
+   ],
+   "pipeline": {
+    "last_success_at": "2026-12-07T04:37:41.201605+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": null
   },
   {
    "id": "calendar",
    "name": "렛츠캘린더",
    "site": "https://pyw31337.github.io/calendar/",
    "admin_url": "https://pyw31337.github.io/calendar/admin/",
-   "http": 404,
-   "ok": false,
-   "error": "HTTP 404"
+   "http": 200,
+   "ok": true,
+   "error": null,
+   "schema": "lets_service_admin_status_v1",
+   "generated_at": "2026-12-07T04:40:38+00:00",
+   "age_hours": 0.1,
+   "level": "attn",
+   "high": 0,
+   "medium": 2,
+   "low": 4,
+   "kpis": [
+    {
+     "label": "달력 일정",
+     "value": 7447,
+     "unit": "건"
+    },
+    {
+     "label": "앞으로 열리는 일정",
+     "value": 3924,
+     "unit": "건"
+    },
+    {
+     "label": "7일 내 종료",
+     "value": 753,
+     "unit": "건"
+    },
+    {
+     "label": "중복 의심",
+     "value": 67,
+     "unit": "건"
+    },
+    {
+     "label": "종료 지난 일정",
+     "value": 3401,
+     "unit": "건"
+    },
+    {
+     "label": "분석 경고",
+     "value": 6,
+     "unit": "건"
+    }
+   ],
+   "datasets": {
+    "total": 4,
+    "empty": 0,
+    "stale": 0,
+    "missing": 0
+   },
+   "issues": [
+    {
+     "severity": "low",
+     "key": "expired-culture-performances.json",
+     "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
+     "detail": "3370건 / 앞으로 열리는 3431건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+    },
+    {
+     "severity": "low",
+     "key": "expired-culture-festivals.json",
+     "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
+     "detail": "28건 / 앞으로 열리는 31건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+    },
+    {
+     "severity": "low",
+     "key": "expired-culture-movies.json",
+     "title": "영화: 종료일이 지난 일정이 스냅샷에 남아 있어요",
+     "detail": "3건 / 앞으로 열리는 52건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+    },
+    {
+     "severity": "medium",
+     "key": "coords-culture-movies.json",
+     "title": "영화: 좌표 없는 항목이 30%를 넘어요",
+     "detail": "43/59"
+    },
+    {
+     "severity": "medium",
+     "key": "dup",
+     "title": "같은 제목·같은 종료일 항목이 여러 번 있어요",
+     "detail": "67건(피드 간 중복 0건)"
+    },
+    {
+     "severity": "low",
+     "key": "owner-gap",
+     "title": "원본(컬처플로우) 전체 건수와 달력에 싣는 건수가 달라요",
+     "detail": "원본 8405건 → 달력 7447건(차이 958) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다."
+    }
+   ],
+   "pipeline": {
+    "last_success_at": "2026-12-07T04:40:37.828923+00:00",
+    "stages": {
+     "collect": "success",
+     "analyze": "success",
+     "quality": "success",
+     "publish": "success"
+    }
+   },
+   "storage_bytes": null
   },
   {
    "id": "hair",
@@ -612,9 +883,9 @@
  ],
  "totals": {
   "services": 15,
-  "with_status": 9,
-  "without_status": 6,
-  "attention": 6,
-  "high": 0
+  "with_status": 12,
+  "without_status": 3,
+  "attention": 9,
+  "high": 3
  }
 }
