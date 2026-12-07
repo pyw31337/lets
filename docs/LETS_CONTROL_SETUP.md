@@ -1,9 +1,10 @@
 # 렛츠허브 원격 제어 게이트웨이 설정
 
-2026-12-07 기준으로 **Worker 코드·허브 UI·테스트는 완료**되어 있습니다. 아래 두 가지 자격은 에이전트가 만들 수 없어 사용자가 1회 발급/승인해야 실제 실행이 열립니다.
+2026-12-07 기준으로 **게이트웨이 배포·허브 UI·테스트는 완료**되어 있습니다.
 
-1. **Cloudflare Worker 배포 권한** — 이 작업 환경의 Cloudflare API 토큰(`.cf_d1_token`, `.cf_r2_token`)은 Workers 스크립트 편집 권한이 없어 배포가 거부되었습니다(`No access to the specified resource`).
-2. **GitHub fine-grained PAT** — 저장소 Actions를 실행·재시도·중지하려면 `Actions: Read and write` 권한의 PAT가 필요합니다. 에이전트는 PAT를 새로 발급할 수 없습니다.
+- 제어 게이트웨이: `https://lets-control.pages.dev` (Cloudflare Pages 프로젝트 `lets-control`, `_worker.js` 고급 모드)
+- `HUB_CONTROL_KEY`: Pages 환경변수에 secret으로 등록 완료. 허브에서 처음 버튼을 누를 때 입력합니다.
+- **남은 것: GitHub fine-grained PAT** — 저장소 Actions를 실행·재시도·중지하려면 `Actions: Read and write` 권한의 PAT가 필요합니다. 에이전트는 PAT를 새로 발급할 수 없습니다.
 
 둘 중 하나라도 없으면 허브는 숨기지 않고 그대로 표시합니다.
 
@@ -35,7 +36,19 @@
 
 ---
 
-## 2. Worker 배포
+## 2. 게이트웨이 배포 (이미 완료)
+
+현재 `https://lets-control.pages.dev`에 Pages Function으로 배포되어 있습니다. 코드를 고칠 때는:
+
+```bash
+cd workers/lets-control
+python3 ../../scripts/build_worker_registry.py   # 허용목록 갱신
+# dist/worker.js와 pages/_worker.js를 다시 합친 뒤
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=219da05ef86405073e2fa53d350a7716 \
+  npx wrangler pages deploy pages --project-name lets-control --branch main
+```
+
+Worker(별도 스크립트)로 배포하려면 아래 방법을 씁니다.
 
 ### 방법 A — Wrangler (권장)
 

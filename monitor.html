@@ -141,6 +141,7 @@
   var S = { hub: null, admin: null, control: { endpoint: null }, log: [], runs: [], direct: {}, filter: "all", logFilter: "all", auto: true, timer: null, last: 0, fails: 0, gateway: { state: "unknown", token: false, alert: false }, key: sessionStorage.getItem("lh_control_key") || "" };
   var pending = null;
 
+  function controlReady() { return !!(S.control.endpoint && S.gateway.state === "ok" && S.gateway.token); }
   function stateOf(svc) {
     if (svc.state === "static" || svc.state === "paused") return "mute";
     if (svc.state === "healthy") return "ok";
@@ -177,7 +178,7 @@
 
     var controls = "";
     if (s.state !== "static" && s.state !== "paused") {
-      var dis = !S.control.endpoint;
+      var dis = !controlReady();
       controls = '<div class="control-row">'
         + '<button class="cbtn" type="button" ' + ((!s.control.can_dispatch || dis) ? "disabled" : "") + ' data-act="dispatch" data-id="' + esc(s.id) + '">▶ 수집 실행</button>'
         + '<button class="cbtn" type="button" ' + ((!s.control.can_rerun || dis) ? "disabled" : "") + ' data-act="rerun" data-id="' + esc(s.id) + '">↻ 실패 재시도</button>'
@@ -308,6 +309,7 @@
   function actionLabel(a) { return { dispatch: "수집 실행", rerun: "실패 재시도", cancel: "실행 중지" }[a] || a; }
   function requestControl(id, action) {
     var svc = (S.hub.services || []).find(function (s) { return s.id === id; }); if (!svc) return;
+    if (!controlReady()) { toast("제어 게이트웨이 또는 GitHub 제어 토큰이 준비되지 않았습니다.", "err"); return; }
     var label = actionLabel(action), body;
     if (action === "dispatch") body = "<p><b>" + esc(svc.name) + "</b>의 <span class='mono'>" + esc(svc.control.workflow || "") + "</span> 워크플로를 main 브랜치에서 실행합니다.</p>";
     else if (action === "rerun") body = "<p><b>" + esc(svc.name) + "</b> 실행 <span class='mono'>#" + esc(svc.control.run_id) + "</span>의 실패한 작업을 다시 실행합니다.</p>";

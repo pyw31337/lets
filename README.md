@@ -34,7 +34,7 @@
 
 ## 원격 제어 (L2)
 
-허브의 **실행·재시도·중지** 버튼은 정적 Pages에 토큰을 두지 않기 위해 Cloudflare Worker 게이트웨이(`workers/lets-control`)를 거칩니다. Worker는 서버 측 허용목록에 있는 서비스·워크플로만 GitHub API로 호출하고, 모든 요청은 `x-hub-key`로 보호합니다.
+허브의 **실행·재시도·중지** 버튼은 정적 Pages에 토큰을 두지 않기 위해 Cloudflare 게이트웨이(`workers/lets-control`, 현재 `https://lets-control.pages.dev`에 Pages Function으로 배포)를 거칩니다. Worker는 서버 측 허용목록에 있는 서비스·워크플로만 GitHub API로 호출하고, 모든 요청은 `x-hub-key`로 보호합니다.
 
 - 설정 방법: [`docs/LETS_CONTROL_SETUP.md`](docs/LETS_CONTROL_SETUP.md)
 - 게이트웨이가 없거나 GitHub 제어 토큰이 없으면 버튼은 비활성이거나 `503 control_token_missing`을 숨기지 않고 표시합니다.

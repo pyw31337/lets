@@ -1558,7 +1558,7 @@
       if (s.state === 'static' || s.state === 'paused') {
         controlCell = '<span class="metric-note">제어 대상 아님</span><div class="service-sub">' + esc(s.kind === 'paused' ? '잠정 보류' : '정적 서비스') + '</div>';
       } else {
-        var disabled = !CONTROL.endpoint;
+        var disabled = !controlReady();
         controlCell = '<div class="ctl-group">'
           + '<button class="ctl-btn" type="button" ' + ((!s.control.can_dispatch || disabled) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'dispatch\')" title="' + esc((s.control.workflow || '기본 워크플로') + ' 실행') + '">▶ 실행</button>'
           + '<button class="ctl-btn" type="button" ' + ((!s.control.can_rerun || disabled) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'rerun\')" title="실패한 작업 다시 실행">↻ 재시도</button>'
@@ -1626,9 +1626,9 @@
         }).join('') || '<span class="metric-note" style="padding:6px 8px;">등록된 워크플로 없음</span>';
         control = '<div class="control-workflow"><div class="control-label">실행할 워크플로</div><div class="workflow-menu">' + wfOptions + '</div></div>'
           + '<div class="ctl-group" style="margin-top:10px;">'
-          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_dispatch || !CONTROL.endpoint) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'dispatch\')">▶ 수집 실행</button>'
-          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_rerun || !CONTROL.endpoint) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'rerun\')">↻ 실패 재시도</button>'
-          + '<button class="ctl-btn danger" type="button" ' + ((!s.control.can_cancel || !CONTROL.endpoint) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'cancel\')">■ 실행 중지</button>'
+          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_dispatch || !controlReady()) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'dispatch\')">▶ 수집 실행</button>'
+          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_rerun || !controlReady()) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'rerun\')">↻ 실패 재시도</button>'
+          + '<button class="ctl-btn danger" type="button" ' + ((!s.control.can_cancel || !controlReady()) ? 'disabled' : '') + ' onclick="event.stopPropagation();requestControl(\'' + esc(s.id) + '\',\'cancel\')">■ 실행 중지</button>'
           + '</div>'
           + '<div class="control-note">' + gatewayText() + '</div>';
       }
@@ -1648,6 +1648,7 @@
         + '</div></td></tr>';
     }
 
+    function controlReady() { return !!(CONTROL.endpoint && GATEWAY.state === 'ok' && GATEWAY.token); }
     function gatewayText() {
       if (GATEWAY.state === 'unconfigured') return '제어 게이트웨이 미설정 — config/hub-control.json';
       if (GATEWAY.state === 'unreachable') return '제어 게이트웨이 연결 실패 — ' + esc(GATEWAY.detail);
@@ -1752,7 +1753,7 @@
     /* ---------------- control ---------------- */
     function requestControl(id, action) {
       var s = getService(id); if (!s) return;
-      if (!CONTROL.endpoint) { toast('제어 게이트웨이가 설정되지 않았습니다. config/hub-control.json을 확인하세요.', 'err'); return; }
+      if (!controlReady()) { toast('제어 게이트웨이 또는 GitHub 제어 토큰이 준비되지 않았습니다. 상단 안내를 확인하세요.', 'err'); return; }
       var label = { dispatch: '수집 실행', rerun: '실패 재시도', cancel: '실행 중지' }[action] || action;
       var detail;
       if (action === 'dispatch') detail = '<p class="modal-text"><b>' + esc(s.name) + '</b>의 <span class="mono">' + esc(UI.workflows[id] || s.control.workflow || '') + '</span> 워크플로를 main 브랜치에서 실행합니다.</p><p class="modal-text muted">GitHub Actions에 실행 요청을 보냅니다. 실제 수집 결과는 실행이 끝난 뒤 원장에 반영됩니다.</p>';
