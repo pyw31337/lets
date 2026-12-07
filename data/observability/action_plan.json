@@ -1,13 +1,13 @@
 {
   "schema": "lets_ops_action_plan_v2",
-  "generated_at": "2026-12-07T04:48:48.876751+00:00",
+  "generated_at": "2026-12-07T05:00:21.614954+00:00",
   "status": "actions_required",
   "actions": [
     {
       "priority": "P1",
       "service_id": "hair",
       "action": "check_stale_collector",
-      "reason": "관측 원장이 99.8시간 경과했습니다 (기준 36시간)",
+      "reason": "관측 원장이 100.0시간 경과했습니다 (기준 36시간)",
       "url": "https://github.com/pyw31337/hair/actions"
     },
     {
@@ -19,26 +19,6 @@
       "workflow": "Weekly forecast",
       "reason": "Weekly forecast failure",
       "url": "https://github.com/pyw31337/camp/actions/runs/47742712099"
-    },
-    {
-      "priority": "P1",
-      "service_id": "camp",
-      "workflow_id": 382660353,
-      "run_id": 47732212576,
-      "action": "rerun_or_dispatch_workflow",
-      "workflow": "Data sync",
-      "reason": "Data sync failure",
-      "url": "https://github.com/pyw31337/camp/actions/runs/47732212576"
-    },
-    {
-      "priority": "P1",
-      "service_id": "people",
-      "workflow_id": 422085702,
-      "run_id": 47751240607,
-      "action": "rerun_or_dispatch_workflow",
-      "workflow": "Deploy Let's People to GitHub Pages",
-      "reason": "Deploy Let's People to GitHub Pages failure",
-      "url": "https://github.com/pyw31337/people/actions/runs/47751240607"
     }
   ],
   "policy": "자동 복구는 쿨다운·상한 내에서 실패/예약취소 워크플로우 재시도까지만 수행하며, 원천 데이터를 임의로 변조하지 않습니다."
