@@ -307,9 +307,9 @@
     await api('/me/views' + (all ? '' : '?app=' + encodeURIComponent(A.app)), { method: 'DELETE' });
   };
 
-  /* ------------------------------------------------------------ 좋아요 (♥ 하트)
+  /* ------------------------------------------------------------ 좋아요 (♥ 하트) */
   const rkey = (item, app) => (app || A.app) + ':' + item;
-  /** 취향 태그 정리 — 배열·쉼표 문자열을 16개까지 받는다 */
+  /* 취향 태그 정리 — 배열·쉼표 문자열을 16개까지 받는다 */
   function tagsOf(v) {
     let arr = [];
     if (Array.isArray(v)) arr = v;
