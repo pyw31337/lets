@@ -39,15 +39,15 @@ html[data-theme="dark"] .lauth-toast {
 .lauth-slot { display: inline-flex; align-items: center; gap: 4px; flex: none; vertical-align: middle; }
 .lauth-btn {
   display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px 0 9px;
-  border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 22%, transparent);
+  border: 0;  /* 헤더 우측 버튼에 테두리를 두지 않는다 — 연속된 테두리 박스는 면을 쪼개 가독성을 떨어뜨린다 */
   border-radius: 999px; background: transparent; color: inherit;
   font: inherit; font-size: 12.5px; font-weight: 650; letter-spacing: -.01em; line-height: 1;
   white-space: nowrap; cursor: pointer; transition: border-color .18s, background .18s, opacity .18s;
   -webkit-tap-highlight-color: transparent;
 }
-.lauth-btn:hover { border-color: currentColor; }
+.lauth-btn:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 .lauth-btn.is-user { padding: 0 11px 0 4px; }
-.lauth-btn .lauth-i { width: 14px; height: 14px; opacity: .85; }
+.lauth-btn .lauth-i { width: 17px; height: 17px; opacity: .92; }   /* 검색·알림·사람 모두 같은 시각 크기 */
 .lauth-av {
   width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
   background: currentColor; color: var(--lauth-bg);
@@ -528,7 +528,7 @@ html[data-theme="dark"] .lauth-modal img { filter: none; }
 /* 좁은 머리말 — 슬롯을 아바타 하나로 접어 머리말이 두 줄로 넘지 않게 한다 */
 @media (max-width: 760px) {
   .lauth-slot .lauth-bell { display: none; }
-  .lauth-slot .lauth-btn.is-user { position: relative; width: 32px; height: 32px; padding: 0; justify-content: center; border-color: color-mix(in srgb, currentColor 18%, transparent); }
+  .lauth-slot .lauth-btn.is-user { position: relative; width: 32px; height: 32px; padding: 0; justify-content: center; border: 0; }
   .lauth-slot .lauth-btn.is-user .lauth-av { width: 26px; height: 26px; }
   .lauth-slot .lauth-btn.is-user .lauth-bn { display: none; }
   .lauth-slot .lauth-btn.is-user.has-unread::after {
@@ -553,7 +553,7 @@ html[data-theme="dark"][data-lets-app="news"] .chip.org { background: #242b3e; }
 
 /* ───────────────────────── 검색 (모든 서비스 머리말 우측 끝 [검색]) */
 .lauth-searchbtn { padding: 0 10px 0 8px; }
-.lauth-searchbtn .lauth-i { width: 15px; height: 15px; opacity: .9; }
+.lauth-searchbtn .lauth-i { width: 17px; height: 17px; opacity: .92; }
 @media (max-width: 560px) {
   .lauth-searchbtn {
     width: 32px; height: 32px; padding: 0; justify-content: center;

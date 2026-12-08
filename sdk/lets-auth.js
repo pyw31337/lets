@@ -34,12 +34,12 @@
   const SERVICE_LINKS = {
     lets: [['내 활동 전체', 'https://pyw31337.github.io/lets/me.html']],
     music: [['취향 분석', 'https://pyw31337.github.io/music/taste.html'], ['내 플레이리스트', 'https://pyw31337.github.io/music/playlists.html'], ['감상 통계', 'https://pyw31337.github.io/music/stats.html']],
-    art: [['내 컬렉션', 'https://pyw31337.github.io/art/collection.html'], ['화면·액자 설정', 'https://pyw31337.github.io/art/settings.html']],
+    art: [['내 컬렉션·좋아요', 'https://pyw31337.github.io/art/collection.html'], ['내 취향', 'https://pyw31337.github.io/art/taste.html'], ['화면·액자 설정', 'https://pyw31337.github.io/art/settings.html']],
     cart: [['내 장바구니·좋아요', 'https://pyw31337.github.io/cart/my/'], ['가격 트래커', 'https://pyw31337.github.io/cart/tracker/'], ['내 취향', 'https://pyw31337.github.io/cart/taste.html'], ['렛츠카트 허브', 'https://pyw31337.github.io/cart/hub/']],
-    asset: [['내 자산관리(주식·ETF·우리집)', 'https://pyw31337.github.io/asset/#/me'], ['좋아요 종목 비교', 'https://pyw31337.github.io/asset/compare.html']],
-    people: [['인물·관계', 'https://pyw31337.github.io/people/relations.html']],
+    asset: [['내 자산관리(주식·ETF·우리집)', 'https://pyw31337.github.io/asset/#/me'], ['좋아요·취향 종목', 'https://pyw31337.github.io/asset/#/watch'], ['종목 비교', 'https://pyw31337.github.io/asset/compare.html']],
     insu: [['보험 비교', 'https://pyw31337.github.io/insu/compare.html']],
-    news: [['아카이브', 'https://pyw31337.github.io/news/']],
+    news: [['아카이브', 'https://pyw31337.github.io/news/'], ['내 취향', 'https://pyw31337.github.io/news/taste/']],
+    people: [['인물·관계', 'https://pyw31337.github.io/people/relations.html'], ['내 취향', 'https://pyw31337.github.io/people/taste.html']],
   };
 
   const APP = (function () {
@@ -682,7 +682,8 @@
 
   /* ------------------------------------------------------------ 도우미 */
   const ICON = {
-    user: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 20c1.6-3.4 4.4-5 8-5s6.4 1.6 8 5"/>',
+    /* 사람 아이콘은 돋보기와 같은 시각 크기로 보여야 한다 — 머리는 크게, 어깨는 넓게 */
+    user: '<path d="M12 12.7a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 0 0 0 9.4Z"/><path d="M3.2 20.6c1.9-4 5.1-6 8.8-6s6.9 2 8.8 6"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     check: '<path d="M5 12.5 10 17l9-10"/>',
     heart: '<path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.2 0 5.5 3 4.2 6.3C19 15.6 12 20 12 20z"/>',
