@@ -25,7 +25,7 @@ REPOS = [
     ("art", "렛츠아트"), ("music", "렛츠뮤직"), ("limery", "라임리"),
     # 2026-12-07: 커버리지 100% — 그동안 허브에 없던 저장소를 추가하고,
     # 쇼핑·가격 원장은 렛츠카트가 단일 담당하므로 중복 추적을 두지 않습니다.
-    ("all", "올"), ("yasu", "야스"), ("source-lens", "소스렌즈"),
+    ("all", "올"), ("yasu", "야스"),
     ("cultureflow-ai-test", "컬처플로우 AI 테스트"),
 ]
 # A recent deployment is not enough to call a collector healthy. These
@@ -34,7 +34,7 @@ MAX_AGE_HOURS = {
     "news": 2, "culture": 36, "cctv": 12, "calendar": 36,
     "camp": 36, "meat": 36, "metro": 36, "pick": 36, "cart": 36,
     "hair": 36, "law": 36, "insu": 36, "people": 36, "asset": 36, "art": 36, "music": 36, "limery": 36,
-    "all": 8760, "yasu": 8760, "source-lens": 8760, "cultureflow-ai-test": 48,
+    "all": 8760, "yasu": 8760, "cultureflow-ai-test": 48,
 }
 # Some repositories have deployment/recovery workflows that can run after a
 # collector. Prefer the primary data workflow so a recovery run cannot mask a
