@@ -8,9 +8,9 @@
      · 통합 로그인 바(로그인·알림 벨·내 활동) — 머리말에 자동으로 붙는다
      · 다크 모드·글자 크기 — 첫 페인트 전에 localStorage 값으로 적용, 로그인하면 서버와 동기화
      · 최근 본 기록 자동 수집(페이지 이동·SPA 제목 변경 감지)
-     · 좋아요·북마크·댓글(메모) — 어떤 콘텐츠든 target_url 로 바로 이동
+     · 좋아요(♥ 하트, 마이페이지 수집)·취향(👍/👎, 맞춤 추천 학습)·댓글(메모) — 어떤 콘텐츠든 target_url 로 바로 이동
      · 알림 목록·안 읽음 배지·서비스별 알림 수신 설정·웹 푸시 구독
-     · 통합 활동(최근 본·좋아요·댓글·북마크) 드로어, 내보내기, 세션 정리
+     · 통합 활동(좋아요·최근 본·메모·취향) 드로어, 내보내기, 세션 정리
    OS 기본 alert/confirm/prompt/select 는 쓰지 않는다.
    서버: https://lets-account.pages.dev (window.LETS_ACCOUNT_BASE 로 바꿀 수 있다)
 */
@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261209c';
+  const VERSION = '20261210a';
 
   const APPS = {
     lets: '렛츠허브', news: '뉴스보드', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -35,8 +35,8 @@
     lets: [['내 활동 전체', 'https://pyw31337.github.io/lets/me.html']],
     music: [['취향 분석', 'https://pyw31337.github.io/music/taste.html'], ['내 플레이리스트', 'https://pyw31337.github.io/music/playlists.html'], ['감상 통계', 'https://pyw31337.github.io/music/stats.html']],
     art: [['내 컬렉션', 'https://pyw31337.github.io/art/collection.html'], ['화면·액자 설정', 'https://pyw31337.github.io/art/settings.html']],
-    cart: [['내 장바구니·관심', 'https://pyw31337.github.io/cart/my/'], ['가격 트래커', 'https://pyw31337.github.io/cart/tracker/'], ['렛츠카트 허브', 'https://pyw31337.github.io/cart/hub/']],
-    asset: [['내 화면(관심·스크리너)', 'https://pyw31337.github.io/asset/#mine'], ['관심 종목 비교', 'https://pyw31337.github.io/asset/compare.html']],
+    cart: [['내 장바구니·좋아요', 'https://pyw31337.github.io/cart/my/'], ['가격 트래커', 'https://pyw31337.github.io/cart/tracker/'], ['내 취향', 'https://pyw31337.github.io/cart/taste.html'], ['렛츠카트 허브', 'https://pyw31337.github.io/cart/hub/']],
+    asset: [['내 화면(좋아요·스크리너)', 'https://pyw31337.github.io/asset/#mine'], ['좋아요 종목 비교', 'https://pyw31337.github.io/asset/compare.html']],
     people: [['인물·관계', 'https://pyw31337.github.io/people/relations.html']],
     insu: [['보험 비교', 'https://pyw31337.github.io/insu/compare.html']],
     news: [['아카이브', 'https://pyw31337.github.io/news/']],
@@ -77,6 +77,8 @@
     settings: Object.assign({ theme: 'light', font_scale: 'md' }, store.get(K.settings, {})),
     reactions: {},
     bookmarks: {},
+    likes: {},
+    prefs: {},
     playlistCache: null,
     providers: null,
     unread: 0,
@@ -176,7 +178,10 @@
     A.token = null;
     A.user = null;
     A.reactions = {};
+    A.prefs = {};
+    A.likes = {};
     A.bookmarks = {};
+    A.tasteClear();
     A.playlistCache = null;
     A.unread = 0;
     store.del(K.token); store.del(K.user);
@@ -211,8 +216,8 @@
       A.user = me.user; store.set(K.user, me.user);
       if (me.settings) applySettings(me.settings);
       A.emit('auth', A.user);
-      loadReactions();
-      loadBookmarks();
+      loadLikes();
+      loadPrefs();
       refreshBadge();
     } catch (e) {
       if (e.status === 401) clearSession();
@@ -229,14 +234,14 @@
     const j = await api('/auth/signup', { body: { email, password, name } });
     setSession(j.token, j.user);
     if (j.settings) applySettings(j.settings);
-    loadReactions(); loadBookmarks();
+    loadLikes(); loadPrefs();
     return j.user;
   };
   A.login = async function (email, password) {
     const j = await api('/auth/login', { body: { email, password } });
     setSession(j.token, j.user);
     if (j.settings) applySettings(j.settings);
-    loadReactions(); loadBookmarks();
+    loadLikes(); loadPrefs();
     return j.user;
   };
   A.updateProfile = async function (patch) {
@@ -302,94 +307,212 @@
     await api('/me/views' + (all ? '' : '?app=' + encodeURIComponent(A.app)), { method: 'DELETE' });
   };
 
-  /* ------------------------------------------------------------ 좋아요 */
-  let reactionLoaded = false;
-  async function loadReactions() {
-    if (!A.token) return;
-    try {
-      const j = await api('/me/reactions?scope=all&limit=2000');
-      A.reactions = {};
-      (j.items || []).forEach((x) => { A.reactions[x.app + ':' + x.item] = { value: x.value, meta: x }; });
-      reactionLoaded = true;
-      A.emit('reactions', A.reactions);
-      document.dispatchEvent(new CustomEvent('lets:reactions'));
-    } catch (e) { /* 오프라인 */ }
-  }
-  A.reactionsLoaded = () => reactionLoaded;
+  /* ------------------------------------------------------------ 좋아요 (♥ 하트)
   const rkey = (item, app) => (app || A.app) + ':' + item;
-  A.value = function (item, app) {
-    const r = A.reactions[rkey(item, app)];
-    return r ? r.value : 0;
-  };
-  A.reactionFor = function (item) {
-    const r = A.reactions[rkey(item)];
-    return r ? r.meta : null;
-  };
-  A.setReaction = async function (item, value, meta) {
-    if (!A.token) { openPanel('login'); return null; }
-    const key = rkey(item);
-    const before = A.value(item);
-    const next = before === value ? 0 : value;
-    if (next === 0) delete A.reactions[key];
-    else A.reactions[key] = { value: next, meta: Object.assign({ app: A.app, item }, meta || {}) };
-    A.emit('reactions', A.reactions);
-    document.dispatchEvent(new CustomEvent('lets:reactions'));
-    try {
-      await api('/me/reactions', { method: 'PUT', body: Object.assign({ app: A.app, item, value: next }, meta || {}) });
-    } catch (e) {
-      if (before === 0) delete A.reactions[key]; else A.reactions[key] = { value: before };
-      A.emit('reactions', A.reactions);
-      toast('저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요');
-      return null;
+  /** 취향 태그 정리 — 배열·쉼표 문자열을 16개까지 받는다 */
+  function tagsOf(v) {
+    let arr = [];
+    if (Array.isArray(v)) arr = v;
+    else if (typeof v === 'string' && v.trim()) arr = v.split(',');
+    const out = [];
+    for (const t of arr) {
+      const s = String(t == null ? '' : t).trim().replace(/\s+/g, ' ').slice(0, 48);
+      if (!s || out.indexOf(s) >= 0) continue;
+      out.push(s);
+      if (out.length >= 16) break;
     }
-    return next;
-  };
-  A.like = (item, meta) => A.setReaction(item, 1, meta);
-  A.dislike = (item, meta) => A.setReaction(item, -1, meta);
-  A.myLikes = async function (opts) {
-    const q = new URLSearchParams({ limit: String((opts && opts.limit) || 40) });
-    q.set('scope', opts && opts.all ? 'all' : 'app');
-    if (!(opts && opts.all)) q.set('app', A.app);
-    return (await api('/me/reactions?' + q)).items || [];
-  };
+    return out;
+  }
 
-  /* ------------------------------------------------------------ 북마크 */
-  let bookmarksLoaded = false;
-  async function loadBookmarks() {
+  /* 좋아요는 하트 하나뿐이다. 누르면 내 목록(마이페이지)에 모이는 스크랩이고,
+     서버에는 bookmarks 에 남는다(/me/likes). 취향 학습과는 섞이지 않는다.
+     모양: 기본 라인 하트(fill=none, stroke=currentColor) → 누르면 채운 하트(fill=currentColor) */
+  let likesLoaded = false;
+  async function loadLikes() {
     if (!A.token) return;
     try {
-      const j = await api('/me/bookmarks?scope=all&limit=500');
-      A.bookmarks = {};
-      (j.items || []).forEach((x) => { A.bookmarks[x.app + ':' + x.item] = x; });
-      bookmarksLoaded = true;
-      A.emit('bookmarks', A.bookmarks);
+      const j = await api('/me/likes?scope=all&limit=2000');
+      const next = {};
+      (j.items || []).forEach((x) => { next[x.app + ':' + x.item] = x; });
+      A.likes = next;
+      A.bookmarks = next;   // 옛 이름(서비스 코드 호환)
+      likesLoaded = true;
+      A.emit('likes', A.likes);
+      document.dispatchEvent(new CustomEvent('lets:likes'));
     } catch (e) { /* 오프라인 */ }
   }
-  A.isBookmarked = function (item, app) { return !!A.bookmarks[rkey(item, app)]; };
-  A.setBookmark = async function (item, value, meta) {
+  A.likesLoaded = () => likesLoaded;
+  A.isLiked = function (item, app) { return !!A.likes[rkey(item, app)]; };
+  A.likeFor = function (item, app) { return A.likes[rkey(item, app)] || null; };
+  A.likeCount = function () { return Object.keys(A.likes || {}).length; };
+  A.setLike = async function (item, value, meta) {
     if (!A.token) { openPanel('login'); return null; }
     const key = rkey(item);
-    const on = value === undefined ? !A.isBookmarked(item) : !!value;
-    if (on) A.bookmarks[key] = Object.assign({ app: A.app, item }, meta || {});
-    else delete A.bookmarks[key];
-    A.emit('bookmarks', A.bookmarks);
-    document.dispatchEvent(new CustomEvent('lets:bookmarks'));
+    const on = value === undefined ? !A.isLiked(item) : !!value;
+    const before = A.likes[key];
+    if (on) A.likes[key] = Object.assign({ app: A.app, item }, meta || {}, before || {});
+    else delete A.likes[key];
+    A.emit('likes', A.likes);
+    document.dispatchEvent(new CustomEvent('lets:likes'));
     try {
-      await api('/me/bookmarks', { method: 'PUT', body: Object.assign({ app: A.app, item, value: on ? 1 : 0 }, meta || {}) });
+      await api('/me/likes', { method: 'PUT', body: Object.assign({ app: A.app, item, value: on ? 1 : 0 }, meta || {}) });
     } catch (e) {
-      if (on) delete A.bookmarks[key]; else A.bookmarks[key] = { app: A.app, item };
-      A.emit('bookmarks', A.bookmarks);
-      toast('저장하지 못했습니다');
+      if (before) A.likes[key] = before; else delete A.likes[key];
+      A.emit('likes', A.likes);
+      toast('좋아요를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요');
       return null;
     }
     return on;
   };
-  A.myBookmarks = async function (opts) {
+  A.toggleLike = (item, meta) => A.setLike(item, undefined, meta);
+  A.myLikes = async function (opts) {
     const q = new URLSearchParams({ limit: String((opts && opts.limit) || 40) });
     q.set('scope', opts && opts.all ? 'all' : 'app');
-    if (!(opts && opts.all)) q.set('app', A.app);
-    return (await api('/me/bookmarks?' + q)).items || [];
+    if (!(opts && opts.all)) q.set('app', (opts && opts.app) || A.app);
+    return (await api('/me/likes?' + q)).items || [];
   };
+  A.clearLikes = async function (all) {
+    await api('/me/likes' + (all ? '' : '?app=' + encodeURIComponent(A.app)), { method: 'DELETE' });
+    await loadLikes();
+  };
+
+  /* ------------------------------------------------------------ 취향 표시 (👍 추천해요 · 👎 별로예요)
+     하트와 별개다. 누른 기록은 '내 취향'을 배워 맞춤 추천에만 쓰고, 서버에는 tags 와 함께 reactions 에 남는다
+     (/me/preferences). 값 1 = 추천해요, -1 = 별로예요, 0 = 취소. */
+  let prefLoaded = false;
+  async function loadPrefs() {
+    if (!A.token) return;
+    try {
+      const j = await api('/me/preferences?scope=all&limit=2000');
+      const next = {};
+      (j.items || []).forEach((x) => {
+        next[x.app + ':' + x.item] = { value: x.value, tags: x.tags || [], meta: x };
+      });
+      A.prefs = next;
+      A.reactions = next;   // 옛 이름(서비스 코드 호환)
+      prefLoaded = true;
+      A.emit('prefs', A.prefs);
+      document.dispatchEvent(new CustomEvent('lets:prefs'));
+    } catch (e) { /* 오프라인 */ }
+  }
+  A.prefsLoaded = () => prefLoaded;
+  A.prefValue = function (item, app) {
+    const r = A.prefs[rkey(item, app)];
+    return r ? r.value : 0;
+  };
+  A.prefFor = function (item, app) {
+    const r = A.prefs[rkey(item, app)];
+    return r ? r.meta || null : null;
+  };
+  A.setPref = async function (item, value, meta) {
+    if (!A.token) { openPanel('login'); return null; }
+    const key = rkey(item);
+    const before = A.prefValue(item);
+    const next = before === value ? 0 : value;
+    const tags = tagsOf(meta && meta.tags);
+    if (next === 0) delete A.prefs[key];
+    else A.prefs[key] = { value: next, tags, meta: Object.assign({ app: A.app, item, tags }, meta || {}) };
+    A.emit('prefs', A.prefs);
+    document.dispatchEvent(new CustomEvent('lets:prefs'));
+    try {
+      const bodyTags = tags.length ? { tags } : {};
+      await api('/me/preferences', { method: 'PUT', body: Object.assign({ app: A.app, item, value: next }, meta || {}, bodyTags) });
+    } catch (e) {
+      if (before === 0) delete A.prefs[key]; else A.prefs[key] = { value: before, tags: [], meta: { app: A.app, item } };
+      A.emit('prefs', A.prefs);
+      toast('취향을 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요');
+      return null;
+    }
+    return next;
+  };
+  A.prefer = (item, meta) => A.setPref(item, 1, meta);
+  A.disprefer = (item, meta) => A.setPref(item, -1, meta);
+  A.myPrefs = async function (opts) {
+    const q = new URLSearchParams({ limit: String((opts && opts.limit) || 60) });
+    q.set('scope', opts && opts.all ? 'all' : 'app');
+    if (!(opts && opts.all)) q.set('app', (opts && opts.app) || A.app);
+    return (await api('/me/preferences?' + q)).items || [];
+  };
+
+  /* ------------------------------------------------------------ 취향 계산
+     태그(장르·분야·품목군·인물·키워드 …)마다 추천해요는 +1, 별로예요는 -1.5 로 합산한다.
+     서버 요약(/me/taste)을 먼저 쓰고, 응답이 없으면 이 기기에 있는 기록으로 같은 식을 계산한다.
+     서비스는 A.tasteScore(tags) / A.rankByTaste(list, {tags}) 로 추천 목록을 정렬하면 된다. */
+  const tasteCache = {};
+  A.taste = async function (app) {
+    const key = app || A.app;
+    if (tasteCache[key]) return tasteCache[key];
+    try {
+      const j = await api('/me/taste?app=' + encodeURIComponent(key));
+      tasteCache[key] = j;
+      return j;
+    } catch (e) {
+      return A.localTaste(key);
+    }
+  };
+  A.tasteClear = function () { Object.keys(tasteCache).forEach((k) => delete tasteCache[k]); };
+  A.localTaste = function (app) {
+    const scope = app || A.app;
+    const all = scope === 'all';
+    const acc = {};
+    let up = 0, down = 0, total = 0;
+    Object.keys(A.prefs || {}).forEach((k) => {
+      if (!all && k.indexOf(scope + ':') !== 0) return;
+      const r = A.prefs[k];
+      total++;
+      const w = r.value === -1 ? -1.5 : 1;
+      if (r.value === -1) down++; else up++;
+      (r.tags || []).forEach((tag) => {
+        const a = acc[tag] || (acc[tag] = { tag, score: 0, up: 0, down: 0 });
+        a.score += w;
+        if (w > 0) a.up++; else a.down++;
+      });
+    });
+    const tags = Object.values(acc).sort((a, b) => b.score - a.score);
+    const maxPos = tags.reduce((m, x) => Math.max(m, x.score), 0) || 1;
+    const maxNeg = tags.reduce((m, x) => Math.min(m, x.score), 0) || -1;
+    return {
+      app: scope, up, down, total, local: true,
+      tags: tags.map((x) => ({
+        tag: x.tag, up: x.up, down: x.down,
+        score: x.score,
+        share: x.score > 0 ? x.score / maxPos : 0,
+        avoid: x.score < 0 ? x.score / maxNeg : 0,
+      })),
+    };
+  };
+  /** 태그 하나(또는 목록)의 가중치 — 화면에서 즉시 쓰는 값 */
+  A.tasteScore = function (tags, map) {
+    const t = map || A.localTaste(A.app);
+    const list = tagsOf(tags);
+    if (!list.length) return 0;
+    const by = {};
+    (t.tags || []).forEach((x) => { by[x.tag] = x; });
+    let sum = 0, hit = 0;
+    list.forEach((tag) => { if (by[tag]) { sum += by[tag].score; hit++; } });
+    return hit ? sum / Math.sqrt(list.length) : 0;
+  };
+  /** 취향에 맞는 순서로 정렬 — opts.tags(item) 이 그 콘텐츠의 취향 태그를 돌려준다 */
+  A.rankByTaste = function (list, opts) {
+    const o = opts || {};
+    const map = o.taste || A.localTaste(o.app || A.app);
+    const tagsFn = typeof o.tags === 'function' ? o.tags : () => [];
+    const keyFn = typeof o.key === 'function' ? o.key : (x) => x;
+    if (!map || !map.tags || !map.tags.length) return list.slice();
+    const scored = list.map((x, i) => ({ x, i, s: A.tasteScore(tagsFn(x), map) }));
+    scored.sort((a, b) => (b.s - a.s) || (a.i - b.i));
+    return scored.map((r) => r.x);
+  };
+
+  /* ------------------------------------------------------------ 옛 이름 (서비스 코드 호환) */
+  A.reactions = A.prefs;             // 반응 = 취향 표시
+  A.setReaction = A.setPref;
+  A.value = A.prefValue;
+  A.reactionFor = A.prefFor;
+  A.bookmarks = A.likes;             // 북마크 = 좋아요
+  A.setBookmark = A.setLike;
+  A.isBookmarked = A.isLiked;
+  A.myBookmarks = A.myLikes;
 
   /* ------------------------------------------------------------ 댓글(메모) */
   A.comments = async function (opts) {
@@ -715,6 +838,7 @@
       .find((el) => el.offsetWidth > 0 && el.offsetWidth < rowW * 0.45 && el.children.length < 12);
     if (actions && actions !== row) actions.appendChild(slot);
     else row.appendChild(slot);
+    document.querySelectorAll('.lauth-fab').forEach((f) => f.remove());
     paintBar();
     return true;
   }
@@ -1104,15 +1228,14 @@
 
   function currentActions() {
     const meta = pageMeta();
-    const liked = A.value(meta.item) === 1;
-    const saved = A.isBookmarked(meta.item);
+    const liked = A.isLiked(meta.item);
     return `<div class="lauth-now">
       <div class="lauth-now-t"><span class="lauth-now-k">지금 이 화면</span><b>${esc((meta.title || pageKey()).slice(0, 80))}</b></div>
       <div class="lauth-now-b">
-        <button type="button" class="lauth-chip ${liked ? 'on' : ''}" data-page-like aria-pressed="${liked}">${svg('heart')}<span>좋아요</span></button>
-        <button type="button" class="lauth-chip ${saved ? 'on' : ''}" data-page-save aria-pressed="${saved}">${svg('star')}<span>나중에</span></button>
+        <button type="button" class="lauth-chip ${liked ? 'on' : ''}" data-page-like aria-pressed="${liked}" title="좋아요 — 마이페이지에 모읍니다">${svg('heart')}<span>좋아요</span></button>
         <button type="button" class="lauth-chip" data-page-note>${svg('note')}<span>메모</span></button>
       </div>
+      <p class="lauth-hint2">♥ <b>좋아요</b>는 마이페이지에 모으는 목록, 👍👎 <b>추천해요·별로예요</b>는 내 취향을 배워 맞춤 추천에 씁니다.</p>
     </div>`;
   }
 
@@ -1126,7 +1249,7 @@
   async function paintActivityTab(body) {
     body.innerHTML = currentActions() + serviceLinks() + `
       <div class="lauth-subtabs" role="tablist">
-        ${[['views', '최근 본'], ['likes', '좋아요'], ['comments', '댓글'], ['saved', '나중에']].map(([k, l]) =>
+        ${[['likes', '좋아요'], ['views', '최근 본'], ['comments', '메모'], ['prefs', '취향']].map(([k, l]) =>
           `<button type="button" role="tab" data-sub="${k}" aria-selected="${activitySub === k}">${l}</button>`).join('')}
       </div>
       <div class="lauth-list" data-list><div class="lauth-load">${svg('spinner')} 불러오는 중…</div></div>`;
@@ -1137,13 +1260,8 @@
     }));
     body.querySelector('[data-page-like]').addEventListener('click', async () => {
       const meta = pageMeta();
-      const v = await A.setReaction(meta.item, 1, meta);
-      if (v !== null) { body.querySelector('[data-page-like]').classList.toggle('on', v === 1); body.querySelector('[data-page-like]').setAttribute('aria-pressed', String(v === 1)); }
-    });
-    body.querySelector('[data-page-save]').addEventListener('click', async () => {
-      const meta = pageMeta();
-      const on = await A.setBookmark(meta.item, undefined, meta);
-      if (on !== null) { body.querySelector('[data-page-save]').classList.toggle('on', on); body.querySelector('[data-page-save]').setAttribute('aria-pressed', String(on)); }
+      const on = await A.setLike(meta.item, undefined, meta);
+      if (on !== null) { body.querySelector('[data-page-like]').classList.toggle('on', on); body.querySelector('[data-page-like]').setAttribute('aria-pressed', String(on)); }
     });
     body.querySelector('[data-page-note]').addEventListener('click', () => openNoteComposer(body));
 
@@ -1154,27 +1272,48 @@
       try {
         if (activitySub === 'comments') {
           const items = await A.comments({ all: true, limit: 60 });
-          list.innerHTML = items.length ? items.map(commentRow).join('') : emptyBox('아직 남긴 댓글이 없습니다', '콘텐츠 화면에서 메모를 남기면 여기에 쌓입니다.');
+          list.innerHTML = items.length ? items.map(commentRow).join('') : emptyBox('아직 남긴 메모가 없습니다', '콘텐츠 화면에서 메모를 남기면 여기에 쌓입니다.');
           list.querySelectorAll('[data-cdel]').forEach((b) => b.addEventListener('click', async (e) => {
             e.preventDefault(); e.stopPropagation();
-            if (!(await A.confirm('이 댓글을 지울까요?', { title: '댓글 삭제', ok: '지우기', danger: true }))) return;
+            if (!(await A.confirm('이 메모를 지울까요?', { title: '메모 삭제', ok: '지우기', danger: true }))) return;
             try { await A.deleteComment(b.dataset.cdel); paintList(); } catch (ex) { toast(ex.message); }
           }));
           return;
         }
+        if (activitySub === 'prefs') {
+          list.innerHTML = await prefsPane();
+          return;
+        }
         let items = [];
+        if (activitySub === 'likes') items = (await A.myLikes({ all: true, limit: 60 })).map((x) => ({ ...x, kind: 'like' }));
         if (activitySub === 'views') items = (await A.myViews({ all: true, limit: 60 })).map((x) => ({ ...x, kind: 'view' }));
-        if (activitySub === 'likes') items = (await A.myLikes({ all: true, limit: 60 })).filter((x) => x.value === 1).map((x) => ({ ...x, kind: 'like' }));
-        if (activitySub === 'saved') items = (await A.myBookmarks({ all: true, limit: 60 })).map((x) => ({ ...x, kind: 'bookmark' }));
         list.innerHTML = items.length ? items.map(itemRow).join('') : emptyBox(
-          activitySub === 'views' ? '최근 본 기록이 없습니다' : activitySub === 'likes' ? '좋아요한 콘텐츠가 없습니다' : '나중에 볼 콘텐츠가 없습니다',
-          '서비스를 쓰면 자동으로 여기에 쌓이고, 누르면 그 콘텐츠로 바로 갑니다.'
+          activitySub === 'views' ? '최근 본 기록이 없습니다' : '좋아요한 콘텐츠가 없습니다',
+          activitySub === 'views' ? '서비스를 쓰면 자동으로 여기에 쌓이고, 누르면 그 콘텐츠로 바로 갑니다.' : '콘텐츠의 ♥를 누르면 서비스와 상관없이 여기에 모입니다.'
         );
       } catch (e) {
         list.innerHTML = `<div class="lauth-load">불러오지 못했습니다. ${e.message || ''}</div>`;
       }
     }
     paintList();
+  }
+
+  /* 취향 탭 — 서버 요약(/me/taste)과 최근 표시를 함께 보여 준다 */
+  async function prefsPane() {
+    let t;
+    try { t = await A.taste('all'); } catch (e) { t = A.localTaste('all'); }
+    const items = (await A.myPrefs({ all: true, limit: 40 })).map((x) => ({ ...x, kind: x.value === -1 ? 'pref_down' : 'pref_up' }));
+    const top = (t.tags || []).filter((x) => x.score > 0).slice(0, 10);
+    const neg = (t.tags || []).filter((x) => x.score < 0).slice(-6).reverse();
+    const max = top.length ? top[0].score : 1;
+    const bar = (x) => `<div class="lauth-tbar"><span class="k">${esc(x.tag)}</span><span class="track"><i style="width:${Math.max(6, Math.round((x.score / max) * 100))}%"></i></span><span class="v">${x.score > 0 ? '+' : ''}${x.score}</span></div>`;
+    return `<div class="lauth-taste">
+      <div class="lauth-taste-h"><b>추천해요 <span>${t.up || 0}</span> · 별로예요 <span>${t.down || 0}</span></b><span>${t.total || 0}건으로 계산</span></div>
+      ${top.length ? `<div class="lauth-tbars">${top.map(bar).join('')}</div>` : '<div class="lauth-empty"><b>아직 취향을 배우는 중입니다</b><p>콘텐츠의 👍 추천해요 · 👎 별로예요를 누르면 여기에 취향 축이 쌓입니다.</p></div>'}
+      ${neg.length ? `<div class="lauth-tneg"><span>덜 보여 줄 결</span>${neg.map((x) => `<em>${esc(x.tag)}</em>`).join('')}</div>` : ''}
+      ${items.length ? `<div class="lauth-tlist">${items.map(itemRow).join('')}</div>` : ''}
+      <p class="lauth-fine">취향 표시는 맞춤 추천에만 쓰고 공개하지 않습니다. 좋아요(♥)와는 다른 기록입니다.</p>
+    </div>`;
   }
 
   function openNoteComposer(body) {
@@ -1204,12 +1343,13 @@
 
   function thumb(x) {
     if (x.image) return `<span class="lauth-th"><img src="${esc(x.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`;
-    return `<span class="lauth-th is-empty">${svg(x.kind === 'like' ? 'heart' : x.kind === 'bookmark' ? 'star' : x.kind === 'comment' ? 'note' : 'clock')}</span>`;
+    const ic = x.kind === 'like' ? 'heart' : x.kind === 'pref_up' ? 'thumbUp' : x.kind === 'pref_down' ? 'thumbDown' : x.kind === 'comment' ? 'note' : 'clock';
+    return `<span class="lauth-th is-empty">${svg(ic)}</span>`;
   }
   function appLabel(app) { return APPS[app] || app; }
   function itemRow(x) {
     const href = x.target_url || '#';
-    const badge = x.kind === 'like' ? '좋아요' : x.kind === 'bookmark' ? '나중에' : '최근 본';
+    const badge = x.kind === 'like' ? '좋아요' : x.kind === 'pref_up' ? '추천해요' : x.kind === 'pref_down' ? '별로예요' : x.kind === 'comment' ? '메모' : '최근 본';
     return `<a class="lauth-frow" href="${esc(href)}" ${/^https?:/.test(href) ? '' : 'data-noop'}>
       ${thumb(x)}
       <span class="lauth-rowtx"><span class="lauth-rowk">${esc(appLabel(x.app))} · ${badge}</span>
@@ -1220,11 +1360,11 @@
   function commentRow(c) {
     return `<div class="lauth-row is-comment" data-href="${esc(c.target_url || '')}">
       <span class="lauth-th is-empty">${svg('note')}</span>
-      <span class="lauth-rowtx"><span class="lauth-rowk">${esc(appLabel(c.app))} · 댓글</span>
+      <span class="lauth-rowtx"><span class="lauth-rowk">${esc(appLabel(c.app))} · 메모</span>
         <b>${esc(c.title || c.item || '제목 없음')}</b>
         <span class="lauth-rowsub">${esc(c.body).replace(/\n/g, ' ')}</span></span>
       <span class="lauth-rowend"><time>${fmtTime(c.updated_at)}</time>
-        <button type="button" class="lauth-t3 danger" data-cdel="${esc(c.id)}" aria-label="댓글 삭제">삭제</button></span></div>`;
+        <button type="button" class="lauth-t3 danger" data-cdel="${esc(c.id)}" aria-label="메모 삭제">삭제</button></span></div>`;
   }
   function emptyBox(t, s) {
     return `<div class="lauth-empty"><b>${esc(t)}</b><p>${esc(s)}</p></div>`;
@@ -1288,14 +1428,14 @@
       </div>
       <div class="lauth-sec">
         <h3>내 데이터</h3>
-        <p class="lauth-hint">좋아요·최근 본·댓글·알림 설정을 JSON 파일로 받습니다.</p>
+        <p class="lauth-hint">좋아요·취향·최근 본·메모·알림 설정을 JSON 파일로 받습니다.</p>
         <div class="lauth-frow"><button type="button" class="lauth-b2" data-export>JSON 내려받기</button></div>
       </div>
       <div class="lauth-sec">
         <div class="lauth-frow between"><button type="button" class="lauth-b2" data-logout>로그아웃</button>
           <button type="button" class="lauth-b2 danger" data-del>계정 삭제</button></div>
       </div>
-      <p class="lauth-fine">계정을 지우면 좋아요·최근 본·댓글·알림 설정이 모두 함께 지워지고 되돌릴 수 없습니다.</p>`;
+      <p class="lauth-fine">계정을 지우면 좋아요·취향·최근 본·메모·알림 설정이 모두 함께 지워지고 되돌릴 수 없습니다.</p>`;
 
     body.querySelector('[data-name-form]').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1424,7 +1564,7 @@
     A.stats().then((st) => {
       const p = body.querySelector('[data-stats]');
       if (!p) return;
-      p.innerHTML = `좋아요 <b>${st.likes || 0}</b> · 최근 본 <b>${st.views || 0}</b> · 댓글 <b>${st.comments || 0}</b> · 나중에 <b>${st.bookmarks || 0}</b>`;
+      p.innerHTML = `좋아요 <b>${st.likes || 0}</b> · 취향 <b>${(st.prefs_up || 0)}👍 ${(st.prefs_down || 0)}👎</b> · 최근 본 <b>${st.views || 0}</b> · 메모 <b>${st.comments || 0}</b>`;
     }).catch(() => {});
 
     try {
@@ -1470,32 +1610,41 @@
     return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
   }
 
-  /* ------------------------------------------------------------ 좋아요 버튼 묶음 */
-  A.reactionBar = function (item, opts) {
-    const v = A.value(item);
-    const cls = (opts && opts.cls) || '';
-    return `<span class="lauth-re ${cls}" data-re="${esc(item)}">
-      <button type="button" class="lauth-re-b up ${v === 1 ? 'on' : ''}" data-re-val="1" aria-pressed="${v === 1}" aria-label="좋아요" title="좋아요">${svg('thumbUp')}</button>
-      <button type="button" class="lauth-re-b down ${v === -1 ? 'on' : ''}" data-re-val="-1" aria-pressed="${v === -1}" aria-label="싫어요" title="싫어요">${svg('thumbDown')}</button>
-    </span>`;
+  /* ------------------------------------------------------------ 좋아요 버튼·취향 버튼
+     좋아요(♥) — 라인 하트 → 누르면 채운 하트. 지금 화면의 콘텐츠를 마이페이지 목록에 모은다.
+     취향(👍/👎) — 추천해요/별로예요. 누른 기록은 맞춤 추천을 배우는 데만 쓴다. */
+  A.likeButton = function (item, opts) {
+    const o = opts || {};
+    const on = A.isLiked(item);
+    return `<button type="button" class="lauth-like ${o.cls || ''} ${on ? 'on' : ''}" data-lets-like="${esc(item)}"`
+      + ` data-lets-title="${esc(o.title || '')}" data-lets-subtitle="${esc(o.subtitle || '')}"`
+      + ` data-lets-image="${esc(o.image || '')}" data-lets-url="${esc(o.url || '')}"`
+      + ` aria-pressed="${on}" aria-label="좋아요" title="좋아요 — 마이페이지에 모읍니다">${svg('heart')}</button>`;
   };
+  A.prefBar = function (item, opts) {
+    const o = opts || {};
+    const v = A.prefValue(item);
+    const meta = ` data-lets-title="${esc(o.title || '')}" data-lets-subtitle="${esc(o.subtitle || '')}"`
+      + ` data-lets-tags="${esc(tagsOf(o.tags).join(','))}" data-lets-image="${esc(o.image || '')}" data-lets-url="${esc(o.url || '')}"`;
+    return `<span class="lauth-re ${o.cls || ''}" data-re="${esc(item)}"${meta} role="group" aria-label="취향 표시 — 추천해요·별로예요">`
+      + `<button type="button" class="lauth-re-b up ${v === 1 ? 'on' : ''}" data-re-val="1" aria-pressed="${v === 1}" aria-label="추천해요" title="추천해요 — 내 취향으로 배워 맞춤 추천에 씁니다">${svg('thumbUp')}</button>`
+      + `<button type="button" class="lauth-re-b down ${v === -1 ? 'on' : ''}" data-re-val="-1" aria-pressed="${v === -1}" aria-label="별로예요" title="별로예요 — 맞춤 추천에서 줄입니다">${svg('thumbDown')}</button>`
+      + `</span>`;
+  };
+  A.reactionBar = A.prefBar;   // 옛 이름(음악·아트 호환)
   A.repaint = function (root) {
-    (root || document).querySelectorAll('[data-re]').forEach((el) => {
-      const v = A.value(el.dataset.re);
+    const scope = root || document;
+    scope.querySelectorAll('[data-lets-like], [data-lets-save]').forEach((el) => {
+      const on = A.isLiked(el.dataset.letsLike || el.dataset.letsSave);
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', String(on));
+    });
+    scope.querySelectorAll('[data-re]').forEach((el) => {
+      const v = A.prefValue(el.dataset.re);
       const up = el.querySelector('[data-re-val="1"]');
       const dn = el.querySelector('[data-re-val="-1"]');
       if (up) { up.classList.toggle('on', v === 1); up.setAttribute('aria-pressed', String(v === 1)); }
       if (dn) { dn.classList.toggle('on', v === -1); dn.setAttribute('aria-pressed', String(v === -1)); }
-    });
-    (root || document).querySelectorAll('[data-lets-like]').forEach((el) => {
-      const on = A.value(el.dataset.letsLike) === 1;
-      el.classList.toggle('on', on);
-      el.setAttribute('aria-pressed', String(on));
-    });
-    (root || document).querySelectorAll('[data-lets-save]').forEach((el) => {
-      const on = A.isBookmarked(el.dataset.letsSave);
-      el.classList.toggle('on', on);
-      el.setAttribute('aria-pressed', String(on));
     });
   };
 
@@ -1511,20 +1660,17 @@
       else openPanel('activity');
       return;
     }
-    const lb = e.target.closest('[data-lets-like]');
+    const lb = e.target.closest('[data-lets-like], [data-lets-save]');
     if (lb) {
       e.preventDefault(); e.stopPropagation();
-      const item = lb.dataset.letsLike;
-      const meta = { title: lb.dataset.letsTitle || lb.getAttribute('title') || '', target_url: lb.dataset.letsUrl || pageMeta().target_url, image_url: lb.dataset.letsImage || '' };
-      const v = await A.setReaction(item, 1, meta);
-      if (v !== null) { lb.classList.toggle('on', v === 1); lb.setAttribute('aria-pressed', String(v === 1)); }
-      return;
-    }
-    const sb = e.target.closest('[data-lets-save]');
-    if (sb) {
-      e.preventDefault(); e.stopPropagation();
-      const on = await A.setBookmark(sb.dataset.letsSave, undefined, { title: sb.dataset.letsTitle || '', target_url: sb.dataset.letsUrl || pageMeta().target_url, image_url: sb.dataset.letsImage || '' });
-      if (on !== null) { sb.classList.toggle('on', on); sb.setAttribute('aria-pressed', String(on)); }
+      const item = lb.dataset.letsLike || lb.dataset.letsSave;
+      const meta = { title: lb.dataset.letsTitle || lb.getAttribute('title') || '', subtitle: lb.dataset.letsSubtitle || '', tags: tagsOf(lb.dataset.letsTags), target_url: lb.dataset.letsUrl || pageMeta().target_url, image_url: lb.dataset.letsImage || '' };
+      const on = await A.setLike(item, undefined, meta);
+      if (on !== null) {
+        lb.classList.toggle('on', on);
+        lb.setAttribute('aria-pressed', String(on));
+        toast(on ? '좋아요 — 마이페이지에 모았습니다' : '좋아요를 해제했습니다');
+      }
       return;
     }
     const rb = e.target.closest('[data-re] [data-re-val]');
@@ -1534,8 +1680,13 @@
       const item = host.dataset.re;
       const val = Number(rb.dataset.reVal);
       if (!A.token) { openPanel('login'); return; }
-      await A.setReaction(item, val);
+      const meta = {
+        title: host.dataset.letsTitle || '', subtitle: host.dataset.letsSubtitle || '',
+        tags: tagsOf(host.dataset.letsTags), image_url: host.dataset.letsImage || '', target_url: host.dataset.letsUrl || '',
+      };
+      const v = await A.setPref(item, val, meta);
       A.repaint(document);
+      if (v !== null) toast(v === 0 ? '취향 표시를 취소했습니다' : v === 1 ? '추천해요 — 취향에 담았습니다' : '별로예요 — 취향에서 덜어냅니다');
       return;
     }
     const cr = e.target.closest('[data-href]');
@@ -1545,22 +1696,25 @@
     }
   }, true);
 
-  document.addEventListener('lets:reactions', () => A.repaint(document));
-  document.addEventListener('lets:bookmarks', () => A.repaint(document));
-  A.on('auth', () => { A.repaint(document); paintBar(); if (A.user) { loadReactions(); loadBookmarks(); startPolling(); } else stopPolling(); });
-  A.on('reactions', () => A.repaint(document));
-  A.on('bookmarks', () => A.repaint(document));
+  document.addEventListener('lets:prefs', () => { A.tasteClear(); A.repaint(document); });
+  document.addEventListener('lets:likes', () => A.repaint(document));
+  A.on('auth', () => { A.repaint(document); paintBar(); if (A.user) { loadLikes(); loadPrefs(); startPolling(); } else stopPolling(); });
+  A.on('prefs', () => A.repaint(document));
+  A.on('likes', () => A.repaint(document));
 
-  /* 뮤직 카드(.card[data-id])에 좋아요를 붙인다 */
+  /* 뮤직 카드(.card[data-id])에 좋아요(♥)와 취향(👍/👎)을 붙인다 */
   const cardObserver = ('MutationObserver' in window) ? new MutationObserver(() => paintCards()) : null;
   function paintCards() {
     if (!A.token || A.app !== 'music') return;
     document.querySelectorAll('.card[data-id]').forEach((card) => {
       const art = card.querySelector('.art');
-      if (!art || art.querySelector('[data-re]')) return;
+      if (!art || art.querySelector('[data-lets-like]')) return;
+      const id = card.dataset.id;
+      const title = (card.querySelector('.ttl, .title, b') || {}).textContent || '';
       const span = document.createElement('span');
-      span.innerHTML = A.reactionBar(card.dataset.id, { cls: 'card-re' });
-      art.appendChild(span.firstElementChild);
+      span.className = 'card-acts';
+      span.innerHTML = A.likeButton(id, { title: title.trim(), cls: 'card-like' });
+      art.appendChild(span);
     });
     A.repaint(document);
   }
@@ -1613,6 +1767,16 @@
       }
     } else {
       autoMount();
+      // 늦게 그려지는 머리말(React·SPA)도 잡는다 — 슬롯이 사라지면 다시 붙인다
+      let n = 0, stable = 0;
+      const iv = setInterval(() => {
+        n++;
+        const slot = document.querySelector('[data-lets-account]');
+        const alive = slot && slot.getBoundingClientRect().width > 0;
+        if (alive) { stable++; if (stable >= 4) clearInterval(iv); }
+        else { stable = 0; autoMount(); }
+        if (n > 25) clearInterval(iv);
+      }, 900);
     }
     if (!reactApp && !document.querySelector('[data-lets-account]')) {
       let tries = 0;
