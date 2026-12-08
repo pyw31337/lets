@@ -39,12 +39,14 @@ CREATE TABLE IF NOT EXISTS settings (
   updated_at TEXT NOT NULL
 );
 
--- 좋아요·싫어요 (서비스 app × 콘텐츠 item_id) + 콘텐츠 메타데이터
+-- 취향 표시 — '추천해요'(1)·'별로예요'(-1). 맞춤 추천을 배우는 신호이며, 하트 좋아요와는 다른 표다.
+-- 앱에서는 /me/preferences 로 읽고 쓴다(옛 경로 /me/reactions).
 CREATE TABLE IF NOT EXISTS reactions (
   user_id    TEXT NOT NULL,
   app        TEXT NOT NULL,
   item_id    TEXT NOT NULL,
-  value      INTEGER NOT NULL,                -- 1 좋아요 · -1 싫어요
+  value      INTEGER NOT NULL,                -- 1 추천해요 · -1 별로예요
+  tags       TEXT NOT NULL DEFAULT '',        -- 취향 축 JSON 배열 (["장르:재즈","국가:한국"])
   title      TEXT NOT NULL DEFAULT '',
   subtitle   TEXT NOT NULL DEFAULT '',
   image_url  TEXT NOT NULL DEFAULT '',
@@ -85,7 +87,7 @@ CREATE TABLE IF NOT EXISTS comments (
 CREATE INDEX IF NOT EXISTS idx_comments_user ON comments(user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_comments_item ON comments(user_id, app, item_id, created_at DESC);
 
--- 북마크(나중에 보기)
+-- 좋아요(하트) — 마이페이지에 모으는 스크랩 목록. 앱에서는 /me/likes 로 읽고 쓴다.
 CREATE TABLE IF NOT EXISTS bookmarks (
   user_id    TEXT NOT NULL,
   app        TEXT NOT NULL,

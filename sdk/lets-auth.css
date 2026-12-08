@@ -304,8 +304,31 @@ textarea.lauth-in { resize: vertical; min-height: 74px; }
 .lauth-inline .lauth-b1 { background: currentColor; color: var(--lauth-bg); }
 .lauth-inline .lauth-t3 { color: color-mix(in srgb, currentColor 60%, transparent); }
 
-/* 좋아요 버튼 묶음(기존 음악·아트 호환) */
-.lauth-re { display: inline-flex; align-items: center; gap: 4px; }
+/* 좋아요(♥ 하트) — 어디서나 같은 모양. 기본은 라인, 누르면 채운 하트 */
+.lauth-like {
+  width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
+  border: 1px solid transparent; border-radius: 999px; background: transparent; color: inherit;
+  cursor: pointer; transition: background .16s, color .16s, border-color .16s, transform .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.lauth-like .lauth-i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.lauth-like:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+.lauth-like:active { transform: scale(.94); }
+.lauth-like.on { color: #e23c74; }
+.lauth-like.on .lauth-i { fill: currentColor; stroke: currentColor; }
+.lauth-like.sm { width: 28px; height: 28px; }
+.lauth-like.sm .lauth-i { width: 15px; height: 15px; }
+.lauth-like.card-like {
+  position: absolute; top: 6px; left: 6px; z-index: 3; width: 28px; height: 28px;
+  background: var(--lauth-bg); border-color: color-mix(in srgb, currentColor 12%, transparent);
+  opacity: 0; transition: opacity .18s, transform .12s;
+}
+.card:hover .lauth-like.card-like, .lauth-like.card-like:focus-visible, .lauth-like.card-like.on { opacity: 1; }
+.lauth-like.card-like .lauth-i { width: 14px; height: 14px; }
+@media (hover: none) { .lauth-like.card-like { opacity: 1; } }
+
+/* 취향 표시(👍 추천해요 · 👎 별로예요) — 하트와 다른 모양·다른 색 */
+.lauth-re { display: inline-flex; align-items: center; gap: 2px; }
 .lauth-re-b {
   width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 999px;
   background: transparent; color: inherit; cursor: pointer; transition: background .16s, color .16s, border-color .16s;
@@ -316,6 +339,24 @@ textarea.lauth-in { resize: vertical; min-height: 74px; }
 .lauth-re-b.up.on .lauth-i { fill: currentColor; }
 .lauth-re-b.down.on { color: #8a5a46; }
 .lauth-re-b.down.on .lauth-i { fill: currentColor; }
+
+/* 패널 안 취향 요약 — 막대와 태그 */
+.lauth-hint2 { margin: 10px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--lauth-mut); }
+.lauth-hint2 b { font-weight: 750; color: var(--lauth-ink2); }
+.lauth-taste { display: grid; gap: 16px; padding: 4px 0 8px; }
+.lauth-taste-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--lauth-mut); }
+.lauth-taste-h b { font-size: 13.5px; font-weight: 750; color: var(--lauth-ink); }
+.lauth-taste-h b span { font-variant-numeric: tabular-nums; color: var(--lauth-accent); }
+.lauth-tbars { display: grid; gap: 7px; }
+.lauth-tbar { display: grid; grid-template-columns: minmax(72px, 38%) 1fr 34px; align-items: center; gap: 8px; font-size: 12px; }
+.lauth-tbar .k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lauth-ink2); }
+.lauth-tbar .track { height: 6px; border-radius: 999px; background: var(--lauth-bg2); overflow: hidden; }
+.lauth-tbar .track i { display: block; height: 100%; border-radius: 999px; background: var(--lauth-accent); }
+.lauth-tbar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--lauth-mut); }
+.lauth-tneg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--lauth-mut); }
+.lauth-tneg em { font-style: normal; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, #8a5a46 12%, transparent); color: #8a5a46; }
+html[data-theme="dark"] .lauth-tneg em { color: #d9a58d; }
+.lauth-tlist { display: grid; border-top: 1px solid var(--lauth-line); padding-top: 6px; }
 .lauth-re.card-re { position: absolute; top: 6px; left: 6px; z-index: 3; background: var(--lauth-bg); border-radius: 999px; padding: 2px; opacity: 0; transition: opacity .18s; }
 .card:hover .lauth-re.card-re, .lauth-re.card-re:focus-within { opacity: 1; }
 .lauth-re.card-re .lauth-re-b { width: 26px; height: 26px; }

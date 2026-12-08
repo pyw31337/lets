@@ -112,18 +112,37 @@ async function route(req, env, url, ctx) {
     return putSettings(env, u, await body(req));
   }
 
-  /* 좋아요·싫어요 */
-  if (p === '/me/reactions' && m === 'GET') {
+  /* 좋아요(하트) — 마이페이지에 모으는 목록. 저장소는 bookmarks 테이블 */
+  if ((p === '/me/likes' || p === '/me/bookmarks') && m === 'GET') {
+    const u = await requireUser(env, req);
+    return listBookmarks(env, u, url);
+  }
+  if ((p === '/me/likes' || p === '/me/bookmarks') && m === 'PUT') {
+    const u = await requireUser(env, req);
+    return putBookmark(env, u, await body(req));
+  }
+  if ((p === '/me/likes' || p === '/me/bookmarks') && m === 'DELETE') {
+    const u = await requireUser(env, req);
+    return deleteBookmark(env, u, url);
+  }
+
+  /* 취향 표시(추천해요·별로예요) — 맞춤 추천을 배우는 신호. 저장소는 reactions 테이블 */
+  if ((p === '/me/preferences' || p === '/me/reactions') && m === 'GET') {
     const u = await requireUser(env, req);
     return listReactions(env, u, url);
   }
-  if (p === '/me/reactions' && m === 'PUT') {
+  if ((p === '/me/preferences' || p === '/me/reactions') && m === 'PUT') {
     const u = await requireUser(env, req);
     return putReaction(env, u, await body(req));
   }
-  if (p === '/me/reactions' && m === 'POST') {
+  if ((p === '/me/preferences' || p === '/me/reactions') && m === 'POST') {
     const u = await requireUser(env, req);
     return bulkReactions(env, u, await body(req));
+  }
+  /* 취향 요약 — 태그별 가중치 */
+  if (p === '/me/taste' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return myTaste(env, u, url);
   }
 
   /* 최근 본 */
@@ -463,14 +482,67 @@ async function listReactions(env, u, url) {
   const app = normApp(url.searchParams.get('app'));
   const lim = Math.min(Number(url.searchParams.get('limit')) || 500, 2000);
   const rs = scopeAll
-    ? await env.DB.prepare(`SELECT app,item_id,value,title,subtitle,image_url,target_url,updated_at FROM reactions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?`).bind(u.id, lim).all()
-    : await env.DB.prepare(`SELECT app,item_id,value,title,subtitle,image_url,target_url,updated_at FROM reactions WHERE user_id=? AND app=? ORDER BY updated_at DESC LIMIT ?`).bind(u.id, app, lim).all();
+    ? await env.DB.prepare(`SELECT app,item_id,value,tags,title,subtitle,image_url,target_url,updated_at FROM reactions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?`).bind(u.id, lim).all()
+    : await env.DB.prepare(`SELECT app,item_id,value,tags,title,subtitle,image_url,target_url,updated_at FROM reactions WHERE user_id=? AND app=? ORDER BY updated_at DESC LIMIT ?`).bind(u.id, app, lim).all();
   return json({
     app: scopeAll ? 'all' : app,
     items: (rs.results || []).map((r) => ({
-      app: r.app, item: r.item_id, value: r.value, title: r.title || '', subtitle: r.subtitle || '',
+      app: r.app, item: r.item_id, value: r.value, tags: parseTags(r.tags), title: r.title || '', subtitle: r.subtitle || '',
       image: r.image_url || '', target_url: r.target_url || '', at: r.updated_at,
     })),
+  });
+}
+/** 취향 태그 — 배열·쉼표 문자열 어느 쪽이든 받아 16개까지 JSON 으로 보관한다 */
+function tagList(v) {
+  let arr = [];
+  if (Array.isArray(v)) arr = v;
+  else if (typeof v === 'string' && v.trim()) arr = v.split(',');
+  const out = [];
+  for (const t of arr) {
+    const s = String(t == null ? '' : t).trim().replace(/\s+/g, ' ').slice(0, 48);
+    if (!s || out.indexOf(s) >= 0) continue;
+    out.push(s);
+    if (out.length >= 16) break;
+  }
+  return out;
+}
+function parseTags(v) {
+  if (!v) return [];
+  try { const a = JSON.parse(v); return Array.isArray(a) ? a : tagList(a); } catch (e) { return tagList(v); }
+}
+/** 취향 요약 — 선호(1)·비선호(-1) 태그를 합쳐 가중치를 낸다 */
+async function myTaste(env, u, url) {
+  const raw = url.searchParams.get('app');
+  const scopeAll = url.searchParams.get('scope') === 'all' || raw === 'all' || !raw;
+  const app = scopeAll ? 'all' : normApp(raw);
+  const rows = scopeAll
+    ? await env.DB.prepare('SELECT app,item_id,value,tags,title,target_url,updated_at FROM reactions WHERE user_id=? ORDER BY updated_at DESC LIMIT 2000').bind(u.id).all()
+    : await env.DB.prepare('SELECT app,item_id,value,tags,title,target_url,updated_at FROM reactions WHERE user_id=? AND app=? ORDER BY updated_at DESC LIMIT 2000').bind(u.id, app).all();
+  const items = rows.results || [];
+  const acc = {};
+  let up = 0, down = 0;
+  for (const r of items) {
+    const w = r.value === -1 ? -1.5 : 1;
+    if (r.value === -1) down++; else up++;
+    for (const tag of parseTags(r.tags)) {
+      const a = acc[tag] || (acc[tag] = { tag, score: 0, up: 0, down: 0 });
+      a.score += w;
+      if (w > 0) a.up++; else a.down++;
+    }
+  }
+  const tags = Object.values(acc).sort((a, b) => b.score - a.score);
+  const maxPos = tags.reduce((m, x) => Math.max(m, x.score), 0) || 1;
+  const maxNeg = tags.reduce((m, x) => Math.min(m, x.score), 0) || -1;
+  const out = tags.map((x) => ({
+    tag: x.tag, up: x.up, down: x.down,
+    score: Math.round(x.score * 100) / 100,
+    share: x.score > 0 ? Math.round((x.score / maxPos) * 1000) / 1000 : 0,
+    avoid: x.score < 0 ? Math.round((x.score / maxNeg) * 1000) / 1000 : 0,
+  }));
+  return json({
+    app, up, down, total: items.length,
+    tags: out,
+    updated_at: items[0] ? items[0].updated_at : null,
   });
 }
 async function putReaction(env, u, b) {
@@ -482,25 +554,28 @@ async function putReaction(env, u, b) {
     await env.DB.prepare('DELETE FROM reactions WHERE user_id=? AND app=? AND item_id=?').bind(u.id, app, meta.item).run();
     return json({ ok: true, item: meta.item, value: 0 });
   }
-  await env.DB.prepare(`INSERT INTO reactions (user_id,app,item_id,value,title,subtitle,image_url,target_url,updated_at)
-      VALUES (?,?,?,?,?,?,?,?,?)
+  const tags = JSON.stringify(tagList(b.tags));
+  await env.DB.prepare(`INSERT INTO reactions (user_id,app,item_id,value,tags,title,subtitle,image_url,target_url,updated_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(user_id,app,item_id) DO UPDATE SET value=excluded.value,
+        tags=CASE WHEN excluded.tags<>'[]' THEN excluded.tags ELSE reactions.tags END,
         title=CASE WHEN excluded.title<>'' THEN excluded.title ELSE reactions.title END,
         subtitle=CASE WHEN excluded.subtitle<>'' THEN excluded.subtitle ELSE reactions.subtitle END,
         image_url=CASE WHEN excluded.image_url<>'' THEN excluded.image_url ELSE reactions.image_url END,
         target_url=CASE WHEN excluded.target_url<>'' THEN excluded.target_url ELSE reactions.target_url END,
         updated_at=excluded.updated_at`)
-    .bind(u.id, app, meta.item, value, meta.title, meta.subtitle, meta.image, meta.target, now()).run();
-  return json({ ok: true, item: meta.item, value });
+    .bind(u.id, app, meta.item, value, tags, meta.title, meta.subtitle, meta.image, meta.target, now()).run();
+  return json({ ok: true, item: meta.item, value, tags: tagList(b.tags) });
 }
 async function bulkReactions(env, u, b) {
   const app = normApp(b.app);
   const items = Array.isArray(b.items) ? b.items.slice(0, 3000) : [];
   if (!items.length) return json({ ok: true, merged: 0 });
   const stmts = items.filter((x) => x && (x.item || x.item_id)).map((x) => env.DB.prepare(
-    `INSERT INTO reactions (user_id,app,item_id,value,title,subtitle,image_url,target_url,updated_at) VALUES (?,?,?,?,?,?,?,?,?)
+    `INSERT INTO reactions (user_id,app,item_id,value,tags,title,subtitle,image_url,target_url,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(user_id,app,item_id) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at`)
     .bind(u.id, app, String(x.item || x.item_id).slice(0, 300), x.value === -1 ? -1 : 1,
+      JSON.stringify(tagList(x.tags)),
       String(x.title || '').slice(0, 200), String(x.subtitle || '').slice(0, 300),
       String(x.image || x.image_url || '').slice(0, 900), String(x.target_url || '').slice(0, 900), now()));
   for (let i = 0; i < stmts.length; i += 40) await env.DB.batch(stmts.slice(i, i + 40));
@@ -809,6 +884,8 @@ async function exportData(env, u) {
     exported_at: now(),
     user: publicUser(u),
     settings,
+    likes: bookmarks.results || [],
+    preferences: reactions.results || [],
     reactions: reactions.results || [],
     views: views.results || [],
     comments: comments.results || [],
@@ -843,15 +920,15 @@ async function activityFeed(env, u, url) {
   const lim = Math.min(Number(url.searchParams.get('limit')) || 60, 300);
   const [v, r, c, bm] = await Promise.all([
     env.DB.prepare('SELECT * FROM recent_views WHERE user_id=? ORDER BY viewed_at DESC LIMIT ?').bind(u.id, lim).all(),
-    env.DB.prepare('SELECT * FROM reactions WHERE user_id=? AND value=1 ORDER BY updated_at DESC LIMIT ?').bind(u.id, lim).all(),
+    env.DB.prepare('SELECT * FROM reactions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?').bind(u.id, lim).all(),
     env.DB.prepare('SELECT * FROM comments WHERE user_id=? ORDER BY created_at DESC LIMIT ?').bind(u.id, lim).all(),
     env.DB.prepare('SELECT * FROM bookmarks WHERE user_id=? ORDER BY created_at DESC LIMIT ?').bind(u.id, lim).all(),
   ]);
   const feed = [
     ...(v.results || []).map((x) => ({ kind: 'view', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, at: x.viewed_at })),
-    ...(r.results || []).map((x) => ({ kind: 'like', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, at: x.updated_at })),
+    ...(r.results || []).map((x) => ({ kind: x.value === -1 ? 'pref_down' : 'pref_up', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, tags: parseTags(x.tags), at: x.updated_at })),
     ...(c.results || []).map((x) => ({ kind: 'comment', app: x.app, item: x.item_id, title: x.item_title, subtitle: x.body, image: '', target_url: x.target_url, at: x.created_at, id: x.id })),
-    ...(bm.results || []).map((x) => ({ kind: 'bookmark', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, at: x.created_at })),
+    ...(bm.results || []).map((x) => ({ kind: 'like', app: x.app, item: x.item_id, title: x.title, subtitle: x.subtitle, image: x.image_url, target_url: x.target_url, at: x.created_at })),
   ].sort((a, b2) => String(b2.at).localeCompare(String(a.at))).slice(0, lim);
   return json({ items: feed });
 }
@@ -929,18 +1006,23 @@ async function removeItem(env, u, id, item) {
 }
 async function myStats(env, u, url) {
   const app = normApp(url && url.searchParams.get('app'));
+  // likes = 좋아요(하트, bookmarks) · prefs_up/prefs_down = 취향 표시(추천해요/별로예요, reactions)
   const r = await env.DB.prepare(`SELECT
-      (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=1) AS likes,
-      (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=-1) AS dislikes,
-      (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=1 AND app=?) AS likes_here,
+      (SELECT COUNT(*) FROM bookmarks WHERE user_id=?) AS likes,
+      (SELECT COUNT(*) FROM bookmarks WHERE user_id=? AND app=?) AS likes_here,
+      (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=1) AS prefs_up,
+      (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=-1) AS prefs_down,
+      (SELECT COUNT(*) FROM reactions WHERE user_id=? AND value=1 AND app=?) AS prefs_up_here,
       (SELECT COUNT(*) FROM playlists WHERE user_id=?) AS playlists,
       (SELECT COUNT(*) FROM recent_views WHERE user_id=?) AS views,
       (SELECT COUNT(*) FROM comments WHERE user_id=?) AS comments,
-      (SELECT COUNT(*) FROM bookmarks WHERE user_id=?) AS bookmarks,
       (SELECT COUNT(*) FROM notifications WHERE user_id=? AND read_at IS NULL) AS unread,
       (SELECT COUNT(*) FROM recent_views WHERE user_id=? AND app=?) AS views_here,
       (SELECT COUNT(*) FROM comments WHERE user_id=? AND app=?) AS comments_here`)
-    .bind(u.id, u.id, u.id, app, u.id, u.id, u.id, u.id, u.id, u.id, app, u.id, app).first();
+    .bind(u.id, u.id, app, u.id, u.id, u.id, app, u.id, u.id, u.id, u.id, u.id, app, u.id, app).first();
+  // 옛 이름으로 읽는 화면(서비스)도 깨지지 않게 같은 값을 한 번 더 둘다
+  r.bookmarks = r.likes;
+  r.dislikes = r.prefs_down;
   return json({ app, stats: r });
 }
 
