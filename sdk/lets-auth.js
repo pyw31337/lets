@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261210a';
+  const VERSION = '20261210b';
 
   const APPS = {
     lets: '렛츠허브', news: '뉴스보드', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -1216,16 +1216,21 @@
           <span class="lauth-av big">${esc((u.name || u.email || '?').slice(0, 1).toUpperCase())}</span>
           <div><b>${esc(u.name || '내 계정')}</b><span>${esc(u.email)}</span></div>
         </div>
-        <button type="button" class="lauth-x" data-close aria-label="닫기">${svg('close')}</button>
+        <div class="lauth-headacts">
+          <button type="button" class="lauth-setbtn" data-gearset aria-label="설정 — 화면·알림">${svg('gear')}<span>설정</span></button>
+          <button type="button" class="lauth-x" data-close aria-label="닫기">${svg('close')}</button>
+        </div>
       </div>
       <nav class="lauth-tabs" role="tablist">
         <button type="button" role="tab" data-tab="activity" aria-selected="${activeTab === 'activity'}">내 활동</button>
         <button type="button" role="tab" data-tab="alerts" aria-selected="${activeTab === 'alerts'}">알림<span class="lauth-tabdot" ${A.unread ? '' : 'hidden'}>${A.unread > 99 ? '99+' : A.unread || ''}</span></button>
         <button type="button" role="tab" data-tab="account" aria-selected="${activeTab === 'account'}">계정</button>
-        <button type="button" role="tab" data-tab="settings" aria-selected="${activeTab === 'settings'}">설정</button>
+        <button type="button" role="tab" data-tab="settings" aria-selected="${activeTab === 'settings'}">${svg('gear')}<span>설정</span></button>
       </nav>
       <div class="lauth-body" data-body></div>`;
     const body = s.querySelector('[data-body]');
+    const gear = s.querySelector('[data-gearset]');
+    if (gear) gear.addEventListener('click', () => { activeTab = 'settings'; s.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === 'settings'))); paintTab(body); });
     s.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
       activeTab = b.dataset.tab;
       s.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));

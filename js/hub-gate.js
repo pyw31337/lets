@@ -33,17 +33,17 @@
   var style = document.createElement("style");
   style.id = "lh-gate-style";
   style.textContent = "html.lh-locked body > *:not(#lh-gate){visibility:hidden!important}html.lh-locked,html.lh-locked body{overflow:hidden!important}"
-    + "#lh-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#f1f5f9;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#0f172a}"
-    + "#lh-gate .card{width:min(420px,100%);background:#fff;border-radius:20px;padding:40px 36px 28px;box-shadow:0 30px 70px -40px rgba(15,23,42,.4)}"
-    + "#lh-gate .eyebrow{font-size:13px;font-weight:700;color:#1d4ed8}"
+    + "#lh-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:var(--lds-canvas-1,#f1f5f9);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--text-primary,#0f172a)}"
+    + "#lh-gate .card{width:min(420px,100%);background:var(--lds-surface-1,#fff);border-radius:20px;padding:40px 36px 28px;box-shadow:0 30px 70px -40px rgba(15,23,42,.4)}"
+    + "#lh-gate .eyebrow{font-size:13px;font-weight:700;color:var(--accent,#1d4ed8)}"
     + "#lh-gate h1{font-size:26px;line-height:1.35;letter-spacing:-.045em;margin:12px 0 24px;font-weight:800}"
     + "#lh-gate form{display:grid;gap:12px}"
-    + "#lh-gate input{height:52px;border:1.5px solid #e2e8f0;border-radius:12px;padding:0 16px;font:inherit;font-size:17px;letter-spacing:.2em;background:#fff;width:100%}"
-    + "#lh-gate input:focus{outline:none;border-color:#1d4ed8}"
-    + "#lh-gate button{height:48px;border-radius:999px;border:0;background:#0f172a;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}"
+    + "#lh-gate input{height:52px;border:1.5px solid var(--border-subtle,#e2e8f0);border-radius:12px;padding:0 16px;font:inherit;font-size:17px;letter-spacing:.2em;background:var(--lds-surface-1,#fff);color:var(--text-primary,#0f172a);width:100%}"
+    + "#lh-gate input:focus{outline:none;border-color:var(--accent,#1d4ed8)}"
+    + "#lh-gate button{height:48px;border-radius:999px;border:0;background:var(--text-primary,#0f172a);color:var(--lds-canvas-1,#fff);font:inherit;font-weight:700;font-size:15px;cursor:pointer}"
     + "#lh-gate button:disabled{opacity:.5;cursor:default}"
-    + "#lh-gate .msg{min-height:20px;font-size:13px;color:#b42318;font-weight:600}"
-    + "#lh-gate .note{font-size:12.5px;color:#64748b;line-height:1.65;margin-top:16px;padding-top:16px;border-top:1px solid #e2e8f0}";
+    + "#lh-gate .msg{min-height:20px;font-size:13px;color:var(--negative,#b42318);font-weight:600}"
+    + "#lh-gate .note{font-size:12.5px;color:var(--text-muted,#64748b);line-height:1.65;margin-top:16px;padding-top:16px;border-top:1px solid var(--border-subtle,#e2e8f0)}";
   document.head.appendChild(style);
   root.classList.add("lh-locked");
 

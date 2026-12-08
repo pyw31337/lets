@@ -3,6 +3,20 @@
    서비스별 다크 모드·글자 크기 보정을 한 파일에 담는다.
    원칙: 박스 안의 박스 금지 — 구분선과 여백으로 나눈다. 색은 서비스 토큰을 존중한다. */
 
+/* ───────────────────────── 화면 토큰 (모든 서비스 공용)
+   서비스 CSS가 하드코딩한 흰 바탕을 이 토큰으로 바꿔 두면 다크에서 값만 바뀐다. */
+:root {
+  --lds-surface-1: #ffffff;
+  --lds-canvas-1: #f8fafc;
+  --lds-tint-1: #eef2f7;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --lds-surface-1: #1C1C1E;
+  --lds-canvas-1: #121212;
+  --lds-tint-1: #242426;
+}
+
 /* ───────────────────────── 공통 토큰 (SDK UI 전용) */
 .lauth-slot, .lauth-modal, .lauth-fab, .lauth-inline, .lauth-toast {
   --lauth-bg: #ffffff;
@@ -22,17 +36,17 @@
 html[data-theme="dark"] .lauth-slot, html[data-theme="dark"] .lauth-modal,
 html[data-theme="dark"] .lauth-fab, html[data-theme="dark"] .lauth-inline,
 html[data-theme="dark"] .lauth-toast {
-  --lauth-bg: #181b21;
-  --lauth-bg2: #20242b;
-  --lauth-ink: #eceef2;
-  --lauth-ink2: #c4c9d2;
-  --lauth-mut: #8d94a1;
-  --lauth-line: #2c313a;
-  --lauth-line2: #3a404a;
-  --lauth-accent: #8aaeff;
-  --lauth-accent-soft: rgba(138, 174, 255, .14);
-  --lauth-accent-ink: #0d1220;
-  --lauth-danger: #ff958b;
+  --lauth-bg: #1C1C1E;
+  --lauth-bg2: #242426;
+  --lauth-ink: #F4F4F5;
+  --lauth-ink2: #C4C4CA;
+  --lauth-mut: #94949C;
+  --lauth-line: #2E2E31;
+  --lauth-line2: #3A3A3D;
+  --lauth-accent: #7EA6FF;
+  --lauth-accent-soft: rgba(126, 166, 255, .14);
+  --lauth-accent-ink: #121212;
+  --lauth-danger: #FF958B;
 }
 
 /* ───────────────────────── 상단 바 */
@@ -107,6 +121,13 @@ html.lauth-lock { overflow: hidden; }
 .lauth-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 20px 12px; }
 .lauth-h2 { margin: 0; font-size: 22px; font-weight: 750; letter-spacing: -.03em; line-height: 1.2; }
 .lauth-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--lauth-mut); line-height: 1.55; max-width: 40ch; }
+.lauth-headacts { display: flex; align-items: center; gap: 4px; flex: none; }
+.lauth-setbtn { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px;
+  border: 1px solid var(--lauth-line); border-radius: 999px; background: transparent; color: var(--lauth-ink2);
+  font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.lauth-setbtn:hover { background: var(--lauth-bg2); color: var(--lauth-ink); }
+.lauth-setbtn .lauth-i { width: 14px; height: 14px; }
+.lauth-tabs button .lauth-i { width: 13px; height: 13px; vertical-align: -2px; margin-right: 3px; }
 .lauth-x { width: 32px; height: 32px; margin: -4px -6px 0 0; display: grid; place-items: center; flex: none;
   color: var(--lauth-mut); border-radius: 50%; background: transparent; border: 0; cursor: pointer; }
 .lauth-x:hover { background: var(--lauth-bg2); color: var(--lauth-ink); }
@@ -398,126 +419,164 @@ html[data-lets-app="pick"] .lauth-slot, html[data-lets-app="pick"] .lauth-modal 
 html[data-lets-app="cctv"] .lauth-slot, html[data-lets-app="cctv"] .lauth-modal { --lauth-accent: #22c55e; }
 
 /* ───────────────────────── 다크 테마 — 서비스 토큰 보정
-   각 서비스의 디자인 토큰을 어두운 값으로 바꾼다(색 반전 필터를 쓰지 않는다). */
+   기준은 피클 앱의 다크 화면이다. 바탕 #121212 · 서피스 #1C1C1E · 서피스2 #242426 ·
+   선 #2E2E31 · 본문 #F4F4F5. 색 반전 필터는 쓰지 않는다(invert는 본문 배경이 캔버스로
+   빠져 흰 바탕 + 흰 글씨가 되는 원인이다). 서비스는 자기 토큰 이름을 이 값에 대응시킨다. */
 
-/* 렛츠허브 · 렛츠로 · 렛츠에셋 · 렛츠피플 · 렛츠인슈 (LDS 계열) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --lds-bg: #121212;
+  --lds-surface: #1C1C1E;
+  --lds-surface-2: #242426;
+  --lds-surface-3: #2C2C2E;
+  --lds-line: #2E2E31;
+  --lds-line-strong: #3A3A3D;
+  --lds-ink: #F4F4F5;
+  --lds-ink-2: #C4C4CA;
+  --lds-ink-3: #94949C;
+  --lds-on-accent: #121212;
+}
+
+/* 렛츠허브 · 렛츠로 · 렛츠에셋 · 렛츠피플 · 렛츠인슈 공통 토큰 */
 html[data-theme="dark"][data-lets-app="lets"],
 html[data-theme="dark"][data-lets-app="law"],
 html[data-theme="dark"][data-lets-app="asset"],
 html[data-theme="dark"][data-lets-app="people"],
 html[data-theme="dark"][data-lets-app="insu"] {
-  --bg-page: #101318;
-  --bg-surface: #171b21;
-  --bg-subtle: #1d222a;
-  --bg-hover: #262c36;
-  --border-subtle: #262c36;
-  --border-strong: #333b47;
-  --border-active: #4a5464;
-  --text-primary: #e9ecf2;
-  --text-secondary: #b7bfcc;
-  --text-muted: #8a93a1;
-  --text-inverse: #0f1216;
-  --lds-canvas-bg: #101318;
-  --lds-surface-subtle: #171b21;
-  --lds-divider-faint: #1d222a;
-  --lds-divider-line: #262c36;
-  --lds-text-strong: #e9ecf2;
-  --lds-text-body: #b7bfcc;
-  --lds-text-muted: #8a93a1;
-  --lds-text-faint: #6d7683;
-  --color-people-bg: #2a1418; --color-asset-bg: #1a1a2e; --color-law-bg: #101d33;
-  --color-insu-bg: #0d231c; --color-art-bg: #2a2010; --color-culture-bg: #0c2130;
-  --color-view-bg: #0a2530; --color-meat-bg: #2a1415; --color-camp-bg: #0a2420;
-  color-scheme: dark;
+  --bg-page: #121212;
+  --bg-surface: #1C1C1E;
+  --bg-subtle: #242426;
+  --bg-hover: #2C2C2E;
+  --border-subtle: #26262A;
+  --border-strong: #3A3A3D;
+  --border-active: #4A4A4F;
+  --text-primary: #F4F4F5;
+  --text-secondary: #C4C4CA;
+  --text-muted: #94949C;
+  --text-inverse: #121212;
+  --lds-canvas-bg: #121212;
+  --lds-surface-subtle: #1C1C1E;
+  --lds-divider-faint: #242426;
+  --lds-divider-line: #2E2E31;
+  --lds-text-strong: #F4F4F5;
+  --lds-text-body: #C4C4CA;
+  --lds-text-muted: #94949C;
+  --lds-text-faint: #7C7C84;
+  --color-people-bg: #2A1418; --color-asset-bg: #1A1A2E; --color-law-bg: #101D33;
+  --color-insu-bg: #0D231C; --color-art-bg: #2A2010; --color-culture-bg: #0C2130;
+  --color-view-bg: #0A2530; --color-meat-bg: #2A1415; --color-camp-bg: #0A2420;
 }
 html[data-theme="dark"][data-lets-app="lets"] body,
 html[data-theme="dark"][data-lets-app="law"] body,
 html[data-theme="dark"][data-lets-app="asset"] body,
 html[data-theme="dark"][data-lets-app="people"] body,
-html[data-theme="dark"][data-lets-app="insu"] body { background: var(--bg-page, #101318); color: var(--text-primary, #e9ecf2); }
+html[data-theme="dark"][data-lets-app="insu"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠인슈 LDS v2 토큰 */
 html[data-theme="dark"][data-lets-app="insu"] {
-  --surface: #171b21; --canvas: #101318; --muted: #1d222a;
-  --surface-inverse: #e9ecf2; --ink: #e9ecf2; --ink-2: #b7bfcc; --ink-3: #8a93a1; --ink-inverse: #0f1216;
-  --line: #262c36; --line-soft: #1d222a; --line-strong: #333b47;
-  --accent: #6ea2ff; --accent-deep: #a9c6ff; --accent-soft: #17233a; --accent-line: #2b3f63;
-  --positive: #4fce9e; --positive-soft: #0e2a22; --caution: #e6b45c; --caution-soft: #2a2214;
-  --negative: #ff8f85; --negative-soft: #2c1615;
+  --surface: #1C1C1E; --canvas: #121212; --muted: #242426;
+  --surface-inverse: #F4F4F5; --ink: #F4F4F5; --ink-2: #C4C4CA; --ink-3: #94949C; --ink-inverse: #121212;
+  --line: #2E2E31; --line-soft: #242426; --line-strong: #3A3A3D;
+  --accent: #7EA6FF; --accent-deep: #A9C6FF; --accent-soft: #1B2434; --accent-line: #2E4165;
+  --positive: #4FCE9E; --positive-soft: #0E2A22; --caution: #E6B45C; --caution-soft: #2A2214;
+  --negative: #FF8F85; --negative-soft: #2C1615;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .4); --shadow-2: 0 2px 8px rgba(0, 0, 0, .45);
   --shadow-3: 0 18px 48px -24px rgba(0, 0, 0, .7);
 }
 /* 렛츠피플 nbp 토큰 */
 html[data-theme="dark"][data-lets-app="people"] {
-  --c-bg: #12151a; --c-surface: #181c22; --c-sunken: #1e232a; --c-sunken-2: #262c35;
-  --c-line: #2a3039; --c-line-strong: #3a424e; --c-ink-1: #eef1f6; --c-ink-2: #c3cad6;
-  --c-ink-3: #99a2b0; --c-ink-4: #6c7583; --c-accent: #7fa4ff; --c-accent-soft: rgba(127, 164, 255, .14);
-  --c-pos: #4fce9e; --c-pos-soft: #0e2a22; --c-neg: #ff8f85; --c-neg-soft: #2c1615;
-  --c-warn: #e6b45c; --c-warn-soft: #2a2214; --c-mute: #2a3039;
-  --bg: #12151a; --paper: #181c22; --page: #0e1116; --ink: #eef1f6; --ink-2: #c3cad6;
-  --muted: #99a2b0; --faint: #6c7583; --line: #2a3039; --line-2: #1e232a;
-  --accent: #7fa4ff; --accent-soft: rgba(127, 164, 255, .14); --accent-line: #2f4166; --rule: #3a424e;
+  --c-bg: #121212; --c-surface: #1C1C1E; --c-sunken: #242426; --c-sunken-2: #2C2C2E;
+  --c-line: #2E2E31; --c-line-strong: #3A3A3D; --c-ink-1: #F4F4F5; --c-ink-2: #C4C4CA;
+  --c-ink-3: #94949C; --c-ink-4: #7C7C84; --c-accent: #7FA4FF; --c-accent-soft: rgba(127, 164, 255, .14);
+  --c-pos: #4FCE9E; --c-pos-soft: #0E2A22; --c-neg: #FF8F85; --c-neg-soft: #2C1615;
+  --c-warn: #E6B45C; --c-warn-soft: #2A2214; --c-mute: #2E2E31;
+  --bg: #121212; --paper: #1C1C1E; --page: #121212; --ink: #F4F4F5; --ink-2: #C4C4CA;
+  --muted: #94949C; --faint: #7C7C84; --line: #2E2E31; --line-2: #242426;
+  --accent: #7FA4FF; --accent-soft: rgba(127, 164, 255, .14); --accent-line: #2F4166; --rule: #3A3A3D;
+}
+/* 렛츠로 */
+html[data-theme="dark"][data-lets-app="law"] {
+  --ink: #F4F4F5; --ink-2: #C4C4CA; --mute: #94949C; --faint: #7C7C84;
+  --line: #2E2E31; --line-2: #3A3A3D;
+  --blue: #6E9BFF; --blue-d: #8FB2FF; --blue-dd: #B7CCFF; --blue-50: #1A2338; --blue-100: #223050; --blue-200: #2F4570;
+  --red: #FF7B72; --amber: #E6B45C; --green: #4FCE9E;
+  --shadow-float: 0 24px 48px -20px rgba(0, 0, 0, .75), 0 2px 6px rgba(0, 0, 0, .5);
+}
+/* 렛츠에셋 */
+html[data-theme="dark"][data-lets-app="asset"] {
+  --bg: #121212; --paper: #1C1C1E; --surface: #242426; --surface-2: #2C2C2E;
+  --ink: #F4F4F5; --ink2: #E4E4E7; --body: #D4D4D8; --sub: #A6A6AD; --sub2: #8E8E96;
+  --hair: #2E2E31; --hair2: #242428; --line: #3A3A3D; --line-2: #4A4A4F;
+  --up: #FF5A4E; --down: #4DA3FF; --up-text: #FF7A6E; --down-text: #5EAFFF;
+  --track: #2A2A2E; --hover: #26262A;
+  --on-ink: #121212;
 }
 
 /* 뉴스보드 */
 html[data-theme="dark"][data-lets-app="news"] {
-  --ds-bg: #0e1220; --ds-card: #161c2e; --ds-ink: #e8ecf6; --ds-ink-2: #c3c9d8;
-  --ds-mute: #8a92a8; --ds-line: #262d42; --ds-hl: linear-gradient(transparent 58%, rgba(255, 176, 32, .26) 0);
+  --ds-bg: #121212; --ds-card: #1C1C1E; --ds-ink: #F4F4F5; --ds-ink-2: #C4C4CA;
+  --ds-mute: #94949C; --ds-line: #2E2E31; --ds-hl: linear-gradient(transparent 58%, rgba(255, 176, 32, .26) 0);
   --ds-sh-1: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 8px -4px rgba(0, 0, 0, .5);
   --ds-sh-2: 0 10px 30px -12px rgba(0, 0, 0, .65);
-  --bg: #0e1220; --card: #161c2e; --ink: #e8ecf6; --ink2: #c3c9d8; --mute: #8a92a8; --line: #262d42;
+  --bg: #121212; --card: #1C1C1E; --ink: #F4F4F5; --ink2: #C4C4CA; --mute: #94949C; --line: #2E2E31;
   --sh: 0 10px 30px -12px rgba(0, 0, 0, .65);
-  color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="news"] body { background: #0e1220; color: #e8ecf6; }
+html[data-theme="dark"][data-lets-app="news"] body { background: #121212; color: #F4F4F5; }
 
-/* 렛츠뮤직 */
+/* 렛츠뮤직 — 따뜻한 갈색 바탕을 중립 다크로 바꾸고 음반의 온기는 악센트에만 남긴다 */
 html[data-theme="dark"][data-lets-app="music"] {
-  --paper: #17150f; --paper-2: #1e1b14; --paper-3: #221e17;
-  --ink: #f2ecdd; --ink-2: #d9d1be; --muted: #a79c86; --faint: #8a8069;
-  --rule: #332e24; --rule-2: #453e30; --accent: #d08a6a; --teal: #82b4b4;
-  color-scheme: dark;
+  --paper: #121212; --paper-2: #1C1C1E; --paper-3: #242426;
+  --ink: #F4F4F5; --ink-2: #C9C9CE; --muted: #9A9AA0; --faint: #7C7C84;
+  --rule: #2E2E31; --rule-2: #3A3A3D; --accent: #E0A084; --teal: #8FC3C3;
 }
 html[data-theme="dark"][data-lets-app="music"] body {
-  background: #17150f; color: #f2ecdd;
-  background-image: radial-gradient(1200px 600px at 80% -10%, #24201a 0%, transparent 60%);
+  background: #121212; color: #F4F4F5; background-image: none;
 }
 /* 렛츠아트 */
 html[data-theme="dark"][data-lets-app="art"] {
-  --bg: #15171a; --bg-2: #1c1f23; --card: #1f2226; --ink: #f0ede6; --ink-2: #cdc9c0;
-  --mute: #a9a69f; --faint: #8b8880; --line: #2c3034; --line-2: #3a3f44;
-  --teal: #82c3c4; --teal-d: #7fc3c4; --teal-l: #22343a; --teal-ink: #0f1a1d;
-  --accent-hover: #a8d6d6; --accent-ink: #0f1a1d;
+  --bg: #121212; --bg-2: #242426; --card: #1C1C1E; --ink: #F4F4F5; --ink-2: #C9C9CE;
+  --mute: #9A9AA0; --faint: #7C7C84; --line: #2E2E31; --line-2: #3A3A3D;
+  --teal: #82C3C4; --teal-d: #6FB2B3; --teal-l: #1F3A3B; --teal-ink: #9BD4D5;
+  --accent-hover: #8FD0D0; --accent-ink: #121212; --accent: var(--teal-d);
+  --surface: var(--card); --surface-2: var(--bg-2); --text: var(--ink);
+}
+html[data-theme="dark"][data-lets-app="art"] body { background: #121212; color: #F4F4F5; }
+
+/* 렛츠카트 — 초록 악센트는 유지하고 바탕만 중립 다크로 */
+html[data-theme="dark"][data-lets-app="cart"] {
+  --lc-bg: #121212; --lc-surface: #1C1C1E; --lc-surface-2: #242426;
+  --lc-ink: #F4F4F5; --lc-ink-2: #C4C4CA; --lc-mute: #94949C;
+  --lc-line: #2E2E31; --lc-line-2: #3A3A3D;
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="art"] body { background: #15171a; color: #f0ede6; }
+html[data-theme="dark"][data-lets-app="cart"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠픽 */
 html[data-theme="dark"][data-lets-app="pick"] {
-  --ink: #eef1f3; --ink-soft: #c7ced4; --paper: #12161a; --muted: #9aa4ad; --line: #262d34;
-  --mint: #47c6a2; --mint-deep: #7fe0c4;
+  --ink: #F4F4F5; --ink-soft: #C4C4CA; --paper: #121212; --muted: #94949C; --line: #2E2E31;
+  --mint: #47C6A2; --mint-deep: #7FE0C4;
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="pick"] body { background: #12161a; color: #eef1f3; }
+html[data-theme="dark"][data-lets-app="pick"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠헤어 */
 html[data-theme="dark"][data-lets-app="hair"] {
-  --lh-bg: #16121a; --lh-surface: #1e1923; --lh-surface-soft: #241d2a; --lh-surface-card: rgba(30, 25, 35, .94);
-  --lh-ink: #f6eef2; --lh-muted-strong: #ddd2da; --lh-muted: #b5a9b2; --lh-muted-light: #938791;
-  --lh-line: #342a37; --lh-line-subtle: #2a2230; --lh-pink-soft: #331c27; --lh-pink-subtle: #241a22;
-  --lh-pink-glow: rgba(243, 83, 129, .3); --lh-danger-soft: #33191d; --lh-success-soft: #14261d;
+  --lh-bg: #121212; --lh-surface: #1C1C1E; --lh-surface-soft: #242426; --lh-surface-card: rgba(28, 28, 30, .94);
+  --lh-ink: #F4F4F5; --lh-muted-strong: #D4D4D8; --lh-muted: #A6A6AD; --lh-muted-light: #8E8E96;
+  --lh-line: #2E2E31; --lh-line-subtle: #242426; --lh-pink-soft: #331C27; --lh-pink-subtle: #241A22;
+  --lh-pink-glow: rgba(243, 83, 129, .3); --lh-danger-soft: #33191D; --lh-success-soft: #14261D;
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="hair"] body { background: #16121a; color: #f6eef2; }
+html[data-theme="dark"][data-lets-app="hair"] body { background: #121212; color: #F4F4F5; }
 
 /* 올(포트폴리오) */
 html[data-theme="dark"][data-lets-app="all"] {
-  --bg: #101317; --bg2: #171b21; --card: #171b21; --ink: #eef1f5; --ink2: #c3c9d2; --ink3: #9aa2ae;
-  --line: #262c34; --brand: #8aa6ff; --brand-700: #6f8ff2; --brand-400: #a7bcff; --brand-50: #1a2236;
-  --accent: #8aa6ff; --accent-ink: #a7bcff; --shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+  --bg: #121212; --bg2: #1C1C1E; --card: #1C1C1E; --ink: #F4F4F5; --ink2: #C4C4CA; --ink3: #94949C;
+  --line: #2E2E31; --brand: #8AA6FF; --brand-700: #6F8FF2; --brand-400: #A7BCFF; --brand-50: #1A2236;
+  --accent: #8AA6FF; --accent-ink: #A7BCFF; --shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="all"] body { background: #101317; color: #eef1f5; }
+html[data-theme="dark"][data-lets-app="all"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠뷰(cctv) — 원래 어두운 화면이라 토큰을 그대로 두고 밝기만 살짝 올린다 */
 html[data-theme="light"][data-lets-app="cctv"] { color-scheme: dark; }
