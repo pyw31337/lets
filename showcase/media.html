@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="lets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공용 미디어 풀 · LDS v5</title>
+<link rel="stylesheet" href="../css/lds-hierarchy.css?v=5.0.0">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3d424c; --ink3:#6c717b; --line:#e3e3df; --bg:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px 96px}
+  .top{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .top__in{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:20px}
+  .brand{font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+  .top nav{display:flex;gap:4px;font-size:14px;font-weight:500;color:var(--ink3)}
+  .top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:inherit}
+  .top nav a.is-on{background:var(--ink);color:#fff;font-weight:600}
+  h1{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:40px 0 8px}
+  .lede{color:var(--ink2);font-size:15px;line-height:1.65;max-width:720px}
+  .stat{display:flex;gap:28px;margin-top:18px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--ink3)}
+  h2{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:56px 0 6px}
+  .sub{font-size:13px;color:var(--ink3);margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+  .cell{border:1px solid var(--line);border-radius:12px;padding:14px 10px 10px;display:flex;flex-direction:column;
+    align-items:center;gap:10px;background:#fff}
+  .cell__box{height:72px;display:grid;place-items:center;width:100%}
+  .cell__box img{max-height:56px;max-width:100%;object-fit:contain}
+  .cell--sym .cell__box img{width:44px;height:44px}
+  .cell--logo .cell__box img{height:26px;width:auto;max-width:150px}
+  .cell__name{font-size:11.5px;font-weight:600;color:var(--ink2);text-align:center;line-height:1.3}
+  .cell__meta{font-size:10.5px;color:#a7abb2;font-variant-numeric:tabular-nums}
+  .probe{display:none}
+  .probe.is-on{display:block}
+  .probe img{max-width:100%;background:#fff}
+  .note{margin-top:14px;font-size:12.5px;color:var(--ink3);line-height:1.6}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="../index.html">렛츠허브</a>
+  <nav aria-label="주요 메뉴"><a href="../index.html">허브</a><a href="hierarchy.html">위계</a><a href="media.html" class="is-on" aria-current="page">미디어</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>공용 미디어 풀</h1>
+  <p class="lede">보험사·기업·외부 플랫폼 심볼/로고, 인물 초상화 인덱스를 한곳에 모아 두고 모든 서비스가
+    <code>LetsMedia</code> 로 가져다 씁니다. 외부 핫링크 대신 우리 저장소의 실제 파일이며,
+    같은 에셋은 <code>entity_key + sha256</code> 으로 식별해 다시 받지 않습니다.</p>
+  <div class="stat">
+    <div><b id="nSym">—</b><span>보험사 심볼</span></div>
+    <div><b id="nLogo">—</b><span>보험사 로고</span></div>
+    <div><b id="nPlat">—</b><span>플랫폼</span></div>
+    <div><b id="nPeople">—</b><span>인물 초상화</span></div>
+  </div>
+
+  <h2>보험사 심볼</h2>
+  <p class="sub">정사각 마크만. 목록 뱃지·칩 등 작은 자리에 쓴다. 128×128 캔버스에 82% 점유로 정규화해 크기가 같다.</p>
+  <div class="grid" id="symGrid"></div>
+
+  <h2>보험사 로고</h2>
+  <p class="sub">심볼+텍스트 가로형. 상세·비교 헤더 등 넓은 자리에 쓴다. 높이 64 기준으로 정규화해 높이가 같다.</p>
+  <div class="grid" id="logoGrid"></div>
+
+  <h2>외부 플랫폼</h2>
+  <p class="sub">마켓·가격비교·핫딜·중고 출처. 이름 옆에 항상 심볼을 붙인다(LDS §8).</p>
+  <div class="grid" id="platGrid"></div>
+
+  <div class="probe" id="probe"><h2>이미지 확인</h2><div id="probeBox"></div></div>
+</main>
+
+<script src="../js/lets-media.js?v=5.0.0"></script>
+<script>
+(function(){
+  const B = LetsMedia.BASE + '/';
+  fetch(B + 'data/shared_media_manifest.json?v=5.0.0').then(r=>r.json()).then(m=>{
+    const items = m.items || [];
+    const ins = items.filter(i=>i.category==='insurance');
+    const plat = items.filter(i=>i.category==='platform');
+    const syms = ins.filter(i=>i.kind==='symbol');
+    const logos = ins.filter(i=>i.kind==='logo');
+    document.getElementById('nSym').textContent = syms.length;
+    document.getElementById('nLogo').textContent = logos.length;
+    document.getElementById('nPlat').textContent = [...new Set(plat.map(i=>i.entity_key))].length;
+    const cell = (it, kind) => `
+      <a class="cell cell--${kind}" href="${it.local_path}" target="_blank" rel="noopener">
+        <span class="cell__box"><img src="${it.local_path}" alt="${it.entity_name}" loading="lazy"></span>
+        <span class="cell__name">${it.entity_name}</span>
+        <span class="cell__meta">${it.width}×${it.height}</span>
+      </a>`;
+    document.getElementById('symGrid').innerHTML = syms.map(i=>cell(i,'sym')).join('');
+    document.getElementById('logoGrid').innerHTML = logos.map(i=>cell(i,'logo')).join('');
+    const seen = new Set();
+    document.getElementById('platGrid').innerHTML = plat.filter(i=>{ if(i.kind!=='symbol')return false; if(seen.has(i.entity_key))return false; seen.add(i.entity_key); return true;}).map(i=>cell(i,'sym')).join('');
+    fetch(B + 'data/shared_person_photos.json?v=5.0.0').then(r=>r.json()).then(p=>{
+      document.getElementById('nPeople').textContent = p.total.toLocaleString();
+    });
+  });
+
+  const u = new URLSearchParams(location.search).get('u');
+  if (u) {
+    document.getElementById('probe').classList.add('is-on');
+    document.getElementById('probeBox').innerHTML = `<p class="note">${u}</p><img src="${u.replace(/"/g,'%22')}" style="max-width:1100px">`;
+  }
+})();
+</script>
+</body>
+</html>

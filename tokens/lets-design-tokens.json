@@ -1,106 +1,181 @@
 {
-  "version": "4.0.0",
-  "name": "Let's Design System Tokens (LDS v4)",
-  "brand": {
-    "primary": "#2563eb",
-    "hover": "#1d4ed8",
-    "deep": "#1e40af",
-    "surface": "#eff6ff",
-    "border": "#bfdbfe"
-  },
-  "semantic": {
-    "normal": "#059669",
-    "normalSurface": "#ecfdf5",
-    "warning": "#d97706",
-    "warningSurface": "#fffbeb",
-    "danger": "#dc2626",
-    "dangerSurface": "#fef2f2"
-  },
-  "neutral": {
-    "strong": "#0f172a",
-    "body": "#334155",
-    "muted": "#64748b",
-    "faint": "#94a3b8",
-    "line": "#e2e8f0",
-    "hairline": "#f1f5f9",
-    "canvas": "#ffffff",
-    "surfaceSubtle": "#fafbfc"
-  },
-  "font": {
-    "sans": "\"Pretendard Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
-    "mono": "ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace"
-  },
-  "breakpoints": {
-    "mobileMin": 320,
-    "mobile": 375,
-    "tablet": 768,
-    "desktop": 1024,
-    "wide": 1440,
-    "max": 1920
-  },
+ "version": "5.0.0",
+ "name": "Let's Design System Tokens (LDS v4)",
+ "brand": {
+  "primary": "#2563eb",
+  "hover": "#1d4ed8",
+  "deep": "#1e40af",
+  "surface": "#eff6ff",
+  "border": "#bfdbfe"
+ },
+ "semantic": {
+  "normal": "#059669",
+  "normalSurface": "#ecfdf5",
+  "warning": "#d97706",
+  "warningSurface": "#fffbeb",
+  "danger": "#dc2626",
+  "dangerSurface": "#fef2f2"
+ },
+ "neutral": {
+  "strong": "#0f172a",
+  "body": "#334155",
+  "muted": "#64748b",
+  "faint": "#94a3b8",
+  "line": "#e2e8f0",
+  "hairline": "#f1f5f9",
+  "canvas": "#ffffff",
+  "surfaceSubtle": "#fafbfc"
+ },
+ "font": {
+  "sans": "\"Pretendard Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+  "mono": "ui-monospace, \"SF Mono\", Menlo, Monaco, Consolas, monospace"
+ },
+ "breakpoints": {
+  "mobileMin": 320,
+  "mobile": 375,
+  "tablet": 768,
+  "desktop": 1024,
+  "wide": 1440,
+  "max": 1920
+ },
+ "spacing": {
+  "hairline": 1,
+  "2": 2,
+  "4": 4,
+  "6": 6,
+  "8": 8,
+  "12": 12,
+  "16": 16,
+  "20": 20,
+  "24": 24,
+  "32": 32,
+  "40": 40,
+  "48": 48,
+  "64": 64
+ },
+ "interaction": {
+  "minTouchTarget": 44,
+  "focusRing": "0 0 0 2px #2563eb",
+  "motionDuration": 200
+ },
+ "hierarchy": {
   "spacing": {
-    "hairline": 1,
-    "2": 2,
-    "4": 4,
-    "6": 6,
-    "8": 8,
-    "12": 12,
-    "16": 16,
-    "20": 20,
-    "24": 24,
-    "32": 32,
-    "40": 40,
-    "48": 48,
-    "64": 64
+   "inner": 6,
+   "item": 12,
+   "group": 48,
+   "section": 120,
+   "mobile": {
+    "inner": 4,
+    "item": 10,
+    "group": 32,
+    "section": 64
+   },
+   "invariant": "section > group > item > inner (항상 이 순서를 지킨다)"
   },
-  "interaction": {
-    "minTouchTarget": 44,
-    "focusRing": "0 0 0 2px #2563eb",
-    "motionDuration": 200
+  "type": {
+   "page": 34,
+   "section": 21,
+   "group": 17,
+   "item": 15,
+   "body": 15,
+   "meta": 13,
+   "caption": 12,
+   "mobile": {
+    "page": 28,
+    "section": 19,
+    "group": 16,
+    "item": 15
+   },
+   "invariant": "부모 > 자식 (page > section > group > item, meta/caption 은 보조 정보 전용)",
+   "weights": {
+    "light": 300,
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700,
+    "extrabold": 800,
+    "black": 900,
+    "min": 300,
+    "max": 900,
+    "invariant": "300 미만 금지. 본문 400, 라벨 500~600, 제목·수치 700~900"
+   }
   },
-  "hierarchy": {
-    "spacing": {
-      "inner": 6,
-      "item": 12,
-      "group": 48,
-      "section": 120,
-      "mobile": { "inner": 4, "item": 10, "group": 32, "section": 64 },
-      "invariant": "section > group > item > inner (항상 이 순서를 지킨다)"
-    },
-    "type": {
-      "page": 34,
-      "section": 21,
-      "group": 17,
-      "item": 15,
-      "body": 15,
-      "meta": 13,
-      "caption": 12,
-      "mobile": { "page": 28, "section": 19, "group": 16, "item": 15 },
-      "invariant": "부모 > 자식 (page > section > group > item, meta/caption 은 보조 정보 전용)"
-    },
-    "header": {
-      "homeVia": "logo",
-      "homeMenuLabelForbidden": true,
-      "menuLabelMaxChars": 4
-    }
+  "header": {
+   "homeVia": "logo",
+   "homeMenuLabelForbidden": true,
+   "menuLabelMaxChars": 4
   },
-  "rules": {
-    "antiBox": {
-      "nestedBoxesForbidden": true,
-      "simultaneousBgBorderShadowForbidden": true,
-      "thickLeftBorderForbidden": true,
-      "shadowUsage": "hover-and-floating-only"
-    },
-    "typography": {
-      "zeroFluff": true,
-      "mainTitle": "single-word-only",
-      "tabs": "single-word-only",
-      "explanatoryText": "tooltip-only"
-    },
-    "mobile": {
-      "strictZeroOverflowAt320": true,
-      "fixedHeaderLogoForbidden": true,
-      "tableToBlockStack": true
-    }
+  "padding": {
+   "card": 20,
+   "cardMobile": 16,
+   "rowY": 14,
+   "rowX": 4,
+   "btnY": 10,
+   "btnX": 16,
+   "chipY": 9,
+   "chipX": 14,
+   "gapInline": 8,
+   "gapStack": 12,
+   "minTouchTarget": 44
+  },
+  "sticky": {
+   "headerH": 64,
+   "headerLine": 1,
+   "stickyTop": "calc(var(--lds-header-h) + var(--lds-header-line))",
+   "hostRule": "스티키 요소는 body 직계 자손이거나 부모 래퍼에 display:contents 를 준다(래퍼 높이가 sticky 를 가둔다)",
+   "subbar": "헤더 아래 바는 top: var(--lds-sticky-top) 하나로 계산한다. 두 줄이면 한 덩어리로 묶는다."
+  },
+  "overflow": {
+   "horizontalScrollForbidden": true,
+   "chipbar": "wrap",
+   "foldAfter": 12,
+   "foldAfterMobile": 9,
+   "exceptions": [
+    "지도",
+    "차트",
+    "3열 이상 비교표"
+   ],
+   "exceptionLimit": "컨테이너 폭의 1.5배 이내 + 스크롤 힌트"
+  },
+  "selection": {
+   "rule": "선택 상태는 배경을 채운다(테두리만 진하게 금지)",
+   "minContrast": "WCAG 2.2 AA 4.5:1"
+  },
+  "tabbar": {
+   "max": 5,
+   "overflowStrategy": "5번째를 '더보기'로 바꾸고 나머지는 시트에서",
+   "height": 56
+  },
+  "platform": {
+   "rule": "외부 플랫폼·기관·브랜드 이름 옆에는 그 심볼(14~16px)을 함께 둔다",
+   "symbolSize": 16,
+   "symbolSizeSm": 14,
+   "fallback": "첫 글자 마크"
   }
+ },
+ "rules": {
+  "antiBox": {
+   "nestedBoxesForbidden": true,
+   "simultaneousBgBorderShadowForbidden": true,
+   "thickLeftBorderForbidden": true,
+   "shadowUsage": "hover-and-floating-only"
+  },
+  "typography": {
+   "zeroFluff": true,
+   "mainTitle": "single-word-only",
+   "tabs": "single-word-only",
+   "explanatoryText": "tooltip-only"
+  },
+  "mobile": {
+   "strictZeroOverflowAt320": true,
+   "fixedHeaderLogoForbidden": true,
+   "tableToBlockStack": true
+  }
+ },
+ "media": {
+  "pool": "https://pyw31337.github.io/lets/assets/shared/",
+  "manifest": "https://pyw31337.github.io/lets/data/shared_media_manifest.json",
+  "helper": "https://pyw31337.github.io/lets/js/lets-media.js",
+  "boundary": "도메인 원장(판례·약관·주문·시세·경력)은 각 서비스 저장소에 두고, 여러 서비스가 재사용하는 에셋(기업·보험사·플랫폼 심볼/로고, 인물 초상화 인덱스)만 공용 풀에 누적한다."
+ }
 }

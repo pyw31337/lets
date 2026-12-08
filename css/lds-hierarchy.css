@@ -1,25 +1,28 @@
 /**
- * Let's Design System — Hierarchy Module (LDS v4.0.0)
- * 렛츠 패밀리 공통 「위계」 모듈: 여백 위계 + 글자 위계 + 머리말(로고=홈)
+ * Let's Design System — LDS v5.0.0 (위계 + 상호작용 정본 모듈)
  *
- * 왜 이 파일이 따로 있는가
- *   기존 lets-design-system.css 는 색·버튼·탭 같은 "표면"을 정의했다.
- *   이 모듈은 "부모와 자식의 관계"만 정의한다. 즉 화면의 4단 구조
- *   (페이지 > 섹션 > 그룹 > 항목)에서 간격과 글자 크기가 항상
- *   부모 > 자식 순서로 좁아지고 작아지도록 값을 고정한다.
+ * v5 는 v4 의 위계(여백·글자·머리말)를 그대로 두고, 전 서비스에서 반복된
+ * 네 가지 결함을 규칙으로 못 박는다.
+ *   ① 스티키 헤더·필터바가 상단에 붙지 못하고 공중에 뜨는 문제
+ *   ② 칩·필터·탭이 화면 폭을 넘겨 생기는 긴 가로 스크롤
+ *   ③ 선택 상태가 테두리만 진해져 눈에 안 들어오는 문제
+ *   ④ 300 미만의 얇은 글자와 답답한 패딩
+ * 그리고 v5.1 에서 두 가지를 더한다.
+ *   ⑤ 모바일 하단 탭바는 최대 5개 (초과분은 5번째 '더보기'로)
+ *   ⑥ 외부 플랫폼·기관·브랜드 이름 옆에는 그 심볼을 반드시 함께
  *
- * 절대 규칙 (숫자는 tokens/lets-design-tokens.json 의 hierarchy 와 같다)
+ * 절대 규칙
  *   여백: --lds-space-section(120) > --lds-space-group(48) > --lds-space-item(12) > --lds-space-inner(6)
- *   글자: --lds-fs-page(34) > --lds-fs-section(21) > --lds-fs-group(17) > --lds-fs-item(15) > --lds-fs-body(15) > --lds-fs-meta(13) > --lds-fs-caption(12)
- *   상단 머리말 로고는 항상 홈으로 가는 링크이며, 메뉴에 '홈' 텍스트 항목을 두지 않는다.
+ *   글자: --lds-fs-page(34) > --lds-fs-section(21) > --lds-fs-group(17) > --lds-fs-item(15) > --lds-fs-meta(13) > --lds-fs-caption(12)
+ *   굵기: 300 ~ 900 만 쓴다. 본문 400, 라벨 500~600, 제목·수치 700~900.
+ *   머리말 로고는 항상 홈 링크. 메뉴에 '홈' 텍스트 금지. 메뉴 이름 2~4자.
  *
- * 모든 서비스는 이 파일을 한 번 불러오고, 자기 CSS 의 클래스를 아래 변수에
- * 매핑하기만 한다(색·레이아웃은 서비스 고유값 유지).
- *   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-hierarchy.css?v=4.0.0">
+ * 서비스는 이 파일 하나를 불러오고, 자기 CSS 클래스를 아래 변수에 매핑한다.
+ *   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-hierarchy.css?v=5.0.0">
  */
 
 :root {
-  --lds-ds-version: "4.0.0";
+  --lds-ds-version: "5.0.0";
 
   /* ── 1. 여백 위계 (Spacing Hierarchy) ───────────────────────────── */
   /* 값은 "사이 간격"이다. 섹션 사이가 가장 넓고, 그룹 사이가 그보다
@@ -34,6 +37,20 @@
      (위 섹션 padding-bottom + 아래 섹션 padding-top = --lds-space-section). */
   --lds-pad-section: calc(var(--lds-space-section) / 2);
 
+  /* 요소 안쪽 패딩 규격 (v5) — "적당히"의 수치를 여기서 고정한다.
+     Apple HIG 44pt 터치 타깃, Toss TDS 16px 카드 패딩, Naver 14px 행 패딩을
+     교차해 잡은 값이다.  */
+  --lds-pad-card: 20px;        /* 카드 안쪽 */
+  --lds-pad-card-m: 16px;      /* 모바일 카드 */
+  --lds-pad-row-y: 14px;       /* 목록 행 위아래 */
+  --lds-pad-row-x: 4px;        /* 목록 행 좌우(구분선과 정렬) */
+  --lds-pad-btn-y: 10px;       /* 버튼 위아래 */
+  --lds-pad-btn-x: 16px;       /* 버튼 좌우 */
+  --lds-pad-chip-y: 9px;       /* 칩 위아래 */
+  --lds-pad-chip-x: 14px;      /* 칩 좌우 */
+  --lds-gap-inline: 8px;       /* 한 줄 안 요소 사이 */
+  --lds-gap-stack: 12px;       /* 줄과 줄 사이 */
+
   /* ── 2. 글자 위계 (Type Hierarchy) ──────────────────────────────── */
   --lds-fs-page: 34px;      /* 화면 제목(h1) */
   --lds-fs-section: 21px;   /* 섹션 제목 */
@@ -42,6 +59,15 @@
   --lds-fs-body: 15px;      /* 본문 */
   --lds-fs-meta: 13px;      /* 보조 정보(출처·기간) */
   --lds-fs-caption: 12px;   /* 캡션·수치 단위 */
+
+  /* 굵기는 Pretendard 300~900 안에서만 고른다(300 미만 금지). */
+  --lds-fw-light: 300;
+  --lds-fw-regular: 400;
+  --lds-fw-medium: 500;
+  --lds-fw-semibold: 600;
+  --lds-fw-bold: 700;
+  --lds-fw-extrabold: 800;
+  --lds-fw-black: 900;
 
   --lds-fw-page: 700;
   --lds-fw-section: 700;
@@ -59,6 +85,29 @@
   --lds-ink-3: #6c717b;
   --lds-ink-4: #a7abb2;
   --lds-line: #e3e3df;
+
+  /* ── 3. 스티키(고정) 층 ──────────────────────────────────────────── */
+  /* 서비스는 자기 실제 헤더 높이를 --lds-header-h 에 넣는다.
+     테두리 1px 까지 포함한 값을 --lds-sticky-top 이 만든다. */
+  --lds-header-h: 64px;
+  --lds-header-line: 1px;
+  --lds-sticky-top: calc(var(--lds-header-h) + var(--lds-header-line));
+  --lds-subbar-h: 0px;         /* 헤더 아래 보조 바가 있으면 그 높이 */
+  --lds-sticky-top-2: calc(var(--lds-sticky-top) + var(--lds-subbar-h));
+  --lds-z-header: 80;
+  --lds-z-subbar: 60;
+  --lds-z-tabbar: 70;
+
+  /* ── 4. 선택·포커스 층 ───────────────────────────────────────────── */
+  --lds-select-bg: #16181d;
+  --lds-select-ink: #ffffff;
+  --lds-select-line: #16181d;
+  --lds-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #2563eb;
+  --lds-hover-bg: #f4f5f7;
+
+  /* ── 5. 하단 탭바 (모바일) ───────────────────────────────────────── */
+  --lds-tabbar-h: 56px;
+  --lds-tabbar-max: 5;         /* 항목 5개 상한. 넘치면 5번째가 '더보기' */
 }
 
 /* 좁은 화면에서도 "섹션 > 그룹 > 항목" 비율은 유지하고 절대값만 줄인다. */
@@ -72,10 +121,12 @@
     --lds-fs-section: 19px;
     --lds-fs-group: 16px;
     --lds-fs-item: 15px;
+    --lds-pad-card: 16px;
+    --lds-pad-row-y: 12px;
   }
 }
 
-/* ── 3. 기본 프리미티브 ─────────────────────────────────────────── */
+/* ── 6. 기본 프리미티브 ─────────────────────────────────────────── */
 .lds-section {
   padding-top: var(--lds-pad-section);
   padding-bottom: var(--lds-pad-section);
@@ -134,7 +185,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ── 4. 머리말 공통 규칙: 로고 = 홈 ─────────────────────────────── */
+/* ── 7. 머리말 공통 규칙: 로고 = 홈 ─────────────────────────────── */
 /* 서비스 머리말에서 '홈' 메뉴 항목을 없애고 로고를 홈 링크로 쓴다.
    로고 링크에 aria-label 을 주어 화면 낭독기에서도 홈임을 알린다. */
 .lds-brand-home {
@@ -146,8 +197,328 @@
   font-weight: var(--lds-fw-section);
 }
 
-/* ── 5. 자기 검사용 (선택) ───────────────────────────────────────── */
+/* ── 8. 스티키: 상단에 "빈 틈 없이" 붙는 규칙 ────────────────────── */
+/*
+   왜 서비스마다 공중에 떴나
+     <div id="site-header"></div> 처럼 래퍼 안에 <header> 를 넣으면,
+     sticky 는 "가장 가까운 스크롤 조상"이 아니라 "자기 부모 박스" 안에서만
+     붙는다. 래퍼 높이가 헤더 높이(예: 67px)뿐이라 스크롤하는 순간
+     헤더는 같이 올라가 사라지고, `top: 66px` 로 붙어 있던 필터바만
+     화면 위쪽에 66px 짜리 빈 틈을 남긴 채 떠 있게 된다.
+
+   두 가지 해결 중 하나를 반드시 쓴다.
+     (a) 스티키 요소를 body 의 직계 자손으로 옮긴다.  ← 권장
+     (b) 래퍼를 `display: contents` 로 만든다(박스가 사라져 부모 제약이 없어진다).
+*/
+.lds-sticky-host,
+#site-header,
+#site-footer,
+[data-lds-mount] {
+  display: contents;
+}
+
+.lds-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--lds-z-header);
+  background: #fff;
+  border-bottom: var(--lds-header-line) solid var(--lds-line);
+}
+
+/* 헤더 바로 아래 붙는 필터바. top 을 따로 계산하지 말고 이 값을 쓴다. */
+.lds-subbar {
+  position: sticky;
+  top: var(--lds-sticky-top);
+  z-index: var(--lds-z-subbar);
+  background: #fff;
+  border-bottom: 1px solid var(--lds-line);
+}
+
+/* 보조 바가 두 줄이면(예: 검색줄 + 칩줄) 한 덩어리로 묶어 sticky 를 준다.
+   따로 sticky 를 주면 두 번째 줄이 첫 줄을 덮는다. */
+.lds-subbar-stack {
+  position: sticky;
+  top: var(--lds-sticky-top);
+  z-index: var(--lds-z-subbar);
+  background: #fff;
+}
+
+/* ── 9. 가로 스크롤 금지: 칩·필터는 접거나 줄바꿈 ────────────────── */
+/*
+   원칙: 화면 폭을 넘는 가로 스크롤을 만들지 않는다. body 에 overflow-x:hidden
+   을 걸어 가리는 것은 해결이 아니다(뒤쪽 항목을 아예 못 고르게 된다).
+   구조를 바꾼다 — 줄바꿈(wrap) + 처음 N개만 보이고 '전체 보기'로 펼침.
+
+   예외(가로 스크롤 허용): 지도, 차트, 3열 이상 비교표처럼 가로 폭 자체가
+   정보인 뷰. 이때도 컨테이너 폭의 1.5배를 넘기지 않고 스크롤 힌트를 준다.
+*/
+.lds-chipbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lds-gap-inline);
+  overflow: visible;
+}
+
+.lds-chipbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lds-gap-inline);
+}
+
+.lds-chipbar__label {
+  flex: none;
+  font-size: var(--lds-fs-caption);
+  font-weight: var(--lds-fw-semibold);
+  color: var(--lds-ink-3);
+  margin-right: 2px;
+}
+
+/* 접힌 상태: 넘치는 칩은 숨기고 '전체 보기' 버튼만 남긴다. */
+.lds-chipbar.is-folded .lds-chip--extra { display: none; }
+
+.lds-chipbar__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 var(--lds-pad-chip-x);
+  border: 1px dashed var(--lds-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lds-ink-2);
+  font-size: var(--lds-fs-meta);
+  font-weight: var(--lds-fw-semibold);
+}
+
+.lds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 36px;
+  padding: var(--lds-pad-chip-y) var(--lds-pad-chip-x);
+  border: 1px solid var(--lds-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lds-ink-2);
+  font-size: var(--lds-fs-meta);
+  font-weight: var(--lds-fw-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lds-chip:hover { background: var(--lds-hover-bg); }
+
+/* ── 10. 선택·포커스: 테두리가 아니라 "배경"으로 ─────────────────── */
+/*
+   선택된 칩·탭·세그먼트는 배경을 채운다. 테두리만 진해지면 스크롤 중인
+   화면에서 선택 상태가 보이지 않는다. 대비는 WCAG 2.2 AA(4.5:1) 이상.
+*/
+.lds-chip[aria-pressed="true"],
+.lds-chip.is-on,
+.lds-chip.is-selected {
+  background: var(--lds-select-bg);
+  border-color: var(--lds-select-line);
+  color: var(--lds-select-ink);
+  font-weight: var(--lds-fw-semibold);
+}
+
+.lds-chip.is-on span,
+.lds-chip[aria-pressed="true"] span { color: rgba(255, 255, 255, .72); }
+
+.lds-seg {
+  display: inline-flex;
+  border: 1px solid var(--lds-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  flex: none;
+}
+
+.lds-seg button {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: var(--lds-fs-meta);
+  font-weight: var(--lds-fw-medium);
+  color: var(--lds-ink-2);
+  background: transparent;
+}
+
+.lds-seg button + button { border-left: 1px solid var(--lds-line); }
+
+.lds-seg button.is-on,
+.lds-seg button[aria-pressed="true"] {
+  background: var(--lds-select-bg);
+  color: var(--lds-select-ink);
+  font-weight: var(--lds-fw-semibold);
+}
+
+.lds-tab.is-on,
+.lds-tab[aria-selected="true"],
+.lds-nav-item.is-active {
+  background: var(--lds-select-bg);
+  color: var(--lds-select-ink);
+}
+
+/* 키보드 포커스는 지우지 않는다. 테두리 대신 링으로 보여준다. */
+.lds-chip:focus-visible,
+.lds-seg button:focus-visible,
+.lds-chipbar__toggle:focus-visible,
+.lds-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--lds-focus-ring);
+}
+
+/* ── 11. 굵기 300~900: 얇은 글자 금지 ───────────────────────────── */
+/*
+   Pretendard 는 300(Light) 이하(200 ExtraLight, 100 Thin)를 화면 본문에 쓰지
+   않는다. 작은 화면에서 획이 사라져 읽히지 않기 때문이다.
+     본문 400 · 라벨/보조 500~600 · 항목 제목 600 · 섹션·수치 700
+     화면 제목 800 · 강조 수치 900
+*/
+.lds-fw-300 { font-weight: var(--lds-fw-light); }
+.lds-fw-400 { font-weight: var(--lds-fw-regular); }
+.lds-fw-500 { font-weight: var(--lds-fw-medium); }
+.lds-fw-600 { font-weight: var(--lds-fw-semibold); }
+.lds-fw-700 { font-weight: var(--lds-fw-bold); }
+.lds-fw-800 { font-weight: var(--lds-fw-extrabold); }
+.lds-fw-900 { font-weight: var(--lds-fw-black); }
+
+/* ── 12. 버튼·카드·행 기본 패딩 ─────────────────────────────────── */
+.lds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: var(--lds-pad-btn-y) var(--lds-pad-btn-x);
+  border: 1px solid var(--lds-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--lds-ink-1);
+  font-size: var(--lds-fs-meta);
+  font-weight: var(--lds-fw-semibold);
+}
+
+.lds-btn--primary {
+  background: var(--lds-select-bg);
+  border-color: var(--lds-select-line);
+  color: var(--lds-select-ink);
+}
+
+.lds-card { padding: var(--lds-pad-card); }
+
+.lds-row {
+  padding: var(--lds-pad-row-y) var(--lds-pad-row-x);
+  border-bottom: 1px solid var(--lds-line);
+}
+
+/* 모바일 터치 타깃은 44px 을 지킨다(Apple HIG · WCAG 2.2 2.5.8). */
+@media (max-width: 767px) {
+  .lds-btn, .lds-seg button { min-height: 44px; }
+  .lds-chip { min-height: 40px; }
+}
+
+/* ── 13. 모바일 하단 탭바: 최대 5개 ─────────────────────────────── */
+/*
+   항목이 5개를 넘으면 5번째를 '더보기'로 바꾸고 나머지는 시트에서 보여준다.
+   6개 이상을 한 줄에 넣으면 320px 에서 항목 폭이 46px 아래로 떨어져
+   라벨이 잘리거나 두 줄이 된다.
+*/
+.lds-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--lds-z-tabbar);
+  display: grid;
+  grid-template-columns: repeat(var(--lds-tabbar-cols, 5), minmax(0, 1fr));
+  height: calc(var(--lds-tabbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: saturate(140%) blur(12px);
+  border-top: 1px solid var(--lds-line);
+}
+
+.lds-tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: var(--lds-fw-medium);
+  color: var(--lds-ink-3);
+  text-decoration: none;
+}
+
+.lds-tabbar__item svg { width: 22px; height: 22px; }
+
+.lds-tabbar__item.is-on,
+.lds-tabbar__item[aria-current="page"] {
+  color: var(--lds-ink-1);
+  font-weight: var(--lds-fw-bold);
+}
+
+.lds-tabbar__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 14. 외부 플랫폼 표기: 이름 옆에 그 심볼 ────────────────────── */
+/*
+   쿠팡·컬리·네이버·번개장터처럼 남의 브랜드 이름을 쓰는 자리에는
+   이름만 두지 않는다. 14~16px 심볼을 함께 두어 한눈에 알아보게 한다.
+   심볼이 없으면 첫 글자 마크(.lds-platform__mark--text)로 대체한다.
+*/
+.lds-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-weight: var(--lds-fw-medium);
+  color: var(--lds-ink-2);
+}
+
+.lds-platform__mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.lds-platform--sm .lds-platform__mark { width: 14px; height: 14px; border-radius: 3px; }
+
+.lds-platform__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lds-platform__mark--text {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--lds-ink-1);
+  color: #fff;
+  font-size: 9px;
+  font-weight: var(--lds-fw-bold);
+  line-height: 1;
+}
+
+/* ── 15. 자기 검사용 (선택) ─────────────────────────────────────── */
 /* 화면에 data-lds-audit 를 켜면 위계가 뒤집힌 요소에 점선을 표시한다.
    개발·검수 중에만 사용하고 배포 화면에서는 켜지 않는다. */
 [data-lds-audit] .lds-group-title { outline: 1px dashed rgba(37, 99, 235, .35); }
 [data-lds-audit] .lds-section-title { outline: 1px dashed rgba(37, 99, 235, .6); }
+[data-lds-audit] .lds-chipbar { outline: 1px dashed rgba(220, 38, 38, .4); }
