@@ -339,8 +339,20 @@
       likesLoaded = true;
       A.emit('likes', A.likes);
       document.dispatchEvent(new CustomEvent('lets:likes'));
+      repaintSoon();
     } catch (e) { /* 오프라인 */ }
   }
+  /* 서비스가 lets:likes/lets:prefs 를 받아 목록을 다시 그리는 경우가 많다.
+     새로 그려진 버튼에도 상태(on)가 붙도록 다음 프레임에 한 번 더 칠한다. */
+  let repaintQueued = false;
+  function repaintSoon() {
+    if (repaintQueued) return;
+    repaintQueued = true;
+    const run = () => { repaintQueued = false; try { A.repaint(document); } catch (e) { /* 무시 */ } };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(run, 0));
+    else setTimeout(run, 16);
+  }
+  A.repaintSoon = repaintSoon;
   A.likesLoaded = () => likesLoaded;
   A.isLiked = function (item, app) { return !!A.likes[rkey(item, app)]; };
   A.likeFor = function (item, app) { return A.likes[rkey(item, app)] || null; };
@@ -356,6 +368,7 @@
     document.dispatchEvent(new CustomEvent('lets:likes'));
     try {
       await api('/me/likes', { method: 'PUT', body: Object.assign({ app: A.app, item, value: on ? 1 : 0 }, meta || {}) });
+      repaintSoon();
     } catch (e) {
       if (before) A.likes[key] = before; else delete A.likes[key];
       A.emit('likes', A.likes);
@@ -393,6 +406,7 @@
       prefLoaded = true;
       A.emit('prefs', A.prefs);
       document.dispatchEvent(new CustomEvent('lets:prefs'));
+      repaintSoon();
     } catch (e) { /* 오프라인 */ }
   }
   A.prefsLoaded = () => prefLoaded;
@@ -417,6 +431,7 @@
     try {
       const bodyTags = tags.length ? { tags } : {};
       await api('/me/preferences', { method: 'PUT', body: Object.assign({ app: A.app, item, value: next }, meta || {}, bodyTags) });
+      repaintSoon();
     } catch (e) {
       if (before === 0) delete A.prefs[key]; else A.prefs[key] = { value: before, tags: [], meta: { app: A.app, item } };
       A.emit('prefs', A.prefs);
