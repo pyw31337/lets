@@ -36,7 +36,7 @@
     music: [['취향 분석', 'https://pyw31337.github.io/music/taste.html'], ['내 플레이리스트', 'https://pyw31337.github.io/music/playlists.html'], ['감상 통계', 'https://pyw31337.github.io/music/stats.html']],
     art: [['내 컬렉션', 'https://pyw31337.github.io/art/collection.html'], ['화면·액자 설정', 'https://pyw31337.github.io/art/settings.html']],
     cart: [['내 장바구니·좋아요', 'https://pyw31337.github.io/cart/my/'], ['가격 트래커', 'https://pyw31337.github.io/cart/tracker/'], ['내 취향', 'https://pyw31337.github.io/cart/taste.html'], ['렛츠카트 허브', 'https://pyw31337.github.io/cart/hub/']],
-    asset: [['내 화면(좋아요·스크리너)', 'https://pyw31337.github.io/asset/#mine'], ['좋아요 종목 비교', 'https://pyw31337.github.io/asset/compare.html']],
+    asset: [['내 자산관리(주식·ETF·우리집)', 'https://pyw31337.github.io/asset/#/me'], ['좋아요 종목 비교', 'https://pyw31337.github.io/asset/compare.html']],
     people: [['인물·관계', 'https://pyw31337.github.io/people/relations.html']],
     insu: [['보험 비교', 'https://pyw31337.github.io/insu/compare.html']],
     news: [['아카이브', 'https://pyw31337.github.io/news/']],

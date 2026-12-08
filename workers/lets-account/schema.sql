@@ -163,3 +163,21 @@ CREATE TABLE IF NOT EXISTS playlist_items (
   PRIMARY KEY (playlist_id, item_id)
 );
 CREATE INDEX IF NOT EXISTS idx_items_playlist ON playlist_items(playlist_id, pos);
+
+-- 내 자산·부채 비공개 원장 — 렛츠에셋 마이페이지(#/me). 로그인 본인만 읽고 쓴다.
+-- 공개 정적 파일에는 어떤 값도 두지 않고 이 표에서만 꺼낸다(/me/assets).
+CREATE TABLE IF NOT EXISTS user_assets (
+  id               TEXT PRIMARY KEY,
+  user_id          TEXT NOT NULL,
+  category         TEXT NOT NULL,              -- stock | etf | realestate | cash | debt | pension | other
+  symbol_or_code   TEXT NOT NULL DEFAULT '',   -- 종목코드·티커 또는 단지코드
+  name             TEXT NOT NULL,
+  quantity         REAL,
+  avg_price        REAL,
+  currency         TEXT NOT NULL DEFAULT 'KRW',
+  manual_value_krw REAL,
+  meta_json        TEXT NOT NULL DEFAULT '{}',
+  created_at       TEXT NOT NULL,
+  updated_at       TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_assets_user ON user_assets(user_id, category, created_at);

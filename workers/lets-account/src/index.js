@@ -1,4 +1,4 @@
-/* 렛츠 통합 계정 허브 (lets-account) — v2 (2026-12-08)
+/* 렛츠 통합 계정 허브 (lets-account) — v3 (2026-12-08)
    pyw31337.github.io/* 의 모든 서비스가 함께 쓰는 계정·개인화·활동 백엔드.
 
    - 이메일 회원가입·로그인·로그아웃, 프로필·비밀번호 변경, 계정 삭제
@@ -7,6 +7,7 @@
    - 좋아요/싫어요(반응) + 콘텐츠 메타데이터(제목·이미지·이동 URL)
    - 최근 본 기록(recent_views) · 댓글/메모(comments) · 북마크(bookmarks)
    - 알림(notifications) · 서비스별 알림 설정(notification_prefs) · 웹 푸시 구독(push_subscriptions)
+   - 내 자산·부채 비공개 원장(user_assets · /me/assets) — 렛츠에셋 마이페이지
    - 통합 활동(내 기록 전체) · 내보내기(JSON) · 세션 관리
    - 나만의 플레이리스트·컬렉션 서버 저장
 
@@ -70,7 +71,7 @@ async function route(req, env, url, ctx) {
   const m = req.method;
 
   if (p === '/' || p === '/health') {
-    return json({ ok: true, service: 'lets-account', version: 2, db: !!env.DB, time: new Date().toISOString() });
+    return json({ ok: true, service: 'lets-account', version: 3, db: !!env.DB, time: new Date().toISOString() });
   }
   if (p === '/auth/providers' && m === 'GET') return providers(env);
   if (p === '/meta/apps' && m === 'GET') return json({ apps: APPS });
@@ -143,6 +144,24 @@ async function route(req, env, url, ctx) {
   if (p === '/me/taste' && m === 'GET') {
     const u = await requireUser(env, req);
     return myTaste(env, u, url);
+  }
+
+  /* 내 자산·부채 — 로그인한 본인만 읽고 쓰는 비공개 표(user_assets).
+     공개 페이지(정적 JS/JSON)에는 어떤 값도 두지 않는다 — 이 경로 뒤에만 있다. */
+  if (p === '/me/assets' && m === 'GET') {
+    const u = await requireUser(env, req);
+    return listAssets(env, u, url);
+  }
+  if (p === '/me/assets' && m === 'POST') {
+    const u = await requireUser(env, req);
+    return createAsset(env, u, await body(req));
+  }
+  mm = p.match(/^\/me\/assets\/([\w-]{4,48})$/);
+  if (mm) {
+    const u = await requireUser(env, req);
+    if (m === 'PUT' || m === 'PATCH') return updateAsset(env, u, mm[1], await body(req));
+    if (m === 'DELETE') return deleteAsset(env, u, mm[1]);
+    if (m === 'GET') return getAsset(env, u, mm[1]);
   }
 
   /* 최근 본 */
@@ -422,6 +441,7 @@ async function deleteAccount(env, u, b) {
   }
   const tables = ['playlist_items WHERE playlist_id IN (SELECT id FROM playlists WHERE user_id=?)', 'playlists WHERE user_id=?',
     'reactions WHERE user_id=?', 'recent_views WHERE user_id=?', 'comments WHERE user_id=?', 'bookmarks WHERE user_id=?',
+    'user_assets WHERE user_id=?',
     'notifications WHERE user_id=?', 'notification_prefs WHERE user_id=?', 'push_subscriptions WHERE user_id=?',
     'settings WHERE user_id=?', 'oauth_accounts WHERE user_id=?', 'sessions WHERE user_id=?'];
   const stmts = tables.map((t) => env.DB.prepare('DELETE FROM ' + t).bind(u.id));
@@ -580,6 +600,103 @@ async function bulkReactions(env, u, b) {
       String(x.image || x.image_url || '').slice(0, 900), String(x.target_url || '').slice(0, 900), now()));
   for (let i = 0; i < stmts.length; i += 40) await env.DB.batch(stmts.slice(i, i + 40));
   return json({ ok: true, merged: stmts.length });
+}
+
+/* ---------------------------------------------------------------- 내 자산·부채
+   비공개 표 user_assets. 로그인 본인(user_id) 범위로만 읽고 쓴다.
+   - category: stock | etf | realestate | cash | debt | pension | other(차량 등 기타)
+   - 주식·ETF: quantity·avg_price(원화 환산 평단)를 두고, 평가금액은 화면이 실시간 시세로 계산한다.
+   - 부동산·현금·연금·부채: manual_value_krw(원)를 두고, meta 에 동호수·금리·월 상환액·기준일을 담는다.
+   값은 서버에서 합산하지 않는다 — 화면과 같은 계산(시세 결합)을 할 수 없기 때문에 원장만 보관한다. */
+const ASSET_CATEGORIES = ['stock', 'etf', 'realestate', 'cash', 'debt', 'pension', 'other'];
+const ASSETS_MAX = 200;
+const ASSET_META_MAX = 8192;
+
+function numOrNull(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const x = Number(v);
+  if (!Number.isFinite(x) || x < 0 || x > 1e15) return null;
+  return Math.round(x * 1e4) / 1e4;
+}
+function assetMeta(v) {
+  if (v === null || v === undefined || v === '') return {};
+  let o = v;
+  if (typeof o === 'string') {
+    if (o.length > ASSET_META_MAX) error(400, 'meta_too_large', '메타 정보가 너무 큽니다.');
+    try { o = JSON.parse(o); } catch (e) { error(400, 'bad_meta', '메타 정보 형식이 올바르지 않습니다.'); }
+  }
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
+  const s = JSON.stringify(o);
+  if (s.length > ASSET_META_MAX) error(400, 'meta_too_large', '메타 정보가 너무 큽니다.');
+  return o;
+}
+function parseMeta(v) {
+  if (!v) return {};
+  try { const o = JSON.parse(v); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; }
+}
+function assetOut(r) {
+  return {
+    id: r.id, category: r.category, symbol_or_code: r.symbol_or_code || '', name: r.name || '',
+    quantity: r.quantity === null || r.quantity === undefined ? null : Number(r.quantity),
+    avg_price: r.avg_price === null || r.avg_price === undefined ? null : Number(r.avg_price),
+    currency: r.currency || 'KRW',
+    manual_value_krw: r.manual_value_krw === null || r.manual_value_krw === undefined ? null : Number(r.manual_value_krw),
+    meta: parseMeta(r.meta_json),
+    created_at: r.created_at, updated_at: r.updated_at,
+  };
+}
+/** 요청 본문 → 저장할 값. 기존 행이 있으면 빠진 항목은 그대로 둔다. */
+function assetFields(b, cur) {
+  const cat = String(b.category == null ? (cur ? cur.category : '') : b.category).trim().toLowerCase();
+  if (!ASSET_CATEGORIES.includes(cat)) error(400, 'bad_category', '자산 종류를 확인해 주세요.');
+  const name = String(b.name == null ? (cur ? cur.name : '') : b.name).trim().slice(0, 120);
+  if (!name) error(400, 'bad_name', '이름을 입력해 주세요.');
+  const symbol = String(b.symbol_or_code == null ? (cur ? cur.symbol_or_code : '') : b.symbol_or_code).trim().toUpperCase().slice(0, 40);
+  const currency = String(b.currency == null ? (cur ? cur.currency : 'KRW') : b.currency).trim().toUpperCase() === 'USD' ? 'USD' : 'KRW';
+  const qty = b.quantity === undefined && cur ? cur.quantity : numOrNull(b.quantity);
+  const avg = b.avg_price === undefined && cur ? cur.avg_price : numOrNull(b.avg_price);
+  const mv = b.manual_value_krw === undefined && cur ? cur.manual_value_krw : numOrNull(b.manual_value_krw);
+  const meta = b.meta === undefined && cur ? parseMeta(cur.meta_json) : assetMeta(b.meta);
+  return { cat, name, symbol, currency, qty, avg, mv, meta };
+}
+async function listAssets(env, u, url) {
+  const cat = String(url.searchParams.get('category') || '').trim().toLowerCase();
+  const rs = cat && ASSET_CATEGORIES.includes(cat)
+    ? await env.DB.prepare('SELECT * FROM user_assets WHERE user_id=? AND category=? ORDER BY category, created_at').bind(u.id, cat).all()
+    : await env.DB.prepare('SELECT * FROM user_assets WHERE user_id=? ORDER BY category, created_at').bind(u.id).all();
+  const items = (rs.results || []).map(assetOut);
+  return json({ items, count: items.length });
+}
+async function getAsset(env, u, id) {
+  const r = await env.DB.prepare('SELECT * FROM user_assets WHERE id=? AND user_id=?').bind(id, u.id).first();
+  if (!r) error(404, 'not_found', '자산을 찾을 수 없습니다.');
+  return json({ item: assetOut(r) });
+}
+async function createAsset(env, u, b) {
+  const f = assetFields(b, null);
+  const c = await env.DB.prepare('SELECT COUNT(*) AS c FROM user_assets WHERE user_id=?').bind(u.id).first();
+  if (c && c.c >= ASSETS_MAX) error(400, 'too_many_assets', `자산은 ${ASSETS_MAX}개까지만 두울 수 있습니다.`);
+  const id = uid('as_');
+  const t = now();
+  await env.DB.prepare(`INSERT INTO user_assets (id,user_id,category,symbol_or_code,name,quantity,avg_price,currency,manual_value_krw,meta_json,created_at,updated_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(id, u.id, f.cat, f.symbol, f.name, f.qty, f.avg, f.currency, f.mv, JSON.stringify(f.meta), t, t).run();
+  const r = await env.DB.prepare('SELECT * FROM user_assets WHERE id=? AND user_id=?').bind(id, u.id).first();
+  return json({ item: assetOut(r) }, 201);
+}
+async function updateAsset(env, u, id, b) {
+  const cur = await env.DB.prepare('SELECT * FROM user_assets WHERE id=? AND user_id=?').bind(id, u.id).first();
+  if (!cur) error(404, 'not_found', '자산을 찾을 수 없습니다.');
+  const f = assetFields(b, cur);
+  await env.DB.prepare(`UPDATE user_assets SET category=?,symbol_or_code=?,name=?,quantity=?,avg_price=?,currency=?,manual_value_krw=?,meta_json=?,updated_at=?
+      WHERE id=? AND user_id=?`)
+    .bind(f.cat, f.symbol, f.name, f.qty, f.avg, f.currency, f.mv, JSON.stringify(f.meta), now(), id, u.id).run();
+  const r = await env.DB.prepare('SELECT * FROM user_assets WHERE id=? AND user_id=?').bind(id, u.id).first();
+  return json({ item: assetOut(r) });
+}
+async function deleteAsset(env, u, id) {
+  const r = await env.DB.prepare('DELETE FROM user_assets WHERE id=? AND user_id=?').bind(id, u.id).run();
+  return json({ ok: true, removed: (r.meta && r.meta.changes) || 0 });
 }
 
 /* ---------------------------------------------------------------- 최근 본 */
@@ -871,19 +988,21 @@ async function internalNotify(env, req) {
 
 /* ---------------------------------------------------------------- 내보내기·세션·활동 */
 async function exportData(env, u) {
-  const [reactions, views, comments, bookmarks, notifications, playlists, settings] = await Promise.all([
+  const [reactions, views, comments, bookmarks, notifications, playlists, assets, settings] = await Promise.all([
     env.DB.prepare('SELECT * FROM reactions WHERE user_id=?').bind(u.id).all(),
     env.DB.prepare('SELECT * FROM recent_views WHERE user_id=? ORDER BY viewed_at DESC').bind(u.id).all(),
     env.DB.prepare('SELECT * FROM comments WHERE user_id=? ORDER BY created_at DESC').bind(u.id).all(),
     env.DB.prepare('SELECT * FROM bookmarks WHERE user_id=? ORDER BY created_at DESC').bind(u.id).all(),
     env.DB.prepare('SELECT * FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 2000').bind(u.id).all(),
     env.DB.prepare('SELECT id,app,name,desc,created_at,updated_at FROM playlists WHERE user_id=?').bind(u.id).all(),
+    env.DB.prepare('SELECT * FROM user_assets WHERE user_id=? ORDER BY category,created_at').bind(u.id).all(),
     getSettings(env, u.id),
   ]);
   return json({
     exported_at: now(),
     user: publicUser(u),
     settings,
+    assets: (assets.results || []).map(assetOut),
     likes: bookmarks.results || [],
     preferences: reactions.results || [],
     reactions: reactions.results || [],
