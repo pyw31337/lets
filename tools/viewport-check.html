@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뷰포트 검수 · Let's DS</title>
+<style>
+  html,body{margin:0;height:100%;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0}
+  .bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:#111827;border-bottom:1px solid #1f2937;font-size:12px}
+  .bar b{font-weight:700;color:#fff}
+  .bar a,.bar span{color:#93a9f5;text-decoration:none}
+  .bar .sep{color:#374151}
+  .stage{height:calc(100% - 44px);overflow:auto;display:flex;justify-content:center;background:#1f2937}
+  iframe{border:0;background:#fff;height:100%;flex:none}
+  .w{display:flex;gap:4px;margin-left:auto}
+  .w button{font:inherit;font-size:11px;padding:4px 8px;border-radius:4px;border:1px solid #374151;background:#1f2937;color:#cbd5e1;cursor:pointer}
+  .w button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>뷰포트 검수</b>
+  <span class="sep">|</span>
+  <a id="u" href="#" target="_blank" rel="noopener">대상 열기</a>
+  <span id="now"></span>
+  <div class="w" id="w">
+    <button data-w="1440">1440</button>
+    <button data-w="768">768</button>
+    <button data-w="390">390</button>
+    <button data-w="320">320</button>
+  </div>
+</div>
+<div class="stage"><iframe id="f" title="대상 화면" src="about:blank"></iframe></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const target = q.get('u') || 'https://pyw31337.github.io/news/';
+  let w = Number(q.get('w')) || 390;
+  const f = document.getElementById('f');
+  const now = document.getElementById('now');
+  const link = document.getElementById('u');
+  function apply() {
+    f.style.width = w + 'px';
+    f.src = target;
+    now.textContent = w + 'px';
+    link.href = target;
+    document.querySelectorAll('.w button').forEach(b => b.classList.toggle('on', Number(b.dataset.w) === w));
+    const u = new URL(location.href); u.searchParams.set('u', target); u.searchParams.set('w', w);
+    history.replaceState(null, '', u);
+  }
+  document.getElementById('w').addEventListener('click', e => {
+    const b = e.target.closest('button[data-w]'); if (!b) return;
+    w = Number(b.dataset.w); apply();
+  });
+  apply();
+</script>
+</body>
+</html>
