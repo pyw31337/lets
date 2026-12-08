@@ -866,6 +866,8 @@
 
   let searchEls = null;
   function openSearch(q) {
+    // 서비스가 자기 검색(비공개 일정·계정 데이터 등)을 열도록 지정했으면 그것을 먼저 연다
+    if (SEARCH_CONF.trigger && nativeSearch(q)) return;
     const m = ensureModal();
     m.setAttribute('aria-label', (APPS[APP] || '렛츠') + ' 검색');
     const s = sheet();
@@ -943,6 +945,18 @@
       openSearch();
     }
   });
+
+  /* ?q= 로 들어오면 페이지의 검색창에 그 말을 넣어 둔다 (결과 링크가 검색으로 이어지게) */
+  function applyQueryParam() {
+    let q = '';
+    try { q = new URLSearchParams(location.search).get('q') || ''; } catch (e) { return; }
+    if (!q) return;
+    const inp = [...document.querySelectorAll('input[type="search"], #q')].find((el) => el.offsetParent !== null);
+    if (!inp || inp.value === q) return;
+    inp.value = q;
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }
 
   A.confirm = function (message, opts) {
     return new Promise((resolve) => {
@@ -1591,6 +1605,8 @@
       setTimeout(() => { if (!document.querySelector('[data-lets-account]')) floatingLauncher(); }, 2500);
     }
     A.init();
+    applyQueryParam();
+    setTimeout(applyQueryParam, 1600);
     if (cardObserver) cardObserver.observe(document.documentElement, { childList: true, subtree: true });
     // 페이지 안에 <div data-lets-comments> 가 있으면 댓글 상자를 붙인다
     const slots = document.querySelectorAll('[data-lets-comments]');
