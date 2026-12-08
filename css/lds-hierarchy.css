@@ -522,3 +522,58 @@
 [data-lds-audit] .lds-group-title { outline: 1px dashed rgba(37, 99, 235, .35); }
 [data-lds-audit] .lds-section-title { outline: 1px dashed rgba(37, 99, 235, .6); }
 [data-lds-audit] .lds-chipbar { outline: 1px dashed rgba(220, 38, 38, .4); }
+
+/* ── 16. 근거·출처·한계 안내: 본문에서 빼고 페이지 최하단 접힘 ───── */
+/*
+   '근거와 한계', '출처 및 기준', '안내·주의' 블록을 본문 중간이나 탭 위에 두지 않는다.
+   읽는 사람이 먼저 봐야 하는 것은 내용이고, 근거는 확인하려는 사람만 펼친다.
+   꼭 필요할 때만 페이지 최하단에 작은 글씨 + 기본 접힘(<details>)으로 둔다.
+*/
+.lds-meta-fold {
+  margin-top: var(--lds-space-group);
+  border-top: 1px solid var(--lds-line);
+  font-size: var(--lds-fs-caption);
+  color: var(--lds-ink-3);
+}
+
+.lds-meta-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--lds-fs-caption);
+  font-weight: var(--lds-fw-medium);
+  color: var(--lds-ink-3);
+}
+
+.lds-meta-fold > summary::-webkit-details-marker { display: none; }
+.lds-meta-fold > summary::after { content: "▾"; margin-left: auto; font-size: 10px; transition: transform .15s; }
+.lds-meta-fold[open] > summary::after { transform: rotate(180deg); }
+
+.lds-meta-fold__body {
+  padding: 0 0 16px;
+  max-width: 72ch;
+  font-size: var(--lds-fs-caption);
+  line-height: 1.75;
+  color: var(--lds-ink-3);
+}
+
+.lds-meta-fold__body p { margin: 0 0 6px; }
+.lds-meta-fold__body b { color: var(--lds-ink-2); font-weight: var(--lds-fw-semibold); }
+.lds-meta-fold__body a { color: inherit; text-decoration: underline; }
+
+/* ── 17. 심볼·로고 모서리 ───────────────────────────────────────── */
+/* 꽉 찬 사각 심볼(삼성화재·AIG·ABL 등)이 뾰족해 보이지 않게 22%(최소 4px) 라운드. */
+.lds-symbol, .lds-symbol img {
+  border-radius: 22%;
+  overflow: hidden;
+}
+
+.lds-brand-mark {
+  border-radius: 5px;
+  overflow: hidden;
+  object-fit: contain;
+}
