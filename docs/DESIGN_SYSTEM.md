@@ -10,7 +10,8 @@
 [#32537] "모바일 하단 탭바 최대 5개" · [#32551] "외부 플랫폼은 심볼 동반" ·
 [#32607] "도메인 원장 vs 공용 에셋 풀 경계" ·
 [#33197] "머리말 두 수직선 안에 모든 내용 · 제목 1줄 · 긴 글 문단"(§13, v5.2) ·
-[#33374] "헤더는 공용 메뉴만, 개인화는 마이페이지로"(§14) · [#33399] "모바일 우측 버튼 순서·크기·테두리"(§15)
+[#33374] "헤더는 공용 메뉴만, 개인화는 마이페이지로"(§14) · [#33399] "모바일 우측 버튼 순서·크기·테두리"(§15) ·
+2026-12-08 "배지·칩 텍스트 정중앙 정렬 — 전 서비스 공통 규칙"(§17, v5.4)
 
 ---
 
@@ -530,3 +531,88 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 
 * 이미지에는 장식이므로 `alt=""`(이름은 링크의 `aria-label`·워드마크가 담당)를 준다.
 * 파비콘 오브제는 색이 있는 3D 오브제다. 흑백으로 바꾸지 않는다 — 서비스의 유일한 색 표식이다.
+
+---
+
+## 17. 배지 · 칩 · 태그는 테두리 안에서 가로·세로 정중앙 (v5.4 · 절대 규칙)
+
+배지 안의 글자가 위로 붙어 보이는 것은 취향 문제가 아니라 **정렬 버그**다.
+2026-12-08 렛츠로 형량 화면(`law/cases.html?view=sentence`, 형량 구간 칩 `전체 4,934` ·
+`20년 이상 72` …)에서 글자가 34px 칩의 위쪽에 붙어 보였다. 원인은 `align-items: baseline` 이었다 —
+글자가 칩 높이의 위쪽 기준선에 매달려 아래로 15px 가 비었다. 사용자 지시로 **전 서비스 공통 규칙**으로 못 박는다.
+
+> "뱃지 같은 ui는 테두리 영역내의 텍스트 상하단과 좌우측 여백이 동일하게 맞춰서
+> 가로중앙 세로중앙으로 보일수 있게 수정해줘. 이건 디자인 규칙이니 모든 서비스 공통적용이야" — 박영우, 2026-12-08
+
+### 17.1 규칙 (단일행 배지·칩·태그·필터 알약)
+
+| 항목 | 값 |
+|---|---|
+| 표시 | `display: inline-flex` |
+| 세로 정렬 | `align-items: center` — **`baseline` 금지** |
+| 가로 정렬 | `justify-content: center` (고정 폭 알약은 필수) |
+| 줄 높이 | `line-height: 1` |
+| 세로 여백 | 상·하 **같은 값** (`padding-block`, 예: 4px / 3px). 기준선 보정용 `padding-bottom` 가산 금지 |
+| 가로 여백 | 좌·우 **같은 값** (`padding-inline`, 예: 10px / 12px) |
+| 높이 | 고정 높이는 `height` 대신 `min-height` (같은 값). 글자가 커져도 잘리지 않는다 |
+| 간격 | 여러 개가 한 줄에 흐를 때는 **컨테이너 `gap`**. 칩마다 `margin` 으로 간격을 만들지 않는다 |
+| 숫자 | 텍스트+숫자 칩은 숫자에 `font-variant-numeric: tabular-nums`. `sup`·`vertical-align` 로 밀어 올리지 않는다 |
+| 다크모드 | 같은 규칙. 바뀌는 것은 배경·테두리 토큰뿐 |
+
+```css
+/* 허용 — 정중앙 정렬 */
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1; min-height: 34px;          /* height: 34px 였다면 min-height 로 */
+  padding: 0 12px;                            /* 좌우 같은 값 */
+}
+.chip .num { font-variant-numeric: tabular-nums; }
+
+/* 금지 1 — 기준선 정렬(글자가 위로 붙는다) */
+.chip { display: inline-flex; align-items: baseline; height: 34px; padding: 0 12px; }
+/* 금지 2 — padding 으로 기준선 보정 */
+.chip { padding: 0 12px 2px; }
+/* 금지 3 — 칩마다 margin 으로 간격 */
+.chip + .chip { margin-left: 6px; }          /* → 컨테이너 { display:flex; gap:6px } */
+```
+
+### 17.2 예외 — 앞에 아이콘·로고·점이 붙는 알약
+
+로고나 점이 앞에 오는 알약(`.ins-chip` · `.pp` · `.ehead-badge` 등)은 아이콘 쪽 여백이
+글자 쪽보다 작을 수 있다(아이콘과 글자 사이는 `gap`). **세로 여백은 반드시 상하 동일**,
+가로는 "아이콘–글자" 시각 균형을 위해 비대칭을 허용한다. 아이콘은 `flex:none` 으로 둔다.
+
+### 17.3 어디에 있나
+
+* 기본값(특이성 0): 각 서비스 공용 CSS 끝의 `:where(.lds-chip, .lds-badge, .chip, .badge, .tag, .pill)` 블록
+  (`:where()` 라 서비스가 정의한 규칙이 항상 이긴다 — 새 컴포넌트가 자동으로 규칙을 물려받는다).
+* 서비스별 실제 클래스는 각 저장소 CSS 에서 **직접** 고쳤다(2026-12-08).
+
+### 17.4 검수 (실측)
+
+`getBoundingClientRect` + `getComputedStyle` 로 잰다. 텍스트 범위(`Range.getClientRects()`)의
+합집합 상자와 테두리 안쪽 상자를 비교해:
+
+1. **위 여백 − 아래 여백 ≤ 1px** (세로 정중앙)
+2. **왼 여백 − 오른 여백 ≤ 1px** (가로 정중앙)
+3. `align-items: baseline` 인 배지 **0건**
+
+1440px·390px 두 폭에서 확인한다. 눈에 보이는 정렬은 요소를 픽셀로 캡처해 글자 잉크의 상하 여백을
+재는 방법으로 교차검증한다(렛츠로 형량 칩: 전 3px/18px → 후 10px/11px).
+
+### 17.5 적용 현황 (2026-12-08)
+
+| 서비스 | 저장소 | 고친 배지 클래스(예) |
+|---|---|---|
+| 렛츠로 | `law` | `.an-grade`(형량 칩, baseline→center) · `.an-tag` · `.chip` · `.tag-c` · `.lds-chip` · `.lds-badge` |
+| 렛츠인슈 | `insu` | `.ins-chip` · `.badge-v3` · `.chip` · `.badge` · `.out-chip` · `.rul__tag` · `.doc-pill` · `.news-filters button` |
+| 렛츠카트 | `cart` | `.chip` · `.badge` · `.platform-count` · `.hd-chip` · `.hd-src-badge` · `.rcp-badge` · `.userpill` |
+| 렛츠에셋 | `asset` | `.chip` · `.pill` · `.tag` · `.apill(baseline→center)` · `.devpill` · `.lds-chip` |
+| 렛츠피플 | `people` | `.chip` · `.herochip` · `.info-chip` · `.account-badge` · `.why-tag` |
+| 렛츠뮤직 | `music` | `.chip` · `.vz-chip` · `.licbadge` · `.badge-g` · `.dchip` · `.ai-badge` |
+| 렛츠아트 | `art` | `.chip` · `.badge` |
+| 렛츠뉴스 | `news` | `.chip` · `.tag` · `.rchip` · `.ehero-badge` · `.press-sym-pill` · `.ds-tag` · `.schip` 등 38종 |
+| 렛츠뷰 | `cctv` | `.quality-badge` · `.world-tour-list-chip` · `.world-tour-source-tag` · `.weather-pill` |
+| 렛츠헤어 | `hair` | `.lh-chip` · `.time-badge` · `.time-style-tag` · `.discount` · 카탈로그 `.pill`·`.tag` |
+| 렛츠픽·미트 | `meat` | `.stale-badge` |
+| 렛츠허브 | `lets` | `.lds-chip` · `.lds-badge` · `.lauth-chip` |
