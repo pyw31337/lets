@@ -10,6 +10,15 @@
  * 그리고 v5.1 에서 두 가지를 더한다.
  *   ⑤ 모바일 하단 탭바는 최대 5개 (초과분은 5번째 '더보기'로)
  *   ⑥ 외부 플랫폼·기관·브랜드 이름 옆에는 그 심볼을 반드시 함께
+ * v5.2 에서는 화면의 뼈대를 세 가지 절대 규칙으로 못 박는다. (§18)
+ *   ⑦ 수직 레일 정렬 — 머리말 로고 왼쪽 끝·우측 끝의 두 수직선 안에 모든 내용
+ *   ⑧ 페이지 제목 1줄 원칙 — 폭이 남는데 <br>·max-width 로 꺾지 않는다
+ *   ⑨ 긴 글 문단 원칙 — 3~4줄 넘는 본문은 읽기 폭(66ch)과 단락으로 나눈다
+ *
+ * §18 은 "왜 어긋나는가"까지 적었다. 실제로 전 서비스가 같은 방식으로 틀렸다:
+ *   머리말은 컨테이너 padding-inline 을 지키는데, 본문 페이지 머리(page-head)가
+ *   padding: 44px 0 0 처럼 좌우 값을 0으로 덮어써 본문만 24~40px 왼쪽으로 튀어나왔다.
+ *   → 좌우 여백은 padding-inline 으로만 만지고, 세로 값은 padding-block 으로 준다.
  *
  * 절대 규칙
  *   여백: --lds-space-section(120) > --lds-space-group(48) > --lds-space-item(12) > --lds-space-inner(6)
@@ -576,4 +585,80 @@
   border-radius: 5px;
   overflow: hidden;
   object-fit: contain;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   18. 수직 레일 정렬 · 제목 1줄 · 긴 글 문단 (LDS v5.2 · 절대 규칙)
+   ──────────────────────────────────────────────────────────────────────
+   화면의 뼈대는 머리말이 정한다. 머리말 안쪽 컨테이너의 **로고 왼쪽 끝**과
+   **오른쪽 끝 액션**이 두 개의 수직선이고, 브레드크럼·제목·본문·카드·표·필터바·
+   꼬리말까지 모든 내용이 그 두 선 **안**에서 시작하고 끝난다. 어느 한 줄이라도
+   1px 이라도 밖으로 나가면 그 화면은 무너진 것으로 본다(사용자 지시, 2026-12-08).
+
+   어긋나는 원인은 거의 하나다. 페이지 머리에 `padding: 44px 0 0` 같은
+   **좌우 0을 포함한 padding 단축 표기**를 쓰면 컨테이너의 padding-inline 이
+   지워진다. 좌우는 `padding-inline`, 세로는 `padding-block` 으로만 만진다.
+
+   서비스는 머리말과 본문이 **같은 --lds-rail-gutter / --lds-rail-max** 를 쓰면
+   1px 오차 없이 맞는다. 값을 두 벌로 두지 않는다.
+   ────────────────────────────────────────────────────────────────────── */
+:root {
+  --lds-rail-max: 1360px;                 /* 머리말·본문 공통 최대 폭 */
+  --lds-rail-gutter: clamp(16px, 3.2vw, 40px);  /* 좌우 기준 여백(16 → 40) */
+  --lds-read-width: 66ch;                 /* 긴 글 읽기 폭 (한글 40~46자) */
+  --lds-read-width-wide: 72ch;            /* 표·스펙이 섞인 설명 */
+  --lds-read-width-narrow: 56ch;          /* 인용·요약 */
+}
+
+/* 머리말과 본문이 함께 쓰는 컨테이너. max-width 와 좌우 여백을 한 곳에서 정한다. */
+.lds-rail {
+  width: 100%;
+  max-width: var(--lds-rail-max);
+  margin-inline: auto;
+  padding-inline: var(--lds-rail-gutter);
+}
+.lds-rail--wide { max-width: none; }      /* 3열 비교표·지도처럼 폭이 정보인 뷰 */
+
+/* 섹션 배경(캔버스)은 화면 끝까지 채우되, 안쪽 내용은 레일을 지킨다.
+   <section class="lds-canvas"><div class="lds-rail">…</div></section> */
+.lds-canvas { background: var(--lds-space-section-hairline); }
+.lds-canvas > .lds-rail { padding-block: var(--lds-pad-section); }
+/* 컨테이너 안에서 배경만 밖으로 빼고 싶을 때(음수 마진) — 안쪽 여백으로 되돌린다. */
+.lds-canvas-bleed {
+  margin-inline: calc(-1 * var(--lds-rail-gutter));
+  padding-inline: var(--lds-rail-gutter);
+}
+
+/* 제목: 폭이 남으면 한 줄. 좁아질 때만 자연스럽게 꺾인다.
+   <br> 로 줄을 만들지 않고, max-width 로 폭을 묶지 않는다.
+   꺾여야 할 때는 balance 로 두 줄의 길이를 고르게 만든다. */
+.lds-title {
+  max-width: none;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* 좁은 화면에서만 강제로 한 줄을 유지하고 싶을 때(메뉴 이름 등) */
+.lds-title--nowrap { white-space: nowrap; }
+
+/* 긴 글: 화면 끝까지 늘어지지 않게 읽기 폭을 주고, 문단 사이를 띄운다. */
+.lds-prose {
+  max-width: var(--lds-read-width);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.lds-prose--wide { max-width: var(--lds-read-width-wide); }
+.lds-prose--narrow { max-width: var(--lds-read-width-narrow); }
+.lds-prose > p { margin: 0 0 0.85em; line-height: var(--lds-lh-body); text-wrap: pretty; }
+.lds-prose > p:last-child { margin-bottom: 0; }
+/* 문단 안에서 숨을 쉬어야 하는 자리(나열·조건)는 줄바꿈을 허용한다. */
+.lds-prose > p + p { margin-top: var(--lds-gap-stack); }
+/* 3줄을 넘길 것 같은 짧은 요약은 2줄에서 끊고 툴팁·상세로 보낸다. */
+.lds-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lds-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 검수용: data-lds-audit 를 켜면 레일 두 선을 그려 눈으로 확인한다. */
+[data-lds-audit] .lds-rail {
+  outline: 1px dashed rgba(37, 99, 235, .35);
+  outline-offset: calc(-1 * var(--lds-rail-gutter));
 }
