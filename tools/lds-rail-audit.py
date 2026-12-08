@@ -41,14 +41,16 @@ PROBE = r"""
   let railL = null, railR = null, logoRect = null, headerRect = null;
   if (header) {
     headerRect = header.getBoundingClientRect();
-    const logoEl = header.querySelector('.brand, .logo, .la-brand, [class*="brand__mark"], [class*="brand"], [class*="logo"], a[href="index.html"], a[href="./"], a[href="/"]');
-    logoRect = logoEl && vis(logoEl) ? logoEl.getBoundingClientRect() : null;
+    const logoEl = header.querySelector('.brand, .logo, .la-brand, .brand__sym, .brand-sym, [class*="brand__mark"], [class*="brand"], [class*="logo"], a[href="index.html"], a[href="./"], a[href="/"]');
+    logoRect = logoEl && vis(logoObj(logoEl)) ? logoObj(logoEl).getBoundingClientRect() : null;
+    const hpr = parseFloat(getComputedStyle(header).paddingRight) || 0;
+    // 레일 오른쪽 = 머리말 안에서 가장 오른쪽에 있는 글자/조작 요소의 오른쪽 끝
     let maxR = -Infinity, minL = Infinity;
     const walker = document.createTreeWalker(header, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = walker.nextNode())) {
-      if (!n.textContent.trim()) continue;
-      const rng = document.createRange(); rng.selectNodeContents(n);
+    let tn;
+    while ((tn = walker.nextNode())) {
+      if (!tn.textContent.trim()) continue;
+      const rng = document.createRange(); rng.selectNodeContents(tn);
       for (const r of rng.getClientRects()) { if (r.width < 1) continue; maxR = Math.max(maxR, r.right); minL = Math.min(minL, r.left); }
     }
     for (const el of header.querySelectorAll('button, a, svg, input')) {
@@ -57,8 +59,9 @@ PROBE = r"""
       if (r.width >= headerRect.width - 1) continue;
       maxR = Math.max(maxR, r.right); minL = Math.min(minL, r.left);
     }
-    railL = logoRect ? logoRect.left : minL;
-    railR = maxR;
+    railL = logoRect ? logoRect.left : (isFinite(minL) ? minL : headerRect.left + (parseFloat(getComputedStyle(header).paddingLeft) || 0));
+    railR = isFinite(maxR) ? maxR : headerRect.right - hpr;
+    if (railR < railL + 120) railR = headerRect.right - hpr;   // 우측 요소가 없는 머리말
   }
   const mainEl = document.querySelector('main') || document.body;
   const inScroll = (el) => {
