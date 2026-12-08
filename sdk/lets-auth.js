@@ -822,10 +822,6 @@
           <p class="lauth-err" data-err hidden></p>
           <button type="submit" class="lauth-b1 wide" data-submit>${mode === 'signup' ? '계정 만들기' : '로그인'}</button>
         </form>
-        <div class="lauth-row between lauth-quick">
-          <button type="button" class="lauth-t3" data-theme-toggle>${A.settings.theme === 'dark' ? '밝게 보기' : '어둡게 보기'}</button>
-          <button type="button" class="lauth-t3" data-fs-toggle>글자 ${A.settings.font_scale === 'md' ? '크게' : '보통'}</button>
-        </div>
         <p class="lauth-switch">${mode === 'signup'
           ? '이미 계정이 있나요? <button type="button" data-mode="login">로그인</button>'
           : '처음이신가요? <button type="button" data-mode="signup">계정 만들기</button>'}</p>
@@ -836,8 +832,6 @@
     const submit = s.querySelector('[data-submit]');
     const showErr = (msg) => { err.hidden = false; err.textContent = msg; };
     s.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => renderLogin(s, b.dataset.mode)));
-    s.querySelector('[data-theme-toggle]').addEventListener('click', () => { A.setSettings({ theme: A.settings.theme === 'dark' ? 'light' : 'dark' }); renderLogin(s, mode); });
-    s.querySelector('[data-fs-toggle]').addEventListener('click', () => { A.setSettings({ font_scale: A.settings.font_scale === 'md' ? 'lg' : 'md' }); renderLogin(s, mode); });
     A.providersInfo().then((p) => {
       if (!p) return;
       s.querySelectorAll('[data-pv]').forEach((b) => {
