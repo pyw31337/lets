@@ -310,6 +310,7 @@ LetsMedia.personPhoto("Q…");         // → 인물 초상화 URL (없으면 nu
    실제로 열리는가(있는데 안 보이면 없는 것과 같다)
 13. **헤더 공용 메뉴**: 상단 내비게이션에 개인화 메뉴(좋아요·내 자산·내 취향·마이페이지) **0개**,
    공용 메뉴 **5개 이하** (§14)
+15. **로고 오브제**: 헤더 로고 왼쪽에 배경 없는 파비콘 오브제 22px, 워드마크와 8px 간격 (§16)
 14. **모바일 우측 4버튼**: `검색 → 알림 → 마이페이지 → ☰` 순서(☰ 가 맨 끝), 세 아이콘 같은 크기,
    버튼 테두리 **0개** (§15)
 
@@ -500,3 +501,32 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 
 테두리 박스를 연속으로 세우면 **면이 쪼개져** 가독성과 심미성이 함께 떨어진다(사용자 지시).
 상태는 테두리가 아니라 배경·색으로 보여준다(§5 와 같은 원칙).
+
+## 16. 상단 로고 = 배경 없는 파비콘 오브제 + 서비스명 워드마크 (v5.3)
+
+앱아이콘·파비콘은 서비스마다 이미 만들어 두었다. 그런데 헤더 로고는 글자만 있거나
+검은 사각형·라운드 박스 위에 흰 글리프를 얹은 형태가 많았다. **로고 좌측에는 그 서비스의
+파비콘에서 배경(사각·원형 판)을 뺀 오브제만** 둔다(사용자 지시 2026-12-08, [#33410]).
+
+| 항목 | 규칙 |
+|---|---|
+| 소스 | 서비스 저장소의 `favicon-64.png` (투명 배경 PNG). 없으면 `favicon.ico` 에서 64px 로 만든다 |
+| 크기 | **22px** (20~24 허용), `object-fit: contain` |
+| 간격 | 워드마크와 **8px** |
+| 정렬 | 오브제 왼쪽 끝 = 본문 왼쪽 끝(수직 레일 §13.1). `.brand` 는 `inline-flex; align-items:center` |
+| 금지 | 검정/회색 사각형·원형 판 배경, 이모지 대체, 글자만 있는 로고 |
+
+```html
+<a class="brand" href="./" aria-label="렛츠인슈 홈">
+  <img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">
+  <span class="brand__word">렛츠인슈</span>
+</a>
+```
+
+```css
+.brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand-sym { width: 22px; height: 22px; object-fit: contain; flex: none; }
+```
+
+* 이미지에는 장식이므로 `alt=""`(이름은 링크의 `aria-label`·워드마크가 담당)를 준다.
+* 파비콘 오브제는 색이 있는 3D 오브제다. 흑백으로 바꾸지 않는다 — 서비스의 유일한 색 표식이다.
