@@ -509,3 +509,54 @@ html[data-theme="dark"][data-lets-app="news"] .filters button.on { background: #
 html[data-theme="dark"][data-lets-app="news"] .chip.person,
 html[data-theme="dark"][data-lets-app="news"] .chip.place,
 html[data-theme="dark"][data-lets-app="news"] .chip.org { background: #242b3e; }
+
+/* ───────────────────────── 검색 (모든 서비스 머리말 우측 끝 [검색]) */
+.lauth-searchbtn { padding: 0 10px 0 8px; }
+.lauth-searchbtn .lauth-i { width: 15px; height: 15px; opacity: .9; }
+@media (max-width: 560px) {
+  .lauth-searchbtn {
+    width: 32px; height: 32px; padding: 0; justify-content: center;
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+  }
+}
+@media (max-width: 420px) {
+  .lauth-slot { gap: 2px; }
+  .lauth-slot .lauth-btn { padding: 0 8px; }
+  .lauth-slot .lauth-searchbtn, .lauth-slot .lauth-btn.is-user { padding: 0; }
+}
+
+.lauth-sform {
+  display: flex; align-items: center; gap: 10px; flex: none;
+  padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--lauth-line);
+}
+.lauth-si { display: grid; place-items: center; color: var(--lauth-mut); flex: none; }
+.lauth-si .lauth-i { width: 18px; height: 18px; }
+.lauth-sinput {
+  flex: 1; min-width: 0; height: 38px; border: 0; background: transparent;
+  color: var(--lauth-ink); font: inherit; font-size: 15.5px; letter-spacing: -.01em; outline: none;
+}
+.lauth-sinput::placeholder { color: var(--lauth-mut); }
+.lauth-sinput::-webkit-search-cancel-button { -webkit-appearance: none; }
+.lauth-sbody { overflow: auto; min-height: 0; flex: 1; max-height: min(64vh, 560px); }
+.lauth-slist { padding: 2px 0; }
+.lauth-sr {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 1px;
+  align-items: center; padding: 11px 20px; border-bottom: 1px solid var(--lauth-line);
+  color: inherit; text-decoration: none; transition: background .14s;
+}
+.lauth-sr:last-child { border-bottom: 0; }
+.lauth-sr:hover, .lauth-sr:focus-visible { background: var(--lauth-bg2); outline: none; }
+.lauth-srt { font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lauth-srd { font-size: 11.5px; color: var(--lauth-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lauth-sr mark { background: color-mix(in srgb, var(--lauth-accent) 20%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.lauth-sgo { grid-column: 2; grid-row: 1 / span 2; width: 14px; height: 14px; color: var(--lauth-mut); opacity: .5; }
+.lauth-sfoot {
+  display: flex; justify-content: space-between; gap: 10px; flex: none;
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--lauth-line);
+  font-size: 11.5px; color: var(--lauth-mut); font-variant-numeric: tabular-nums;
+}
+.lauth-b2.sm { height: 30px; padding: 0 12px; font-size: 12px; margin-top: 12px; }
+@media (max-width: 560px) {
+  .lauth-sform { padding-top: 14px; }
+  .lauth-sinput { font-size: 16px; }
+}

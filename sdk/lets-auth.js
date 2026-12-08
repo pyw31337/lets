@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261209a';
+  const VERSION = '20261209b';
 
   const APPS = {
     lets: '렛츠허브', news: '뉴스보드', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -551,6 +551,7 @@
     thumbUp: '<path d="M7 21V9l4.2-6 1.3 1a3 3 0 0 1 1 2.3V9h4.2a2 2 0 0 1 2 2.4l-1.2 7A2.2 2.2 0 0 1 16.3 20H7Z"/><path d="M3 9h4v12H3z"/>',
     thumbDown: '<path d="M17 3v12l-4.2 6-1.3-1a3 3 0 0 1-1-2.3V15H6.3a2 2 0 0 1-2-2.4l1.2-7A2.2 2.2 0 0 1 7.7 4H17Z"/><path d="M21 15h-4V3h4z"/>',
     bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/>',
     star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/>',
     note: '<path d="M4 4h16v12l-4 4H4z"/><path d="M8 9h8M8 13h5"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -595,13 +596,15 @@
 
   /* ------------------------------------------------------------ 상단 바 */
   const BELL = `<button type="button" class="lauth-bell" data-lauth="bell" aria-label="알림" title="알림">${svg('bell')}<span class="lauth-dot" hidden></span></button>`;
+  /* 검색은 모든 서비스의 머리말 우측 끝, 로그인 바로 왼쪽에 같은 모양으로 선다 */
+  const SEARCH = `<button type="button" class="lauth-btn lauth-searchbtn" data-lauth="search" aria-haspopup="dialog" aria-label="검색" title="검색 — 이 서비스의 내용에서 찾기">${svg('search')}<span class="lauth-bn">검색</span></button>`;
 
   function barHtml() {
     const u = A.user;
     if (!u) {
-      return `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
+      return SEARCH + `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
     }
-    return BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" title="마이페이지 — 내 활동·알림·설정">
+    return SEARCH + BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" title="마이페이지 — 내 활동·알림·설정">
       <span class="lauth-av">${esc((u.name || u.email || '?').trim().slice(0, 1).toUpperCase())}</span>
       <span class="lauth-bn">마이페이지</span></button>`;
   }
@@ -743,6 +746,7 @@
     m.classList.remove('on');
     document.documentElement.classList.remove('lauth-lock');
     setTimeout(() => m.remove(), 220);
+    searchEls = null;
     if (modalCleanup) { modalCleanup(); modalCleanup = null; }
     A.emit('panel', false);
   }
@@ -782,6 +786,163 @@
   }
   A.openPanel = openPanel;
   A.openActivity = function (tab) { if (tab) { activeTab = tab === 'alerts' ? 'alerts' : 'activity'; if (tab !== 'alerts') activitySub = tab; } openPanel('activity'); };
+
+  /* ------------------------------------------------------------ 검색
+     머리말 우측 끝 [검색] 버튼 하나로 모든 서비스가 같은 검색 창을 쓴다.
+     찾는 대상은 그 서비스의 search-index.json — 작품·상품·공연·인물·일정처럼
+     그 서비스가 실제로 가진 데이터에서 만든 색인이다. */
+  const SITE_BASE = (function () {
+    const attr = document.documentElement.getAttribute('data-lets-base');
+    if (attr) { try { return new URL(attr, location.href).href.replace(/\/?$/, '/'); } catch (e) { /* 아래로 */ } }
+    const seg = (location.pathname.split('/')[1] || '').toLowerCase();
+    if (APPS[seg]) return location.origin + '/' + seg + '/';
+    return (SDK_BASE || 'https://pyw31337.github.io/lets/sdk').replace(/\/sdk$/, '') + '/';
+  })();
+  const SEARCH_CONF = window.LETS_SEARCH || {};
+  const INDEX_URL = SEARCH_CONF.index
+    || document.documentElement.getAttribute('data-lets-search-index')
+    || (SITE_BASE + 'search-index.json');
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const chosen = (s) => String(s).replace(/[가-힣]/g, (c) => CHO[Math.floor((c.charCodeAt(0) - 44032) / 588)]).toLowerCase();
+  const indexCache = {};
+  function loadSearchIndex() {
+    if (!indexCache[APP]) {
+      indexCache[APP] = fetch(INDEX_URL, { credentials: 'omit' })
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((j) => {
+          const items = (j.items || []).filter((it) => it && it.t && it.u).map((it) => Object.assign({}, it, {
+            _h: (it.t + ' ' + (it.d || '') + ' ' + (it.k || '')).toLowerCase(),
+            _c: chosen(it.t + ' ' + (it.k || '')),
+          }));
+          return { label: j.label || '항목', items, count: j.count || items.length };
+        })
+        .catch((e) => { delete indexCache[APP]; throw e; });
+    }
+    return indexCache[APP];
+  }
+
+  function rankItems(list, q) {
+    const n = q.trim().toLowerCase();
+    if (!n) return list.slice(0, 8);
+    const isCho = /^[ㄱ-ㅎ]+$/.test(n);
+    const hits = [];
+    for (const it of list) {
+      let s = 0;
+      const t = (it.t || '').toLowerCase();
+      if (t.startsWith(n)) s = 4;
+      else if (t.includes(n)) s = 3;
+      else if ((it.d || '').toLowerCase().includes(n)) s = 2;
+      else if (it._h.includes(n)) s = 1;
+      else if (isCho && it._c.includes(n)) s = 1;
+      if (s) hits.push([s, it]);
+    }
+    hits.sort((a, b) => b[0] - a[0]);
+    return hits.slice(0, 30).map((x) => x[1]);
+  }
+
+  function mark(text, q) {
+    const n = q.trim();
+    if (!n) return esc(text);
+    const i = String(text).toLowerCase().indexOf(n.toLowerCase());
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + n.length)) + '</mark>' + esc(text.slice(i + n.length));
+  }
+
+  function nativeSearch(q) {
+    const conf = window.LETS_SEARCH || {};
+    if (conf.trigger) { const t = document.querySelector(conf.trigger); if (t) { t.click(); return true; } }
+    if (conf.url) { location.href = conf.url.replace('{q}', encodeURIComponent(q || '')); return true; }
+    const trig = [...document.querySelectorAll('[data-search-open], [data-search-toggle]')].find((el) => el.offsetParent !== null);
+    if (trig) { trig.click(); return true; }
+    const inp = [...document.querySelectorAll('input[type="search"]')].find((el) => el.offsetParent !== null);
+    if (inp) {
+      inp.focus();
+      if (q) { inp.value = q; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+      return true;
+    }
+    return false;
+  }
+  A.searchNative = nativeSearch;
+
+  let searchEls = null;
+  function openSearch(q) {
+    const m = ensureModal();
+    m.setAttribute('aria-label', (APPS[APP] || '렛츠') + ' 검색');
+    const s = sheet();
+    if (!s) return;
+    s.innerHTML = `
+      <div class="lauth-sform" role="search">
+        <span class="lauth-si">${svg('search')}</span>
+        <input class="lauth-sinput" type="search" name="q" autocomplete="off" spellcheck="false"
+          placeholder="${esc(SEARCH_CONF.placeholder || (APPS[APP] || '') + '에서 찾기')}" aria-label="検색어">
+        <button type="button" class="lauth-x" data-close aria-label="닫기">${svg('close')}</button>
+      </div>
+      <div class="lauth-sbody" data-sbody><div class="lauth-load">${svg('spinner')}찾을 수 있게 준비하는 중…</div></div>
+      <div class="lauth-sfoot" data-sfoot hidden></div>`;
+    const input = s.querySelector('.lauth-sinput');
+    const body = s.querySelector('[data-sbody]');
+    const foot = s.querySelector('[data-sfoot]');
+    searchEls = { m, input, body, foot, idx: null };
+    input.value = q || '';
+    input.addEventListener('input', () => paintSearch());
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePanel(); return; }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const first = body.querySelector('.lauth-sr');
+        if (first) location.href = first.href;
+      }
+    });
+    loadSearchIndex().then((idx) => {
+      if (!searchEls || searchEls.input !== input) return;
+      searchEls.idx = idx;
+      paintSearch();
+    }).catch(() => {
+      if (!searchEls || searchEls.input !== input) return;
+      body.innerHTML = `<div class="lauth-empty"><b>검색 색인을 불러오지 못했습니다</b>
+        <p>${esc(APPS[APP] || '')}의 검색 데이터에 잠시 닿지 못했습니다. 서비스 안의 검색을 열어 보세요.</p>
+        <button type="button" class="lauth-b2 sm" data-native>서비스 검색 열기</button></div>`;
+      const nb = body.querySelector('[data-native]');
+      if (nb) nb.addEventListener('click', () => { const v = input.value; closePanel(); setTimeout(() => nativeSearch(v), 240); });
+    });
+    setTimeout(() => input.focus({ preventScroll: true }), 60);
+    A.emit('search', true);
+  }
+  A.openSearch = openSearch;
+
+  function paintSearch() {
+    if (!searchEls) return;
+    const { body, foot, idx, input } = searchEls;
+    if (!idx) return;
+    const q = input.value;
+    const list = rankItems(idx.items, q);
+    if (!list.length) {
+      body.innerHTML = `<div class="lauth-empty"><b>‘${esc(q.trim())}’에 맞는 ${esc(idx.label)}이 없습니다</b>
+        <p>다른 낱말로 찾거나, 서비스의 전체 목록에서 둘러보세요.</p></div>`;
+      foot.hidden = false;
+      foot.innerHTML = `<span>전체 ${fmtNum(idx.count)}개 ${esc(idx.label)}</span>`;
+      return;
+    }
+    body.innerHTML = `<div class="lauth-slist">${list.map((it) => `
+      <a class="lauth-sr" href="${esc(new URL(it.u, SITE_BASE).href)}">
+        <span class="lauth-srt">${mark(it.t, q)}</span>
+        ${it.d ? `<span class="lauth-srd">${mark(it.d, q)}</span>` : ''}
+        ${svg('arrow', 'lauth-sgo')}
+      </a>`).join('')}</div>`;
+    foot.hidden = false;
+    foot.innerHTML = q.trim()
+      ? `<span>‘${esc(q.trim())}’ 결과 ${fmtNum(list.length)}</span><span>전체 ${fmtNum(idx.count)}개 ${esc(idx.label)}</span>`
+      : `<span>전체 ${fmtNum(idx.count)}개 ${esc(idx.label)} 중 추천</span>`;
+  }
+
+  function fmtNum(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
 
   A.confirm = function (message, opts) {
     return new Promise((resolve) => {
@@ -1313,6 +1474,7 @@
       const what = mb.dataset.lauth;
       if (what === 'login') openPanel('login');
       else if (what === 'bell') openPanel('alerts');
+      else if (what === 'search') openSearch();
       else openPanel('activity');
       return;
     }
