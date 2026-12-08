@@ -805,10 +805,12 @@
   const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
   const chosen = (s) => String(s).replace(/[가-힣]/g, (c) => CHO[Math.floor((c.charCodeAt(0) - 44032) / 588)]).toLowerCase();
   const indexCache = {};
+  const CENTRAL_INDEX = (SDK_BASE || 'https://pyw31337.github.io/lets/sdk').replace(/\/sdk$/, '') + '/search/' + APP + '.json';
   function loadSearchIndex() {
     if (!indexCache[APP]) {
-      indexCache[APP] = fetch(INDEX_URL, { credentials: 'omit' })
-        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      const fetchJson = (url) => fetch(url, { credentials: 'omit' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+      indexCache[APP] = fetchJson(INDEX_URL)
+        .catch(() => (CENTRAL_INDEX === INDEX_URL ? Promise.reject(new Error('no index')) : fetchJson(CENTRAL_INDEX)))
         .then((j) => {
           const items = (j.items || []).filter((it) => it && it.t && it.u).map((it) => Object.assign({}, it, {
             _h: (it.t + ' ' + (it.d || '') + ' ' + (it.k || '')).toLowerCase(),
@@ -875,7 +877,7 @@
       <div class="lauth-sform" role="search">
         <span class="lauth-si">${svg('search')}</span>
         <input class="lauth-sinput" type="search" name="q" autocomplete="off" spellcheck="false"
-          placeholder="${esc(SEARCH_CONF.placeholder || (APPS[APP] || '') + '에서 찾기')}" aria-label="検색어">
+          placeholder="${esc(SEARCH_CONF.placeholder || (APPS[APP] || '') + '에서 찾기')}" aria-label="검색어">
         <button type="button" class="lauth-x" data-close aria-label="닫기">${svg('close')}</button>
       </div>
       <div class="lauth-sbody" data-sbody><div class="lauth-load">${svg('spinner')}찾을 수 있게 준비하는 중…</div></div>
