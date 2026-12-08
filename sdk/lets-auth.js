@@ -848,8 +848,7 @@
     return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + n.length)) + '</mark>' + esc(text.slice(i + n.length));
   }
 
-  function nativeSearch(q) {
-    const conf = window.LETS_SEARCH || {};
+  function nativeSearch(q) {    const conf = window.LETS_SEARCH || {};
     if (conf.trigger) { const t = document.querySelector(conf.trigger); if (t) { t.click(); return true; } }
     if (conf.url) { location.href = conf.url.replace('{q}', encodeURIComponent(q || '')); return true; }
     const trig = [...document.querySelectorAll('[data-search-open], [data-search-toggle]')].find((el) => el.offsetParent !== null);
@@ -932,9 +931,12 @@
         ${svg('arrow', 'lauth-sgo')}
       </a>`).join('')}</div>`;
     foot.hidden = false;
+    const more = SEARCH_CONF.more
+      ? `<a class="lauth-smore" href="${esc(String(SEARCH_CONF.more).replace('{q}', encodeURIComponent(q.trim())))}">전체 검색 →</a>`
+      : '';
     foot.innerHTML = q.trim()
-      ? `<span>‘${esc(q.trim())}’ 결과 ${fmtNum(list.length)}</span><span>전체 ${fmtNum(idx.count)}개 ${esc(idx.label)}</span>`
-      : `<span>전체 ${fmtNum(idx.count)}개 ${esc(idx.label)} 중 추천</span>`;
+      ? `<span>‘${esc(q.trim())}’ 결과 ${fmtNum(list.length)}</span>${more || `<span>전체 ${fmtNum(idx.count)}개 ${esc(idx.label)}</span>`}`
+      : `<span>전체 ${fmtNum(idx.count)}개 ${esc(idx.label)} 중 추천</span>${more}`;
   }
 
   function fmtNum(n) { return Number(n || 0).toLocaleString('ko-KR'); }
@@ -945,6 +947,21 @@
       openSearch();
     }
   });
+
+  /* 머리말에 이미 있던 서비스 자체 검색 단추는 감춘다 — 검색은 우측 끝 한 곳으로 모은다 */
+  if (SEARCH_CONF.hide) {
+    const hideNative = () => document.querySelectorAll(SEARCH_CONF.hide).forEach((el) => { el.style.display = 'none'; });
+    hideNative();
+    if ('MutationObserver' in window) {
+      let tick = false;
+      const mo = new MutationObserver(() => {
+        if (tick) return; tick = true;
+        setTimeout(() => { tick = false; hideNative(); }, 120);
+      });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(() => mo.disconnect(), 20000);
+    }
+  }
 
   /* ?q= 로 들어오면 페이지의 검색창에 그 말을 넣어 둔다 (결과 링크가 검색으로 이어지게) */
   function applyQueryParam() {
