@@ -1,4 +1,6 @@
 # 렛츠 패밀리 통합 디자인 시스템 (Let's Design System, LDS v3.5.0)
+> **위계 규격(여백·글자·머리말)은 v4.0.0 `docs/DESIGN_SYSTEM.md` 가 정본이다.** 이 문서는 색·표면·탭 등 v3.5 규칙을 다룬다.
+>
 > **최종 개정일**: 2026-11-20  
 > **기준 철학**: Disciplined Anti-Box Enterprise Modernism, Swiss High-Contrast Typography, Mobile 320px Zero-Overflow Absolute Law, Continuous Deep Drilldown  
 > **적용 대상**: `Let's Hub`, `NewsBoard`, `Let's People`, `Let's Asset` (`Let's Market` & `Let's Land`), `Let's Metro`, `Let's Law`, `Let's Insu`, `Let's Art`, `Let's Camp`, `CultureFlow` 등 생태계 전 서비스

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>위계 규격 · LDS v4.0.0</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../css/lds-hierarchy.css?v=4.0.0">
+<style>
+  body{margin:0;background:#fbfbfa;color:#16181d;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 clamp(20px,4.4vw,48px)}
+  header.top{display:flex;align-items:center;gap:16px;height:56px;border-bottom:1px solid var(--lds-line)}
+  .brand{font-weight:700;text-decoration:none;color:inherit}
+  header.top nav{display:flex;gap:24px;font-size:13px;color:#6c717b}
+  header.top nav a{color:inherit;text-decoration:none}
+  h1{font-size:var(--lds-fs-page);font-weight:var(--lds-fw-page);letter-spacing:var(--lds-ls-head);margin:48px 0 8px}
+  .lead{font-size:var(--lds-fs-item);color:#6c717b;margin:0 0 8px}
+  .legend{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;margin:24px 0 0;font-size:13px;color:#6c717b}
+  .legend b{color:#16181d;font-variant-numeric:tabular-nums}
+  .grp{border-top:1px solid #f1f5f9;padding-top:calc(var(--lds-space-group)/2);margin-top:var(--lds-space-group)}
+  .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+  .items .lds-item{padding:12px 0;border-top:1px solid var(--lds-line)}
+  .items .lds-item:first-child{border-top:0}
+  .items .lds-item:nth-child(2),.items .lds-item:nth-child(3){border-top:0}
+  .items .lds-item+.lds-item{margin-top:0}
+  .src{display:block;margin-top:2px}
+  @media (max-width:640px){ .items{grid-template-columns:1fr} .items .lds-item{border-top:1px solid var(--lds-line)} .items .lds-item:nth-child(2),.items .lds-item:nth-child(3){border-top:1px solid var(--lds-line)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="렛츠허브 홈">Let's DS</a>
+    <nav aria-label="주요 메뉴"><a href="../index.html">허브</a><a href="index.html">시안</a><a href="#" aria-current="page">위계</a></nav>
+  </header>
+
+  <h1>위계 규격</h1>
+  <p class="lead">섹션 간격 &gt; 그룹 간격 &gt; 항목 간격, 그리고 부모에서 자식으로 작아지는 글자.</p>
+  <div class="legend">
+    <span>섹션 <b>96px</b></span><span>그룹 <b>48px</b></span><span>항목 <b>12px</b></span><span>내부 <b>6px</b></span>
+    <span>글자 <b>34 · 21 · 17 · 15 · 13 · 12</b></span>
+  </div>
+
+  <section class="lds-section" style="padding-top:48px">
+    <h2 class="lds-section-title">섹션 제목 · 21px / 700</h2>
+
+    <div class="grp">
+      <h3 class="lds-group-title">그룹 소제목 · 17px / 600</h3>
+      <div class="items">
+        <div class="lds-item"><span class="lds-caption">2025.06.04</span><span class="lds-item-title">항목 제목 · 15px / 600</span><span class="lds-meta src">보조 정보 · 13px — 출처</span></div>
+        <div class="lds-item"><span class="lds-caption">2024.05.30–2025.06</span><span class="lds-item-title">기간은 하이픈으로</span><span class="lds-meta src">국회 · 위키</span></div>
+        <div class="lds-item"><span class="lds-caption">2022</span><span class="lds-item-title">한 줄에 한 사실</span><span class="lds-meta src">위키</span></div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3 class="lds-group-title">두 번째 그룹 — 위 그룹과 48px</h3>
+      <div class="items">
+        <div class="lds-item"><span class="lds-caption">2026</span><span class="lds-item-title">훈장 이름은 한국어로</span><span class="lds-meta src">원문은 툴팁</span></div>
+        <div class="lds-item"><span class="lds-caption">2025</span><span class="lds-item-title">수상</span><span class="lds-meta src">위키</span></div>
+        <div class="lds-item"><span class="lds-caption">기간 미상</span><span class="lds-item-title">없는 기간은 모아서 한 번</span><span class="lds-meta src">국회</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lds-section">
+    <h2 class="lds-section-title">다음 섹션 — 위 섹션과 96px</h2>
+    <div class="grp">
+      <h3 class="lds-group-title">섹션 경계는 헤어라인 한 줄</h3>
+      <div class="items">
+        <div class="lds-item"><span class="lds-caption">규칙</span><span class="lds-item-title">박스 대신 여백</span><span class="lds-meta src">LDS v4</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,7 +1,14 @@
 # Lets family adoption map
 
-`LETS_DESIGN_SYSTEM.md`, `tokens/lets-design-tokens.json`, `css/lets-design-system.css`, and
+`LETS_DESIGN_SYSTEM.md`(표면), `DESIGN_SYSTEM.md`(위계, v4.0.0), `tokens/lets-design-tokens.json`,
+`css/lets-design-system.css`, `css/lds-hierarchy.css`, and
 `js/lets-design-system.js` are the single source of truth for all Lets services.
+
+Every service loads the hierarchy module once and maps its own classes to the tokens
+(`--lds-space-section` 96 > `--lds-space-group` 48 > `--lds-space-item` 12 > `--lds-space-inner` 6,
+and `--lds-fs-page` 34 > `--lds-fs-section` 21 > `--lds-fs-group` 17 > `--lds-fs-item` 15 > `--lds-fs-meta` 13).
+
+    <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-hierarchy.css?v=4.0.0">
 
 ## Repository contract
 

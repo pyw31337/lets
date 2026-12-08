@@ -1,0 +1,153 @@
+/**
+ * Let's Design System — Hierarchy Module (LDS v4.0.0)
+ * 렛츠 패밀리 공통 「위계」 모듈: 여백 위계 + 글자 위계 + 머리말(로고=홈)
+ *
+ * 왜 이 파일이 따로 있는가
+ *   기존 lets-design-system.css 는 색·버튼·탭 같은 "표면"을 정의했다.
+ *   이 모듈은 "부모와 자식의 관계"만 정의한다. 즉 화면의 4단 구조
+ *   (페이지 > 섹션 > 그룹 > 항목)에서 간격과 글자 크기가 항상
+ *   부모 > 자식 순서로 좁아지고 작아지도록 값을 고정한다.
+ *
+ * 절대 규칙 (숫자는 tokens/lets-design-tokens.json 의 hierarchy 와 같다)
+ *   여백: --lds-space-section(96) > --lds-space-group(48) > --lds-space-item(12) > --lds-space-inner(6)
+ *   글자: --lds-fs-page(34) > --lds-fs-section(21) > --lds-fs-group(17) > --lds-fs-item(15) > --lds-fs-body(15) > --lds-fs-meta(13) > --lds-fs-caption(12)
+ *   상단 머리말 로고는 항상 홈으로 가는 링크이며, 메뉴에 '홈' 텍스트 항목을 두지 않는다.
+ *
+ * 모든 서비스는 이 파일을 한 번 불러오고, 자기 CSS 의 클래스를 아래 변수에
+ * 매핑하기만 한다(색·레이아웃은 서비스 고유값 유지).
+ *   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-hierarchy.css?v=4.0.0">
+ */
+
+:root {
+  --lds-ds-version: "4.0.0";
+
+  /* ── 1. 여백 위계 (Spacing Hierarchy) ───────────────────────────── */
+  /* 값은 "사이 간격"이다. 섹션 사이가 가장 넓고, 그룹 사이가 그보다
+     좁고, 항목 사이가 더 좁고, 요소 안쪽이 가장 좁다. */
+  --lds-space-inner: 6px;      /* 라벨↔값, 아이콘↔텍스트 */
+  --lds-space-item: 12px;      /* 그룹 안 항목(행·카드) 사이 */
+  --lds-space-group: 48px;     /* 한 섹션 안 그룹(소제목 블록) 사이 */
+  --lds-space-section: 96px;   /* 섹션과 섹션 사이 */
+  --lds-space-section-hairline: #f1f5f9;
+
+  /* 섹션 안쪽 여백은 섹션 간격의 절반씩 나눠 갖는다
+     (위 섹션 padding-bottom + 아래 섹션 padding-top = --lds-space-section). */
+  --lds-pad-section: calc(var(--lds-space-section) / 2);
+
+  /* ── 2. 글자 위계 (Type Hierarchy) ──────────────────────────────── */
+  --lds-fs-page: 34px;      /* 화면 제목(h1) */
+  --lds-fs-section: 21px;   /* 섹션 제목 */
+  --lds-fs-group: 17px;     /* 그룹 소제목 */
+  --lds-fs-item: 15px;      /* 항목 제목 */
+  --lds-fs-body: 15px;      /* 본문 */
+  --lds-fs-meta: 13px;      /* 보조 정보(출처·기간) */
+  --lds-fs-caption: 12px;   /* 캡션·수치 단위 */
+
+  --lds-fw-page: 700;
+  --lds-fw-section: 700;
+  --lds-fw-group: 600;
+  --lds-fw-item: 600;
+  --lds-fw-body: 400;
+
+  --lds-lh-tight: 1.25;
+  --lds-lh-snug: 1.45;
+  --lds-lh-body: 1.65;
+  --lds-ls-head: -0.02em;
+
+  --lds-ink-1: #16181d;
+  --lds-ink-2: #3d424c;
+  --lds-ink-3: #6c717b;
+  --lds-ink-4: #a7abb2;
+  --lds-line: #e3e3df;
+}
+
+/* 좁은 화면에서도 "섹션 > 그룹 > 항목" 비율은 유지하고 절대값만 줄인다. */
+@media (max-width: 767px) {
+  :root {
+    --lds-space-inner: 4px;
+    --lds-space-item: 10px;
+    --lds-space-group: 32px;
+    --lds-space-section: 64px;
+    --lds-fs-page: 28px;
+    --lds-fs-section: 19px;
+    --lds-fs-group: 16px;
+    --lds-fs-item: 15px;
+  }
+}
+
+/* ── 3. 기본 프리미티브 ─────────────────────────────────────────── */
+.lds-section {
+  padding-top: var(--lds-pad-section);
+  padding-bottom: var(--lds-pad-section);
+  border-top: 1px solid var(--lds-space-section-hairline);
+}
+
+.lds-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lds-section-title {
+  margin: 0 0 calc(var(--lds-space-group) / 2);
+  font-size: var(--lds-fs-section);
+  font-weight: var(--lds-fw-section);
+  line-height: var(--lds-lh-tight);
+  letter-spacing: var(--lds-ls-head);
+  color: var(--lds-ink-1);
+}
+
+.lds-group + .lds-group {
+  margin-top: var(--lds-space-group);
+}
+
+.lds-group-title {
+  margin: 0 0 var(--lds-space-item);
+  font-size: var(--lds-fs-group);
+  font-weight: var(--lds-fw-group);
+  line-height: var(--lds-lh-tight);
+  letter-spacing: var(--lds-ls-head);
+  color: var(--lds-ink-1);
+}
+
+.lds-item + .lds-item {
+  margin-top: var(--lds-space-item);
+}
+
+.lds-item-title {
+  margin: 0;
+  font-size: var(--lds-fs-item);
+  font-weight: var(--lds-fw-item);
+  line-height: var(--lds-lh-snug);
+  color: var(--lds-ink-1);
+}
+
+.lds-meta {
+  font-size: var(--lds-fs-meta);
+  line-height: var(--lds-lh-snug);
+  color: var(--lds-ink-3);
+}
+
+.lds-caption {
+  font-size: var(--lds-fs-caption);
+  line-height: var(--lds-lh-snug);
+  color: var(--lds-ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 4. 머리말 공통 규칙: 로고 = 홈 ─────────────────────────────── */
+/* 서비스 머리말에서 '홈' 메뉴 항목을 없애고 로고를 홈 링크로 쓴다.
+   로고 링크에 aria-label 을 주어 화면 낭독기에서도 홈임을 알린다. */
+.lds-brand-home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lds-space-inner);
+  color: inherit;
+  text-decoration: none;
+  font-weight: var(--lds-fw-section);
+}
+
+/* ── 5. 자기 검사용 (선택) ───────────────────────────────────────── */
+/* 화면에 data-lds-audit 를 켜면 위계가 뒤집힌 요소에 점선을 표시한다.
+   개발·검수 중에만 사용하고 배포 화면에서는 켜지 않는다. */
+[data-lds-audit] .lds-group-title { outline: 1px dashed rgba(37, 99, 235, .35); }
+[data-lds-audit] .lds-section-title { outline: 1px dashed rgba(37, 99, 235, .6); }

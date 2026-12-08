@@ -1,6 +1,6 @@
 {
-  "version": "3.5.0",
-  "name": "Let's Design System Tokens (LDS v3.5)",
+  "version": "4.0.0",
+  "name": "Let's Design System Tokens (LDS v4)",
   "brand": {
     "primary": "#2563eb",
     "hover": "#1d4ed8",
@@ -57,6 +57,32 @@
     "minTouchTarget": 44,
     "focusRing": "0 0 0 2px #2563eb",
     "motionDuration": 200
+  },
+  "hierarchy": {
+    "spacing": {
+      "inner": 6,
+      "item": 12,
+      "group": 48,
+      "section": 96,
+      "mobile": { "inner": 4, "item": 10, "group": 32, "section": 64 },
+      "invariant": "section > group > item > inner (항상 이 순서를 지킨다)"
+    },
+    "type": {
+      "page": 34,
+      "section": 21,
+      "group": 17,
+      "item": 15,
+      "body": 15,
+      "meta": 13,
+      "caption": 12,
+      "mobile": { "page": 28, "section": 19, "group": 16, "item": 15 },
+      "invariant": "부모 > 자식 (page > section > group > item, meta/caption 은 보조 정보 전용)"
+    },
+    "header": {
+      "homeVia": "logo",
+      "homeMenuLabelForbidden": true,
+      "menuLabelMaxChars": 4
+    }
   },
   "rules": {
     "antiBox": {
