@@ -34,6 +34,11 @@ html[data-theme="dark"] {
   --lauth-danger: #b42318;
   --lauth-r: 14px;
   --lauth-ease: cubic-bezier(.2, .7, .2, 1);
+  /* 아바타(이니셜 원)는 테마와 무관하게 '어두운 잉크 원 + 흰 글자' 고정.
+     다크에서 반전하면 어두운 머리말 위에서 원이 사라지고, 라이트에서 currentColor 를 쓰면
+     원 배경이 자기 글자색(흰색)을 따라가 흰 원 위 흰 글자가 된다(2026-12-09 사용자 신고). */
+  --lauth-av-bg: #14161a;
+  --lauth-av-ink: #ffffff;
 }
 html[data-theme="dark"] .lauth-slot, html[data-theme="dark"] .lauth-modal,
 html[data-theme="dark"] .lauth-fab, html[data-theme="dark"] .lauth-inline,
@@ -49,6 +54,7 @@ html[data-theme="dark"] .lauth-toast {
   --lauth-accent-soft: rgba(126, 166, 255, .14);
   --lauth-accent-ink: #121212;
   --lauth-danger: #FF958B;
+  /* --lauth-av-bg / --lauth-av-ink 는 다크에서도 바꾸지 않는다(위 주석 참조). */
 }
 
 /* ───────────────────────── 상단 바 */
@@ -66,9 +72,12 @@ html[data-theme="dark"] .lauth-toast {
 .lauth-btn .lauth-i { width: 17px; height: 17px; opacity: .92; }   /* 검색·알림·사람 모두 같은 시각 크기 */
 .lauth-av {
   width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
-  background: currentColor; color: var(--lauth-bg);
+  background: var(--lauth-av-bg, #14161a); color: var(--lauth-av-ink, #fff);
   font-size: 12px; font-weight: 800; line-height: 1;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--lauth-av-bg, #14161a) 18%, transparent);
 }
+/* 다크 머리말에서는 잉크 원이 배경에 묻히므로 테두리를 밝게 — 글자(흰색)는 그대로 */
+html[data-theme="dark"] .lauth-av { box-shadow: 0 0 0 1px rgba(255, 255, 255, .34); }
 .lauth-av.big { width: 40px; height: 40px; font-size: 17px; }
 .lauth-bn { max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 560px) { .lauth-bn { display: none; } .lauth-btn.is-user { padding-right: 6px; } }

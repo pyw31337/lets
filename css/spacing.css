@@ -1,0 +1,86 @@
+/* 렛츠 공용 간격 모듈 — spacing.css (LDS §19 · 2026-12-09)
+   ─────────────────────────────────────────────────────────────────────────
+   "이 정도가 적당하다"를 서비스마다 다시 정하지 않는다. 아래 토큰만 쓰고 임의 px 은 쓰지 않는다.
+   쓰는 곳:  <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/spacing.css">
+   뉴스보드·렛츠로·렛츠에셋처럼 자체 CSS 가 있는 서비스는 토큰만 가져다 쓰고,
+   새 화면은 유틸 클래스(.sp-rule, .sp-row, .sp-title)를 그대로 쓴다.
+   근거: 4px 배수 스케일(Apple HIG 8pt, Toss TDS 16px 카드 패딩, NAVER 14px 행 패딩),
+   WCAG 2.2 2.5.8 터치 타깃 24px 이상·권장 44px.*/
+
+:root {
+  /* ── 1. 기본 스케일 (4px 배수만) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ── 2. 자리별 의미 토큰 (모바일 기본값) */
+  --sp-rule: 16px;          /* 구분선(rule) 위·아래 여백 — 위아래 같은 값 */
+  --sp-head-pad-y: 16px;    /* 머리말 안쪽 위아래 */
+  --sp-head-pad-x: 20px;    /* 머리말 안쪽 좌우 */
+  --sp-head-gap: 24px;      /* 머리말 아래 첫 콘텐츠까지 */
+  --sp-row-gap: 8px;        /* 탭·칩·버튼 줄 안의 요소 사이 */
+  --sp-row-rule: 16px;      /* 그 줄과 구분선 사이 */
+  --sp-row-line: 8px;       /* 줄과 줄 사이 */
+  --sp-title-top: 40px;     /* 섹션 제목 위 */
+  --sp-title-bottom: 16px;  /* 섹션 제목 아래 */
+  --sp-hit: 40px;           /* 탭·칩·버튼 줄의 최소 높이(터치) */
+  --sp-hit-sm: 36px;        /* 데스크톱에서 촘촘할 때의 하한 */
+
+  /* ── 3. 구분선 색 (서비스가 자기 토큰을 주면 그쪽이 이긴다) */
+  --sp-rule-color: currentColor;
+  --sp-rule-alpha: .12;
+}
+
+/* 데스크톱은 구분선 여백만 한 단계 넓힌다 — 위아래 대칭 규칙은 그대로 */
+@media (min-width: 1024px) {
+  :root {
+    --sp-rule: 20px;
+    --sp-head-pad-y: 20px;
+    --sp-head-pad-x: 24px;
+    --sp-head-gap: 32px;
+    --sp-row-rule: 20px;
+  }
+}
+
+/* ───────────────────────── 유틸 클래스 (선택) */
+
+/* 구분선이 있는 블록: 위아래 같은 여백 */
+.sp-rule {
+  padding-block: var(--sp-rule);
+  border-color: color-mix(in srgb, var(--sp-rule-color) calc(var(--sp-rule-alpha) * 100%), transparent);
+}
+.sp-rule-t { padding-top: var(--sp-rule); border-top: 1px solid color-mix(in srgb, var(--sp-rule-color) calc(var(--sp-rule-alpha) * 100%), transparent); }
+.sp-rule-b { padding-bottom: var(--sp-rule); border-bottom: 1px solid color-mix(in srgb, var(--sp-rule-color) calc(var(--sp-rule-alpha) * 100%), transparent); }
+
+/* 탭·칩·버튼 한 줄: 요소 사이 8px, 최소 높이 40px */
+.sp-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-row-gap);
+  min-height: var(--sp-hit);
+}
+.sp-row-scroll {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--sp-row-gap);
+  min-height: var(--sp-hit);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sp-row-scroll::-webkit-scrollbar { display: none; }
+.sp-row > *, .sp-row-scroll > a, .sp-row-scroll > button { min-height: var(--sp-hit); }
+
+/* 머리말 아래 첫 콘텐츠까지 */
+.sp-after-head { margin-top: var(--sp-head-gap); }
+
+/* 섹션 제목 */
+.sp-title { margin-top: var(--sp-title-top); margin-bottom: var(--sp-title-bottom); }

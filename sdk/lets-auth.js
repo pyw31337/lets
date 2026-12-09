@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261210b';
+  const VERSION = '20261210c';
 
   const APPS = {
     lets: '렛츠허브', news: '뉴스보드', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -741,9 +741,9 @@
   function barHtml() {
     const u = A.user;
     if (!u) {
-      return SEARCH + `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
+      return SEARCH + `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog" aria-label="로그인" title="로그인">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
     }
-    return SEARCH + BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" title="마이페이지 — 내 활동·알림·설정">
+    return SEARCH + BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" aria-label="마이페이지 — 내 활동·알림·설정" title="마이페이지 — 내 활동·알림·설정">
       <span class="lauth-av">${esc((u.name || u.email || '?').trim().slice(0, 1).toUpperCase())}</span>
       <span class="lauth-bn">마이페이지</span></button>`;
   }
@@ -864,7 +864,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lauth-fab' + (A.user ? ' is-user' : '');
-    b.setAttribute('aria-label', '렛츠 계정');
+    b.setAttribute('aria-label', A.user ? '마이페이지 — 내 활동·알림·설정' : '로그인');
     b.innerHTML = A.user
       ? `<span class="lauth-av">${esc((A.user.name || A.user.email || '?').slice(0, 1).toUpperCase())}</span><span class="lauth-dot" ${A.unread ? '' : 'hidden'}>${A.unread > 99 ? '99+' : A.unread || ''}</span>`
       : svg('user');
