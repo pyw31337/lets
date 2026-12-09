@@ -247,7 +247,7 @@ lets/
   assets/shared/brands/press/{slug}.webp ← 언론사 배지 307곳(정사각 128, 렛츠뉴스 풀을 승격)
   data/shared_media_manifest.json        ← id·name·aliases·symbol·logo·updated_at
   data/shared_media_index.json           ← 이름→심볼 해석표(런타임 조회용, 매니페스트의 투영)
-  data/press_index.json                  ← 언론사 이름·도메인 → press 파일 (566개 이름)
+  data/press_index.json                  ← 언론사 이름·도메인 → press 파일 (548개 이름, 307개 파일)
   js/lets-media.js                       ← LetsMedia.brandSymbol(name) / brandLogo(name) / personPhoto(qid)
 ```
 
