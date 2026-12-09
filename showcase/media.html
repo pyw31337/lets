@@ -60,6 +60,8 @@
     <div><b id="nSym">—</b><span>보험사 심볼</span></div>
     <div><b id="nLogo">—</b><span>보험사 로고</span></div>
     <div><b id="nPlat">—</b><span>플랫폼</span></div>
+    <div><b id="nOrg">—</b><span>기관</span></div>
+    <div><b id="nPress">—</b><span>언론사</span></div>
     <div><b id="nPeople">—</b><span>인물 초상화</span></div>
   </div>
 
@@ -75,14 +77,24 @@
   <p class="sub">마켓·가격비교·핫딜·중고 출처. 이름 옆에 항상 심볼을 붙인다(LDS §8).</p>
   <div class="grid" id="platGrid"></div>
 
+  <h2>기관</h2>
+  <p class="sub">법제처·국회·대법원·헌법재판소·금감원·DART·한국은행·보험다모아·생·손보협회.
+    각 기관 공식 사이트의 파비콘·아이콘만 쓰고 128 로 정규화했다(LDS §18).</p>
+  <div class="grid" id="orgGrid"></div>
+
+  <h2>언론사</h2>
+  <p class="sub">렛츠뉴스가 모은 언론사 배지 307곳을 공용으로 승격했다. 이름·도메인 548개를
+    <code>data/press_index.json</code> 으로 해석하고, 없는 매체는 모노그램 타일로 대체한다.</p>
+  <div class="grid" id="pressGrid"></div>
+
   <div class="probe" id="probe"><h2>이미지 확인</h2><div id="probeBox"></div></div>
 </main>
 
-<script src="../js/lets-media.js?v=5.0.0"></script>
+<script src="../js/lets-media.js?v=5.1.0"></script>
 <script>
 (function(){
   const B = LetsMedia.BASE + '/';
-  fetch(B + 'data/shared_media_manifest.json?v=5.0.0').then(r=>r.json()).then(m=>{
+  fetch(B + 'data/shared_media_manifest.json?v=5.1.0').then(r=>r.json()).then(m=>{
     const items = m.items || [];
     const ins = items.filter(i=>i.category==='insurance');
     const plat = items.filter(i=>i.category==='platform');
@@ -101,7 +113,13 @@
     document.getElementById('logoGrid').innerHTML = logos.map(i=>cell(i,'logo')).join('');
     const seen = new Set();
     document.getElementById('platGrid').innerHTML = plat.filter(i=>{ if(i.kind!=='symbol')return false; if(seen.has(i.entity_key))return false; seen.add(i.entity_key); return true;}).map(i=>cell(i,'sym')).join('');
-    fetch(B + 'data/shared_person_photos.json?v=5.0.0').then(r=>r.json()).then(p=>{
+    const org = items.filter(i=>i.category==='agency' && i.kind==='symbol');
+    const press = items.filter(i=>i.category==='press');
+    document.getElementById('nOrg').textContent = org.length;
+    document.getElementById('nPress').textContent = press.length;
+    document.getElementById('orgGrid').innerHTML = org.map(i=>cell(i,'sym')).join('');
+    document.getElementById('pressGrid').innerHTML = press.map(i=>cell(i,'sym')).join('');
+    fetch(B + 'data/shared_person_photos.json?v=5.1.0').then(r=>r.json()).then(p=>{
       document.getElementById('nPeople').textContent = p.total.toLocaleString();
     });
   });
