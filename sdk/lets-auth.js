@@ -21,13 +21,13 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261210e';
+  const VERSION = '20261210f';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
     asset: '렛츠에셋', music: '렛츠뮤직', art: '렛츠아트', calendar: '렛츠캘린더', cctv: '렛츠뷰',
-    culture: '렛츠컬처', camp: '캠핑아틀라스', meat: '렛츠미트', pick: '픽', hair: '헤어',
-    all: '올', cart: '렛츠카트', metro: '메트로',
+    culture: '렛츠컬처', camp: '렛츠캠핑', meat: '렛츠미트', pick: '렛츠픽', hair: '렛츠헤어',
+    all: '포트폴리오', cart: '렛츠카트', metro: '렛츠메트로',
   };
 
   /* 서비스별 '내 화면' — 마이페이지 안에서 바로 연다 */
