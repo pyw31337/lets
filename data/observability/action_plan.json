@@ -1,14 +1,31 @@
 {
   "schema": "lets_ops_action_plan_v2",
-  "generated_at": "2026-12-09T07:59:07.927312+00:00",
+  "generated_at": "2026-12-09T23:29:00.685345+00:00",
   "status": "actions_required",
   "actions": [
     {
       "priority": "P1",
       "service_id": "hair",
       "action": "check_stale_collector",
-      "reason": "관측 원장이 150.9시간 경과했습니다 (기준 36시간)",
+      "reason": "관측 원장이 166.4시간 경과했습니다 (기준 36시간)",
       "url": "https://github.com/pyw31337/hair/actions"
+    },
+    {
+      "priority": "P1",
+      "service_id": "camp",
+      "workflow_id": 381985308,
+      "run_id": 48425095780,
+      "action": "rerun_or_dispatch_workflow",
+      "workflow": "Web quality",
+      "reason": "Web quality failure",
+      "url": "https://github.com/pyw31337/camp/actions/runs/48425095780"
+    },
+    {
+      "priority": "P1",
+      "service_id": "cctv",
+      "action": "check_stale_collector",
+      "reason": "관측 원장이 23.4시간 경과했습니다 (기준 12시간)",
+      "url": "https://github.com/pyw31337/cctv/actions"
     }
   ],
   "policy": "자동 복구는 쿨다운·상한 내에서 실패/예약취소 워크플로우 재시도까지만 수행하며, 원천 데이터를 임의로 변조하지 않습니다."
