@@ -22,3 +22,7 @@ iMac 로컬 큐는 D1 한도 응답을 받으면 UTC 초기화까지 해당 큐�
 `lets-ingest` D1은 렛츠로·렛츠인슈의 완료 레코드 색인을 유지합니다. 기존 Mac mini 워커는 새 대기 작업을 등록하거나 임대받을 수 없습니다. 외장 볼트의 `services/law/data/ingest/legacy-queue-checkpoint`에 절체 전 158,237개 레코드의 gzip과 SHA-256 영수증을 남겼습니다. `law2`의 대기·임대 키 3,213개는 모두 iMac SQLite에서도 확인했습니다.
 
 운영 D1에 적용한 SQL은 `packages/ingest-kit/migrations/d1_local_projection_guard.sql`에 있습니다. 롤백 전에 iMac 쪽 동일 원천의 수집 권한을 정리합니다. 롤백 SQL은 `DROP TRIGGER IF EXISTS lets_local_queue_no_remote_claim`과 `DROP TRIGGER IF EXISTS lets_local_queue_no_remote_seed`입니다. Mac mini가 다시 연결되면 레거시 실행 예약을 내리고 기기 역할을 확인합니다.
+
+## 2026.12.09 서비스 데이터 원장
+
+`data-ledger.yml`은 매일 07:10 KST(cron `10 22 * * *`)에 실행하고, 수동 실행도 받습니다. `scripts/data_ledger/ledger.py`가 14개 서비스의 정본 파일을 스레드 8개(호스트당 4개)로 읽습니다. 결과는 `data/data_ledger/latest.json`에 쓰고, `history.jsonl`에는 한 줄씩 덧붙입니다. 설명은 `docs/DATA_LEDGER.md`에 있습니다. 비밀값은 쓰지 않고, 기본 `GITHUB_TOKEN`은 공개 저장소 트리를 읽을 때만 씁니다. 되돌릴 때는 이 워크플로를 비활성화하면 됩니다.

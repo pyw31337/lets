@@ -1,0 +1,39 @@
+name: 서비스 데이터 원장 (누적·깊이·교차 연결)
+
+# 매일 각 서비스가 실제로 화면에 쓰는 정본 파일을 읽어 건수·신선도·어제 대비 새 항목/사라진 항목·
+# 원문 채움률·서비스 사이 연결 수를 data/data_ledger/ 에 남긴다(history.jsonl 은 한 줄씩 누적).
+# 설정 목표치·워크플로 성공을 수집 건수로 바꾸지 않는다. 읽기 전용(다른 저장소에 쓰지 않음).
+on:
+  schedule:
+    - cron: '10 22 * * *'   # 매일 07:10 KST — 밤사이 수집이 끝난 뒤
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lets-data-ledger
+  cancel-in-progress: false
+
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 정본 파일 병렬 읽기 · 원장 기록
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/data_ledger/ledger.py --out data/data_ledger --workers 8 --benchmark
+      - name: 원장 커밋
+        run: |
+          git config user.name "LetsHub Operations Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/data_ledger
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore(ledger): 서비스 데이터 원장 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
