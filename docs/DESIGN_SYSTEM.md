@@ -710,6 +710,8 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 
 | 서비스 | 저장소 | 적용한 자리 |
 |---|---|---|
-| 렛츠인슈 | `insu` | 비교공시 표(보험다모아·협회)·비교 카드/표 머리·상품 목록 칩·랭킹 행·지급분쟁 사례 칩/카드·청구 판정 표·약관 수집 현황 |
-| 렛츠허브 | `lets` | §18 규칙·공용 심볼 풀 |
-| (다음 차수) | `law` `asset` `people` `music` `art` `hair` `cctv` `hair` | 기관·증권사·음원 출처·외부 링크 자리 |
+| 렛츠인슈 | `insu` | 비교공시 표(보험다모아·협회)·비교 카드/표 머리·상품 목록 칩·랭킹 행·지급분쟁 사례 칩/카드·청구 판정 표·약관 수집 현황 — 보험사 38곳(32개사 + 공시 전용 6곳) 전 자리 |
+| 렛츠뉴스 | `news` | 말 바꾸기 카드의 보도 출처(`.c2-src`)·연혁 마크 출처 — `assets/press` 로고 309곳 재사용 |
+| 렛츠뮤직 | `music` | 음원 출처 배지(`player`·`index`·`frame`) — Internet Archive |
+| 렛츠허브 | `lets` | §18 규칙·공용 심볼 풀(보험사 32 + 공시 전용 6 + Internet Archive) |
+| (다음 차수) | `law` `asset` `people` `art` `hair` `cctv` | 기관(법제처·국회·법원·금감원·DART) 심볼 풀을 먼저 만들어야 하는 자리. 문장 속 브랜드 언급은 규칙 예외라 그대로 둔다 |
