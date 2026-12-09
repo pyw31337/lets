@@ -244,9 +244,18 @@ WCAG 2.2 2.5.8(타깃 크기 최소 24px, 권장 44px). 이 값들이 "답답하
 lets/
   assets/shared/brands/{id}/symbol.png   ← 정사각 마크(128×128, 여백 트리밍·82% 점유)
   assets/shared/brands/{id}/logo.png     ← 가로형(높이 96 기준, 여백 트리밍)
+  assets/shared/brands/press/{slug}.webp ← 언론사 배지 307곳(정사각 128, 렛츠뉴스 풀을 승격)
   data/shared_media_manifest.json        ← id·name·aliases·symbol·logo·updated_at
+  data/shared_media_index.json           ← 이름→심볼 해석표(런타임 조회용, 매니페스트의 투영)
+  data/press_index.json                  ← 언론사 이름·도메인 → press 파일 (566개 이름)
   js/lets-media.js                       ← LetsMedia.brandSymbol(name) / brandLogo(name) / personPhoto(qid)
 ```
+
+* **기관 id 규칙**: `org-{slug}` (예: `org-lawgo` 법제처, `org-assembly` 국회, `org-scourt` 대법원,
+  `org-ccourt` 헌법재판소, `org-fss` 금감원, `org-dart` DART, `org-bok` 한국은행,
+  `org-insmarket` 보험다모아, `org-klia` 생명보험협회, `org-knia` 손해보험협회). 언론사는 `press-{slug}`.
+* 출처는 그 기관 **공식 사이트의 파비콘·apple-touch-icon·og:image** 만 쓴다. 로고를 그려 넣지 않는다.
+  공식 사이트가 16×16 파비콘만 주는 곳(법제처·대법원·금감원·DART)은 128 로 정규화하되 `note` 에 원본 해상도를 남긴다.
 
 ```js
 import { LetsMedia } from "https://pyw31337.github.io/lets/js/lets-media.js";
@@ -713,5 +722,6 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 | 렛츠인슈 | `insu` | 비교공시 표(보험다모아·협회)·비교 카드/표 머리·상품 목록 칩·랭킹 행·지급분쟁 사례 칩/카드·청구 판정 표·약관 수집 현황 — 보험사 38곳(32개사 + 공시 전용 6곳) 전 자리 |
 | 렛츠뉴스 | `news` | 말 바꾸기 카드의 보도 출처(`.c2-src`)·연혁 마크 출처 — `assets/press` 로고 309곳 재사용 |
 | 렛츠뮤직 | `music` | 음원 출처 배지(`player`·`index`·`frame`) — Internet Archive |
-| 렛츠허브 | `lets` | §18 규칙·공용 심볼 풀(보험사 32 + 공시 전용 6 + Internet Archive) |
-| (다음 차수) | `law` `asset` `people` `art` `hair` `cctv` | 기관(법제처·국회·법원·금감원·DART) 심볼 풀을 먼저 만들어야 하는 자리. 문장 속 브랜드 언급은 규칙 예외라 그대로 둔다 |
+| 렛츠허브 | `lets` | §18 규칙·공용 심볼 풀(보험사 32 + 공시 전용 6 + Internet Archive + 기관 10 + 언론사 307) |
+| 렛츠로 | `law` | 뉴스 스트립·히어로의 언론사 캡션(공용 press 풀), 상황 타일·숫자 띠·근거 줄의 기관명(법제처·국회·대법원·헌재), 공식 출처 링크 4곳, 분쟁·계산기의 대법원 표기 |
+| (다음 차수) | `asset` `people` `art` `hair` `cctv` | 같은 기관·언론사 풀을 그대로 참조하면 되는 자리. 문장 속 브랜드 언급은 규칙 예외라 그대로 둔다 |

@@ -21,7 +21,7 @@
   var BASE = 'https://pyw31337.github.io/lets';
   var INDEX_URL = BASE + '/data/shared_media_index.json';
   var PEOPLE_URL = BASE + '/data/shared_person_photos.json';
-  var V = '?v=5.0.0';
+  var V = '?v=5.1.0';
 
   var indexPromise = null;
   var peoplePromise = null;
@@ -66,7 +66,17 @@
     '옥션': 'auction', '알리': 'ali', '알리익스프레스': 'ali', '아마존': 'amazon',
     '뽐뿌': 'ppomppu', '클리앙': 'clien', '루리웹': 'ruliweb', '퀘이사존': 'quasarzone',
     '번개장터': 'bunjang', '중고나라': 'joongna', '딜바다': 'dilbada',
-    '알구몬': 'algumon', '어미새': 'eomisae'
+    '알구몬': 'algumon', '어미새': 'eomisae',
+    '법제처': 'org-lawgo', '국가법령정보센터': 'org-lawgo', '법제처국가법령정보센터': 'org-lawgo', 'lawgokr': 'org-lawgo',
+    '국회': 'org-assembly', '열린국회정보': 'org-assembly', '대한민국국회': 'org-assembly', 'openassemblygokr': 'org-assembly',
+    '대법원': 'org-scourt', '법원': 'org-scourt', '양형위원회': 'org-scourt', '대법원양형위원회': 'org-scourt', 'scourtgokr': 'org-scourt',
+    '헌법재판소': 'org-ccourt', '헌재': 'org-ccourt', 'ccourtgokr': 'org-ccourt',
+    '금융감독원': 'org-fss', '금감원': 'org-fss', 'fss': 'org-fss',
+    'dart': 'org-dart', '전자공시': 'org-dart', 'dart전자공시': 'org-dart', '전자공시시스템': 'org-dart', 'opendart': 'org-dart',
+    '한국은행': 'org-bok', '한은': 'org-bok', 'bok': 'org-bok',
+    '보험다모아': 'org-insmarket', '온라인보험슈퍼마켓': 'org-insmarket', '보험슈퍼마켓': 'org-insmarket',
+    '생명보험협회': 'org-klia', '생보협회': 'org-klia', '생명보험협회공시실': 'org-klia',
+    '손해보험협회': 'org-knia', '손보협회': 'org-knia', '손해보험협회공시실': 'org-knia'
   };
 
   function builtinKey(name) { return BUILTIN[norm(name)] || null; }
@@ -133,7 +143,7 @@
 
   return {
     BASE: BASE,
-    version: '5.0.0',
+    version: '5.1.0',
     brandSymbol: function (n) { return brandUrl(n, 'symbol'); },
     brandLogo: function (n) { return brandUrl(n, 'logo'); },
     personPhoto: personPhoto,
