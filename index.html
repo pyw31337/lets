@@ -962,7 +962,7 @@
     function seriesRange(s) {
       if (!s || !s.points || !s.points.length) return '';
       var first = s.points[0], last = s.points[s.points.length - 1];
-      return '관측 원장 일별 기록 수 · ' + first.date + ' → ' + last.date
+      return (s.metric ? s.metric + ' · ' : '관측 원장 일별 기록 수 · ') + first.date + ' → ' + last.date
         + (typeof last.delta === 'number' ? ' · 마지막 ' + (last.delta > 0 ? '+' : '') + num(last.delta) : '');
     }
     function kst(iso, withTime) {
@@ -1593,8 +1593,12 @@
 
       var daily = '';
       if (window.LetsDailyChart && s.series && (s.series.points || []).length >= 2) {
-        daily = '<div class="detail-daily">' + LetsDailyChart.chart(s.series.points, { label: '관측 원장 일별 기록 수', unit: '건' })
-          + '<p class="ops-note" style="margin-top:2px;">각 서비스의 관측 원장(data/observability/latest.json)이 보고한 기록 수입니다. 보고가 없는 날은 비워 두고 선을 이어 그립니다.</p></div>';
+        var metricLabel = (s.series.metric ? s.series.metric + ' 일별 누적' : '관측 원장 일별 기록 수');
+        var basis = s.series.source
+          ? '서비스 관리 원장(' + s.series.metric + ')이 하루 한 점씩 기록한 값입니다.'
+          : '각 서비스의 관측 원장(data/observability/latest.json)이 보고한 기록 수입니다.';
+        daily = '<div class="detail-daily">' + LetsDailyChart.chart(s.series.points, { label: metricLabel, unit: '건' })
+          + '<p class="ops-note" style="margin-top:2px;">' + esc(basis) + ' 보고가 없는 날은 비워 두고 선을 이어 그립니다. 막대는 그날 늘어난 양입니다.</p></div>';
       }
       return '<div class="svc-detail" onclick="event.stopPropagation()">'
         + '<div class="detail-links">' + links.join('') + '</div>'

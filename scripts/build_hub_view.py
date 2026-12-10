@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -101,6 +102,98 @@ def load_ledger_history(path):
     except FileNotFoundError:
         pass
     return rows
+
+
+ADMIN_HISTORY_SOURCES = {
+    # 관리 원장(admin-kit)을 돌리는 저장소 — data/admin/history.json 이 하루 한 점씩 쌓인다.
+    "cart": "cart",
+    "insu": "insu",
+    "asset": "asset",
+    "law": "law",
+    "meat": "meat",
+    "pick": "pick",
+    "metro": "metro",
+}
+CACHE = DATA / "hub" / "service_series.json"
+SERIES_KEYS = ("records", "documents", "precedents", "catalog", "disclosures", "prices", "profiles", "stations")
+METRIC_LABELS = {
+    "cart": "카탈로그 상품", "insu": "보험 문서", "asset": "관측 원장",
+    "law": "판례·법령 색인", "meat": "가격 원장", "pick": "프로필", "metro": "역·노선 데이터",
+}
+
+
+def _get_json(url, timeout=8):
+    request = Request(url, headers={"User-Agent": "LetsHubBuild/1.0", "Accept": "application/json"})
+    with urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _kst_day(iso):
+    try:
+        stamp = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp.astimezone(KST).date().isoformat()
+
+
+def service_series(cache, now, days=14):
+    """각 서비스 관리 원장(data/admin/history.json)에서 대표 KPI의 일별 누적·증가량을 만든다.
+
+    네트워크가 막히면 직전에 성공한 캐시(data/hub/service_series.json)를 그대로 쓴다.
+    대표 KPI는 서비스의 첫 KPI(가장 큰 누적 데이터)를 쓴다. 값이 없는 날은 만들지 않는다.
+    """
+    previous = (cache or {}).get("services") or {}
+    result = {}
+    failures = 0
+    for service_id, repo in ADMIN_HISTORY_SOURCES.items():
+        if failures >= 3:      # 네트워크가 막힌 회차에는 나머지를 건너뛰고 캐시를 쓴다
+            result[service_id] = previous.get(service_id) or {"metric": METRIC_LABELS.get(service_id), "unit": "건", "points": []}
+            continue
+        base = f"https://pyw31337.github.io/{repo}/data/admin"
+        metric = None
+        points = []
+        try:
+            status = _get_json(base + "/status.json")
+            history = _get_json(base + "/history.json")
+            kpis = [k for k in (status.get("kpis") or []) if isinstance(k.get("value"), (int, float))]
+            key = kpis[0]["key"] if kpis else None
+            # 지표 이름은 서비스가 자기 관리 화면에 쓰는 라벨을 그대로 쓴다(허브가 이름을 지어내지 않는다).
+            metric = (kpis[0].get("label") if kpis else None) or METRIC_LABELS.get(service_id)
+            unit = (kpis[0].get("unit") if kpis else None) or "건"
+            by_day = {}
+            for row in history.get("points") or []:
+                value = (row.get("kpis") or {}).get(key) if key else None
+                day = _kst_day(row.get("built_at")) or row.get("date")
+                if isinstance(value, (int, float)) and day and day <= now.astimezone(KST).date().isoformat():
+                    by_day[day] = int(value)
+            days_sorted = sorted(by_day)[-days:]
+            for index, day in enumerate(days_sorted):
+                points.append({
+                    "date": day,
+                    "count": by_day[day],
+                    "delta": None if index == 0 else by_day[day] - by_day[days_sorted[index - 1]],
+                    **({} if index == 0 else {"gap_days": max(1, (datetime.fromisoformat(day) - datetime.fromisoformat(days_sorted[index - 1])).days)}),
+                })
+        except Exception:  # noqa: BLE001 — 원격 실패는 캐시로 대체한다
+            points = []
+            failures += 1
+        if len(points) < 2:
+            fallback = previous.get(service_id) or {}
+            points = fallback.get("points") or []
+            metric = metric or fallback.get("metric")
+        result[service_id] = {
+            "metric": metric,
+            "unit": "건",
+            "source": f"https://github.com/pyw31337/{repo}/blob/main/data/admin/history.json",
+            "points": points,
+        }
+    payload = {"schema": "lets_service_series_v1", "generated_at": now.astimezone(KST).isoformat(), "services": result}
+    try:
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    return result
 
 
 def daily_series(service_id, snapshot_history, ledger_rows, now, baseline=None, days=14):
@@ -239,6 +332,8 @@ def main() -> int:
     evidence_doc = load(DATA / "service_evidence.json", {})
     remediation = load(DATA / "observability" / "remediation_history.json", {})
     ledger_rows = load_ledger_history(DATA / "data_ledger" / "history.jsonl")
+    admin_series_cache = load(CACHE, {})
+    admin_series = service_series(admin_series_cache, now)
 
     services = []
     for entry in REGISTRY.get("services", []):
@@ -254,11 +349,22 @@ def main() -> int:
         )
         series = None
         if kind not in {"static", "paused"}:
-            # 같은 지표(누적 기록)와 자릿수가 맞는 관측만 일별 추이로 쓴다.
-            series = daily_series(sid, history, ledger_rows, now, baseline=count)
+            admin = (admin_series or {}).get(sid) or {}
+            admin_points = admin.get("points") or []
+            if len(admin_points) >= 2:
+                # 서비스 관리 원장(admin-kit)의 대표 누적 KPI — 그 지표 이름을 함께 내려보낸다.
+                series = {"unit": admin.get("unit") or "건", "metric": admin.get("metric"),
+                          "source": admin.get("source"), "points": admin_points}
+            else:
+                # 같은 지표(누적 기록)와 자릿수가 맞는 관측만 일별 추이로 쓴다.
+                series = daily_series(sid, history, ledger_rows, now, baseline=count)
             if series and len(series["points"]) >= 2:
                 last = series["points"][-1]
-                if last["delta"] is not None:
+                # 서비스 관리 원장의 대표 KPI는 행에 표시하는 누적 기록과 다른 지표일 수 있다.
+                # 그때는 증분을 가져오지 않고, 차트 안에서만 그 지표의 증가량을 보여 준다.
+                same_metric = series.get("metric") is None or (
+                    isinstance(count, (int, float)) and count > 0 and 0.98 <= last["count"] / count <= 1.02)
+                if last["delta"] is not None and same_metric:
                     # §20 — 화면의 증분은 전일(KST) 대비 단일 기준으로 보여 준다.
                     increment = last["delta"]
                     consecutive = last.get("gap_days") == 1
