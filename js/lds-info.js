@@ -12,7 +12,7 @@
   'use strict';
   if (window.LdsInfo) return;
 
-  var pop = null, anchor = null, hoverAt = 0;
+  var pop = null, anchor = null, hoverAt = 0, touchAt = 0;
 
   function ensure() {
     if (pop) return pop;
@@ -73,7 +73,7 @@
       ev.preventDefault();
       /* 마우스 올림으로 방금 열린 툴팁을 같은 제스처의 click(터치 탭은 mouseover→click 으로 온다)이
          곧바로 닫아 버리던 문제 — 열린 지 0.8초 안의 click 은 열린 채로 둔다. */
-      if (anchor === el && Date.now() - hoverAt < 800) { hoverAt = 0; return; }
+      if (anchor === el && Date.now() - hoverAt < 800) return;
       toggle(el);
       return;
     }
@@ -93,9 +93,14 @@
     if (el && ev.pointerType !== 'touch') { if (anchor !== el) { close(); open(el); } hoverAt = Date.now(); }
   });
 
+  /* 터치 탭 뒤 브라우저가 만들어 내는 mouseout 이 곧바로 닫지 않게, 탭 직후 1.2초는 무시한다. */
+  document.addEventListener('touchstart', function () { touchAt = Date.now(); }, { capture: true, passive: true });
+
   document.addEventListener('mouseout', function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('[data-info]') : null;
-    if (el && anchor === el && !pop.contains(ev.relatedTarget)) close();
+    if (!el || anchor !== el || pop.contains(ev.relatedTarget)) return;
+    if (Date.now() - touchAt < 1200) return;
+    close();
   });
 
   window.addEventListener('scroll', close, { passive: true });
