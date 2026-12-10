@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261211a';
+  const VERSION = '20261211b';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -38,7 +38,7 @@
     cart: [['내 장바구니·좋아요', 'https://pyw31337.github.io/cart/my/'], ['가격 트래커', 'https://pyw31337.github.io/cart/tracker/'], ['내 취향', 'https://pyw31337.github.io/cart/taste.html'], ['렛츠카트 허브', 'https://pyw31337.github.io/cart/hub/']],
     asset: [['내 자산관리(주식·ETF·우리집)', 'https://pyw31337.github.io/asset/#/me'], ['좋아요·취향 종목', 'https://pyw31337.github.io/asset/#/watch'], ['종목 비교', 'https://pyw31337.github.io/asset/compare.html']],
     insu: [['보험 비교', 'https://pyw31337.github.io/insu/compare.html']],
-    news: [['아카이브', 'https://pyw31337.github.io/news/'], ['내 취향', 'https://pyw31337.github.io/news/taste/']],
+    news: [['내 취향', 'https://pyw31337.github.io/news/taste/'], ['아카이브', 'https://pyw31337.github.io/news/']],
     people: [['인물·관계', 'https://pyw31337.github.io/people/relations.html'], ['내 취향', 'https://pyw31337.github.io/people/taste.html']],
   };
 
@@ -950,7 +950,11 @@
   function goMyPage() {
     if (!A.user) { openPanel('login'); return; }
     const links = SERVICE_LINKS[A.app] || [];
-    if (links.length && links[0][1]) { location.href = links[0][1]; return; }
+    const first = links.length ? String(links[0][1] || '') : '';
+    // 목적지가 지금 화면이면 이동해도 아무 일이 없다 — 그때는 마이페이지 패널을 연다.
+    const here = (location.origin + location.pathname).replace(/\/index\.html$/, '/');
+    const target = first.split('#')[0];
+    if (first && target && target !== here && target !== location.href) { location.href = first; return; }
     openPanel('activity');
   }
   A.goMyPage = goMyPage;
