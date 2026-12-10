@@ -94,7 +94,7 @@
   if (!document.querySelector('link[data-lets-mypage]')) {
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.setAttribute('data-lets-mypage', '');
-    l.href = SDK + '/lets-mypage.css?v=20261211a';
+    l.href = SDK + '/lets-mypage.css?v=20261211b';
     document.head.appendChild(l);
   }
 
