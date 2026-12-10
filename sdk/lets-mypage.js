@@ -252,7 +252,8 @@
     else if (tab === 'views') items = await A.myViews({ app: APP, limit: 300 });
     else if (tab === 'comments') items = await A.comments({ app: APP, limit: 200 });
     else if (tab === 'prefs') items = await A.myPrefs({ app: APP, limit: 300 });
-    else items = await A.notifications({ app: APP, limit: 100 });
+    /* 알림만은 SDK 기본값이 '렛츠허브=전체' 라서 여기서 서비스로 직접 좁혀 부른다 */
+    else items = (await A.api('/me/notifications?limit=100&app=' + encodeURIComponent(APP))).items || [];
     /* 서버가 앱으로 걸러 주지만, 응답에 다른 서비스가 섞여 오면 여기서도 한 번 더 막는다 */
     items = (items || []).filter((x) => !x.app || x.app === APP);
     S.cache[tab] = items;
@@ -391,7 +392,12 @@
       });
       const ra = tools.querySelector('[data-readall]');
       if (ra) ra.addEventListener('click', async () => {
-        try { await A.markRead(); S.cache.alerts = null; paintList(); } catch (ex) { A.toast(ex.message); }
+        try {
+          /* 이 화면에 보이는(이 서비스의) 알림만 읽음으로 바꾼다 */
+          const ids = (items || []).map((n) => n.id).filter(Boolean);
+          if (ids.length) await A.markRead(ids);
+          S.cache.alerts = null; paintList();
+        } catch (ex) { A.toast(ex.message); }
       });
     }
   }
