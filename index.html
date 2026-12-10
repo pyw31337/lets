@@ -796,6 +796,7 @@
             </div>
             <div class="alert-list" id="alertList"><div class="alert-empty">원장을 읽는 중입니다…</div></div>
             <div class="alert-sub" id="alertSub" style="margin-top:9px;"></div>
+            <p class="alert-sub" style="margin-top:6px;">먼저 주의·지연 서비스를 확인하고, 서비스를 눌러 원격 제어를 실행하세요.</p>
           </div>
 
           <div>
@@ -914,6 +915,7 @@
        ========================================================== */
     var HUB = null;
     var RESTORED = false;
+    var LOAD_FAILED = false;
     var CONTROL = { endpoint: null, key_required: true };
     var GATEWAY = { state: 'unknown', token: false, alert: false, detail: '' };
     var KEY = sessionStorage.getItem('lh_control_key') || '';
@@ -1021,6 +1023,7 @@
         if (!quiet) toast('원장을 새로 읽었습니다 · ' + kstShort(HUB.generated_at));
       } catch (e) {
         toast('허브 원장을 읽지 못했습니다 · ' + e.message, 'err');
+        LOAD_FAILED = true; renderBanner();
       }
     }
 
@@ -1101,7 +1104,7 @@
       $('alertCount').textContent = list.length;
       $('alertCount').className = 'alert-count' + (list.length ? '' : ' zero');
       if (!list.length) {
-        $('alertList').innerHTML = '<div class="alert-empty">주의 서비스가 없습니다. 수집 대상이 모두 정상입니다.</div>';
+        $('alertList').innerHTML = '<div class="alert-empty">주의 서비스가 없습니다. 수집 대상이 모두 정상입니다. 이상이 생기면 여기에 표시됩니다. 원장 새로고침으로 최신 상태를 확인하세요.</div>';
       } else {
         $('alertList').innerHTML = list.map(function (s) {
           var bad = s.state === 'blocked';
@@ -1307,6 +1310,11 @@
     function renderBanner() {
       var notes = [];
       if (RESTORED) notes.push(['info', '오프라인 스냅샷을 표시하고 있습니다. 새로고침하면 라이브 원장으로 돌아갑니다.']);
+      // 데이터 갱신 배너: data/hub/hub_view.json의 generated_at을 그대로 표시한다.
+      // 오래됨 기준은 이 저장소 SLA(30분 주기 집계, 65분 초과 시 지연)를 따른다.
+      if (LOAD_FAILED) notes.push(['warn', '허브 원장을 읽지 못했습니다. 원장 새로고침을 눌러 다시 시도하거나, 잠시 후 다시 확인하세요.']);
+      else if (HUB && HUB.generated_at) notes.push(['info', '데이터 마지막 갱신 ' + kstShort(HUB.generated_at) + ' KST']);
+      else if (HUB) notes.push(['info', '데이터 갱신 시각을 확인하지 못했습니다. 원장 새로고침을 눌러 다시 시도하세요.']);
       var aggMin = aggAgeMinutes();
       if (aggMin != null && aggMin > 65) notes.push(['warn', '마지막 집계가 ' + aggMin + '분 전입니다. 예약 집계(30분 주기)가 밀려 실시간 상태가 아닐 수 있습니다.']);
       if (GATEWAY.state === 'unreachable') notes.push(['warn', '제어 게이트웨이에 연결하지 못했습니다 · ' + GATEWAY.detail]);
@@ -1354,7 +1362,7 @@
       $('serviceCount').textContent = rows.length + '개';
       $('tableSubtitle').textContent = viewLabel() + ' · 실행 성공과 수집량을 구분합니다. 행을 누르면 상세가 열리고, 점 4개는 수집·분석·품질·게시 단계입니다.';
       if (!rows.length) {
-        $('serviceGroups').innerHTML = '<div style="padding:34px 0;color:var(--faint);">조건에 맞는 서비스가 없습니다.</div>';
+        $('serviceGroups').innerHTML = '<div style="padding:34px 0;color:var(--faint);">조건에 맞는 서비스가 없습니다. 검색어·필터를 바꾸거나 전체 보기로 돌아가세요.</div>';
         return;
       }
       if (UI.view !== 'all' || UI.query) {
@@ -1447,9 +1455,11 @@
         ctl = '<span class="ctl-none">제어 대상 아님</span>';
       } else {
         var dis = !controlReady();
-        ctl = '<button class="ctl-btn" type="button" ' + ((!s.control.can_dispatch || dis) ? 'disabled' : '') + ' onclick="requestControl(\'' + esc(s.id) + '\',\'dispatch\')" title="' + esc((s.control.workflow || '기본 워크플로') + ' 실행') + '">▶ 실행</button>'
-          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_rerun || dis) ? 'disabled' : '') + ' onclick="requestControl(\'' + esc(s.id) + '\',\'rerun\')" title="실패한 작업 다시 실행">↻ 재시도</button>'
-          + '<button class="ctl-btn danger" type="button" ' + ((!s.control.can_cancel || dis) ? 'disabled' : '') + ' onclick="requestControl(\'' + esc(s.id) + '\',\'cancel\')" title="실행 중인 작업 중지">■ 중지</button>';
+        // 비활성 버튼에 이유를 붙인다: 준비가 안 된 원인은 게이트웨이 미설정·연결 실패·토큰 미등록 중 하나다.
+        var disReason = dis ? (!CONTROL.endpoint ? '제어 게이트웨이 미설정으로 비활성' : GATEWAY.state !== 'ok' ? '제어 게이트웨이에 연결되지 않아 비활성' : !GATEWAY.token ? 'GitHub 제어 토큰 미등록으로 비활성' : '제어 준비가 되지 않아 비활성') : '';
+        ctl = '<button class="ctl-btn" type="button" ' + ((!s.control.can_dispatch || dis) ? 'disabled' : '') + ' onclick="requestControl(\'' + esc(s.id) + '\',\'dispatch\')" title="' + esc((s.control.workflow || '기본 워크플로') + ' 실행' + (dis ? ' · ' + disReason : '')) + '">▶ 실행</button>'
+          + '<button class="ctl-btn" type="button" ' + ((!s.control.can_rerun || dis) ? 'disabled' : '') + ' onclick="requestControl(\'' + esc(s.id) + '\',\'rerun\')" title="실패한 작업 다시 실행' + (dis ? ' · ' + disReason : '') + '">↻ 재시도</button>'
+          + '<button class="ctl-btn danger" type="button" ' + ((!s.control.can_cancel || dis) ? 'disabled' : '') + ' onclick="requestControl(\'' + esc(s.id) + '\',\'cancel\')" title="실행 중인 작업 중지' + (dis ? ' · ' + disReason : '') + '">■ 중지</button>';
         if (s.control.workflow) ctl += '<span class="wf-name mono" title="' + esc(s.control.workflow) + '">' + esc(s.control.workflow) + '</span>';
       }
 
