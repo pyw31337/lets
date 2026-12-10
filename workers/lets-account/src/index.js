@@ -98,6 +98,8 @@ async function route(req, env, url, ctx) {
     const u = await requireUser(env, req);
     return changePassword(env, u, await body(req));
   }
+  if (p === '/auth/forgot' && m === 'POST') return forgotPassword(env, await body(req));
+  if (p === '/auth/reset' && m === 'POST') return resetPassword(env, await body(req), req);
   if (p === '/auth/me' && m === 'DELETE') {
     const u = await requireUser(env, req);
     return deleteAccount(env, u, await body(req));
@@ -433,6 +435,76 @@ async function changePassword(env, u, b) {
   // 다른 기기 세션은 끊고 지금 기기만 남긴다
   await env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>?').bind(u.id, u.ses_hash || '').run();
   return json({ ok: true });
+}
+/* ---------------------------------------------------------------- 비밀번호 찾기(재설정 코드) */
+const RESET_TTL_MS = 30 * 60 * 1000;    // 재설정 코드 유효 30분
+const RESET_MAX_PER_HOUR = 5;           // 사용자당 시간당 5회까지 요청
+const RESET_MAX_ATTEMPTS = 5;           // 코드 입력 5회 실패하면 폐기
+
+async function sendResetMail(env, email, code) {
+  // 발신 주소가 없으면 보내지 않는다. MAIL_FROM이 있으면 MailChannels로 보내고,
+  // RESEND_API_KEY가 있으면 Resend를 쓴다(인증된 발신 도메인이 필요).
+  const from = (env.MAIL_FROM || '').trim();
+  if (!from) return false;
+  const subject = '[렛츠] 비밀번호 재설정 코드';
+  const text = '렛츠 비밀번호 재설정 코드입니다.\n\n' + code + '\n\n이 코드는 30분 동안만 쓸 수 있고, 한 번만 쓸 수 있습니다.\n본인이 요청한 게 아니라면 이 메일을 무시해 주세요.';
+  try {
+    if (env.RESEND_API_KEY) {
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST',
+        headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to: email, subject, text }) });
+      return r.ok;
+    }
+    const r = await fetch('https://api.mailchannels.net/tx/v1/send', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ personalizations: [{ to: [{ email }] }],
+        from: { email: from, name: '렛츠' }, subject, content: [{ type: 'text/plain', value: text }] }) });
+    return r.status === 202 || r.ok;
+  } catch (e) { return false; }
+}
+async function forgotPassword(env, b) {
+  const email = normEmail(b.email);
+  const u = await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
+  // 계정이 있는지, 메일을 보냈는지는 겉으로 드러내지 않는다(계정 존재 여부 추측 방지).
+  const mailOn = !!(env.MAIL_FROM || '').trim();
+  if (!u) return json({ ok: true, mail: mailOn });
+  const hourAgo = new Date(Date.now() - 3600 * 1000).toISOString();
+  const cnt = await env.DB.prepare('SELECT COUNT(*) AS n FROM password_resets WHERE user_id=? AND created_at>?').bind(u.id, hourAgo).first();
+  if ((cnt && cnt.n || 0) >= RESET_MAX_PER_HOUR) return json({ ok: true, mail: mailOn });
+  await env.DB.prepare('UPDATE password_resets SET used_at=? WHERE user_id=? AND used_at IS NULL').bind(now(), u.id).run();
+  const raw = new Uint32Array(1); crypto.getRandomValues(raw);
+  const code = String(100000 + (raw[0] % 900000));
+  const exp = new Date(Date.now() + RESET_TTL_MS).toISOString();
+  await env.DB.prepare('INSERT INTO password_resets (id,user_id,token_hash,expires_at,attempts,used_at,created_at) VALUES (?,?,?,?,0,NULL,?)')
+    .bind(uid('pr_'), u.id, await sha256hex(code), exp, now()).run();
+  const sent = await sendResetMail(env, email, code);
+  return json({ ok: true, mail: sent });
+}
+async function resetPassword(env, b, req) {
+  const email = normEmail(b.email);
+  const code = String(b.code || '').replace(/\D/g, '');
+  const password = String(b.password || b.next || '');
+  if (code.length !== 6) error(400, 'bad_code', '재설정 코드 6자리를 입력해 주세요.');
+  if (password.length < 8) error(400, 'weak_password', '새 비밀번호는 8자 이상으로 정해 주세요.');
+  const u = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(email).first();
+  if (!u) error(400, 'bad_code', '재설정 코드가 맞지 않거나 만료되었습니다.');
+  const row = await env.DB.prepare('SELECT * FROM password_resets WHERE user_id=? AND used_at IS NULL ORDER BY created_at DESC LIMIT 1').bind(u.id).first();
+  if (!row || row.expires_at < now()) error(400, 'bad_code', '재설정 코드가 맞지 않거나 만료되었습니다.');
+  if (row.attempts >= RESET_MAX_ATTEMPTS) {
+    await env.DB.prepare('UPDATE password_resets SET used_at=? WHERE id=?').bind(now(), row.id).run();
+    error(400, 'bad_code', '재설정 코드가 맞지 않거나 만료되었습니다.');
+  }
+  if ((await sha256hex(code)) !== row.token_hash) {
+    await env.DB.prepare('UPDATE password_resets SET attempts=attempts+1 WHERE id=?').bind(row.id).run();
+    error(400, 'bad_code', '재설정 코드가 맞지 않거나 만료되었습니다.');
+  }
+  await env.DB.prepare('UPDATE password_resets SET used_at=? WHERE id=?').bind(now(), row.id).run();
+  await env.DB.prepare('UPDATE users SET pw_hash=?, updated_at=? WHERE id=?').bind(await hashPassword(password), now(), u.id).run();
+  // 다른 기기 세션은 전부 끊고, 지금 바꾼 기기로만 새로 로그인한다.
+  await env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(u.id).run();
+  const ses = await newSession(env, u.id, req);
+  const fresh = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(u.id).first();
+  return json({ user: publicUser(fresh), ...ses, settings: await getSettings(env, u.id) });
 }
 async function deleteAccount(env, u, b) {
   if (u.pw_hash) {

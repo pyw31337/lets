@@ -41,6 +41,8 @@ npx wrangler secret put AUTH_SECRET
 | `GOOGLE_CLIENT_ID`·`GOOGLE_CLIENT_SECRET` | 선택 | 넣으면 구글 로그인 활성 |
 | `NAVER_CLIENT_ID`·`NAVER_CLIENT_SECRET` | 선택 | 넣으면 네이버 로그인 활성 |
 | `KAKAO_CLIENT_ID`·`KAKAO_CLIENT_SECRET` | 선택 | 넣으면 카카오 로그인 활성 |
+| `MAIL_FROM` | 선택 | 비밀번호 찾기 메일 발신 주소. 없으면 메일을 보내지 않고 간편 로그인으로 비밀번호를 정하도록 안내한다. |
+| `RESEND_API_KEY` | 선택 | 넣으면 MailChannels 대신 Resend로 메일을 보낸다. |
 
 ## D1
 
