@@ -51,7 +51,7 @@
     meat: 'https://pyw31337.github.io/meat/me.html',
     metro: 'https://pyw31337.github.io/metro/me.html',
     all: 'https://pyw31337.github.io/all/me.html',
-    calendar: 'https://pyw31337.github.io/letscalendar-app/me.html',
+    calendar: 'https://pyw31337.github.io/calendar/me.html',
   };
 
   /* 서비스별 '내 화면' — 마이페이지 안에서 바로 연다 */
