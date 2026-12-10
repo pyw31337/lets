@@ -70,7 +70,9 @@
   const CONF_APP = CONF[APP] || { quick: [['홈', './']] };
   const href = (p) => {
     const s = String(p == null ? '' : p);
-    if (/^https?:/.test(s) || s.charAt(0) === '#') return s;
+    if (/^https?:/.test(s)) return s;
+    /* '#/me' 같은 해시 경로는 이 페이지가 아니라 서비스 루트에 붙인다 */
+    if (s.charAt(0) === '#') return BASE + s;
     try { return new URL(s, BASE).href; } catch (e) { return BASE + s.replace(/^\//, ''); }
   };
 
