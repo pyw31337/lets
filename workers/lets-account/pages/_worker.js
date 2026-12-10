@@ -442,20 +442,29 @@ const RESET_MAX_PER_HOUR = 5;           // 사용자당 시간당 5회까지 요
 const RESET_MAX_ATTEMPTS = 5;           // 코드 입력 5회 실패하면 폐기
 
 async function sendResetMail(env, email, code) {
-  // 발신 주소가 없으면 보내지 않는다. MAIL_FROM이 있으면 MailChannels로 보내고,
-  // RESEND_API_KEY가 있으면 Resend를 쓴다(인증된 발신 도메인이 필요).
+  // 발신 주소가 없으면 보내지 않는다. 보내는 경로는 순서대로:
+  //  1) RESEND_API_KEY가 있으면 Resend(인증된 발신 도메인이 필요),
+  //  2) GITHUB_DISPATCH_TOKEN이 있으면 라임리 아침 메일과 같은 네이버 SMTP 경로
+  //     (GitHub Actions가 limery 저장소의 시크릿으로 보낸다. 메일 도착까지 1~2분 걸릴 수 있다),
+  //  3) 그 외에는 MailChannels.
   // 발신 주소 기본값은 lets-account Pages 도메인. MAIL_FROM 환경변수로 바꿀 수 있다.
-  // (인증된 발신 도메인이나 Resend 키가 있으면 그쪽이 더 잘 도착한다.)
   const from = (env.MAIL_FROM || 'lets@lets-account.pages.dev').trim();
   if (!from) return false;
   const subject = '[렛츠] 비밀번호 재설정 코드';
   const text = '렛츠 비밀번호 재설정 코드입니다.\n\n' + code + '\n\n이 코드는 30분 동안만 쓸 수 있고, 한 번만 쓸 수 있습니다.\n본인이 요청한 게 아니라면 이 메일을 무시해 주세요.';
+  const html = '<p>렛츠 비밀번호 재설정 코드입니다.</p><p style="font-size:28px;font-weight:800;letter-spacing:4px">' + code + '</p><p>이 코드는 30분 동안만 쓸 수 있고, 한 번만 쓸 수 있습니다.<br>본인이 요청한 게 아니라면 이 메일을 무시해 주세요.</p>';
   try {
     if (env.RESEND_API_KEY) {
       const r = await fetch('https://api.resend.com/emails', { method: 'POST',
         headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from, to: email, subject, text }) });
       return r.ok;
+    }
+    if (env.GITHUB_DISPATCH_TOKEN) {
+      const d = await fetch('https://api.github.com/repos/pyw31337/limery/dispatches', { method: 'POST',
+        headers: { Authorization: 'Bearer ' + env.GITHUB_DISPATCH_TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json', 'User-Agent': 'lets-account' },
+        body: JSON.stringify({ event_type: 'lets-reset-mail', client_payload: { to: email, subject, text, html, code } }) });
+      if (d.status === 204) return true;
     }
     const r = await fetch('https://api.mailchannels.net/tx/v1/send', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
