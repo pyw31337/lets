@@ -25,6 +25,46 @@
 (function (global) {
   'use strict';
 
+  /* LDS §20 차트 CSS — 이 부품은 의존성이 없어, 쓰는 페이지가 디자인 시스템 CSS를 안 불러와도
+   * 툴팁·애니메이션이 동작하도록 필요한 규칙을 여기서 한 번만 넣는다.
+   * (css/lets-design-system.css 의 .ldc 블록과 같은 내용이다. 그 파일을 불러오는 페이지는
+   *  같은 규칙이 두 번 들어가지만 결과는 같다.) 2026-12-10 PR #52 의 수정을 옮긴 것. */
+  (function ensureLdcCss() {
+    if (typeof document === 'undefined' || document.querySelector('style[data-ldc-css]')) return;
+    var css = [
+      '.ldc{position:relative}',
+      '.ldc-svg{display:block;width:100%;height:auto;overflow:visible}',
+      '.ldc-tip{position:absolute;z-index:5;left:0;top:0;display:grid;gap:3px;max-width:min(240px,calc(100vw - 16px));padding:8px 11px;background:rgba(23,33,43,.94);color:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(23,33,43,.18);font-size:11px;line-height:1.45;pointer-events:none;white-space:nowrap;transform:var(--ldc-tt,translate(-50%,calc(-100% - 10px)));animation:ldc-tip-in .16s ease-out both}',
+      '.ldc-tip[hidden]{display:none}',
+      '.ldc-tip.is-left{--ldc-tt:translate(0,calc(-100% - 10px))}',
+      '.ldc-tip.is-right{--ldc-tt:translate(-100%,calc(-100% - 10px))}',
+      '.ldc-tip.is-below{--ldc-tt:translate(-50%,10px)}',
+      '.ldc-tip.is-below.is-left{--ldc-tt:translate(0,10px)}',
+      '.ldc-tip.is-below.is-right{--ldc-tt:translate(-100%,10px)}',
+      '.ldc-tip.is-above{--ldc-tt:translate(-50%,calc(-100% - 10px))}',
+      '.ldc-tip strong{font-weight:700}',
+      '.ldc-tip span{color:#d6e0e9}',
+      '@keyframes ldc-tip-in{from{opacity:0}to{opacity:1}}',
+      '.ldc-line{stroke-dasharray:1;stroke-dashoffset:1;animation:ldc-draw .9s cubic-bezier(.22,.8,.28,1) forwards}',
+      '.ldc-spark-line{stroke-dasharray:1;stroke-dashoffset:1;animation:ldc-draw .72s cubic-bezier(.22,.8,.28,1) forwards}',
+      '@keyframes ldc-draw{to{stroke-dashoffset:0}}',
+      '.ldc-area{animation:ldc-fade .6s ease .15s both}',
+      '@keyframes ldc-fade{from{opacity:0}to{opacity:1}}',
+      '.ldc-bar{transform-box:fill-box;transform-origin:50% 100%;animation:ldc-bar-grow .5s cubic-bezier(.22,.8,.28,1) both;cursor:pointer;transition:opacity .18s ease,filter .18s ease}',
+      '.ldc-bar--down{transform-origin:50% 0}',
+      '.ldc-bar:hover,.ldc-bar:focus{filter:brightness(.92);outline:none}',
+      '.ldc-bar.is-picked{stroke:#0f172a;stroke-width:1.5}',
+      '@keyframes ldc-bar-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}',
+      '.ldc-dot{cursor:pointer;animation:ldc-fade .35s ease both;transition:transform .16s ease;transform-box:fill-box;transform-origin:center}',
+      '.ldc-dot:hover,.ldc-dot:focus,.ldc-dot.is-picked{transform:scale(1.6);outline:none}',
+      '@media (prefers-reduced-motion:reduce){.ldc-line,.ldc-area,.ldc-spark-line,.ldc-bar,.ldc-dot,.ldc-tip{animation:none!important}.ldc-line,.ldc-spark-line{stroke-dashoffset:0}.ldc-bar,.ldc-dot{transition:none!important}}'
+    ].join('\n');
+    var st = document.createElement('style');
+    st.setAttribute('data-ldc-css', '');
+    st.textContent = css;
+    document.head.appendChild(st);
+  })();
+
   var COLOR = {
     line: '#1d4ed8',
     area: 'rgba(29,78,216,.10)',

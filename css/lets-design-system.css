@@ -358,3 +358,55 @@ h1, h2, h3, h4, p, span, div, td, th, button, pre, code {
   box-sizing: border-box;
 }
 :where(.lds-chip, .lds-badge, .chip, .badge) { font-variant-numeric: tabular-nums; }
+
+/* ============================================================================
+   LDS §20 — 데일리 차트 (.ldc) 툴팁·애니메이션 (2026-12-10)
+   js/lets-daily-chart.js 와 함께 쓴다. 모범 패턴: meat 차트
+   (팝오버 pointer-events:none + 페이드 등장, 라인 그리기, 막대 자라기,
+   점 확대, prefers-reduced-motion 존중).
+   ========================================================================== */
+.ldc { position: relative; }
+.ldc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ldc-title { font-size: 13px; font-weight: 700; color: var(--lds-text-strong); }
+.ldc-now { font-size: 12px; color: var(--lds-text-muted); }
+.ldc-delta.up { color: var(--lds-status-normal); }
+.ldc-delta.down { color: var(--lds-status-danger); }
+.ldc-delta.flat { color: var(--lds-text-faint); }
+.ldc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ldc-read { font-size: 11px; color: var(--lds-text-faint); margin-top: 6px; min-height: 14px; }
+.ldc-empty { font-size: 12px; color: var(--lds-text-faint); padding: 12px 0; }
+
+/* 라인 그리기 + 영역 페이드 */
+.ldc-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ldc-draw .9s cubic-bezier(.22,.8,.28,1) forwards; }
+.ldc-area { animation: ldc-fade .6s ease .15s both; }
+.ldc-spark-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ldc-draw .72s cubic-bezier(.22,.8,.28,1) forwards; }
+
+/* 막대 자라기 (기준선에서 위·아래로) + 점 페이드인·호버 확대 */
+.ldc-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: ldc-bar-grow .5s cubic-bezier(.22,.8,.28,1) both; cursor: pointer; transition: opacity .18s ease, filter .18s ease; }
+.ldc-bar--down { transform-origin: 50% 0; }
+.ldc-bar:hover, .ldc-bar:focus { filter: brightness(.92); outline: none; }
+.ldc-bar.is-picked { stroke: #0f172a; stroke-width: 1.5; }
+.ldc-dot { cursor: pointer; animation: ldc-fade .35s ease both; transition: r .16s ease; }
+.ldc-dot:hover, .ldc-dot:focus { r: 5.5; outline: none; }
+.ldc-dot.is-picked { r: 5.5; }
+
+/* 팝오버: pointer-events:none, 가장자리에서는 안쪽으로 접는다 */
+.ldc-tip { --ldc-tip-transform: translate(-50%, calc(-100% - 10px)); position: absolute; z-index: 2; left: 0; top: 0; display: grid; gap: 3px; max-width: min(200px, calc(100% - 16px)); padding: 8px 11px; transform: var(--ldc-tip-transform); background: rgba(23, 33, 43, .94); border-radius: 8px; box-shadow: 0 8px 20px rgba(23, 33, 43, .18); color: #fff; font-size: 11px; line-height: 1.45; pointer-events: none; white-space: nowrap; animation: ldc-tip-in .16s ease-out both; }
+.ldc-tip[hidden] { display: none; }
+.ldc-tip.is-left { --ldc-tip-transform: translate(0, calc(-100% - 10px)); }
+.ldc-tip.is-right { --ldc-tip-transform: translate(-100%, calc(-100% - 10px)); }
+.ldc-tip.is-below { --ldc-tip-transform: translate(-50%, 10px); }
+.ldc-tip.is-above { --ldc-tip-transform: translate(-50%, calc(-100% - 10px)); }
+.ldc-tip strong { font-weight: 700; }
+.ldc-tip span { color: #d6e0e9; }
+
+@keyframes ldc-draw { to { stroke-dashoffset: 0; } }
+@keyframes ldc-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ldc-tip-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ldc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ldc-line, .ldc-area, .ldc-spark-line, .ldc-bar, .ldc-dot, .ldc-tip { animation: none !important; }
+  .ldc-line, .ldc-spark-line { stroke-dashoffset: 0; }
+  .ldc-bar, .ldc-dot { transition: none !important; }
+}

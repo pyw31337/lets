@@ -878,6 +878,10 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 
 **1) 허브 공통 부품 — `js/lets-daily-chart.js`** (의존성 없음, 원격에서 그대로 불러 쓴다)
 
+이 파일은 툴팁·애니메이션에 필요한 `.ldc` 규칙을 스스로 한 번 넣는다(`data-ldc-css`).
+그래서 디자인 시스템 CSS를 불러오지 않는 화면(서비스 관리 화면 등)에서도 팝오버가 스타일 없이
+도러나지 않고 라인·막대 애니메이션이 동작한다. `css/lets-design-system.css`의 `LDS §20` 블록과 같은 내용이다.
+
 ```html
 <script src="https://pyw31337.github.io/lets/js/lets-daily-chart.js" defer></script>
 ```
