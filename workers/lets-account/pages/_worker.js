@@ -444,7 +444,9 @@ const RESET_MAX_ATTEMPTS = 5;           // 코드 입력 5회 실패하면 폐�
 async function sendResetMail(env, email, code) {
   // 발신 주소가 없으면 보내지 않는다. MAIL_FROM이 있으면 MailChannels로 보내고,
   // RESEND_API_KEY가 있으면 Resend를 쓴다(인증된 발신 도메인이 필요).
-  const from = (env.MAIL_FROM || '').trim();
+  // 발신 주소 기본값은 lets-account Pages 도메인. MAIL_FROM 환경변수로 바꿀 수 있다.
+  // (인증된 발신 도메인이나 Resend 키가 있으면 그쪽이 더 잘 도착한다.)
+  const from = (env.MAIL_FROM || 'lets@lets-account.pages.dev').trim();
   if (!from) return false;
   const subject = '[렛츠] 비밀번호 재설정 코드';
   const text = '렛츠 비밀번호 재설정 코드입니다.\n\n' + code + '\n\n이 코드는 30분 동안만 쓸 수 있고, 한 번만 쓸 수 있습니다.\n본인이 요청한 게 아니라면 이 메일을 무시해 주세요.';
