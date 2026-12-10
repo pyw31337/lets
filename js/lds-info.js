@@ -31,8 +31,13 @@
     var w = p.offsetWidth, h = p.offsetHeight;
     var left = box.left + box.width / 2 - w / 2;
     left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+    // 화면 하단 고정 바(탭바·검색바)에 가리지 않게: 아래 공간이 모자라면 위로 펼친다(flip-up)
+    var safeBottom = 96;   // 하단 고정 바 높이 여유
     var top = box.bottom + 8;
-    if (top + h > window.innerHeight - 12) top = Math.max(12, box.top - h - 8);
+    if (top + h > window.innerHeight - safeBottom) {
+      var above = box.top - h - 8;
+      top = above >= 12 ? above : Math.max(12, window.innerHeight - safeBottom - h - 8);
+    }
     p.style.left = Math.round(left) + 'px';
     p.style.top = Math.round(top) + 'px';
     p.style.visibility = '';
