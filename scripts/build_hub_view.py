@@ -106,6 +106,7 @@ def load_ledger_history(path):
 
 ADMIN_HISTORY_SOURCES = {
     # 관리 원장(admin-kit)을 돌리는 저장소 — data/admin/history.json 이 하루 한 점씩 쌓인다.
+    "cctv": "cctv",          # 2026-12-11 scripts/admin_history.py — 카메라·활성·좌표 일별 원장
     "cart": "cart",
     "insu": "insu",
     "asset": "asset",
@@ -117,7 +118,7 @@ ADMIN_HISTORY_SOURCES = {
 CACHE = DATA / "hub" / "service_series.json"
 SERIES_KEYS = ("records", "documents", "precedents", "catalog", "disclosures", "prices", "profiles", "stations")
 METRIC_LABELS = {
-    "cart": "카탈로그 상품", "insu": "보험 문서", "asset": "관측 원장",
+    "cctv": "CCTV 카메라", "cart": "카탈로그 상품", "insu": "보험 문서", "asset": "관측 원장",
     "law": "판례·법령 색인", "meat": "가격 원장", "pick": "프로필", "metro": "역·노선 데이터",
 }
 
