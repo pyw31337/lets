@@ -10,7 +10,7 @@ import argparse, json, shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-V = "20261204c"
+V = "20261211a"
 
 
 def main():
