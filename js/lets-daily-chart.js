@@ -8,7 +8,8 @@
  *   - 막대/점에 마우스를 올리면 가장 가까운 날짜의 팝오버(날짜·누적값·전일 대비)가
  *     뜨고, 탭·클릭하면 팝오버가 고정된다. 팝오버는 pointer-events:none, 페이드 등장.
  *   - 라인 그리기, 막대 자라기, 점 확대 애니메이션. prefers-reduced-motion이면
- *     애니메이션을 끈다 (CSS: css/lets-design-system.css LDS §20).
+ *     애니메이션을 끈다. CSS는 이 파일이 한 번만 넣어 (LDS §20과 같은 내용) —
+ *     쓰는 페이지가 디자인 시스템 CSS를 안 불러와도 동작하게 한다.
  *   - 네이티브 <title> 툴팁은 커스텀 팝오버와 겹쳐 두 번 뜨지 않도록 차트에서는
  *     쓰지 않는다 (스파크라인은 그대로 <title> 유지). 키보드 포커스에도 팝오버가 뜬다.
  *
@@ -24,6 +25,42 @@
  */
 (function (global) {
   'use strict';
+
+  /* LDS §20 차트 CSS: 이 부품은 의존성이 없어, 쓰는 페이지가 디자인 시스템 CSS를
+   * 안 불러와도 툴팁·애니메이션이 동작하도록 필요한 규칙을 여기서 한 번만 넣는다.
+   * (이전에는 CSS가 어디에도 없어 .ldc-tip이 스타일 없는 텍스트로 뜨고
+   *  라인 그리기·막대 자라기·점 확대가 동작하지 않았다.) */
+  (function ensureLdcCss() {
+    if (typeof document === 'undefined' || document.querySelector('style[data-ldc-css]')) return;
+    var css = [
+      '.ldc{position:relative}',
+      '.ldc-tip{position:absolute;z-index:5;left:0;top:0;display:grid;gap:2px;max-width:min(240px,calc(100vw - 16px));padding:8px 11px;background:rgba(25,23,18,.94);color:#f8fafc;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:11.5px;line-height:1.5;pointer-events:none;white-space:nowrap;transform:var(--ldc-tt,translate(-50%,calc(-100% - 10px)));animation:ldc-tip-in .16s ease-out both}',
+      '.ldc-tip[hidden]{display:none}',
+      '.ldc-tip.is-left{--ldc-tt:translate(0,calc(-100% - 10px))}',
+      '.ldc-tip.is-right{--ldc-tt:translate(-100%,calc(-100% - 10px))}',
+      '.ldc-tip.is-below{--ldc-tt:translate(-50%,12px)}',
+      '.ldc-tip.is-below.is-left{--ldc-tt:translate(0,12px)}',
+      '.ldc-tip.is-below.is-right{--ldc-tt:translate(-100%,12px)}',
+      '.ldc-tip.is-above{--ldc-tt:translate(-50%,calc(-100% - 10px))}',
+      '.ldc-tip strong{font-weight:700}',
+      '.ldc-tip span{color:#d8d2c2}',
+      '@keyframes ldc-tip-in{from{opacity:0}to{opacity:1}}',
+      '.ldc-line{animation:ldc-draw .9s ease-out both}',
+      '@keyframes ldc-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}',
+      '.ldc-area{animation:ldc-fade .6s .35s ease-out both}',
+      '@keyframes ldc-fade{from{opacity:0}to{opacity:1}}',
+      '.ldc-bar{transform-box:fill-box;transform-origin:bottom;animation:ldc-bar-grow .5s cubic-bezier(.22,.8,.28,1) both}',
+      '@keyframes ldc-bar-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}',
+      '.ldc-dot{transform-box:fill-box;transform-origin:center;transition:transform .15s ease;cursor:pointer}',
+      '.ldc-dot:hover,.ldc-dot:focus-visible,.ldc-dot.is-picked{transform:scale(1.5)}',
+      '.ldc-bar.is-picked{filter:brightness(1.2)}',
+      '@media (prefers-reduced-motion:reduce){.ldc-line,.ldc-area,.ldc-bar,.ldc-tip{animation:none!important}}'
+    ].join('\n');
+    var st = document.createElement('style');
+    st.setAttribute('data-ldc-css', '');
+    st.textContent = css;
+    document.head.appendChild(st);
+  })();
 
   var COLOR = {
     line: '#1d4ed8',
