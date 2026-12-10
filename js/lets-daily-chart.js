@@ -4,6 +4,14 @@
  * 일자별(KST) 추이선과 일일 증가량(+N) 막대로 함께 보여주는 공통 부품입니다.
  * 의존성 없음. SVG는 viewBox로 그려 390px~1440px 어디서도 가로 스크롤이 없습니다.
  *
+ * 툴팁·애니메이션 (모범 패턴: meat 차트):
+ *   - 막대/점에 마우스를 올리면 가장 가까운 날짜의 팝오버(날짜·누적값·전일 대비)가
+ *     뜨고, 탭·클릭하면 팝오버가 고정된다. 팝오버는 pointer-events:none, 페이드 등장.
+ *   - 라인 그리기, 막대 자라기, 점 확대 애니메이션. prefers-reduced-motion이면
+ *     애니메이션을 끈다 (CSS: css/lets-design-system.css LDS §20).
+ *   - 네이티브 <title> 툴팁은 커스텀 팝오버와 겹쳐 두 번 뜨지 않도록 차트에서는
+ *     쓰지 않는다 (스파크라인은 그대로 <title> 유지). 키보드 포커스에도 팝오버가 뜬다.
+ *
  * 사용:
  *   <script src="https://pyw31337.github.io/lets/js/lets-daily-chart.js"></script>
  *   el.innerHTML = LetsDailyChart.chart(points, { label: '보험 문서', unit: '건' });
@@ -86,7 +94,7 @@
     return '<svg class="ldc-spark" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h
       + '" role="img" aria-label="' + esc(label) + '">'
       + '<path d="' + area + '" fill="rgba(29,78,216,.09)"/>'
-      + '<path d="' + line + '" fill="none" stroke="' + COLOR.line + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<path class="ldc-spark-line" pathLength="1" d="' + line + '" fill="none" stroke="' + COLOR.line + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'
       + '<circle cx="' + xAt(rows.length - 1).toFixed(1) + '" cy="' + yCount(rows[rows.length - 1].count).toFixed(1) + '" r="2" fill="' + COLOR.line + '"/>'
       + bars + '</svg>';
   }
@@ -141,18 +149,18 @@
       var d = typeof p.delta === 'number' ? p.delta : null;
       var y = yDelta(d), hgt = Math.abs(y - barZero);
       var fill = d == null ? COLOR.zero : d > 0 ? COLOR.up : d < 0 ? COLOR.down : COLOR.zero;
-      var tip = p.date + ' · ' + num(p.count) + unit + (d == null ? ' · 비교 없음' : ' · ' + signed(d) + unit);
-      return '<rect class="ldc-bar" data-date="' + esc(p.date) + '" data-count="' + p.count + '" data-delta="' + (d == null ? '' : d)
+      var dirCls = d == null || d === 0 ? '' : d > 0 ? ' ldc-bar--up' : ' ldc-bar--down';
+      return '<rect class="ldc-bar' + dirCls + '" tabindex="0" data-date="' + esc(p.date) + '" data-count="' + p.count + '" data-delta="' + (d == null ? '' : d)
         + '" x="' + (xAt(i) - barW / 2).toFixed(1) + '" y="' + Math.min(y, barZero).toFixed(1)
-        + '" width="' + barW.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="2" fill="' + fill + '" opacity="' + (d == null ? .55 : 1) + '">'
-        + '<title>' + esc(tip) + '</title></rect>';
+        + '" width="' + barW.toFixed(1) + '" height="' + hgt.toFixed(1) + '" rx="2" fill="' + fill + '" opacity="' + (d == null ? .55 : 1) + '"'
+        + ' style="animation-delay:' + Math.min(i * 16, 320) + 'ms"></rect>';
     }).join('');
 
     var dots = rows.map(function (p, i) {
-      var tip = p.date + ' · ' + num(p.count) + unit;
-      return '<circle class="ldc-dot" data-date="' + esc(p.date) + '" data-count="' + p.count + '" data-delta="' + (typeof p.delta === 'number' ? p.delta : '')
+      return '<circle class="ldc-dot" tabindex="0" data-date="' + esc(p.date) + '" data-count="' + p.count + '" data-delta="' + (typeof p.delta === 'number' ? p.delta : '')
         + '" cx="' + xAt(i).toFixed(1) + '" cy="' + yCount(p.count).toFixed(1) + '" r="' + (i === rows.length - 1 ? 4 : 2.6)
-        + '" fill="' + (i === rows.length - 1 ? COLOR.line : '#fff') + '" stroke="' + COLOR.line + '" stroke-width="1.8"><title>' + esc(tip) + '</title></circle>';
+        + '" fill="' + (i === rows.length - 1 ? COLOR.line : '#fff') + '" stroke="' + COLOR.line + '" stroke-width="1.8"'
+        + ' style="animation-delay:' + Math.min(i * 16, 320) + 'ms"></circle>';
     }).join('');
 
     var first = rows[0], last = rows[rows.length - 1];
@@ -170,8 +178,8 @@
       + '<span class="ldc-now mono">' + num(last.count) + unit + ' <b class="ldc-delta ' + deltaCls + '">' + deltaWord + '</b></span></div>'
       + '<svg class="ldc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '">'
       + grid
-      + '<path d="' + area + '" fill="' + COLOR.area + '"/>'
-      + '<path d="' + line + '" fill="none" stroke="' + COLOR.line + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<path class="ldc-area" d="' + area + '" fill="' + COLOR.area + '"/>'
+      + '<path class="ldc-line" pathLength="1" d="' + line + '" fill="none" stroke="' + COLOR.line + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
       + '<line x1="' + padL + '" y1="' + barZero + '" x2="' + (W - padR) + '" y2="' + barZero + '" stroke="' + COLOR.axis + '" stroke-width="1"/>'
       + '<line x1="' + padL + '" y1="' + (barTop - 4) + '" x2="' + (W - padR) + '" y2="' + (barTop - 4) + '" stroke="' + COLOR.grid + '" stroke-width="1" stroke-dasharray="3 4"/>'
       + dots + bars
@@ -179,17 +187,137 @@
       + '<text x="' + (W - padR) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" fill="' + COLOR.text + '">' + esc(last.date) + '</text>'
       + '<text x="' + padL + '" y="' + (barTop + 8) + '" font-size="10.5" fill="' + COLOR.text + '">일일 증가량</text>'
       + '</svg>'
+      + '<div class="ldc-tip" role="status" hidden></div>'
       + '<div class="ldc-read mono" aria-live="polite">' + esc(last.date + ' · ' + num(last.count) + unit
         + (lastDelta == null ? '' : ' · ' + signed(lastDelta) + unit)) + '</div>'
       + '</div>';
   }
 
-  /* 탭·클릭한 막대/점의 값을 읽어 주는 리더 (모바일에는 hover가 없어서) */
+  /* 팝오버 배치 (meat tooltipPlacement와 같은 규칙): 가장자리에서는 안쪽으로,
+   * 앵커가 위쪽에 가까우면 아래에 띄운다. 기본은 앵커 위 중앙. */
+  function placement(ax, ay, width) {
+    if (ax < 86) return 'left';
+    if (ax > width - 86) return 'right';
+    if (ay < 70) return 'below';
+    return 'above';
+  }
+
+  /* 같은 날짜의 점(누적선 위) 위치를 .ldc 안 px 좌표로 바꾼다. 점이 없으면 막대 위쪽. */
+  function anchorFor(box, target) {
+    var svg = box.querySelector('.ldc-svg');
+    var date = target.getAttribute('data-date');
+    var dot = box.querySelector('.ldc-dot[data-date="' + date + '"]');
+    var vx, vy;
+    if (dot) {
+      vx = parseFloat(dot.getAttribute('cx'));
+      vy = parseFloat(dot.getAttribute('cy'));
+    } else {
+      var bar = target.tagName && target.tagName.toLowerCase() === 'rect'
+        ? target : box.querySelector('.ldc-bar[data-date="' + date + '"]');
+      vx = parseFloat(bar.getAttribute('x')) + parseFloat(bar.getAttribute('width')) / 2;
+      vy = parseFloat(bar.getAttribute('y'));
+    }
+    var vb = (svg.getAttribute('viewBox') || '0 0 640 200').split(/\s+/);
+    var svgRect = svg.getBoundingClientRect(), boxRect = box.getBoundingClientRect();
+    return {
+      x: (svgRect.left - boxRect.left) + vx * (svgRect.width / parseFloat(vb[2])),
+      y: (svgRect.top - boxRect.top) + vy * (svgRect.height / parseFloat(vb[3]))
+    };
+  }
+
+  /* 마우스 x에 가장 가까운 점 (svg 빈 곳에 올려도 가장 가까운 날짜를 보여준다) */
+  function nearestDot(box, clientX) {
+    var svg = box.querySelector('.ldc-svg');
+    if (!svg) return null;
+    var vb = (svg.getAttribute('viewBox') || '0 0 640 200').split(/\s+/);
+    var rect = svg.getBoundingClientRect();
+    var sx = (clientX - rect.left) / rect.width * parseFloat(vb[2]);
+    var best = null, bestDist = Infinity;
+    Array.prototype.forEach.call(box.querySelectorAll('.ldc-dot'), function (dot) {
+      var dist = Math.abs(parseFloat(dot.getAttribute('cx')) - sx);
+      if (dist < bestDist) { bestDist = dist; best = dot; }
+    });
+    return best;
+  }
+
+  function showTip(box, target, pinned) {
+    var tip = box.querySelector('.ldc-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'ldc-tip';
+      tip.setAttribute('role', 'status');
+      box.appendChild(tip);
+    }
+    var unit = box.getAttribute('data-unit') || '건';
+    var delta = target.getAttribute('data-delta');
+    tip.innerHTML = '<strong>' + esc(target.getAttribute('data-date')) + ' · '
+      + num(Number(target.getAttribute('data-count'))) + esc(unit) + '</strong>'
+      + '<span>' + (delta === '' || delta == null
+        ? '비교 없음' : '전일 대비 ' + signed(Number(delta)) + esc(unit)) + '</span>';
+    var anchor = anchorFor(box, target);
+    var w = box.getBoundingClientRect().width;
+    tip.classList.remove('is-left', 'is-right', 'is-below', 'is-above');
+    tip.classList.add('is-' + placement(anchor.x, anchor.y, w));
+    tip.style.left = anchor.x + 'px';
+    tip.style.top = anchor.y + 'px';
+    tip.hidden = false;
+    box._ldcPinned = pinned ? target : null;
+  }
+
+  function hideTip(box, force) {
+    if (!force && box._ldcPinned) return;
+    var tip = box.querySelector('.ldc-tip');
+    if (tip) tip.hidden = true;
+    if (force) box._ldcPinned = null;
+  }
+
+  function clearPicked(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('.ldc-bar, .ldc-dot'), function (b) {
+      b.classList.remove('is-picked');
+    });
+  }
+
+  /* 탭·클릭한 막대/점의 값을 읽어 주는 리더 (모바일에는 hover가 없어서).
+   * 호버 팝오버(마우스) + 탭 고정 팝오버(터치·클릭)도 여기서 처리한다.
+   * 문서 단위 위임이라 chart()로 나중에 그려 넣은 차트에도 그대로 동작한다. */
   function bind(root) {
     var scope = root || document;
+    if (scope._ldcBound) return;
+    scope._ldcBound = true;
+
+    /* 호버: 마우스만. svg 빈 곳에서는 가장 가까운 날짜를 보여준다. 고정된 팝오버가 있으면 건드리지 않는다. */
+    scope.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      var el = ev.target;
+      if (!el || !el.closest) return;
+      var box = el.closest('.ldc');
+      if (!box || !el.closest('svg') || box._ldcPinned) return;
+      var target = el.closest('[data-date]') || nearestDot(box, ev.clientX);
+      if (!target) { hideTip(box, false); return; }
+      showTip(box, target, false);
+    });
+
+    /* 차트 밖으로 나가면 호버 팝오버를 닫는다 (고정된 것은 유지). */
+    scope.addEventListener('mouseout', function (ev) {
+      var el = ev.target;
+      if (!el || !el.closest) return;
+      var box = el.closest('.ldc');
+      if (!box) return;
+      var rel = ev.relatedTarget;
+      if (rel && rel.closest && rel.closest('.ldc') === box) return;
+      hideTip(box, false);
+    });
+
+    /* 클릭·탭: 읽기 라인 갱신 + 선택 표시 + 팝오버 고정 (같은 점을 다시 누르면 고정 해제).
+     * 차트 밖 클릭은 고정된 팝오버를 닫는다. */
     scope.addEventListener('click', function (ev) {
       var target = ev.target && ev.target.closest ? ev.target.closest('[data-date]') : null;
-      if (!target) return;
+      if (!target) {
+        Array.prototype.forEach.call(scope.querySelectorAll('.ldc'), function (box) {
+          if (box._ldcPinned) { hideTip(box, true); clearPicked(box); }
+        });
+        return;
+      }
       var box = target.closest('.ldc');
       if (!box) return;
       var unit = box.getAttribute('data-unit') || '건';
@@ -199,8 +327,39 @@
         read.textContent = target.getAttribute('data-date') + ' · ' + num(Number(target.getAttribute('data-count'))) + unit
           + (delta === '' || delta == null ? '' : ' · ' + signed(Number(delta)) + unit);
       }
+      if (box._ldcPinned === target) {
+        hideTip(box, true);
+        clearPicked(box);
+        return;
+      }
       Array.prototype.forEach.call(box.querySelectorAll('.ldc-bar, .ldc-dot'), function (b) {
         b.classList.toggle('is-picked', b === target);
+      });
+      showTip(box, target, true);
+    });
+
+    /* 키보드: 포커스한 막대/점에 팝오버를 띄우고, Esc로 고정 팝오버를 닫는다. */
+    scope.addEventListener('focusin', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target.closest('[data-date]') : null;
+      if (!target) return;
+      var box = target.closest('.ldc');
+      if (!box || box._ldcPinned) return;
+      showTip(box, target, false);
+    });
+    scope.addEventListener('focusout', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target.closest('[data-date]') : null;
+      if (!target) return;
+      var box = target.closest('.ldc');
+      if (!box) return;
+      var rel = ev.relatedTarget;
+      if (rel && rel.closest && rel.closest('.ldc') === box) return;
+      hideTip(box, false);
+    });
+    scope.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      Array.prototype.forEach.call(scope.querySelectorAll('.ldc'), function (box) {
+        hideTip(box, true);
+        clearPicked(box);
       });
     });
   }
