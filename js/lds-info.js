@@ -12,7 +12,7 @@
   'use strict';
   if (window.LdsInfo) return;
 
-  var pop = null, anchor = null;
+  var pop = null, anchor = null, hoverAt = 0;
 
   function ensure() {
     if (pop) return pop;
@@ -69,7 +69,14 @@
 
   document.addEventListener('click', function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('[data-info]') : null;
-    if (el) { ev.preventDefault(); toggle(el); return; }
+    if (el) {
+      ev.preventDefault();
+      /* 마우스 올림으로 방금 열린 툴팁을 같은 제스처의 click(터치 탭은 mouseover→click 으로 온다)이
+         곧바로 닫아 버리던 문제 — 열린 지 0.8초 안의 click 은 열린 채로 둔다. */
+      if (anchor === el && Date.now() - hoverAt < 800) { hoverAt = 0; return; }
+      toggle(el);
+      return;
+    }
     if (pop && ev.target !== pop && !pop.contains(ev.target)) close();
   });
 
@@ -83,7 +90,7 @@
 
   document.addEventListener('mouseover', function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('[data-info]') : null;
-    if (el && ev.pointerType !== 'touch') { if (anchor !== el) { close(); open(el); } }
+    if (el && ev.pointerType !== 'touch') { if (anchor !== el) { close(); open(el); } hoverAt = Date.now(); }
   });
 
   document.addEventListener('mouseout', function (ev) {
