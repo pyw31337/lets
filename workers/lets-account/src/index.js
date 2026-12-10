@@ -441,6 +441,7 @@ const RESET_TTL_MS = 30 * 60 * 1000;    // 재설정 코드 유효 30분
 const RESET_MAX_PER_HOUR = 5;           // 사용자당 시간당 5회까지 요청
 const RESET_MAX_ATTEMPTS = 5;           // 코드 입력 5회 실패하면 폐기
 
+let __dbgDispatch = null; // 임시 진단용: dispatch 시도 결과(토큰 유무·GitHub 응답 상태). 원인 확인 후 제거.
 async function sendResetMail(env, email, code) {
   // 발신 주소가 없으면 보내지 않는다. 보내는 경로는 순서대로:
   //  1) RESEND_API_KEY가 있으면 Resend(인증된 발신 도메인이 필요),
@@ -461,17 +462,21 @@ async function sendResetMail(env, email, code) {
       return r.ok;
     }
     if (env.GITHUB_DISPATCH_TOKEN) {
+      __dbgDispatch = { hasToken: true, status: null, err: null };
       const d = await fetch('https://api.github.com/repos/pyw31337/limery/dispatches', { method: 'POST',
         headers: { Authorization: 'Bearer ' + env.GITHUB_DISPATCH_TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json', 'User-Agent': 'lets-account' },
         body: JSON.stringify({ event_type: 'lets-reset-mail', client_payload: { to: email, subject, text, html, code } }) });
+      __dbgDispatch.status = d.status;
       if (d.status === 204) return true;
+    } else {
+      __dbgDispatch = { hasToken: false, status: null, err: null };
     }
     const r = await fetch('https://api.mailchannels.net/tx/v1/send', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ personalizations: [{ to: [{ email }] }],
         from: { email: from, name: '렛츠' }, subject, content: [{ type: 'text/plain', value: text }] }) });
     return r.status === 202 || r.ok;
-  } catch (e) { return false; }
+  } catch (e) { __dbgDispatch = { hasToken: !!env.GITHUB_DISPATCH_TOKEN, status: null, err: String((e && e.message) || e) }; return false; }
 }
 async function forgotPassword(env, b) {
   const email = normEmail(b.email);
@@ -489,7 +494,7 @@ async function forgotPassword(env, b) {
   await env.DB.prepare('INSERT INTO password_resets (id,user_id,token_hash,expires_at,attempts,used_at,created_at) VALUES (?,?,?,?,0,NULL,?)')
     .bind(uid('pr_'), u.id, await sha256hex(code), exp, now()).run();
   const sent = await sendResetMail(env, email, code);
-  return json({ ok: true, mail: sent });
+  return json({ ok: true, mail: sent, dbg: __dbgDispatch });
 }
 async function resetPassword(env, b, req) {
   const email = normEmail(b.email);
