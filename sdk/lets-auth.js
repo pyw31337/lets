@@ -701,7 +701,7 @@
     note: '<path d="M4 4h16v12l-4 4H4z"/><path d="M8 9h8M8 13h5"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
-    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 3V3a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 9h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 2Z"/>',
+    gear: '<circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3"/><path d="M19.2 12H22M17.1 17.1l1.9 1.9M12 19.2V22M6.9 17.1 5 19M4.8 12H2M6.9 6.9 5 5M12 4.8V2M17.1 6.9 19 5"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     spinner: '<circle cx="12" cy="12" r="8" stroke-dasharray="34 18" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></circle>',
   };
@@ -749,7 +749,7 @@
     if (!u) {
       return SEARCH + `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog" aria-label="로그인" title="로그인">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
     }
-    return SEARCH + BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" aria-label="마이페이지 — 내 활동·알림·설정" title="마이페이지 — 내 활동·알림·설정">
+    return SEARCH + BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" aria-label="마이페이지" title="마이페이지">
       <span class="lauth-av">${esc((u.name || u.email || '?').trim().slice(0, 1).toUpperCase())}</span>
       <span class="lauth-bn">마이페이지</span></button>`;
   }
@@ -870,11 +870,11 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lauth-fab' + (A.user ? ' is-user' : '');
-    b.setAttribute('aria-label', A.user ? '마이페이지 — 내 활동·알림·설정' : '로그인');
+    b.setAttribute('aria-label', A.user ? '마이페이지' : '로그인');
     b.innerHTML = A.user
       ? `<span class="lauth-av">${esc((A.user.name || A.user.email || '?').slice(0, 1).toUpperCase())}</span><span class="lauth-dot" ${A.unread ? '' : 'hidden'}>${A.unread > 99 ? '99+' : A.unread || ''}</span>`
       : svg('user');
-    b.addEventListener('click', () => openPanel(A.user ? 'activity' : 'login'));
+    b.addEventListener('click', () => goMyPage());
     document.body.appendChild(b);
     paintBadge();
   }
@@ -931,6 +931,14 @@
     renderShell(s);
   }
   A.openPanel = openPanel;
+  /* 마이페이지 — 각 서비스의 마이페이지 '페이지'로 이동한다. SERVICE_LINKS에 없는 서비스는 모달 폴백. */
+  function goMyPage() {
+    if (!A.user) { openPanel('login'); return; }
+    const links = SERVICE_LINKS[A.app] || [];
+    if (links.length && links[0][1]) { location.href = links[0][1]; return; }
+    openPanel('activity');
+  }
+  A.goMyPage = goMyPage;
   A.openActivity = function (tab) { if (tab) { activeTab = tab === 'alerts' ? 'alerts' : 'activity'; if (tab !== 'alerts') activitySub = tab; } openPanel('activity'); };
 
   /* ------------------------------------------------------------ 검색
@@ -1166,7 +1174,7 @@
         <p class="lauth-switch">${mode === 'signup'
           ? '이미 계정이 있나요? <button type="button" data-mode="login">로그인</button>'
           : '처음이신가요? <button type="button" data-mode="signup">계정 만들기</button>'}</p>
-        <p class="lauth-fine">로그인하지 않아도 서비스는 그대로 쓸 수 있습니다. 로그인하면 좋아요·최근 본·메모·알림 설정이 서버에 저장되어 모든 서비스에서 이어집니다.</p>
+        <p class="lauth-fine">로그인하지 않아도 쓸 수 있습니다. 로그인하면 좋아요·최근 본·메모가 서버에 저장됩니다.</p>
       </div>`;
     const form = s.querySelector('form');
     const err = s.querySelector('[data-err]');
@@ -1301,7 +1309,7 @@
           <div><b>${esc(u.name || '내 계정')}</b><span>${esc(u.email)}</span></div>
         </div>
         <div class="lauth-headacts">
-          <button type="button" class="lauth-setbtn" data-gearset aria-label="설정 — 화면·알림">${svg('gear')}<span>설정</span></button>
+          <button type="button" class="lauth-setbtn" data-gearset aria-label="설정 — 화면·알림"><span>설정</span></button>
           <button type="button" class="lauth-x" data-close aria-label="닫기">${svg('close')}</button>
         </div>
       </div>
@@ -1340,7 +1348,7 @@
         <button type="button" class="lauth-chip ${liked ? 'on' : ''}" data-page-like aria-pressed="${liked}" title="좋아요 — 마이페이지에 모읍니다">${svg('heart')}<span>좋아요</span></button>
         <button type="button" class="lauth-chip" data-page-note>${svg('note')}<span>메모</span></button>
       </div>
-      <p class="lauth-hint2">♥ <b>좋아요</b>는 마이페이지에 모으는 목록, 👍👎 <b>추천해요·별로예요</b>는 내 취향을 배워 맞춤 추천에 씁니다.</p>
+      <p class="lauth-hint2">♥ 좋아요는 이 서비스에 모으고, 👍👎 추천해요·별로예요는 맞춤 추천에 씁니다.</p>
     </div>`;
   }
 
@@ -1376,7 +1384,7 @@
       list.innerHTML = `<div class="lauth-load">${svg('spinner')} 불러오는 중…</div>`;
       try {
         if (activitySub === 'comments') {
-          const items = await A.comments({ all: true, limit: 60 });
+          const items = await A.comments({ limit: 60 });
           list.innerHTML = items.length ? items.map(commentRow).join('') : emptyBox('아직 남긴 메모가 없습니다', '콘텐츠 화면에서 메모를 남기면 여기에 쌓입니다.');
           list.querySelectorAll('[data-cdel]').forEach((b) => b.addEventListener('click', async (e) => {
             e.preventDefault(); e.stopPropagation();
@@ -1390,11 +1398,11 @@
           return;
         }
         let items = [];
-        if (activitySub === 'likes') items = (await A.myLikes({ all: true, limit: 60 })).map((x) => ({ ...x, kind: 'like' }));
-        if (activitySub === 'views') items = (await A.myViews({ all: true, limit: 60 })).map((x) => ({ ...x, kind: 'view' }));
+        if (activitySub === 'likes') items = (await A.myLikes({ limit: 60 })).map((x) => ({ ...x, kind: 'like' }));
+        if (activitySub === 'views') items = (await A.myViews({ limit: 60 })).map((x) => ({ ...x, kind: 'view' }));
         list.innerHTML = items.length ? items.map(itemRow).join('') : emptyBox(
           activitySub === 'views' ? '최근 본 기록이 없습니다' : '좋아요한 콘텐츠가 없습니다',
-          activitySub === 'views' ? '서비스를 쓰면 자동으로 여기에 쌓이고, 누르면 그 콘텐츠로 바로 갑니다.' : '콘텐츠의 ♥를 누르면 서비스와 상관없이 여기에 모입니다.'
+          activitySub === 'views' ? '서비스를 쓰면 자동으로 여기에 쌓이고, 누르면 그 콘텐츠로 바로 갑니다.' : '콘텐츠의 ♥를 누르면 이 서비스 것만 여기에 모입니다.'
         );
       } catch (e) {
         list.innerHTML = `<div class="lauth-load">불러오지 못했습니다. ${e.message || ''}</div>`;
@@ -1406,8 +1414,8 @@
   /* 취향 탭 — 서버 요약(/me/taste)과 최근 표시를 함께 보여 준다 */
   async function prefsPane() {
     let t;
-    try { t = await A.taste('all'); } catch (e) { t = A.localTaste('all'); }
-    const items = (await A.myPrefs({ all: true, limit: 40 })).map((x) => ({ ...x, kind: x.value === -1 ? 'pref_down' : 'pref_up' }));
+    try { t = await A.taste(A.app); } catch (e) { t = A.localTaste(A.app); }
+    const items = (await A.myPrefs({ limit: 40 })).map((x) => ({ ...x, kind: x.value === -1 ? 'pref_down' : 'pref_up' }));
     const top = (t.tags || []).filter((x) => x.score > 0).slice(0, 10);
     const neg = (t.tags || []).filter((x) => x.score < 0).slice(-6).reverse();
     const max = top.length ? top[0].score : 1;
@@ -1457,7 +1465,7 @@
     const badge = x.kind === 'like' ? '좋아요' : x.kind === 'pref_up' ? '추천해요' : x.kind === 'pref_down' ? '별로예요' : x.kind === 'comment' ? '메모' : '최근 본';
     return `<a class="lauth-frow" href="${esc(href)}" ${/^https?:/.test(href) ? '' : 'data-noop'}>
       ${thumb(x)}
-      <span class="lauth-rowtx"><span class="lauth-rowk">${esc(appLabel(x.app))} · ${badge}</span>
+      <span class="lauth-rowtx"><span class="lauth-rowk">${badge}</span>
         <b>${esc(x.title || x.item || '제목 없음')}</b>
         ${x.subtitle ? `<span class="lauth-rowsub">${esc(x.subtitle)}</span>` : ''}</span>
       <time>${fmtTime(x.at)}</time></a>`;
@@ -1465,7 +1473,7 @@
   function commentRow(c) {
     return `<div class="lauth-row is-comment" data-href="${esc(c.target_url || '')}">
       <span class="lauth-th is-empty">${svg('note')}</span>
-      <span class="lauth-rowtx"><span class="lauth-rowk">${esc(appLabel(c.app))} · 메모</span>
+      <span class="lauth-rowtx"><span class="lauth-rowk">메모</span>
         <b>${esc(c.title || c.item || '제목 없음')}</b>
         <span class="lauth-rowsub">${esc(c.body).replace(/\n/g, ' ')}</span></span>
       <span class="lauth-rowend"><time>${fmtTime(c.updated_at)}</time>
@@ -1764,6 +1772,7 @@
       if (what === 'login') openPanel('login');
       else if (what === 'bell') openPanel('alerts');
       else if (what === 'search') openSearch();
+      else if (what === 'panel') goMyPage();
       else openPanel('activity');
       return;
     }
