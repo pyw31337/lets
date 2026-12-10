@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261210g';
+  const VERSION = '20261211a';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -108,8 +108,10 @@
     const root = document.documentElement;
     const pref = A.settings.theme || 'light';
     const dark = pref === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : pref === 'dark';
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    root.setAttribute('data-theme-pref', pref);
+    /* 테마는 SDK 이름공간(data-lets-*)으로만 쓴다 — 서비스가 <html data-theme>을 자기 뜻으로
+       쓰더라도 부딪히지 않는다. 서비스 CSS는 html[data-lets-theme="dark"] 를 읽는다. */
+    root.setAttribute('data-lets-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-lets-theme-pref', pref);
     root.setAttribute('data-fs', A.settings.font_scale || 'md');
     root.style.colorScheme = dark ? 'dark' : 'light';
     root.classList.toggle('dark', dark);   // .dark 클래스를 쓰는 서비스(컬처플로우 등)와도 맞춘다
@@ -617,11 +619,20 @@
   }
 
   /* ------------------------------------------------------------ 알림 */
+  /* 전체(모든 서비스) 활동·알림은 렛츠허브에서만 본다. 서비스 화면의 마이페이지는 그 서비스 것만 보여 준다. */
+  const ALL_APPS = A.app === 'lets';
+
   async function refreshBadge() {
     if (!A.token) { A.unread = 0; paintBadge(); return 0; }
     try {
       const j = await api('/me/notifications/unread');
-      A.unread = j.unread || 0;
+      const byApp = Array.isArray(j.by_app) ? j.by_app : null;
+      if (!ALL_APPS && byApp) {
+        const mine = byApp.find((x) => String(x.app || '') === A.app);
+        A.unread = Number((mine && mine.c) || 0);
+      } else {
+        A.unread = Number(j.unread || 0);   // 허브에서는 전체 합계
+      }
       paintBadge();
       A.emit('unread', A.unread);
       return A.unread;
@@ -631,9 +642,21 @@
   A.notifications = async (opts) => {
     const q = new URLSearchParams({ limit: String((opts && opts.limit) || 30) });
     if (opts && opts.unread) q.set('unread', '1');
+    q.set('app', ((opts && opts.all) || ALL_APPS) ? 'all' : ((opts && opts.app) || A.app));
     return (await api('/me/notifications?' + q)).items || [];
   };
-  A.markRead = (ids) => api('/me/notifications/read', { body: ids ? { ids } : { all: true } }).then((j) => { refreshBadge(); return j; });
+  A.markRead = async (ids) => {
+    let body;
+    if (ids) body = { ids };
+    else if (ALL_APPS) body = { all: true };
+    else {
+      // 서비스 화면에서는 이 서비스의 안 읽은 알림만 읽음으로 바꿉니다.
+      const items = await A.notifications({ limit: 200, unread: true });
+      body = { ids: items.map((n) => n.id).filter(Boolean) };
+      if (!body.ids.length) return { ok: true, updated: 0 };
+    }
+    return api('/me/notifications/read', { body }).then((j) => { refreshBadge(); return j; });
+  };
   A.notifyPrefs = () => api('/me/notify-prefs');
   A.setNotifyPref = (app, patch) => api('/me/notify-prefs', { method: 'PUT', body: Object.assign({ app }, patch) });
   A.pushInfo = () => api('/me/push');
@@ -648,7 +671,10 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && A.token) refreshBadge(); });
 
   /* ------------------------------------------------------------ 통합 활동 */
-  A.activity = async (limit) => (await api('/me/activity?limit=' + (limit || 60))).items || [];
+  A.activity = async (limit, opts) => {
+    const items = (await api('/me/activity?limit=' + Math.min(Number((opts && opts.limit) || limit) || 60, 300))).items || [];
+    return ((opts && opts.all) || ALL_APPS) ? items : items.filter((x) => !x.app || x.app === A.app);
+  };
   A.stats = async () => (await api('/me/stats?app=' + A.app)).stats || {};
   A.exportData = () => api('/me/export');
   A.sessions = async () => (await api('/me/sessions')).items || [];
@@ -860,24 +886,13 @@
       .find((el) => el.offsetWidth > 0 && el.offsetWidth < rowW * 0.45 && el.children.length < 12);
     if (actions && actions !== row) actions.appendChild(slot);
     else row.appendChild(slot);
-    document.querySelectorAll('.lauth-fab').forEach((f) => f.remove());
     paintBar();
     return true;
   }
 
-  function floatingLauncher() {
-    if (document.querySelector('[data-lets-account]') || document.querySelector('.lauth-fab')) return;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'lauth-fab' + (A.user ? ' is-user' : '');
-    b.setAttribute('aria-label', A.user ? '마이페이지' : '로그인');
-    b.innerHTML = A.user
-      ? `<span class="lauth-av">${esc((A.user.name || A.user.email || '?').slice(0, 1).toUpperCase())}</span><span class="lauth-dot" ${A.unread ? '' : 'hidden'}>${A.unread > 99 ? '99+' : A.unread || ''}</span>`
-      : svg('user');
-    b.addEventListener('click', () => goMyPage());
-    document.body.appendChild(b);
-    paintBadge();
-  }
+  /* 우측 하단 플로팅 버튼(FAB)은 만들지 않는다(2026-12-11 지시).
+     통합 로그인은 머리말 슬롯(.lauth-slot)과 서비스 자체 프로필·마이페이지 진입으로만 쓴다.
+     머리말을 못 찾으면 아무것도 그리지 않는다 — 화면을 가리는 동그란 버튼을 띄우지 않는다. */
 
   /* ------------------------------------------------------------ 모달 */
   let modal = null;
@@ -1364,7 +1379,7 @@
       list.innerHTML = `<div class="lauth-load">${svg('spinner')} 불러오는 중…</div>`;
       try {
         if (activitySub === 'comments') {
-          const items = await A.comments({ limit: 60 });
+          const items = await A.comments({ all: ALL_APPS, limit: 60 });
           list.innerHTML = items.length ? items.map(commentRow).join('') : emptyBox('아직 남긴 메모가 없습니다', '콘텐츠 화면에서 메모를 남기면 여기에 쌓입니다.');
           list.querySelectorAll('[data-cdel]').forEach((b) => b.addEventListener('click', async (e) => {
             e.preventDefault(); e.stopPropagation();
@@ -1378,8 +1393,8 @@
           return;
         }
         let items = [];
-        if (activitySub === 'likes') items = (await A.myLikes({ limit: 60 })).map((x) => ({ ...x, kind: 'like' }));
-        if (activitySub === 'views') items = (await A.myViews({ limit: 60 })).map((x) => ({ ...x, kind: 'view' }));
+        if (activitySub === 'likes') items = (await A.myLikes({ all: ALL_APPS, limit: 60 })).map((x) => ({ ...x, kind: 'like' }));
+        if (activitySub === 'views') items = (await A.myViews({ all: ALL_APPS, limit: 60 })).map((x) => ({ ...x, kind: 'view' }));
         list.innerHTML = items.length ? items.map(itemRow).join('') : emptyBox(
           activitySub === 'views' ? '최근 본 기록이 없습니다' : '좋아요한 콘텐츠가 없습니다',
           activitySub === 'views' ? '서비스를 쓰면 자동으로 여기에 쌓이고, 누르면 그 콘텐츠로 바로 갑니다.' : '콘텐츠의 ♥를 누르면 이 서비스 것만 여기에 모입니다.'
@@ -1394,8 +1409,8 @@
   /* 취향 탭 — 서버 요약(/me/taste)과 최근 표시를 함께 보여 준다 */
   async function prefsPane() {
     let t;
-    try { t = await A.taste(A.app); } catch (e) { t = A.localTaste(A.app); }
-    const items = (await A.myPrefs({ limit: 40 })).map((x) => ({ ...x, kind: x.value === -1 ? 'pref_down' : 'pref_up' }));
+    try { t = await A.taste(ALL_APPS ? 'all' : A.app); } catch (e) { t = A.localTaste(ALL_APPS ? 'all' : A.app); }
+    const items = (await A.myPrefs({ all: ALL_APPS, limit: 40 })).map((x) => ({ ...x, kind: x.value === -1 ? 'pref_down' : 'pref_up' }));
     const top = (t.tags || []).filter((x) => x.score > 0).slice(0, 10);
     const neg = (t.tags || []).filter((x) => x.score < 0).slice(-6).reverse();
     const max = top.length ? top[0].score : 1;
@@ -1841,7 +1856,7 @@
     // React 로 그려지는 앱(컬처플로우·캘린더 등)은 하이드레이션 뒤에 붙여야 안전하다
     const reactApp = !!document.querySelector('#root, #__next, [data-reactroot]');
     if (reactApp) {
-      const late = () => { if (!autoMount()) floatingLauncher(); paintBar(); };
+      const late = () => { autoMount(); paintBar(); };
       setTimeout(late, 1000);
       setTimeout(late, 2200);
       setTimeout(late, 4000);
@@ -1878,10 +1893,9 @@
       let tries = 0;
       const obs = ('MutationObserver' in window) ? new MutationObserver(() => {
         if (document.querySelector('[data-lets-account]')) { obs.disconnect(); return; }
-        if (autoMount() || ++tries > 60) { obs.disconnect(); if (!document.querySelector('[data-lets-account]')) floatingLauncher(); }
+        if (autoMount() || ++tries > 60) obs.disconnect();
       }) : null;
       if (obs) obs.observe(document.body, { childList: true, subtree: true });
-      setTimeout(() => { if (!document.querySelector('[data-lets-account]')) floatingLauncher(); }, 2500);
     }
     A.init();
     applyQueryParam();

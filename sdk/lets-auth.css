@@ -12,7 +12,7 @@
   --lds-accent: #1d4ed8;
   color-scheme: light;
 }
-html[data-theme="dark"] {
+html[data-lets-theme="dark"] {
   --lds-surface-1: #1C1C1E;
   --lds-canvas-1: #121212;
   --lds-tint-1: #242426;
@@ -20,7 +20,7 @@ html[data-theme="dark"] {
 }
 
 /* ───────────────────────── 공통 토큰 (SDK UI 전용) */
-.lauth-slot, .lauth-modal, .lauth-fab, .lauth-inline, .lauth-toast {
+.lauth-slot, .lauth-modal, .lauth-inline, .lauth-toast {
   --lauth-bg: #ffffff;
   --lauth-bg2: #f5f6f8;
   --lauth-ink: #14161a;
@@ -40,9 +40,9 @@ html[data-theme="dark"] {
   --lauth-av-bg: #14161a;
   --lauth-av-ink: #ffffff;
 }
-html[data-theme="dark"] .lauth-slot, html[data-theme="dark"] .lauth-modal,
-html[data-theme="dark"] .lauth-fab, html[data-theme="dark"] .lauth-inline,
-html[data-theme="dark"] .lauth-toast {
+html[data-lets-theme="dark"] .lauth-slot, html[data-lets-theme="dark"] .lauth-modal,
+html[data-lets-theme="dark"] .lauth-inline,
+html[data-lets-theme="dark"] .lauth-toast {
   --lauth-bg: #1C1C1E;
   --lauth-bg2: #242426;
   --lauth-ink: #F4F4F5;
@@ -80,7 +80,7 @@ html[data-theme="dark"] .lauth-toast {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--lauth-av-bg, #14161a) 18%, transparent);
 }
 /* 다크 머리말에서는 잉크 원이 배경에 묻히므로 테두리를 밝게 — 글자(흰색)는 그대로 */
-html[data-theme="dark"] .lauth-av { box-shadow: 0 0 0 1px rgba(255, 255, 255, .34); }
+html[data-lets-theme="dark"] .lauth-av { box-shadow: 0 0 0 1px rgba(255, 255, 255, .34); }
 .lauth-av.big { width: 42px; height: 42px; font-size: 18px; }
 .lauth-bn { max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 560px) { .lauth-bn { display: none; } .lauth-btn.is-user { padding-right: 6px; } }
@@ -99,15 +99,6 @@ html[data-theme="dark"] .lauth-av { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3
 }
 
 /* 머리말이 없는 화면에서만 뜨는 작은 버튼 */
-.lauth-fab {
-  position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
-  z-index: 95; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
-  border: 1px solid var(--lauth-line2); background: var(--lauth-bg); color: var(--lauth-ink);
-  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .35); cursor: pointer;
-}
-.lauth-fab .lauth-i { width: 20px; height: 20px; }
-.lauth-fab.is-user { background: var(--lauth-ink); color: var(--lauth-bg); }
-.lauth-fab .lauth-dot { top: 2px; right: 2px; }
 
 /* ───────────────────────── 모달 */
 html.lauth-lock { overflow: hidden; }
@@ -394,7 +385,7 @@ textarea.lauth-in { resize: vertical; min-height: 74px; }
 .lauth-tbar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--lauth-mut); }
 .lauth-tneg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--lauth-mut); }
 .lauth-tneg em { font-style: normal; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, #8a5a46 12%, transparent); color: #8a5a46; }
-html[data-theme="dark"] .lauth-tneg em { color: #d9a58d; }
+html[data-lets-theme="dark"] .lauth-tneg em { color: #d9a58d; }
 .lauth-tlist { display: grid; border-top: 1px solid var(--lauth-line); padding-top: 6px; }
 .lauth-re.card-re { position: absolute; top: 6px; left: 6px; z-index: 3; background: var(--lauth-bg); border-radius: 999px; padding: 2px; opacity: 0; transition: opacity .18s; }
 .card:hover .lauth-re.card-re, .lauth-re.card-re:focus-within { opacity: 1; }
@@ -426,11 +417,11 @@ html[data-fs="lg"][data-lets-app="lets"] { --fs-body: 1.06rem; --fs-sm: .95rem; 
 
 /* ───────────────────────── 서비스별 색 맞춤 */
 html[data-lets-app="news"] .lauth-slot, html[data-lets-app="news"] .lauth-modal { --lauth-accent: #d93a1d; }
-html[data-theme="dark"][data-lets-app="news"] .lauth-slot, html[data-theme="dark"][data-lets-app="news"] .lauth-modal { --lauth-accent: #ff8a6b; }
+html[data-lets-theme="dark"][data-lets-app="news"] .lauth-slot, html[data-lets-theme="dark"][data-lets-app="news"] .lauth-modal { --lauth-accent: #ff8a6b; }
 html[data-lets-app="music"] .lauth-slot, html[data-lets-app="music"] .lauth-modal { --lauth-accent: #9a4b2e; }
-html[data-theme="dark"][data-lets-app="music"] .lauth-slot, html[data-theme="dark"][data-lets-app="music"] .lauth-modal { --lauth-accent: #d08a6a; }
+html[data-lets-theme="dark"][data-lets-app="music"] .lauth-slot, html[data-lets-theme="dark"][data-lets-app="music"] .lauth-modal { --lauth-accent: #d08a6a; }
 html[data-lets-app="art"] .lauth-slot, html[data-lets-app="art"] .lauth-modal { --lauth-accent: #2f5e5f; }
-html[data-theme="dark"][data-lets-app="art"] .lauth-slot, html[data-theme="dark"][data-lets-app="art"] .lauth-modal { --lauth-accent: #82b4b4; }
+html[data-lets-theme="dark"][data-lets-app="art"] .lauth-slot, html[data-lets-theme="dark"][data-lets-app="art"] .lauth-modal { --lauth-accent: #82b4b4; }
 html[data-lets-app="insu"] .lauth-slot, html[data-lets-app="insu"] .lauth-modal { --lauth-accent: #1b64da; }
 html[data-lets-app="hair"] .lauth-slot, html[data-lets-app="hair"] .lauth-modal { --lauth-accent: #c92557; }
 html[data-lets-app="pick"] .lauth-slot, html[data-lets-app="pick"] .lauth-modal { --lauth-accent: #159d87; }
@@ -441,7 +432,7 @@ html[data-lets-app="cctv"] .lauth-slot, html[data-lets-app="cctv"] .lauth-modal 
    선 #2E2E31 · 본문 #F4F4F5. 색 반전 필터는 쓰지 않는다(invert는 본문 배경이 캔버스로
    빠져 흰 바탕 + 흰 글씨가 되는 원인이다). 서비스는 자기 토큰 이름을 이 값에 대응시킨다. */
 
-html[data-theme="dark"] {
+html[data-lets-theme="dark"] {
   color-scheme: dark;
   --lds-bg: #121212;
   --lds-surface: #1C1C1E;
@@ -456,11 +447,11 @@ html[data-theme="dark"] {
 }
 
 /* 렛츠허브 · 렛츠로 · 렛츠에셋 · 렛츠피플 · 렛츠인슈 공통 토큰 */
-html[data-theme="dark"][data-lets-app="lets"],
-html[data-theme="dark"][data-lets-app="law"],
-html[data-theme="dark"][data-lets-app="asset"],
-html[data-theme="dark"][data-lets-app="people"],
-html[data-theme="dark"][data-lets-app="insu"] {
+html[data-lets-theme="dark"][data-lets-app="lets"],
+html[data-lets-theme="dark"][data-lets-app="law"],
+html[data-lets-theme="dark"][data-lets-app="asset"],
+html[data-lets-theme="dark"][data-lets-app="people"],
+html[data-lets-theme="dark"][data-lets-app="insu"] {
   --bg-page: #121212;
   --bg-surface: #1C1C1E;
   --bg-subtle: #242426;
@@ -484,14 +475,14 @@ html[data-theme="dark"][data-lets-app="insu"] {
   --color-insu-bg: #0D231C; --color-art-bg: #2A2010; --color-culture-bg: #0C2130;
   --color-view-bg: #0A2530; --color-meat-bg: #2A1415; --color-camp-bg: #0A2420;
 }
-html[data-theme="dark"][data-lets-app="lets"] body,
-html[data-theme="dark"][data-lets-app="law"] body,
-html[data-theme="dark"][data-lets-app="asset"] body,
-html[data-theme="dark"][data-lets-app="people"] body,
-html[data-theme="dark"][data-lets-app="insu"] body { background: #121212; color: #F4F4F5; }
+html[data-lets-theme="dark"][data-lets-app="lets"] body,
+html[data-lets-theme="dark"][data-lets-app="law"] body,
+html[data-lets-theme="dark"][data-lets-app="asset"] body,
+html[data-lets-theme="dark"][data-lets-app="people"] body,
+html[data-lets-theme="dark"][data-lets-app="insu"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠인슈 LDS v2 토큰 */
-html[data-theme="dark"][data-lets-app="insu"] {
+html[data-lets-theme="dark"][data-lets-app="insu"] {
   --surface: #1C1C1E; --canvas: #121212; --muted: #242426;
   --surface-inverse: #F4F4F5; --ink: #F4F4F5; --ink-2: #C4C4CA; --ink-3: #94949C; --ink-inverse: #121212;
   --line: #2E2E31; --line-soft: #242426; --line-strong: #3A3A3D;
@@ -502,7 +493,7 @@ html[data-theme="dark"][data-lets-app="insu"] {
   --shadow-3: 0 18px 48px -24px rgba(0, 0, 0, .7);
 }
 /* 렛츠피플 nbp 토큰 */
-html[data-theme="dark"][data-lets-app="people"] {
+html[data-lets-theme="dark"][data-lets-app="people"] {
   --c-bg: #121212; --c-surface: #1C1C1E; --c-sunken: #242426; --c-sunken-2: #2C2C2E;
   --c-line: #2E2E31; --c-line-strong: #3A3A3D; --c-ink-1: #F4F4F5; --c-ink-2: #C4C4CA;
   --c-ink-3: #94949C; --c-ink-4: #7C7C84; --c-accent: #7FA4FF; --c-accent-soft: rgba(127, 164, 255, .14);
@@ -513,7 +504,7 @@ html[data-theme="dark"][data-lets-app="people"] {
   --accent: #7FA4FF; --accent-soft: rgba(127, 164, 255, .14); --accent-line: #2F4166; --rule: #3A3A3D;
 }
 /* 렛츠로 */
-html[data-theme="dark"][data-lets-app="law"] {
+html[data-lets-theme="dark"][data-lets-app="law"] {
   --ink: #F4F4F5; --ink-2: #C4C4CA; --mute: #94949C; --faint: #7C7C84;
   --line: #2E2E31; --line-2: #3A3A3D;
   --blue: #6E9BFF; --blue-d: #8FB2FF; --blue-dd: #B7CCFF; --blue-50: #1A2338; --blue-100: #223050; --blue-200: #2F4570;
@@ -521,7 +512,7 @@ html[data-theme="dark"][data-lets-app="law"] {
   --shadow-float: 0 24px 48px -20px rgba(0, 0, 0, .75), 0 2px 6px rgba(0, 0, 0, .5);
 }
 /* 렛츠에셋 */
-html[data-theme="dark"][data-lets-app="asset"] {
+html[data-lets-theme="dark"][data-lets-app="asset"] {
   --bg: #121212; --paper: #1C1C1E; --surface: #242426; --surface-2: #2C2C2E;
   --ink: #F4F4F5; --ink2: #E4E4E7; --body: #D4D4D8; --sub: #A6A6AD; --sub2: #8E8E96;
   --hair: #2E2E31; --hair2: #242428; --line: #3A3A3D; --line-2: #4A4A4F;
@@ -531,7 +522,7 @@ html[data-theme="dark"][data-lets-app="asset"] {
 }
 
 /* 뉴스보드 */
-html[data-theme="dark"][data-lets-app="news"] {
+html[data-lets-theme="dark"][data-lets-app="news"] {
   --ds-bg: #121212; --ds-card: #1C1C1E; --ds-ink: #F4F4F5; --ds-ink-2: #C4C4CA;
   --ds-mute: #94949C; --ds-line: #2E2E31; --ds-hl: linear-gradient(transparent 58%, rgba(255, 176, 32, .26) 0);
   --ds-sh-1: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 8px -4px rgba(0, 0, 0, .5);
@@ -539,68 +530,68 @@ html[data-theme="dark"][data-lets-app="news"] {
   --bg: #121212; --card: #1C1C1E; --ink: #F4F4F5; --ink2: #C4C4CA; --mute: #94949C; --line: #2E2E31;
   --sh: 0 10px 30px -12px rgba(0, 0, 0, .65);
 }
-html[data-theme="dark"][data-lets-app="news"] body { background: #121212; color: #F4F4F5; }
+html[data-lets-theme="dark"][data-lets-app="news"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠뮤직 — 따뜻한 갈색 바탕을 중립 다크로 바꾸고 음반의 온기는 악센트에만 남긴다 */
-html[data-theme="dark"][data-lets-app="music"] {
+html[data-lets-theme="dark"][data-lets-app="music"] {
   --paper: #121212; --paper-2: #1C1C1E; --paper-3: #242426;
   --ink: #F4F4F5; --ink-2: #C9C9CE; --muted: #9A9AA0; --faint: #7C7C84;
   --rule: #2E2E31; --rule-2: #3A3A3D; --accent: #E0A084; --teal: #8FC3C3;
 }
-html[data-theme="dark"][data-lets-app="music"] body {
+html[data-lets-theme="dark"][data-lets-app="music"] body {
   background: #121212; color: #F4F4F5; background-image: none;
 }
 /* 렛츠아트 */
-html[data-theme="dark"][data-lets-app="art"] {
+html[data-lets-theme="dark"][data-lets-app="art"] {
   --bg: #121212; --bg-2: #242426; --card: #1C1C1E; --ink: #F4F4F5; --ink-2: #C9C9CE;
   --mute: #9A9AA0; --faint: #7C7C84; --line: #2E2E31; --line-2: #3A3A3D;
   --teal: #82C3C4; --teal-d: #6FB2B3; --teal-l: #1F3A3B; --teal-ink: #9BD4D5;
   --accent-hover: #8FD0D0; --accent-ink: #121212; --accent: var(--teal-d);
   --surface: var(--card); --surface-2: var(--bg-2); --text: var(--ink);
 }
-html[data-theme="dark"][data-lets-app="art"] body { background: #121212; color: #F4F4F5; }
+html[data-lets-theme="dark"][data-lets-app="art"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠카트 — 초록 악센트는 유지하고 바탕만 중립 다크로 */
-html[data-theme="dark"][data-lets-app="cart"] {
+html[data-lets-theme="dark"][data-lets-app="cart"] {
   --lc-bg: #121212; --lc-surface: #1C1C1E; --lc-surface-2: #242426;
   --lc-ink: #F4F4F5; --lc-ink-2: #C4C4CA; --lc-mute: #94949C;
   --lc-line: #2E2E31; --lc-line-2: #3A3A3D;
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="cart"] body { background: #121212; color: #F4F4F5; }
+html[data-lets-theme="dark"][data-lets-app="cart"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠픽 */
-html[data-theme="dark"][data-lets-app="pick"] {
+html[data-lets-theme="dark"][data-lets-app="pick"] {
   --ink: #F4F4F5; --ink-soft: #C4C4CA; --paper: #121212; --muted: #94949C; --line: #2E2E31;
   --mint: #47C6A2; --mint-deep: #7FE0C4;
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="pick"] body { background: #121212; color: #F4F4F5; }
+html[data-lets-theme="dark"][data-lets-app="pick"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠헤어 */
-html[data-theme="dark"][data-lets-app="hair"] {
+html[data-lets-theme="dark"][data-lets-app="hair"] {
   --lh-bg: #121212; --lh-surface: #1C1C1E; --lh-surface-soft: #242426; --lh-surface-card: rgba(28, 28, 30, .94);
   --lh-ink: #F4F4F5; --lh-muted-strong: #D4D4D8; --lh-muted: #A6A6AD; --lh-muted-light: #8E8E96;
   --lh-line: #2E2E31; --lh-line-subtle: #242426; --lh-pink-soft: #331C27; --lh-pink-subtle: #241A22;
   --lh-pink-glow: rgba(243, 83, 129, .3); --lh-danger-soft: #33191D; --lh-success-soft: #14261D;
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="hair"] body { background: #121212; color: #F4F4F5; }
+html[data-lets-theme="dark"][data-lets-app="hair"] body { background: #121212; color: #F4F4F5; }
 
 /* 올(포트폴리오) */
-html[data-theme="dark"][data-lets-app="all"] {
+html[data-lets-theme="dark"][data-lets-app="all"] {
   --bg: #121212; --bg2: #1C1C1E; --card: #1C1C1E; --ink: #F4F4F5; --ink2: #C4C4CA; --ink3: #94949C;
   --line: #2E2E31; --brand: #8AA6FF; --brand-700: #6F8FF2; --brand-400: #A7BCFF; --brand-50: #1A2236;
   --accent: #8AA6FF; --accent-ink: #A7BCFF; --shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
   color-scheme: dark;
 }
-html[data-theme="dark"][data-lets-app="all"] body { background: #121212; color: #F4F4F5; }
+html[data-lets-theme="dark"][data-lets-app="all"] body { background: #121212; color: #F4F4F5; }
 
 /* 렛츠뷰(cctv) — 원래 어두운 화면이라 토큰을 그대로 두고 밝기만 살짝 올린다 */
-html[data-theme="light"][data-lets-app="cctv"] { color-scheme: dark; }
+html[data-lets-theme="light"][data-lets-app="cctv"] { color-scheme: dark; }
 
 /* 다크 모드에서 사진·영상이 지나치게 밝지 않게 */
-html[data-theme="dark"] .lauth-modal img { filter: none; }
+html[data-lets-theme="dark"] .lauth-modal img { filter: none; }
 
 /* 좁은 머리말 — 슬롯을 아바타 하나로 접어 머리말이 두 줄로 넘지 않게 한다 */
 @media (max-width: 760px) {
@@ -620,13 +611,13 @@ html[data-theme="dark"] .lauth-modal img { filter: none; }
 .lauth-slot:first-child { margin-left: 0; }
 
 /* 뉴스보드 — 다크에서 흰 알약이 반전되지 않게 */
-html[data-theme="dark"][data-lets-app="news"] .topnav a.on { background: rgba(255, 255, 255, .14); color: #eef2fb; }
-html[data-theme="dark"][data-lets-app="news"] .days button.on,
-html[data-theme="dark"][data-lets-app="news"] .zoom button.on,
-html[data-theme="dark"][data-lets-app="news"] .filters button.on { background: #2b3348; color: #eef2fb; border-color: #2b3348; }
-html[data-theme="dark"][data-lets-app="news"] .chip.person,
-html[data-theme="dark"][data-lets-app="news"] .chip.place,
-html[data-theme="dark"][data-lets-app="news"] .chip.org { background: #242b3e; }
+html[data-lets-theme="dark"][data-lets-app="news"] .topnav a.on { background: rgba(255, 255, 255, .14); color: #eef2fb; }
+html[data-lets-theme="dark"][data-lets-app="news"] .days button.on,
+html[data-lets-theme="dark"][data-lets-app="news"] .zoom button.on,
+html[data-lets-theme="dark"][data-lets-app="news"] .filters button.on { background: #2b3348; color: #eef2fb; border-color: #2b3348; }
+html[data-lets-theme="dark"][data-lets-app="news"] .chip.person,
+html[data-lets-theme="dark"][data-lets-app="news"] .chip.place,
+html[data-lets-theme="dark"][data-lets-app="news"] .chip.org { background: #242b3e; }
 
 /* ───────────────────────── 검색 (모든 서비스 머리말 우측 끝 [검색]) */
 .lauth-searchbtn { padding: 0 10px 0 8px; }
