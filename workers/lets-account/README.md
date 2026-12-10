@@ -43,6 +43,7 @@ npx wrangler secret put AUTH_SECRET
 | `KAKAO_CLIENT_ID`·`KAKAO_CLIENT_SECRET` | 선택 | 넣으면 카카오 로그인 활성 |
 | `MAIL_FROM` | 선택 | 비밀번호 찾기 메일 발신 주소. 없으면 메일을 보내지 않고 간편 로그인으로 비밀번호를 정하도록 안내한다. |
 | `RESEND_API_KEY` | 선택 | 넣으면 MailChannels 대신 Resend로 메일을 보낸다. |
+| `GITHUB_DISPATCH_TOKEN` | 선택 | 넣으면 Resend 다음으로 라임리 아침 메일과 같은 네이버 SMTP 경로로 재설정 코드를 보낸다. limery 저장소의 `lets-reset-mail` 워크플로를 깨우는 fine-grained PAT(Actions 읽기/쓰기, pyw31337/limery). |
 
 ## D1
 
