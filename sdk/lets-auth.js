@@ -1531,15 +1531,15 @@
         <h3>화면</h3>
         <div class="lauth-setrow"><span>테마</span>
           <div class="lauth-seg" data-seg="theme" role="radiogroup" aria-label="테마">
-            <button type="button" role="radio" data-v="light" aria-checked="${s0.theme === 'light'}">밝게</button>
-            <button type="button" role="radio" data-v="dark" aria-checked="${s0.theme === 'dark'}">어둡게</button>
-            <button type="button" role="radio" data-v="system" aria-checked="${s0.theme === 'system'}">시스템</button>
+            <button type="button" role="radio" data-lets-v="light" aria-checked="${s0.theme === 'light'}">밝게</button>
+            <button type="button" role="radio" data-lets-v="dark" aria-checked="${s0.theme === 'dark'}">어둡게</button>
+            <button type="button" role="radio" data-lets-v="system" aria-checked="${s0.theme === 'system'}">시스템</button>
           </div></div>
         <div class="lauth-setrow"><span>글자 크기</span>
           <div class="lauth-seg" data-seg="font_scale" role="radiogroup" aria-label="글자 크기">
-            <button type="button" role="radio" data-v="sm" aria-checked="${s0.font_scale === 'sm'}">작게</button>
-            <button type="button" role="radio" data-v="md" aria-checked="${s0.font_scale === 'md'}">보통</button>
-            <button type="button" role="radio" data-v="lg" aria-checked="${s0.font_scale === 'lg'}">크게</button>
+            <button type="button" role="radio" data-lets-v="sm" aria-checked="${s0.font_scale === 'sm'}">작게</button>
+            <button type="button" role="radio" data-lets-v="md" aria-checked="${s0.font_scale === 'md'}">보통</button>
+            <button type="button" role="radio" data-lets-v="lg" aria-checked="${s0.font_scale === 'lg'}">크게</button>
           </div></div>
         <p class="lauth-hint">로그인하면 렛츠의 모든 서비스에서 같은 화면 설정이 적용됩니다.</p>
       </div>
@@ -1556,10 +1556,12 @@
       </div>`;
     body.querySelectorAll('[data-seg]').forEach((seg) => {
       seg.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-v]');
-        if (!b) return;
-        seg.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-        A.setSettings({ [seg.dataset.seg]: b.dataset.v });
+        // 호스트 페이지가 <html data-v="a"> 처럼 같은 이름을 쓰면 closest 가 그쪽까지 올라간다.
+        // (렛츠캠핑 html data-v="a" → 세그먼트 여백 클릭이 테마를 "a" 로 저장, 2026-12-10)
+        const b = e.target.closest('[data-lets-v]');
+        if (!b || !seg.contains(b)) return;
+        seg.querySelectorAll('[data-lets-v]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+        A.setSettings({ [seg.dataset.seg]: b.dataset.letsV });
         if (A.user) toast('설정을 저장했습니다');
       });
     });
