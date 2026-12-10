@@ -77,6 +77,20 @@
   .bar.is-zero.today { background:#8fa6c8; }
   .chart-col { cursor:pointer; }
   .chart-col.is-picked .bar { outline:2px solid var(--ink); outline-offset:1px; }
+  #chart { position:relative; }
+  .bar { transform-origin:bottom; animation:pulse-bar-grow .5s cubic-bezier(.22,.8,.28,1) both; transition:background-color .18s ease, filter .18s ease; }
+  .chart-col:hover .bar { filter:brightness(.92); }
+  .chart-col:focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:4px; }
+  .chart-col.is-picked .bar { filter:brightness(.88); }
+  .chart-tip { --pulse-tip-transform:translate(-50%, calc(-100% - 10px)); position:absolute; z-index:2; left:0; top:0; display:grid; gap:3px; max-width:min(200px, calc(100% - 16px)); padding:8px 11px; transform:var(--pulse-tip-transform); background:rgba(23, 33, 43, .94); border-radius:8px; box-shadow:0 8px 20px rgba(23, 33, 43, .18); color:#fff; font-size:11px; line-height:1.45; pointer-events:none; white-space:nowrap; animation:pulse-tip-in .16s ease-out both; }
+  .chart-tip[hidden] { display:none; }
+  .chart-tip.is-left { --pulse-tip-transform:translate(0, calc(-100% - 10px)); }
+  .chart-tip.is-right { --pulse-tip-transform:translate(-100%, calc(-100% - 10px)); }
+  .chart-tip.is-below { --pulse-tip-transform:translate(-50%, 10px); }
+  .chart-tip strong { font-weight:700; }
+  .chart-tip span { color:#d6e0e9; }
+  @keyframes pulse-bar-grow { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  @keyframes pulse-tip-in { from { opacity:0; } to { opacity:1; } }
   .bar-label { font-size:9.5px; color:var(--faint); text-align:center; margin-top:5px; }
   .chart-note { font-size:10.5px; color:var(--faint); margin-top:8px; line-height:1.6; }
   .chart-read { font-size:10.5px; color:var(--faint); margin-top:5px; min-height:14px; }
@@ -149,6 +163,10 @@
   @media (max-width:400px) {
     :root { --pad:14px; }
     .chart-bars { height:140px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .chart-tip { animation:none !important; }
+    .bar { transition:none !important; }
   }
 </style>
 <!-- brand:brand-2026-12-07 -->
@@ -297,12 +315,11 @@
       document.getElementById('chart').innerHTML = '<div class="chart-bars">' + trend.map((row, index) => {
         const v = row.collected;
         const height = v == null ? 0 : v === 0 ? 2 : Math.max(3, Math.round(Math.sqrt(v / highest) * 100));
-        const label = v == null ? '관측 없음' : num(v) + '건' + (dayDeltas[index] == null ? '' : ' · ' + (dayDeltas[index] > 0 ? '+' : '') + num(dayDeltas[index]));
         const current = index === trend.length - 1 ? 'today' : '';
         const zero = v === 0 ? 'is-zero' : '';
-        return `<div class="chart-col ${current} ${zero}" tabindex="0" role="button" data-date="${esc(row.date)}" data-count="${v ?? ''}" data-delta="${dayDeltas[index] ?? ''}" title="${esc(row.date)} ${esc(label)}">
-          <div class="bar-area"><div class="bar ${current} ${zero}" style="height:${height}%"></div></div><div class="bar-label">${esc(row.date?.slice(8))}</div></div>`;
-      }).join('') + '</div><p class="chart-note">막대 높이는 제곱근 축입니다(최고 ' + num(highest) + '건). 관측 보고가 없는 날은 표시하지 않고, 수집 0건인 날은 회색 막대로 구분합니다. 막대를 누르면 그날 값과 전일 대비 증가량을 보여줍니다.</p>';
+        return `<div class="chart-col ${current} ${zero}" tabindex="0" role="button" data-date="${esc(row.date)}" data-count="${v ?? ''}" data-delta="${dayDeltas[index] ?? ''}">
+          <div class="bar-area"><div class="bar ${current} ${zero}" style="height:${height}%;animation-delay:${Math.min(index * 24, 336)}ms"></div></div><div class="bar-label">${esc(row.date?.slice(8))}</div></div>`;
+      }).join('') + '</div><p class="chart-note">막대 높이는 제곱근 축입니다(최고 ' + num(highest) + '건). 관측 보고가 없는 날은 표시하지 않고, 수집 0건인 날은 회색 막대로 구분합니다. 막대에 마우스를 올리거나 탭하면 그날 값과 전일 대비 증가량을 팝오버로 보여줍니다.</p>';
 
       const lastIdx = trend.length - 1;
       const lastDelta = dayDeltas[lastIdx];
@@ -318,14 +335,78 @@
       readEl.textContent = trend[lastIdx]
         ? '최근 관측 ' + trend[lastIdx].date + ' · ' + num(trend[lastIdx].collected) + '건' + (lastDelta == null ? '' : ' (' + (lastDelta > 0 ? '+' : '') + num(lastDelta) + ' 전일 대비)')
         : '';
-      document.getElementById('chart').onclick = (ev) => {
-        const col = ev.target.closest ? ev.target.closest('.chart-col') : null;
-        if (!col) return;
-        const count = col.getAttribute('data-count'), delta = col.getAttribute('data-delta');
-        if (count === '') { readEl.textContent = col.getAttribute('data-date') + ' · 관측 없음'; return; }
-        readEl.textContent = col.getAttribute('data-date') + ' · ' + num(Number(count)) + '건' + (delta === '' ? ' · 비교 없음' : ' · ' + (Number(delta) > 0 ? '+' : '') + num(Number(delta)) + '건');
-        document.querySelectorAll('#chart .chart-col').forEach((el) => el.classList.toggle('is-picked', el === col));
+      const chartEl = document.getElementById('chart');
+      if (!chartEl.querySelector('.chart-tip')) chartEl.insertAdjacentHTML('beforeend', '<div class="chart-tip" id="chartTip" role="status" hidden></div>');
+      const tipPlacement = (ax, ay, w) => {
+        if (ax < 86) return 'left';
+        if (ax > w - 86) return 'right';
+        if (ay < 70) return 'below';
+        return 'above';
       };
+      const showPulseTip = (col, pinned) => {
+        const tip = document.getElementById('chartTip');
+        if (!tip) return;
+        const count = col.getAttribute('data-count'), delta = col.getAttribute('data-delta');
+        const date = col.getAttribute('data-date');
+        tip.innerHTML = count === ''
+          ? `<strong>${esc(date)}</strong><span>관측 없음</span>`
+          : `<strong>${esc(date)} · ${num(Number(count))}건</strong><span>${delta === '' ? '비교 없음' : '전일 대비 ' + (Number(delta) > 0 ? '+' : '') + num(Number(delta)) + '건'}</span>`;
+        const chartRect = chartEl.getBoundingClientRect();
+        const colRect = col.getBoundingClientRect();
+        const barRect = col.querySelector('.bar')?.getBoundingClientRect() || colRect;
+        const ax = colRect.left - chartRect.left + colRect.width / 2;
+        const ay = barRect.top - chartRect.top;
+        tip.classList.remove('is-left', 'is-right', 'is-below', 'is-above');
+        tip.classList.add('is-' + tipPlacement(ax, ay, chartRect.width));
+        tip.style.left = ax + 'px';
+        tip.style.top = ay + 'px';
+        tip.hidden = false;
+        chartEl.dataset.pinned = pinned ? date : '';
+      };
+      const hidePulseTip = (force) => {
+        const tip = document.getElementById('chartTip');
+        if (!tip) return;
+        if (!force && chartEl.dataset.pinned) return;
+        tip.hidden = true;
+      };
+      chartEl.onclick = (ev) => {
+        const col = ev.target.closest ? ev.target.closest('.chart-col') : null;
+        if (!col) {
+          hidePulseTip(true);
+          chartEl.dataset.pinned = '';
+          document.querySelectorAll('#chart .chart-col').forEach((el) => el.classList.remove('is-picked'));
+          return;
+        }
+        const count = col.getAttribute('data-count'), delta = col.getAttribute('data-delta');
+        if (count === '') { readEl.textContent = col.getAttribute('data-date') + ' · 관측 없음'; }
+        else readEl.textContent = col.getAttribute('data-date') + ' · ' + num(Number(count)) + '건' + (delta === '' ? ' · 비교 없음' : ' · ' + (Number(delta) > 0 ? '+' : '') + num(Number(delta)) + '건');
+        document.querySelectorAll('#chart .chart-col').forEach((el) => el.classList.toggle('is-picked', el === col));
+        showPulseTip(col, true);
+      };
+      chartEl.onmousemove = (ev) => {
+        if (ev.pointerType && ev.pointerType !== 'mouse') return;
+        if (chartEl.dataset.pinned) return;
+        const col = ev.target.closest ? ev.target.closest('.chart-col') : null;
+        if (!col) { hidePulseTip(false); return; }
+        showPulseTip(col, false);
+      };
+      chartEl.onmouseleave = () => hidePulseTip(false);
+      chartEl.addEventListener('focusin', (ev) => {
+        const col = ev.target.closest ? ev.target.closest('.chart-col') : null;
+        if (col) showPulseTip(col, false);
+      });
+      chartEl.addEventListener('focusout', () => hidePulseTip(false));
+      chartEl.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          hidePulseTip(true);
+          chartEl.dataset.pinned = '';
+          document.querySelectorAll('#chart .chart-col').forEach((el) => el.classList.remove('is-picked'));
+        }
+        if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('.chart-col')) {
+          ev.preventDefault();
+          ev.target.closest('.chart-col').click();
+        }
+      });
 
       document.getElementById('funnel').innerHTML = Object.entries(stages).map(([id, label]) => {
         const rows = Object.keys(todayStages).filter((sid) => trackedIds.has(sid)).map((sid) => todayStages[sid]);
