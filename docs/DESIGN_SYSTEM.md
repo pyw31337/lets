@@ -894,8 +894,8 @@ el.insertAdjacentHTML('beforeend', LetsDailyChart.spark(points, { width: 84, uni
 | `law` | 적용 | 판례·법령해석·법령 DB 등 |
 | `meat` | 적용 | 가격·KAMIS·분석 |
 | `pick` | 적용 | 프로필·출처 |
-| `metro` | 적용 | 이력이 없어 '추이 쌓는 중'으로 표시 |
-| `news` `people` `music` `culture` `camp` `cctv` `limery` `hair` | 다음 차수 | `data/admin/history.json` 생산이 먼저 필요(관리 원장을 만드는 빌드 단계 추가). 허브에서는 `series`로 이미 추이를 보여 준다. |
+| `metro` | 코드 적용·데이터 없음 | `data/admin/history.json`이 없어 섹션이 나타나지 않는다. 원장이 쌓이면 자동 표시 |
+| `news` `people` `music` `culture` `camp` `cctv` `limery` `hair` | 다음 차수 | `packages/admin-kit`의 `scripts/admin_status.py` + `admin/service.json` + `admin-status.yml` 워크플로가 없어 `data/admin/history.json`이 생산되지 않는다. 키트를 설치하면 이 화면이 그대로 차트를 그린다. 그때까지 허브에서는 `series`로 추이를 보여 준다. |
 
 **5) 검증 기준**
 
