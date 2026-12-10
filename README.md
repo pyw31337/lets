@@ -9,7 +9,8 @@
 | `data/collection_pulse.json` | 수집기가 보고한 오늘/전일 증분과 단계 상태 |
 | `data/master_ecosystem_pulse.json` | 생태계 원장 증거(0이면 `EVIDENCE_REQUIRED`) |
 | `data/service_evidence.json` | 서비스가 직접 발행한 원본 행·원장 수 |
-| `data/hub/hub_view.json` | 위 파일을 합쳐 화면이 읽는 단일 뷰(`scripts/build_hub_view.py`). `live-ops.yml`이 `data/hub/`를 커밋하므로 워크플로 수정 없이도 매 집계에 갱신됩니다. |
+| `data/hub/hub_view.json` | 위 파일을 합쳐 화면이 읽는 단일 뷰(`scripts/build_hub_view.py`). `live-ops.yml`이 `data/hub/`를 커밋하므로 워크플로 수정 없이도 매 집계에 갱신됩니다. 각 서비스 항목의 `series.points`가 일자별 누적·증가량입니다. |
+| `js/lets-daily-chart.js` | 누적 데이터 데일리 차트 공통 부품(LDS §20) — 추이선 + 일일 증가량 막대, 0 증가·감소 구분, 클릭/터치 리더, 반응형 |
 
 ## 화면
 
