@@ -935,6 +935,8 @@
     setTimeout(() => m.remove(), 220);
     searchEls = null;
     if (modalCleanup) { modalCleanup(); modalCleanup = null; }
+    /* 로그인하지 않고 로그인 창을 닫았으면 '로그인 뒤 마이페이지로' 표시를 버린다 */
+    if (!A.user) sstore.set('lets.auth.next.v1', '');
     A.emit('panel', false);
   }
   A.closePanel = closePanel;
