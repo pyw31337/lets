@@ -1,0 +1,419 @@
+/* 렛츠 서비스별 마이페이지 — 페이지 (lets-mypage.js · v1 · 2026-12-11)
+   ────────────────────────────────────────────────────────────────────────
+   모든 렛츠 서비스가 이 파일 하나로 '자기 서비스의 마이페이지 페이지'를 그린다.
+
+     <html data-lets-app="asset" data-lets-nobar data-lets-noview>
+     <body><div id="lets-mypage"></div>
+     <script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=…"></script>
+     <script src="https://pyw31337.github.io/lets/sdk/lets-mypage.js?v=…"></script>
+
+   지키는 세 가지 (2026-12-11 사용자 지시)
+     1. 마이페이지는 모달·바텀시트가 아니라 페이지다.
+     2. 이 화면에는 '이 서비스'의 기록만 보인다 — 좋아요·최근 본·메모·취향·알림 모두 ?app= 이 서비스다.
+        다른 서비스의 활동, 서비스 통합 목록은 절대 넣지 않는다.
+     3. 디자인은 LDS 하나로 — 라이트 배경·구분선·여백·굵은 타이포, 박스 중첩 없음.
+*/(function () {
+  'use strict';
+  const A = window.LetsAuth;
+  if (!A) return;
+  const SELF = (document.currentScript && document.currentScript.src) || '';
+  const SDK = SELF.replace(/\/[^/]*$/, '');
+
+  const root = document.documentElement;
+  const APP = root.getAttribute('data-lets-app') || A.app || 'lets';
+  const NAME = (A.apps && A.apps[APP]) || APP;
+  /* 서비스 루트 — me.html 이 놓인 자리에서 만든다(서비스마다 주소가 달라도 그대로 동작) */
+  const BASE = (function () {
+    const b = root.getAttribute('data-lets-base');
+    if (b) { try { return new URL(b, location.href).href.replace(/\/?$/, '/'); } catch (e) { /* 아래로 */ } }
+    return location.origin + location.pathname.replace(/[^/]*$/, '');
+  })();
+
+  /* ---------------------------------------------------------------- 아이콘 */
+  const ICON = {
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    arrow: '<path d="M6 12h12M13 6l6 6-6 6"/>',
+    heart: '<path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.2 0 5.5 3 4.2 6.3C19 15.6 12 20 12 20z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    note: '<path d="M4 5h16v11l-4 4H4z"/><path d="M8 9h8M8 13h5"/>',
+    thumbUp: '<path d="M7 21V9l4.2-6 1.3 1a3 3 0 0 1 1 2.3V9h4.2a2 2 0 0 1 2 2.4l-1.2 7A2.2 2.2 0 0 1 16.3 20H7Z"/><path d="M3 9h4v12H3z"/>',
+    thumbDown: '<path d="M17 3v12l-4.2 6-1.3-1a3 3 0 0 1-1-2.3V15H6.3a2 2 0 0 1-2-2.4l1.2-7A2.2 2.2 0 0 1 7.7 4H17Z"/><path d="M21 15h-4V3h4z"/>',
+    bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/>',
+  };
+  const svg = (k, cls) => `<svg class="${cls || ''}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[k] || ''}</svg>`;
+  const esc = (s) => A.esc(s == null ? '' : s);
+  const fmt = (iso) => A.fmtTime(iso);
+
+  /* ---------------------------------------------------------------- 서비스별 설정
+     quick : 그 서비스 안에서만 여는 바로가기(다른 서비스 주소는 넣지 않는다)
+     extra : 그 서비스 고유의 블록(있을 때만). 아래 EXT 에 함수로 둔다. */
+  const CONF = {
+    lets:    { quick: [['허브 홈', './']] },
+    asset:   { quick: [['내 자산관리', '#/me'], ['관심 종목', '#/watch'], ['종목 비교', 'compare.html']], extra: 'asset' },
+    art:     { quick: [['내 컬렉션', 'collection.html'], ['내 액자', 'settings.html'], ['액자모드', 'frame.html']] },
+    cart:    { quick: [['장바구니·관심', 'my/'], ['가격 트래커', 'tracker/'], ['내 취향', 'taste.html'], ['카트 허브', 'hub/']] },
+    music:   { quick: [['플레이리스트', 'playlists.html'], ['내 취향', 'taste.html'], ['수집 현황', 'stats.html']], extra: 'music' },
+    news:    { quick: [['내 취향', 'taste/'], ['아카이브', './']] },
+    people:  { quick: [['인물·관계', 'relations.html'], ['내 취향', 'taste.html']] },
+    insu:    { quick: [['보험 비교', 'compare.html'], ['청구 판단', 'claim.html'], ['약관 찾기', 'terms.html']] },
+    law:     { quick: [['판례', 'cases.html'], ['법령', 'statutes.html'], ['분쟁', 'disputes.html']] },
+    culture: { quick: [['공연 찾기', './']] },
+    camp:    { quick: [['캠핑장 찾기', './']] },
+    cctv:    { quick: [['지도 열기', './']] },
+    hair:    { quick: [['홈', './']] },
+    pick:    { quick: [['홈', './']] },
+    meat:    { quick: [['홈', './']] },
+    metro:   { quick: [['홈', './']] },
+    all:     { quick: [['작업 보기', './']] },
+  };
+  const CONF_APP = CONF[APP] || { quick: [['홈', './']] };
+  const href = (p) => {
+    const s = String(p == null ? '' : p);
+    if (/^https?:/.test(s) || s.charAt(0) === '#') return s;
+    try { return new URL(s, BASE).href; } catch (e) { return BASE + s.replace(/^\//, ''); }
+  };
+
+  /* ---------------------------------------------------------------- 상태 */
+  const TABS = [
+    ['likes', '좋아요', 'heart'],
+    ['views', '최근 본', 'clock'],
+    ['comments', '메모', 'note'],
+    ['prefs', '취향', 'thumbUp'],
+    ['alerts', '알림', 'bell'],
+  ];
+  const S = { tab: 'likes', shown: 40, counts: null, busy: false, cache: {} };
+  const PAGE = 40;
+  let host = document.getElementById('lets-mypage');
+  if (!host) { host = document.createElement('div'); document.body.appendChild(host); }
+  host.className = 'mp';
+
+  /* ---------------------------------------------------------------- 스타일 */
+  if (!document.querySelector('link[data-lets-mypage]')) {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.setAttribute('data-lets-mypage', '');
+    l.href = SDK + '/lets-mypage.css?v=20261211a';
+    document.head.appendChild(l);
+  }
+
+  /* ---------------------------------------------------------------- 조각 */
+  function topBar() {
+    return `<header class="mp-top"><div class="mp-topin">
+      <a class="mp-back" href="${esc(BASE)}">${svg('back')}${esc(NAME)}</a>
+      <span class="mp-topname">마이페이지</span>
+    </div></header>`;
+  }
+
+  function guestBody() {
+    return `<div class="mp-wrap">
+      <div class="mp-head">
+        <p class="mp-eyebrow">${esc(NAME)}</p>
+        <h1>마이페이지</h1>
+      </div>
+      <div class="mp-guest">
+        <p>로그인하면 ${esc(NAME)}에서 누른 <b>좋아요</b>·최근 본·메모·취향과 이 서비스의 알림이 이 화면에 모입니다.</p>
+        <button type="button" class="mp-login" data-lauth="login">로그인 · 회원가입</button>
+      </div>
+    </div>`;
+  }
+
+  function headBody() {
+    const u = A.user || {};
+    const initial = String(u.name || u.email || '?').trim().slice(0, 1).toUpperCase();
+    return `<div class="mp-head">
+        <p class="mp-eyebrow">${esc(NAME)}</p>
+        <h1>마이페이지</h1>
+        <div class="mp-who">
+          <span class="mp-av">${esc(initial)}</span>
+          <span class="mp-whotx"><b>${esc(u.name || '이름 없음')}</b><span>${esc(u.email || '')}</span></span>
+          <button type="button" class="mp-out" data-out>로그아웃</button>
+        </div>
+      </div>`;
+  }
+
+  function statsBody() {
+    const c = S.counts || {};
+    const cell = (n, l) => `<div class="mp-stat"><b>${c[n] == null ? '—' : c[n]}</b><span>${l}</span></div>`;
+    return `<div class="mp-stats">
+      ${cell('likes', '좋아요')}${cell('views', '최근 본')}${cell('comments', '메모')}${cell('prefs', '취향 표시')}
+    </div>`;
+  }
+
+  function quickBody() {
+    const links = (CONF_APP.quick || []).filter(([, p]) => p);
+    if (!links.length) return '';
+    return `<nav class="mp-quick" aria-label="${esc(NAME)} 바로가기">${links.map(([t, p]) =>
+      `<a href="${esc(href(p))}">${esc(t)}${svg('arrow')}</a>`).join('')}</nav>`;
+  }
+
+  function extBody() {
+    return CONF_APP.extra ? `<div class="mp-ext" data-ext aria-live="polite"></div>` : '';
+  }
+
+  function tabsBody() {
+    const c = S.counts || {};
+    return `<nav class="mp-tabs" role="tablist" aria-label="${esc(NAME)} 내 기록">${TABS.map(([k, l, i]) =>
+      `<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}${c[k] ? `<span class="n">${c[k]}</span>` : ''}</button>`).join('')}</nav>`;
+  }
+
+  function toolbarBody() {
+    return `<div class="mp-toolbar"><span data-count></span><span data-tools></span></div>`;
+  }
+
+  function accountBody() {
+    const u = A.user || {};
+    return `<section class="mp-account">
+      <h2>계정</h2>
+      <div class="mp-arow"><span class="lb">이름</span><span class="vl" data-name>${esc(u.name || '—')}</span>
+        <button type="button" class="act" data-rename>바꾸기</button></div>
+      <div class="mp-arow"><span class="lb">이메일</span><span class="vl">${esc(u.email || '—')}</span></div>
+      <div class="mp-arow"><span class="lb">로그인 기기</span><span class="vl">이 기기에서 로그인되어 있습니다</span>
+        <button type="button" class="act" data-revoke>다른 기기 로그아웃</button></div>
+      <div class="mp-arow"><span class="lb">로그아웃</span><span class="vl">이 기기에서만 나갑니다</span>
+        <button type="button" class="act danger" data-out>로그아웃</button></div>
+    </section>`;
+  }
+
+  function render() {
+    if (!A.token || !A.user) { host.innerHTML = topBar() + guestBody(); return; }
+    host.innerHTML = topBar() + `<div class="mp-wrap">
+      ${headBody()}
+      ${statsBody()}
+      ${quickBody()}
+      ${extBody()}
+      ${tabsBody()}
+      ${toolbarBody()}
+      <div data-list><div class="mp-load">불러오는 중…</div></div>
+      ${accountBody()}
+    </div>`;
+    bind();
+    loadCounts();
+    loadExt();
+    paintList();
+  }
+
+  /* ---------------------------------------------------------------- 이벤트 */
+  function bind() {
+    bindTabs();
+    host.querySelectorAll('[data-out]').forEach((b) => b.addEventListener('click', async () => {
+      await A.logout(); S.cache = {}; S.counts = null; render();
+    }));
+    const rv = host.querySelector('[data-revoke]');
+    if (rv) rv.addEventListener('click', async () => {
+      if (!(await A.confirm('이 기기를 빼고 다른 기기의 로그인을 모두 끝낼까요?', { title: '다른 기기 로그아웃', ok: '로그아웃', danger: true }))) return;
+      try { await A.revokeSessions({ all_others: true }); A.toast('다른 기기를 로그아웃했습니다'); } catch (e) { A.toast(e.message || '하지 못했습니다'); }
+    });
+    const rn = host.querySelector('[data-rename]');
+    if (rn) rn.addEventListener('click', () => renameInline());
+  }
+
+  function bindTabs() {
+    host.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+      if (S.tab === b.dataset.tab) return;
+      S.tab = b.dataset.tab; S.shown = PAGE;
+      host.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      paintList();
+    }));
+  }
+
+  function renameInline() {
+    const btn = host.querySelector('[data-rename]');
+    const vl = host.querySelector('[data-name]');
+    if (!btn || !vl) return;
+    const cur = (A.user && A.user.name) || '';
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.maxLength = 30; inp.value = cur;
+    inp.setAttribute('aria-label', '이름');
+    inp.style.cssText = 'flex:1;min-width:0;height:36px;padding:0 10px;font:inherit;font-size:14px;font-weight:650;'
+      + 'border:1px solid var(--mp-line);border-radius:8px;background:var(--mp-bg);color:var(--mp-ink)';
+    vl.replaceWith(inp);
+    const save = document.createElement('button');
+    save.type = 'button'; save.className = 'act'; save.textContent = '저장';
+    btn.replaceWith(save);
+    inp.focus(); inp.select();
+    const commit = async () => {
+      const name = inp.value.trim();
+      if (!name) { A.toast('이름을 입력해 주세요'); inp.focus(); return; }
+      if (name === cur) { render(); return; }
+      try { await A.updateProfile({ name }); A.toast('이름을 바꿨습니다'); render(); }
+      catch (e) { A.toast(e.message || '저장하지 못했습니다'); }
+    };
+    save.addEventListener('click', commit);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') commit(); if (e.key === 'Escape') render(); });
+  }
+
+  /* ---------------------------------------------------------------- 자료 */
+  async function fetchTab(tab) {
+    if (S.cache[tab]) return S.cache[tab];
+    let items = [];
+    if (tab === 'likes') items = await A.myLikes({ app: APP, limit: 300 });
+    else if (tab === 'views') items = await A.myViews({ app: APP, limit: 300 });
+    else if (tab === 'comments') items = await A.comments({ app: APP, limit: 200 });
+    else if (tab === 'prefs') items = await A.myPrefs({ app: APP, limit: 300 });
+    else items = await A.notifications({ app: APP, limit: 100 });
+    /* 서버가 앱으로 걸러 주지만, 응답에 다른 서비스가 섞여 오면 여기서도 한 번 더 막는다 */
+    items = (items || []).filter((x) => !x.app || x.app === APP);
+    S.cache[tab] = items;
+    return items;
+  }
+
+  async function loadCounts() {
+    if (S.counts) { paintCounts(); return; }
+    try {
+      const [l, v, c, p] = await Promise.all([fetchTab('likes'), fetchTab('views'), fetchTab('comments'), fetchTab('prefs')]);
+      S.counts = { likes: l.length, views: v.length, comments: c.length, prefs: p.length };
+    } catch (e) { S.counts = { likes: 0, views: 0, comments: 0, prefs: 0 }; }
+    paintCounts();
+  }
+
+  function paintCounts() {
+    const stats = host.querySelector('.mp-stats');
+    if (stats) stats.outerHTML = statsBody();
+    const tabs = host.querySelector('.mp-tabs');
+    if (tabs) { tabs.outerHTML = tabsBody(); bindTabs(); }
+  }
+
+  /* 서비스 고유 블록 — 그 서비스의 API 만 쓴다 */
+  const EXT = {
+    /* 렛츠에셋 — 내 자산 기록(비공개 표 /me/assets)의 요약과 최근 항목 */
+    asset: async function (box) {
+      const j = await A.api('/me/assets');
+      const items = (j.items || []);
+      const shown = items.slice(0, 4);
+      const total = items.reduce((s, x) => s + (x.manual_value_krw || 0), 0);
+      box.innerHTML = `<h2>내 자산 기록</h2>
+        <div class="mp-extline"><b>${items.length ? won(total) : '—'}</b><span>${items.length ? `직접 입력한 평가액 · ${items.length}건` : '아직 기록한 자산이 없습니다'}</span></div>
+        ${shown.length ? `<ul class="mp-extlist">${shown.map((x) => `<li>
+          <span class="n">${esc(x.name || x.symbol_or_code || '이름 없음')}</span>
+          <span class="c">${esc(catName(x.category))}</span></li>`).join('')}</ul>` : ''}
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('#/me'))}">내 자산관리에서 전체 보기${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠뮤직 — 내 플레이리스트 */
+    music: async function (box) {
+      const lists = await A.myPlaylists();
+      const mine = (lists || []).filter((x) => !x.app || x.app === APP);
+      box.innerHTML = `<h2>내 플레이리스트</h2>
+        ${mine.length ? `<ul class="mp-extlist">${mine.slice(0, 5).map((p) => `<li>
+          <span class="n">${esc(p.name)}</span><span class="c">${p.count || 0}곡</span></li>`).join('')}</ul>`
+          : `<div class="mp-extline"><b>—</b><span>아직 만든 플레이리스트가 없습니다</span></div>`}
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('playlists.html'))}">플레이리스트 열기${svg('arrow')}</a></div>`;
+    },
+  };
+
+  async function loadExt() {
+    const box = host.querySelector('[data-ext]');
+    if (!box || !CONF_APP.extra) return;
+    const fn = EXT[CONF_APP.extra];
+    if (!fn) return;
+    try { await fn(box); } catch (e) { box.remove(); }
+  }
+
+  /* ---------------------------------------------------------------- 목록 그리기 */
+  function rowHtml(kind, x) {
+    const title = x.title || x.item_title || x.item || '제목 없음';
+    const sub = x.subtitle || x.body || (Array.isArray(x.tags) ? x.tags.join(' · ') : '');
+    const url = x.target_url || '';
+    const img = x.image || x.image_url || '';
+    const at = x.at || x.created_at || x.updated_at || x.viewed_at || '';
+    const label = { like: '좋아요', view: '최근 본', comment: '메모', pref_up: '추천해요', pref_down: '별로예요', alert: '알림' }[kind] || '';
+    const icon = { like: 'heart', view: 'clock', comment: 'note', pref_up: 'thumbUp', pref_down: 'thumbDown', alert: 'bell' }[kind] || 'clock';
+    const inner = `<span class="mp-th">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : svg(icon)}</span>
+      <span class="mp-tx"><span class="mp-k">${label}</span><b>${esc(title)}</b>${sub ? `<span class="mp-sub">${esc(sub)}</span>` : ''}</span>
+      <time>${fmt(at)}</time>`;
+    const del = kind === 'comment' && x.id ? `<button type="button" class="mp-del" data-cdel="${esc(x.id)}">지우기</button>`
+      : kind === 'like' && x.item ? `<button type="button" class="mp-del" data-ldel="${esc(x.item)}">빼기</button>` : '';
+    const body = url ? `<a class="mp-row" href="${esc(url)}">${inner}${del}</a>`
+      : `<div class="mp-row">${inner}${del}</div>`;
+    return `<li>${body}</li>`;
+  }
+
+  function emptyHtml(tab) {
+    const t = {
+      likes: ['좋아요한 콘텐츠가 없습니다', `${NAME}에서 ♥를 누르면 여기에 모입니다.`],
+      views: ['최근 본 기록이 없습니다', `${NAME}을 쓰면 자동으로 쌓이고, 누르면 그 화면으로 갑니다.`],
+      comments: ['남긴 메모가 없습니다', `${NAME}의 콘텐츠에 메모를 남기면 여기서 다시 봅니다.`],
+      prefs: ['아직 취향을 배우는 중입니다', `👍 추천해요 · 👎 별로예요를 누르면 ${NAME}의 맞춤 추천이 좋아집니다.`],
+      alerts: ['받은 알림이 없습니다', `${NAME}의 새 소식은 여기와 알림 벨에 모입니다.`],
+    }[tab] || ['기록이 없습니다', ''];
+    return `<div class="mp-empty"><b>${t[0]}</b><p>${t[1]}</p></div>`;
+  }
+
+  async function paintList() {
+    const box = host.querySelector('[data-list]');
+    if (!box) return;
+    const cnt = host.querySelector('[data-count]');
+    const tools = host.querySelector('[data-tools]');
+    if (tools) tools.innerHTML = '';
+    box.innerHTML = `<div class="mp-load">불러오는 중…</div>`;
+    let items;
+    try { items = await fetchTab(S.tab); }
+    catch (e) {
+      box.innerHTML = `<div class="mp-empty"><b>불러오지 못했습니다</b><p>${esc(e.message || '')}</p></div>`;
+      return;
+    }
+    if (cnt) cnt.textContent = items.length ? `${items.length}건` : '';
+    if (!items.length) { box.innerHTML = emptyHtml(S.tab); return; }
+
+    const kind = S.tab === 'likes' ? 'like' : S.tab === 'views' ? 'view' : S.tab === 'comments' ? 'comment'
+      : S.tab === 'prefs' ? 'pref' : 'alert';
+    const rows = items.map((x) => {
+      if (kind === 'comment') return rowHtml('comment', { title: x.title || x.item_title || x.item, body: x.body, target_url: x.target_url, at: x.updated_at || x.created_at, id: x.id, image: x.image_url });
+      if (kind === 'alert') return rowHtml('alert', { title: x.title, subtitle: x.body, target_url: x.target_url, at: x.created_at, image: x.image_url });
+      if (kind === 'pref') return rowHtml(x.value === -1 ? 'pref_down' : 'pref_up', x);
+      return rowHtml(kind, x);
+    });
+    box.innerHTML = `<ul class="mp-list">${rows.slice(0, S.shown).join('')}</ul>`
+      + (items.length > S.shown ? `<div class="mp-more"><button type="button" data-more>더 보기 (${items.length - S.shown})</button></div>` : '');
+    const more = box.querySelector('[data-more]');
+    if (more) more.addEventListener('click', () => { S.shown += PAGE; paintList(); });
+    box.querySelectorAll('[data-cdel]').forEach((b) => b.addEventListener('click', async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (!(await A.confirm('이 메모를 지울까요?', { title: '메모 삭제', ok: '지우기', danger: true }))) return;
+      try { await A.deleteComment(b.dataset.cdel); S.cache.comments = null; S.counts = null; loadCounts(); paintList(); } catch (ex) { A.toast(ex.message); }
+    }));
+    box.querySelectorAll('[data-ldel]').forEach((b) => b.addEventListener('click', async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      try {
+        await A.setLike(b.dataset.ldel, false);
+        S.cache.likes = null; S.counts = null; loadCounts(); paintList();
+      } catch (ex) { A.toast(ex.message); }
+    }));
+
+    if (tools) {
+      if (S.tab === 'views') tools.innerHTML = '<button type="button" data-clear>최근 본 지우기</button>';
+      else if (S.tab === 'alerts') tools.innerHTML = '<button type="button" data-readall>모두 읽음</button>';
+      const cl = tools.querySelector('[data-clear]');
+      if (cl) cl.addEventListener('click', async () => {
+        if (!(await A.confirm(`${NAME}의 최근 본 기록을 모두 지울까요? 좋아요·메모는 그대로 남습니다.`, { title: '기록 지우기', ok: '지우기', danger: true }))) return;
+        try { await A.clearViews(false); S.cache.views = null; S.counts = null; loadCounts(); paintList(); A.toast('지웠습니다'); } catch (ex) { A.toast(ex.message); }
+      });
+      const ra = tools.querySelector('[data-readall]');
+      if (ra) ra.addEventListener('click', async () => {
+        try { await A.markRead(); S.cache.alerts = null; paintList(); } catch (ex) { A.toast(ex.message); }
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------- 숫자·이름 */
+  function won(n) {
+    if (!n) return '0원';
+    if (n >= 1e8) return (n / 1e8).toFixed(n >= 1e9 ? 0 : 1).replace(/\.0$/, '') + '억원';
+    if (n >= 1e4) return Math.round(n / 1e4).toLocaleString('ko-KR') + '만원';
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+  const CAT = { stock: '주식', etf: 'ETF', fund: '펀드', crypto: '가상자산', realestate: '부동산', deposit: '예적금', pension: '연금', loan: '대출', debt: '부채', cash: '현금', etc: '기타' };
+  const catName = (c) => CAT[c] || c || '기타';
+
+  /* ---------------------------------------------------------------- 시작 */
+  let lastBoot = 0;
+  function boot() {
+    /* init 은 'auth' 와 'ready' 를 잇달아 보낸다 — 두 번 그리지 않는다 */
+    const now = Date.now();
+    if (now - lastBoot < 120) return;
+    lastBoot = now;
+    S.cache = {}; S.counts = null; render();
+  }
+  A.on('ready', boot);
+  A.on('auth', boot);
+  if (A.ready) boot();
+})();
