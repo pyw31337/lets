@@ -173,7 +173,7 @@
     + '@media (max-width:860px){.lmw-grid{grid-template-columns:1fr}'
     + '.lmw-m + .lmw-m{border-left:0;border-top:1px solid var(--lmw-line);padding-left:0;margin-top:22px}'
     + '.lmw-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}'
-    + '@media (max-width:520px){.lmw-kpis b{font-size:18px;letter-spacing:-.04em}.lmw .ldc-svg text{display:none}.lmw-list li{grid-template-columns:max-content minmax(0,1fr);row-gap:2px}'
+    + '@media (max-width:520px){.lmw-kpis b{font-size:18px;letter-spacing:-.04em}.lmw .ldc-svg text{display:none}.lmw-m-state{margin-left:0}.lmw-list li{grid-template-columns:max-content minmax(0,1fr);row-gap:2px}'
     + '.lmw-r{grid-column:2;font-size:11.5px}}';
 
   function injectCss() {
