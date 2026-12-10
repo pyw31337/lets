@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<title>기기 작업 · 렛츠허브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --ink: #0b1220; --body: #414c5e; --mute: #5c6879; --faint: #647082;
+    --line: #e9edf3; --line-2: #d9e0ea; --blue: #1d4ed8; --red: #c02626; --green: #0a7a54;
+    --pad: 34px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #fff; color: var(--body); font-size: 13.5px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+  .top { border-bottom: 1px solid var(--line-2); }
+  .top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: -.02em; }
+  .brand img { width: 22px; height: 22px; border-radius: 6px; }
+  .top nav { margin-left: auto; display: flex; gap: 18px; font-size: 13px; font-weight: 600; }
+  .top nav a { color: var(--mute); text-decoration: none; }
+  .top nav a:hover { color: var(--ink); }
+  main { padding: 36px 0 72px; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; color: var(--blue); letter-spacing: .01em; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -.035em; color: var(--ink); margin: 6px 0 0; line-height: 1.15; }
+  .lead { margin-top: 10px; font-size: 14px; color: var(--mute); max-width: 62ch; }
+  #machineWork { margin-top: 30px; }
+  .svc-index { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 18px; }
+  .svc-index h2 { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; display: flex; align-items: center; gap: 7px; }
+  .svc-index .rows { margin-top: 8px; }
+  .svc-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .svc-row:hover .svc-name { color: var(--blue); }
+  .svc-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .svc-num { font-size: 13px; color: var(--mute); font-weight: 600; }
+  .svc-num b { color: var(--ink); font-weight: 800; }
+  .svc-go { font-size: 12.5px; color: var(--faint); font-weight: 600; }
+  .foot { margin-top: 40px; font-size: 12.5px; color: var(--faint); }
+  @media (max-width: 640px) {
+    :root { --pad: 18px; }
+    h1 { font-size: 27px; }
+    .lead { font-size: 13.5px; }
+    .top nav { gap: 12px; font-size: 12.5px; }
+    .svc-row { grid-template-columns: 1fr auto; }
+    .svc-go { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html"><img src="./favicon-32.png" alt="">렛츠허브</a>
+    <nav><a href="./index.html">관제</a><a href="./pulse.html">수집 펄스</a><a href="./monitor.html">실시간 관제</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">기기 작업</p>
+  <h1 id="pageTitle">아이맥 · 맥미니</h1>
+  <p class="lead" id="pageLead">집 아이맥과 회사 맥미니가 며칠에 무엇을 얼마나 했는지 봅니다.</p>
+
+  <div id="machineWork" data-machines></div>
+
+  <section class="svc-index" aria-label="서비스별 기기 작업">
+    <h2>서비스별 <span class="lds-info-host" id="svcInfoHost"></span></h2>
+    <div class="rows" id="svcIndex"><div class="svc-num">불러오는 중…</div></div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+  window.LETS_MACHINE_DATA_URL = 'data/machines/daily.json';
+  (function () {
+    // 이 페이지는 ?service=<id> 로 서비스 한 곳만 볼 수 있다.
+    var sid = new URLSearchParams(location.search).get('service') || '';
+    var mount = document.getElementById('machineWork');
+    if (sid) {
+      mount.setAttribute('data-machines', sid);
+      document.getElementById('pageTitle').textContent = '기기 작업';
+    }
+    var s = document.createElement('script');
+    s.src = 'js/lets-machine-widget.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script>
+  /* 서비스 색인 — 위젯이 읽는 같은 파일(data/machines/daily.json)에서 서비스별 건수만 따로 읽는다. */
+  (function () {
+    var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var num = function (v) { return (typeof v === 'number' && isFinite(v)) ? v.toLocaleString('ko-KR') : '—'; };
+    var sid = new URLSearchParams(location.search).get('service') || '';
+    fetch('data/machines/daily.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (doc) {
+        var box = document.getElementById('svcIndex');
+        var services = doc.services || {};
+        var rows = Object.keys(services).map(function (id) { return services[id]; })
+          .sort(function (a, b) { return b.jobs - a.jobs; });
+        if (!rows.length) { box.innerHTML = '<div class="svc-num">기록이 아직 없습니다.</div>'; return; }
+        box.innerHTML = rows.map(function (s) {
+          var imac = (s.machines && s.machines.imac && s.machines.imac.jobs) || 0;
+          var mini = (s.machines && s.machines.macmini && s.machines.macmini.jobs) || 0;
+          var on = s.id === sid;
+          return '<a class="svc-row" href="?service=' + encodeURIComponent(s.id) + '#machineWork"'
+            + (on ? ' aria-current="true" style="border-bottom-color:var(--ink)"' : '') + '>'
+            + '<span class="svc-name">' + esc(s.label) + (on ? ' <span class="svc-go">· 보고 있음</span>' : '') + '</span>'
+            + '<span class="svc-num">누적 <b>' + num(s.jobs) + '</b>건 · 실패 ' + num(s.failed) + '</span>'
+            + '<span class="svc-num svc-go">아이맥 ' + num(imac) + ' · 맥미니 ' + num(mini) + ' →</span>'
+            + '</a>';
+        }).join('');
+        document.getElementById('foot').textContent = doc.generated_at_kst ? ('기록 ' + doc.generated_at_kst) : '';
+        // 섹션 제목에 ⓘ 하나 (기준·출처는 툴팁으로만, LDS §21)
+        var host = document.getElementById('svcInfoHost');
+        if (host) {
+          host.innerHTML = '<button type="button" class="lds-info" data-info="각 서비스에서 두 맥이 실행한 작업 건수입니다. 실행은 저장소 큐를 통해 이뤄지고, 상시 수집은 각 맥의 LaunchAgent가 따로 돌립니다." aria-label="기준 보기"></button>';
+          var s2 = document.createElement('script');
+          s2.src = 'js/lds-info.js'; s2.defer = true; document.head.appendChild(s2);
+          var l = document.createElement('link');
+          l.rel = 'stylesheet'; l.href = 'css/lds-info.css'; document.head.appendChild(l);
+        }
+      })
+      .catch(function () {
+        var box = document.getElementById('svcIndex');
+        if (box) box.innerHTML = '<div class="svc-num">기록을 불러오지 못했습니다.</div>';
+      });
+  })();
+</script>
+</body>
+</html>

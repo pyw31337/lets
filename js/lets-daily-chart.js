@@ -164,8 +164,9 @@
     }).join('');
 
     var first = rows[0], last = rows[rows.length - 1];
+    var barLabel = opts.barLabel || '일일 증가량';
     var label = (opts.label || '누적 데이터') + ' 일자별 추이. ' + first.date + ' ' + num(first.count) + unit + ' → '
-      + last.date + ' ' + num(last.count) + unit + '. 막대는 일일 증가량입니다.';
+      + last.date + ' ' + num(last.count) + unit + '. 막대는 ' + barLabel + '입니다.';
 
     var lastDelta = typeof last.delta === 'number' ? last.delta : null;
     var deltaWord = lastDelta == null ? '비교 없음'
@@ -185,7 +186,7 @@
       + dots + bars
       + '<text x="' + padL + '" y="' + (H - 4) + '" font-size="11" fill="' + COLOR.text + '">' + esc(first.date) + '</text>'
       + '<text x="' + (W - padR) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" fill="' + COLOR.text + '">' + esc(last.date) + '</text>'
-      + '<text x="' + padL + '" y="' + (barTop + 8) + '" font-size="10.5" fill="' + COLOR.text + '">일일 증가량</text>'
+      + '<text x="' + padL + '" y="' + (barTop + 8) + '" font-size="10.5" fill="' + COLOR.text + '">' + esc(barLabel) + '</text>'
       + '</svg>'
       + '<div class="ldc-tip" role="status" hidden></div>'
       + '<div class="ldc-read mono" aria-live="polite">' + esc(last.date + ' · ' + num(last.count) + unit

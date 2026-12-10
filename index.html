@@ -339,6 +339,12 @@
     .qtrack { height: 3px; border-radius: 2px; background: var(--gray-soft); margin-top: 7px; overflow: hidden; }
     .qtrack > i { display: block; height: 100%; border-radius: 2px; background: var(--blue); }
 
+    /* ---------- 기기 작업 (아이맥 · 맥미니) ---------- */
+    .machines { padding: 24px 0 26px; border-bottom: 1px solid var(--line-2); }
+    .machines-foot { margin-top: 12px; font-size: 12.5px; }
+    .machines-foot a { color: var(--blue); font-weight: 700; text-decoration: none; }
+    .machines-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
     /* ---------- evidence strip ---------- */
     .evidence { padding: 20px 0 22px; border-bottom: 1px solid var(--line-2); }
     .ev-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -739,6 +745,10 @@
         <a class="nav-item" href="handoff.html" title="회사 Mac mini → 집 아이맥 M1 인계">
           <span class="nav-name"><span class="dot dot-blue"></span><span>아이맥 M1 인계</span></span>
         </a>
+        <a class="nav-item" href="machines.html" title="아이맥·맥미니가 한 일과 일별 추이">
+          <span class="nav-name"><span class="dot dot-green"></span><span>기기 작업</span></span>
+          <span class="nav-count mono">일별</span>
+        </a>
 
         <div class="nav-label" id="sidebarInventoryHeader">서비스 인벤토리</div>
         <div id="sidebarServiceList"></div>
@@ -881,6 +891,12 @@
           </div>
         </section>
 
+        <!-- ================= MACHINES ================= -->
+        <section class="machines" aria-label="기기 작업">
+          <div data-machines></div>
+          <div class="machines-foot"><a href="machines.html">기기 작업 전체 내역 →</a></div>
+        </section>
+
         <!-- ================= EVIDENCE ================= -->
         <section class="evidence" aria-label="생태계 원장 증거 계약">
           <div class="ev-head">
@@ -935,6 +951,7 @@
   <input type="file" id="snapshotFileInput" style="display:none;" accept=".json" onchange="handleSnapshotFile(event)">
 
   <script src="js/lets-daily-chart.js"></script>
+  <script src="js/lets-machine-widget.js"></script>
   <script>
     /* ==========================================================
        Let's 허브 — 실데이터 운영 관제 (2026-12-07 디자인 개편)

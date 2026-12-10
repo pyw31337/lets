@@ -1,0 +1,5689 @@
+{
+ "schema": "lets_machine_daily_v1",
+ "generated_at": "2026-12-11T07:51:42+09:00",
+ "generated_at_kst": "2026-12-11 07:51 KST",
+ "window_days": 14,
+ "source": {
+  "repo": "pyw31337/macmini-workflow-handoff",
+  "paths": [
+   "mac-worker/results/<host>/*.json",
+   "mac-worker/status/<host>.json"
+  ],
+  "note": "두 맥이 90초마다 큐를 확인해 실행한 작업 결과와 30분 주기 상태 보고"
+ },
+ "labels": {
+  "imac": "집 아이맥",
+  "macmini": "회사 맥미니"
+ },
+ "machines": {
+  "imac": {
+   "id": "imac",
+   "label": "집 아이맥",
+   "model": "iMac21,1",
+   "os": "macOS 27.2.1 (26B131)",
+   "hostname": "bag-yeong-uui-iMac.local",
+   "online": true,
+   "status_checked_at": "2026-12-11T07:36:22+09:00",
+   "uptime_hours": 50.5,
+   "max_parallel": 2,
+   "queue": {
+    "pending_for_host": 0,
+    "pending_total": 12
+   },
+   "agents": {
+    "total": 20,
+    "failing": 6,
+    "items": [
+     {
+      "label": "com.lets.imac-parallel-pipelines",
+      "last_exit": 0
+     },
+     {
+      "label": "com.lets.imac-transition-audit",
+      "last_exit": 1
+     },
+     {
+      "label": "com.lets.ingest.backup",
+      "last_exit": 0
+     },
+     {
+      "label": "com.lets.ingest.insu1",
+      "last_exit": 1
+     },
+     {
+      "label": "com.lets.ingest.law1",
+      "last_exit": 1
+     },
+     {
+      "label": "com.lets.ingest.sync",
+      "last_exit": 0
+     },
+     {
+      "label": "com.lets.insu.terms",
+      "last_exit": 0
+     },
+     {
+      "label": "com.lets.law-official-mirror",
+      "last_exit": 1
+     },
+     {
+      "label": "com.lets.law-vault-sync",
+      "last_exit": 0
+     },
+     {
+      "label": "com.lets.music.collect",
+      "last_exit": 1
+     },
+     {
+      "label": "com.limery.caldav-vault",
+      "last_exit": 0
+     },
+     {
+      "label": "com.limery.daily-family-review",
+      "last_exit": 1
+     },
+     {
+      "label": "com.limery.listings",
+      "last_exit": 0
+     },
+     {
+      "label": "com.limery.listings-publish",
+      "last_exit": 0
+     },
+     {
+      "label": "com.limery.vault-backup",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.hotdeal-kr",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.mac-worker",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.news-image-vault",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.news-ledger-vault",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.newsboard-ai",
+      "last_exit": 0
+     }
+    ]
+   },
+   "disk": {
+    "free_gb": 228.0,
+    "percent_free": 49.5
+   },
+   "last_job": null,
+   "series": {
+    "jobs": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 1,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 53,
+       "delta": 52
+      },
+      {
+       "date": "2026-12-09",
+       "count": 29,
+       "delta": -24
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -29
+      },
+      {
+       "date": "2026-12-11",
+       "count": 7,
+       "delta": 7
+      }
+     ]
+    },
+    "minutes": {
+     "unit": "분",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 0,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 46,
+       "delta": 46
+      },
+      {
+       "date": "2026-12-09",
+       "count": 6.8,
+       "delta": -39.2
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -6.8
+      },
+      {
+       "date": "2026-12-11",
+       "count": 6.3,
+       "delta": 6.3
+      }
+     ]
+    },
+    "failed": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 0,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 5,
+       "delta": 5
+      },
+      {
+       "date": "2026-12-09",
+       "count": 1,
+       "delta": -4
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -1
+      },
+      {
+       "date": "2026-12-11",
+       "count": 1,
+       "delta": 1
+      }
+     ]
+    }
+   },
+   "totals": {
+    "jobs": 90,
+    "ok": 81,
+    "failed": 7,
+    "other": 2,
+    "duration_s": 3552.9,
+    "since": "2026-12-07",
+    "last_at": "2026-12-11T07:13:07+09:00"
+   },
+   "days": [
+    {
+     "date": "2026-12-11",
+     "jobs": 7,
+     "ok": 5,
+     "failed": 1,
+     "other": 1,
+     "duration_s": 379.7,
+     "services": [
+      {
+       "id": "cctv",
+       "label": "렛츠뷰",
+       "jobs": 4,
+       "ok": 3,
+       "failed": 1,
+       "duration_s": 40.6,
+       "items": [
+        {
+         "id": "20261210T215408Z-job-d7ec",
+         "time": "06:54",
+         "note": "렛츠뷰 고속도로 서해안선 한국 IP Playwright 실재생 진단",
+         "status": "ok",
+         "duration_s": 17.6
+        },
+        {
+         "id": "20261210T214751Z-job-061b",
+         "time": "06:48",
+         "note": "렛츠뷰 고속도로 스트림 URL 한국 IP 실측(HTTP 응답)",
+         "status": "ok",
+         "duration_s": 1.5
+        },
+        {
+         "id": "20261210T214456Z-cctv-30cf",
+         "time": "06:46",
+         "note": "렛츠뷰 라이브 cctv_core.json 및 스트림 URL 한국 IP 점검",
+         "status": "ok",
+         "duration_s": 1.4
+        },
+        {
+         "id": "20261210T214147Z-job-59d7",
+         "time": "06:43",
+         "note": "렛츠뷰 서울역·고속도로 CCTV 한국 IP 스트림 실측 1차",
+         "status": "failed",
+         "duration_s": 20.1
+        }
+       ]
+      },
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 2,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 0.3,
+       "items": [
+        {
+         "id": "20261210T214203Z-job-bfdb",
+         "time": "06:45",
+         "note": "아이맥 리소스·로컬 에이전트·도구 현황 점검",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261208T233421Z-kr-compare-collect-imac2-4b94",
+         "time": "06:40",
+         "note": "(설명 없음)",
+         "status": "expired",
+         "duration_s": 0
+        }
+       ]
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 338.8,
+       "items": [
+        {
+         "id": "20261210T190000Z-art-r2-plan-all-a1b2",
+         "time": "07:13",
+         "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+         "status": "ok",
+         "duration_s": 338.8
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261210T190000Z-art-r2-plan-all-a1b2",
+       "time": "07:13",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+       "status": "ok",
+       "duration_s": 338.8
+      },
+      {
+       "id": "20261210T215408Z-job-d7ec",
+       "time": "06:54",
+       "service": "cctv",
+       "service_label": "렛츠뷰",
+       "note": "렛츠뷰 고속도로 서해안선 한국 IP Playwright 실재생 진단",
+       "status": "ok",
+       "duration_s": 17.6
+      },
+      {
+       "id": "20261210T214751Z-job-061b",
+       "time": "06:48",
+       "service": "cctv",
+       "service_label": "렛츠뷰",
+       "note": "렛츠뷰 고속도로 스트림 URL 한국 IP 실측(HTTP 응답)",
+       "status": "ok",
+       "duration_s": 1.5
+      },
+      {
+       "id": "20261210T214456Z-cctv-30cf",
+       "time": "06:46",
+       "service": "cctv",
+       "service_label": "렛츠뷰",
+       "note": "렛츠뷰 라이브 cctv_core.json 및 스트림 URL 한국 IP 점검",
+       "status": "ok",
+       "duration_s": 1.4
+      },
+      {
+       "id": "20261210T214203Z-job-bfdb",
+       "time": "06:45",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "아이맥 리소스·로컬 에이전트·도구 현황 점검",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261210T214147Z-job-59d7",
+       "time": "06:43",
+       "service": "cctv",
+       "service_label": "렛츠뷰",
+       "note": "렛츠뷰 서울역·고속도로 CCTV 한국 IP 스트림 실측 1차",
+       "status": "failed",
+       "duration_s": 20.1
+      },
+      {
+       "id": "20261208T233421Z-kr-compare-collect-imac2-4b94",
+       "time": "06:40",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "(설명 없음)",
+       "status": "expired",
+       "duration_s": 0
+      }
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "jobs": 29,
+     "ok": 27,
+     "failed": 1,
+     "other": 1,
+     "duration_s": 410.6,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 27,
+       "ok": 25,
+       "failed": 1,
+       "duration_s": 409.8,
+       "items": [
+        {
+         "id": "20261208T232908Z-kr-compare-collect-imac-1a7c",
+         "time": "08:30",
+         "note": "kr compare collect imac",
+         "status": "ok",
+         "duration_s": 31.0
+        },
+        {
+         "id": "20261208T230232Z-kr-compare-disclosure-pr-f1cc",
+         "time": "08:03",
+         "note": "kr compare disclosure probe imac",
+         "status": "failed",
+         "duration_s": 1.5
+        },
+        {
+         "id": "20261208T224218Z-probe-p3-same-repo-as-p1-a406",
+         "time": "07:48",
+         "note": "probe p3 same repo as p1",
+         "status": "ok",
+         "duration_s": 12.2
+        },
+        {
+         "id": "20261208T224209Z-probe-p1-developer-12s-c520",
+         "time": "07:46",
+         "note": "probe p1 developer 12s",
+         "status": "ok",
+         "duration_s": 12.2
+        },
+        {
+         "id": "20261208T224214Z-probe-p2-tmp-12s-30ac",
+         "time": "07:46",
+         "note": "probe p2 tmp 12s",
+         "status": "ok",
+         "duration_s": 12.2
+        },
+        {
+         "id": "20261208T223921Z-imac-ollama-keepalive-te-2e40",
+         "time": "07:44",
+         "note": "imac ollama keepalive test",
+         "status": "ok",
+         "duration_s": 164.7
+        },
+        {
+         "id": "20261208T223637Z-imac-ollama-keepalive-en-0402",
+         "time": "07:38",
+         "note": "imac ollama keepalive env",
+         "status": "ok",
+         "duration_s": 9.2
+        },
+        {
+         "id": "20261208T223617Z-imac-spread-morning-agen-7f71",
+         "time": "07:36",
+         "note": "imac spread morning agents",
+         "status": "ok",
+         "duration_s": 6.2
+        },
+        {
+         "id": "20261208T223310Z-imac-ollama-mem-f5ec",
+         "time": "07:33",
+         "note": "imac ollama mem",
+         "status": "ok",
+         "duration_s": 0.5
+        },
+        {
+         "id": "20261208T223313Z-imac-sched-6-ae0d",
+         "time": "07:33",
+         "note": "imac sched 6",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261208T222935Z-baseline-mem-ollama-sche-21cb",
+         "time": "07:30",
+         "note": "baseline mem ollama sched",
+         "status": "ok",
+         "duration_s": 1.0
+        },
+        {
+         "id": "20261208T220008Z-diag-n-ingest-3b13",
+         "time": "07:00",
+         "note": "diag-n-ingest-live",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261208T215904Z-diag-m-krip-5c94",
+         "time": "06:59",
+         "note": "diag-m-krip-fetch",
+         "status": "ok",
+         "duration_s": 1.8
+        },
+        {
+         "id": "20261208T215735Z-diag-l-vault-0497",
+         "time": "06:57",
+         "note": "diag-l-vault",
+         "status": "ok",
+         "duration_s": 1.3
+        },
+        {
+         "id": "20261208T215636Z-diag-k2-lets-9a7d",
+         "time": "06:57",
+         "note": "diag-k2-lets-version",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261208T215449Z-diag-j-runsh-51a3",
+         "time": "06:56",
+         "note": "diag-j-runsh",
+         "status": "ok",
+         "duration_s": 0.5
+        },
+        {
+         "id": "20261208T215340Z-diag-i2-imac-1f20",
+         "time": "06:56",
+         "note": "diag-i2-imac-agents",
+         "status": "ok",
+         "duration_s": 1.8
+        },
+        {
+         "id": "20261208T215300Z-diag-h-ingest-a045",
+         "time": "06:54",
+         "note": "diag-h-ingest-status",
+         "status": "ok",
+         "duration_s": 1.1
+        },
+        {
+         "id": "20261208T215323Z-diag-i-imac-d012",
+         "time": "06:54",
+         "note": "(설명 없음)",
+         "status": "rejected",
+         "duration_s": 0
+        },
+        {
+         "id": "20261208T214928Z-diag-g-agentlogs-e136",
+         "time": "06:52",
+         "note": "diag-g-agentlogs",
+         "status": "ok",
+         "duration_s": 0.5
+        },
+        {
+         "id": "20261208T214803Z-diag-e-util-fb7b",
+         "time": "06:51",
+         "note": "diag-e-util-sample",
+         "status": "ok",
+         "duration_s": 125.9
+        },
+        {
+         "id": "20261208T214803Z-diag-f-moyeora-1e99",
+         "time": "06:51",
+         "note": "diag-f-moyeora",
+         "status": "ok",
+         "duration_s": 0.7
+        },
+        {
+         "id": "20261208T213946Z-diag-d-worker-33df",
+         "time": "06:41",
+         "note": "diag-d-worker-moyeora",
+         "status": "ok",
+         "duration_s": 0.7
+        },
+        {
+         "id": "20261208T213946Z-diag-c-launchd-59b6",
+         "time": "06:41",
+         "note": "diag-c-launchd-sched",
+         "status": "ok",
+         "duration_s": 3.6
+        },
+        {
+         "id": "20261208T213945Z-diag-b-cpu-1d3d",
+         "time": "06:41",
+         "note": "diag-b-cpu-procs",
+         "status": "ok",
+         "duration_s": 5.0
+        },
+        {
+         "id": "20261208T213945Z-diag-a-spec-c174",
+         "time": "06:41",
+         "note": "diag-a-spec-mem",
+         "status": "ok",
+         "duration_s": 0.7
+        },
+        {
+         "id": "20261208T213559Z-resource-diag-20261209b-4dfc",
+         "time": "06:36",
+         "note": "resource diag 20261209b",
+         "status": "ok",
+         "duration_s": 14.7
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "label": "기타",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 0.7,
+       "items": [
+        {
+         "id": "20261208T223913Z-imac-max-parallel-env-c48a",
+         "time": "07:40",
+         "note": "imac max parallel env",
+         "status": "ok",
+         "duration_s": 0.7
+        }
+       ]
+      },
+      {
+       "id": "metro",
+       "label": "렛츠메트로",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 0.1,
+       "items": [
+        {
+         "id": "20261208T205636Z-firebase-0e10",
+         "time": "05:57",
+         "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+         "status": "ok",
+         "duration_s": 0.1
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261208T232908Z-kr-compare-collect-imac-1a7c",
+       "time": "08:30",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "kr compare collect imac",
+       "status": "ok",
+       "duration_s": 31.0
+      },
+      {
+       "id": "20261208T230232Z-kr-compare-disclosure-pr-f1cc",
+       "time": "08:03",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "kr compare disclosure probe imac",
+       "status": "failed",
+       "duration_s": 1.5
+      },
+      {
+       "id": "20261208T224218Z-probe-p3-same-repo-as-p1-a406",
+       "time": "07:48",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "probe p3 same repo as p1",
+       "status": "ok",
+       "duration_s": 12.2
+      },
+      {
+       "id": "20261208T224209Z-probe-p1-developer-12s-c520",
+       "time": "07:46",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "probe p1 developer 12s",
+       "status": "ok",
+       "duration_s": 12.2
+      },
+      {
+       "id": "20261208T224214Z-probe-p2-tmp-12s-30ac",
+       "time": "07:46",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "probe p2 tmp 12s",
+       "status": "ok",
+       "duration_s": 12.2
+      },
+      {
+       "id": "20261208T223921Z-imac-ollama-keepalive-te-2e40",
+       "time": "07:44",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac ollama keepalive test",
+       "status": "ok",
+       "duration_s": 164.7
+      },
+      {
+       "id": "20261208T223913Z-imac-max-parallel-env-c48a",
+       "time": "07:40",
+       "service": "other",
+       "service_label": "기타",
+       "note": "imac max parallel env",
+       "status": "ok",
+       "duration_s": 0.7
+      },
+      {
+       "id": "20261208T223637Z-imac-ollama-keepalive-en-0402",
+       "time": "07:38",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac ollama keepalive env",
+       "status": "ok",
+       "duration_s": 9.2
+      },
+      {
+       "id": "20261208T223617Z-imac-spread-morning-agen-7f71",
+       "time": "07:36",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac spread morning agents",
+       "status": "ok",
+       "duration_s": 6.2
+      },
+      {
+       "id": "20261208T223310Z-imac-ollama-mem-f5ec",
+       "time": "07:33",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac ollama mem",
+       "status": "ok",
+       "duration_s": 0.5
+      },
+      {
+       "id": "20261208T223313Z-imac-sched-6-ae0d",
+       "time": "07:33",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac sched 6",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261208T222935Z-baseline-mem-ollama-sche-21cb",
+       "time": "07:30",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "baseline mem ollama sched",
+       "status": "ok",
+       "duration_s": 1.0
+      },
+      {
+       "id": "20261208T220008Z-diag-n-ingest-3b13",
+       "time": "07:00",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-n-ingest-live",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261208T215904Z-diag-m-krip-5c94",
+       "time": "06:59",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-m-krip-fetch",
+       "status": "ok",
+       "duration_s": 1.8
+      },
+      {
+       "id": "20261208T215735Z-diag-l-vault-0497",
+       "time": "06:57",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-l-vault",
+       "status": "ok",
+       "duration_s": 1.3
+      },
+      {
+       "id": "20261208T215636Z-diag-k2-lets-9a7d",
+       "time": "06:57",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-k2-lets-version",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261208T215449Z-diag-j-runsh-51a3",
+       "time": "06:56",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-j-runsh",
+       "status": "ok",
+       "duration_s": 0.5
+      },
+      {
+       "id": "20261208T215340Z-diag-i2-imac-1f20",
+       "time": "06:56",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-i2-imac-agents",
+       "status": "ok",
+       "duration_s": 1.8
+      },
+      {
+       "id": "20261208T215300Z-diag-h-ingest-a045",
+       "time": "06:54",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-h-ingest-status",
+       "status": "ok",
+       "duration_s": 1.1
+      },
+      {
+       "id": "20261208T215323Z-diag-i-imac-d012",
+       "time": "06:54",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "(설명 없음)",
+       "status": "rejected",
+       "duration_s": 0
+      },
+      {
+       "id": "20261208T214928Z-diag-g-agentlogs-e136",
+       "time": "06:52",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-g-agentlogs",
+       "status": "ok",
+       "duration_s": 0.5
+      },
+      {
+       "id": "20261208T214803Z-diag-e-util-fb7b",
+       "time": "06:51",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-e-util-sample",
+       "status": "ok",
+       "duration_s": 125.9
+      },
+      {
+       "id": "20261208T214803Z-diag-f-moyeora-1e99",
+       "time": "06:51",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-f-moyeora",
+       "status": "ok",
+       "duration_s": 0.7
+      },
+      {
+       "id": "20261208T213946Z-diag-d-worker-33df",
+       "time": "06:41",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-d-worker-moyeora",
+       "status": "ok",
+       "duration_s": 0.7
+      },
+      {
+       "id": "20261208T213946Z-diag-c-launchd-59b6",
+       "time": "06:41",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-c-launchd-sched",
+       "status": "ok",
+       "duration_s": 3.6
+      },
+      {
+       "id": "20261208T213945Z-diag-b-cpu-1d3d",
+       "time": "06:41",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-b-cpu-procs",
+       "status": "ok",
+       "duration_s": 5.0
+      },
+      {
+       "id": "20261208T213945Z-diag-a-spec-c174",
+       "time": "06:41",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-a-spec-mem",
+       "status": "ok",
+       "duration_s": 0.7
+      },
+      {
+       "id": "20261208T213559Z-resource-diag-20261209b-4dfc",
+       "time": "06:36",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "resource diag 20261209b",
+       "status": "ok",
+       "duration_s": 14.7
+      },
+      {
+       "id": "20261208T205636Z-firebase-0e10",
+       "time": "05:57",
+       "service": "metro",
+       "service_label": "렛츠메트로",
+       "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+       "status": "ok",
+       "duration_s": 0.1
+      }
+     ]
+    },
+    {
+     "date": "2026-12-08",
+     "jobs": 53,
+     "ok": 48,
+     "failed": 5,
+     "other": 0,
+     "duration_s": 2762.5,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 31,
+       "ok": 29,
+       "failed": 2,
+       "duration_s": 698.1,
+       "items": [
+        {
+         "id": "20261208T095741Z-job-1d60",
+         "time": "18:58",
+         "note": "아이맥 워커 큐 소비 점검(프로브)",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261207T235751Z-imac-live-mem-76a3",
+         "time": "08:58",
+         "note": "imac-live-mem-check2",
+         "status": "ok",
+         "duration_s": 1.5
+        },
+        {
+         "id": "20261207T235622Z-imac-live-mem-641f",
+         "time": "08:56",
+         "note": "imac-live-mem-check",
+         "status": "failed",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261207T235056Z-final-snapshot-029d",
+         "time": "08:52",
+         "note": "final snapshot",
+         "status": "ok",
+         "duration_s": 0.5
+        },
+        {
+         "id": "20261207T234155Z-imac-memory-stability-5e0b",
+         "time": "08:47",
+         "note": "imac memory stability check",
+         "status": "ok",
+         "duration_s": 301.7
+        },
+        {
+         "id": "20261207T232707Z-imac-reinstall-runner-9c29",
+         "time": "08:28",
+         "note": "imac reinstall runner v2",
+         "status": "ok",
+         "duration_s": 81.5
+        },
+        {
+         "id": "20261207T232052Z-imac-reinstall-new-722d",
+         "time": "08:22",
+         "note": "imac reinstall new runner",
+         "status": "ok",
+         "duration_s": 81.5
+        },
+        {
+         "id": "20261207T231748Z-imac-hotdeal-diag-4764",
+         "time": "08:18",
+         "note": "imac hotdeal diag",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261207T231032Z-imac-python-big-feae",
+         "time": "08:12",
+         "note": "imac python big + hotdeal 0808",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261207T230728Z-imac-0808-browser-5fa6",
+         "time": "08:08",
+         "note": "imac 0808 browser run + mem",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261207T225357Z-imac-after-ollama-0a77",
+         "time": "07:54",
+         "note": "imac after ollama stop",
+         "status": "ok",
+         "duration_s": 1.1
+        },
+        {
+         "id": "20261207T225218Z-imac-ollama-identify-ce79",
+         "time": "07:53",
+         "note": "imac ollama identify and unload",
+         "status": "ok",
+         "duration_s": 5.3
+        },
+        {
+         "id": "20261207T224931Z-imac-mem-compact-9f6f",
+         "time": "07:49",
+         "note": "imac mem compact",
+         "status": "ok",
+         "duration_s": 2.5
+        },
+        {
+         "id": "20261207T224645Z-imac-mem-deep-09b1",
+         "time": "07:48",
+         "note": "imac mem deep 0745",
+         "status": "ok",
+         "duration_s": 2.5
+        },
+        {
+         "id": "20261207T224340Z-imac-final-memory-91d9",
+         "time": "07:44",
+         "note": "imac final memory state",
+         "status": "ok",
+         "duration_s": 0.6
+        },
+        {
+         "id": "20261207T224357Z-check-backup-dir-f57f",
+         "time": "07:44",
+         "note": "check backup dir",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261207T224114Z-imac-0738-run-156d",
+         "time": "07:41",
+         "note": "imac 0738 run verify",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261207T222336Z-imac-0738-scheduled-f174",
+         "time": "07:24",
+         "note": "imac 0738 scheduled run check",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261207T222056Z-imac-mem-audit-fcaf",
+         "time": "07:21",
+         "note": "imac mem + audit after stagger",
+         "status": "ok",
+         "duration_s": 8.0
+        },
+        {
+         "id": "20261207T221934Z-imac-post-stagger-db63",
+         "time": "07:19",
+         "note": "imac post-stagger verify",
+         "status": "ok",
+         "duration_s": 0.7
+        },
+        {
+         "id": "20261207T221714Z-imac-stagger-apply-7e41",
+         "time": "07:18",
+         "note": "imac stagger apply",
+         "status": "ok",
+         "duration_s": 2.7
+        },
+        {
+         "id": "20261207T220944Z-imac-venv-move-2182",
+         "time": "07:12",
+         "note": "imac venv move + cycle + launchd install",
+         "status": "ok",
+         "duration_s": 138.7
+        },
+        {
+         "id": "20261207T220659Z-imac-mem-breakdown-813a",
+         "time": "07:08",
+         "note": "imac mem breakdown rerun",
+         "status": "ok",
+         "duration_s": 1.9
+        },
+        {
+         "id": "20261207T220656Z-imac-full-cycle-d4d1",
+         "time": "07:08",
+         "note": "imac full cycle test force browser",
+         "status": "ok",
+         "duration_s": 15.3
+        },
+        {
+         "id": "20261207T220325Z-imac-mem-breakdown-037f",
+         "time": "07:05",
+         "note": "imac mem breakdown",
+         "status": "failed",
+         "duration_s": 1.1
+        },
+        {
+         "id": "20261207T220320Z-imac-harvest-retest-9f27",
+         "time": "07:03",
+         "note": "imac harvest retest bespoke",
+         "status": "ok",
+         "duration_s": 28.7
+        },
+        {
+         "id": "20261207T220108Z-imac-playwright-harvest-02c7",
+         "time": "07:01",
+         "note": "imac playwright harvest test",
+         "status": "ok",
+         "duration_s": 9.1
+        },
+        {
+         "id": "20261207T220102Z-imac-launchd-audit-e04f",
+         "time": "07:01",
+         "note": "imac launchd audit upload",
+         "status": "ok",
+         "duration_s": 6.9
+        },
+        {
+         "id": "20261207T215832Z-imac-launchd-audit-2716",
+         "time": "07:00",
+         "note": "imac launchd audit",
+         "status": "ok",
+         "duration_s": 1.6
+        },
+        {
+         "id": "20261207T215743Z-imac-playwright-readines-16f7",
+         "time": "06:58",
+         "note": "imac playwright readiness probe",
+         "status": "ok",
+         "duration_s": 3.0
+        },
+        {
+         "id": "20261207T215305Z-imac-process-and-f147",
+         "time": "06:53",
+         "note": "imac process and launchd audit",
+         "status": "ok",
+         "duration_s": 0.4
+        }
+       ]
+      },
+      {
+       "id": "cart",
+       "label": "렛츠카트",
+       "jobs": 13,
+       "ok": 11,
+       "failed": 2,
+       "duration_s": 191.4,
+       "items": [
+        {
+         "id": "20261207T221527Z-imac-bunjang-css-fad8",
+         "time": "07:16",
+         "note": "imac bunjang css fix cycle",
+         "status": "ok",
+         "duration_s": 38.3
+        },
+        {
+         "id": "20261207T221245Z-bunjang-render-condition-e665",
+         "time": "07:14",
+         "note": "bunjang render conditions",
+         "status": "ok",
+         "duration_s": 30.5
+        },
+        {
+         "id": "20261207T220456Z-bunjang-url-probe-e0a8",
+         "time": "07:06",
+         "note": "bunjang url probe",
+         "status": "ok",
+         "duration_s": 35.2
+        },
+        {
+         "id": "20261207T215826Z-imac-playwright-install-6461",
+         "time": "07:00",
+         "note": "imac playwright install + quasarzone robots",
+         "status": "ok",
+         "duration_s": 25.6
+        },
+        {
+         "id": "20261207T212829Z-ip-ce19",
+         "time": "06:30",
+         "note": "한국 IP 핫딜 수집 4차 + launchd 설치(30분)",
+         "status": "ok",
+         "duration_s": 23.4
+        },
+        {
+         "id": "20261207T212436Z-ip-1ae2",
+         "time": "06:25",
+         "note": "한국 IP 핫딜 수집 3차(루리웹 파서 수정)",
+         "status": "failed",
+         "duration_s": 10.5
+        },
+        {
+         "id": "20261207T212226Z-ip-fb6b",
+         "time": "06:23",
+         "note": "한국 IP 핫딜 수집 2차 + hotdeal-data 업로드",
+         "status": "ok",
+         "duration_s": 12.7
+        },
+        {
+         "id": "20261207T211914Z-ip-8878",
+         "time": "06:20",
+         "note": "한국 IP 핫딜 수집(루리웹·알구몬·어미새) + hotdeal-data 브랜치 업로드",
+         "status": "failed",
+         "duration_s": 7.3
+        },
+        {
+         "id": "20261207T210817Z-job-fc20",
+         "time": "06:09",
+         "note": "어미새 목록 구조 확인",
+         "status": "ok",
+         "duration_s": 1.5
+        },
+        {
+         "id": "20261207T205730Z-job-fd2b",
+         "time": "05:58",
+         "note": "핫딜 소스 행 구조 2차 확인",
+         "status": "ok",
+         "duration_s": 1.8
+        },
+        {
+         "id": "20261207T205557Z-job-4e67",
+         "time": "05:56",
+         "note": "핫딜 소스(루리웹·알구몬·어미새) 구조 확인 1회",
+         "status": "ok",
+         "duration_s": 1.9
+        },
+        {
+         "id": "20261207T204322Z-job-a2b3",
+         "time": "05:43",
+         "note": "핫딜 후보 사이트 robots 1회 확인(읽기 전용)",
+         "status": "ok",
+         "duration_s": 0.5
+        },
+        {
+         "id": "20261207T204133Z-job-91d5",
+         "time": "05:42",
+         "note": "렛츠카트 핫딜 소스 한국 IP 접근성 1회 점검(읽기 전용)",
+         "status": "ok",
+         "duration_s": 2.2
+        }
+       ]
+      },
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 5,
+       "ok": 4,
+       "failed": 1,
+       "duration_s": 1793.9,
+       "items": [
+        {
+         "id": "20261208T065228Z-insu-kr-9628",
+         "time": "16:21",
+         "note": "insu KR 공시실 구조 덤프",
+         "status": "timeout",
+         "duration_s": 1700.1
+        },
+        {
+         "id": "20261208T064627Z-insu-playwright-2bce",
+         "time": "15:48",
+         "note": "insu playwright 설치 후 7개 손보사 수집",
+         "status": "ok",
+         "duration_s": 66.1
+        },
+        {
+         "id": "20261208T064453Z-insu-7-b74c",
+         "time": "15:45",
+         "note": "insu 7개 손보사 playwright 수집",
+         "status": "ok",
+         "duration_s": 4.5
+        },
+        {
+         "id": "20261208T064049Z-insu-kr-local-3664",
+         "time": "15:42",
+         "note": "insu KR-local 협회·보험다모아 백필",
+         "status": "ok",
+         "duration_s": 22.9
+        },
+        {
+         "id": "20261207T155838Z-insu-repo-state-c53a",
+         "time": "00:59",
+         "note": "insu repo state probe",
+         "status": "ok",
+         "duration_s": 0.3
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "label": "기타",
+       "jobs": 2,
+       "ok": 2,
+       "failed": 0,
+       "duration_s": 0.6,
+       "items": [
+        {
+         "id": "20261207T231306Z-imac-last-report-c11f",
+         "time": "08:13",
+         "note": "imac last report line and big py",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261207T221248Z-imac-failing-agent-3ec5",
+         "time": "07:14",
+         "note": "imac failing agent logs",
+         "status": "ok",
+         "duration_s": 0.3
+        }
+       ]
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 2,
+       "ok": 2,
+       "failed": 0,
+       "duration_s": 78.5,
+       "items": [
+        {
+         "id": "20261207T233405Z-imac-art-ollama-27d0",
+         "time": "08:36",
+         "note": "imac art ollama tune apply",
+         "status": "ok",
+         "duration_s": 76.8
+        },
+        {
+         "id": "20261207T225757Z-imac-art-ollama-f547",
+         "time": "07:59",
+         "note": "imac art ollama state 2",
+         "status": "ok",
+         "duration_s": 1.7
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261208T095741Z-job-1d60",
+       "time": "18:58",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "아이맥 워커 큐 소비 점검(프로브)",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261208T065228Z-insu-kr-9628",
+       "time": "16:21",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu KR 공시실 구조 덤프",
+       "status": "timeout",
+       "duration_s": 1700.1
+      },
+      {
+       "id": "20261208T064627Z-insu-playwright-2bce",
+       "time": "15:48",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu playwright 설치 후 7개 손보사 수집",
+       "status": "ok",
+       "duration_s": 66.1
+      },
+      {
+       "id": "20261208T064453Z-insu-7-b74c",
+       "time": "15:45",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 7개 손보사 playwright 수집",
+       "status": "ok",
+       "duration_s": 4.5
+      },
+      {
+       "id": "20261208T064049Z-insu-kr-local-3664",
+       "time": "15:42",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu KR-local 협회·보험다모아 백필",
+       "status": "ok",
+       "duration_s": 22.9
+      },
+      {
+       "id": "20261207T235751Z-imac-live-mem-76a3",
+       "time": "08:58",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac-live-mem-check2",
+       "status": "ok",
+       "duration_s": 1.5
+      },
+      {
+       "id": "20261207T235622Z-imac-live-mem-641f",
+       "time": "08:56",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac-live-mem-check",
+       "status": "failed",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261207T235056Z-final-snapshot-029d",
+       "time": "08:52",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "final snapshot",
+       "status": "ok",
+       "duration_s": 0.5
+      },
+      {
+       "id": "20261207T234155Z-imac-memory-stability-5e0b",
+       "time": "08:47",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac memory stability check",
+       "status": "ok",
+       "duration_s": 301.7
+      },
+      {
+       "id": "20261207T233405Z-imac-art-ollama-27d0",
+       "time": "08:36",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "imac art ollama tune apply",
+       "status": "ok",
+       "duration_s": 76.8
+      },
+      {
+       "id": "20261207T232707Z-imac-reinstall-runner-9c29",
+       "time": "08:28",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac reinstall runner v2",
+       "status": "ok",
+       "duration_s": 81.5
+      },
+      {
+       "id": "20261207T232052Z-imac-reinstall-new-722d",
+       "time": "08:22",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac reinstall new runner",
+       "status": "ok",
+       "duration_s": 81.5
+      },
+      {
+       "id": "20261207T231748Z-imac-hotdeal-diag-4764",
+       "time": "08:18",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac hotdeal diag",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261207T231306Z-imac-last-report-c11f",
+       "time": "08:13",
+       "service": "other",
+       "service_label": "기타",
+       "note": "imac last report line and big py",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261207T231032Z-imac-python-big-feae",
+       "time": "08:12",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac python big + hotdeal 0808",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261207T230728Z-imac-0808-browser-5fa6",
+       "time": "08:08",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac 0808 browser run + mem",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261207T225757Z-imac-art-ollama-f547",
+       "time": "07:59",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "imac art ollama state 2",
+       "status": "ok",
+       "duration_s": 1.7
+      },
+      {
+       "id": "20261207T225357Z-imac-after-ollama-0a77",
+       "time": "07:54",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac after ollama stop",
+       "status": "ok",
+       "duration_s": 1.1
+      },
+      {
+       "id": "20261207T225218Z-imac-ollama-identify-ce79",
+       "time": "07:53",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac ollama identify and unload",
+       "status": "ok",
+       "duration_s": 5.3
+      },
+      {
+       "id": "20261207T224931Z-imac-mem-compact-9f6f",
+       "time": "07:49",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac mem compact",
+       "status": "ok",
+       "duration_s": 2.5
+      },
+      {
+       "id": "20261207T224645Z-imac-mem-deep-09b1",
+       "time": "07:48",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac mem deep 0745",
+       "status": "ok",
+       "duration_s": 2.5
+      },
+      {
+       "id": "20261207T224340Z-imac-final-memory-91d9",
+       "time": "07:44",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac final memory state",
+       "status": "ok",
+       "duration_s": 0.6
+      },
+      {
+       "id": "20261207T224357Z-check-backup-dir-f57f",
+       "time": "07:44",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "check backup dir",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261207T224114Z-imac-0738-run-156d",
+       "time": "07:41",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac 0738 run verify",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261207T222336Z-imac-0738-scheduled-f174",
+       "time": "07:24",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac 0738 scheduled run check",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261207T222056Z-imac-mem-audit-fcaf",
+       "time": "07:21",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac mem + audit after stagger",
+       "status": "ok",
+       "duration_s": 8.0
+      },
+      {
+       "id": "20261207T221934Z-imac-post-stagger-db63",
+       "time": "07:19",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac post-stagger verify",
+       "status": "ok",
+       "duration_s": 0.7
+      },
+      {
+       "id": "20261207T221714Z-imac-stagger-apply-7e41",
+       "time": "07:18",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac stagger apply",
+       "status": "ok",
+       "duration_s": 2.7
+      },
+      {
+       "id": "20261207T221527Z-imac-bunjang-css-fad8",
+       "time": "07:16",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "imac bunjang css fix cycle",
+       "status": "ok",
+       "duration_s": 38.3
+      },
+      {
+       "id": "20261207T221245Z-bunjang-render-condition-e665",
+       "time": "07:14",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "bunjang render conditions",
+       "status": "ok",
+       "duration_s": 30.5
+      },
+      {
+       "id": "20261207T221248Z-imac-failing-agent-3ec5",
+       "time": "07:14",
+       "service": "other",
+       "service_label": "기타",
+       "note": "imac failing agent logs",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261207T220944Z-imac-venv-move-2182",
+       "time": "07:12",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac venv move + cycle + launchd install",
+       "status": "ok",
+       "duration_s": 138.7
+      },
+      {
+       "id": "20261207T220659Z-imac-mem-breakdown-813a",
+       "time": "07:08",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac mem breakdown rerun",
+       "status": "ok",
+       "duration_s": 1.9
+      },
+      {
+       "id": "20261207T220656Z-imac-full-cycle-d4d1",
+       "time": "07:08",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac full cycle test force browser",
+       "status": "ok",
+       "duration_s": 15.3
+      },
+      {
+       "id": "20261207T220456Z-bunjang-url-probe-e0a8",
+       "time": "07:06",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "bunjang url probe",
+       "status": "ok",
+       "duration_s": 35.2
+      },
+      {
+       "id": "20261207T220325Z-imac-mem-breakdown-037f",
+       "time": "07:05",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac mem breakdown",
+       "status": "failed",
+       "duration_s": 1.1
+      },
+      {
+       "id": "20261207T220320Z-imac-harvest-retest-9f27",
+       "time": "07:03",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac harvest retest bespoke",
+       "status": "ok",
+       "duration_s": 28.7
+      },
+      {
+       "id": "20261207T220108Z-imac-playwright-harvest-02c7",
+       "time": "07:01",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac playwright harvest test",
+       "status": "ok",
+       "duration_s": 9.1
+      },
+      {
+       "id": "20261207T220102Z-imac-launchd-audit-e04f",
+       "time": "07:01",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac launchd audit upload",
+       "status": "ok",
+       "duration_s": 6.9
+      },
+      {
+       "id": "20261207T215832Z-imac-launchd-audit-2716",
+       "time": "07:00",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac launchd audit",
+       "status": "ok",
+       "duration_s": 1.6
+      },
+      {
+       "id": "20261207T215826Z-imac-playwright-install-6461",
+       "time": "07:00",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "imac playwright install + quasarzone robots",
+       "status": "ok",
+       "duration_s": 25.6
+      },
+      {
+       "id": "20261207T215743Z-imac-playwright-readines-16f7",
+       "time": "06:58",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac playwright readiness probe",
+       "status": "ok",
+       "duration_s": 3.0
+      },
+      {
+       "id": "20261207T215305Z-imac-process-and-f147",
+       "time": "06:53",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "imac process and launchd audit",
+       "status": "ok",
+       "duration_s": 0.4
+      },
+      {
+       "id": "20261207T212829Z-ip-ce19",
+       "time": "06:30",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "한국 IP 핫딜 수집 4차 + launchd 설치(30분)",
+       "status": "ok",
+       "duration_s": 23.4
+      },
+      {
+       "id": "20261207T212436Z-ip-1ae2",
+       "time": "06:25",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "한국 IP 핫딜 수집 3차(루리웹 파서 수정)",
+       "status": "failed",
+       "duration_s": 10.5
+      },
+      {
+       "id": "20261207T212226Z-ip-fb6b",
+       "time": "06:23",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "한국 IP 핫딜 수집 2차 + hotdeal-data 업로드",
+       "status": "ok",
+       "duration_s": 12.7
+      },
+      {
+       "id": "20261207T211914Z-ip-8878",
+       "time": "06:20",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "한국 IP 핫딜 수집(루리웹·알구몬·어미새) + hotdeal-data 브랜치 업로드",
+       "status": "failed",
+       "duration_s": 7.3
+      },
+      {
+       "id": "20261207T210817Z-job-fc20",
+       "time": "06:09",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "어미새 목록 구조 확인",
+       "status": "ok",
+       "duration_s": 1.5
+      },
+      {
+       "id": "20261207T205730Z-job-fd2b",
+       "time": "05:58",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "핫딜 소스 행 구조 2차 확인",
+       "status": "ok",
+       "duration_s": 1.8
+      },
+      {
+       "id": "20261207T205557Z-job-4e67",
+       "time": "05:56",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "핫딜 소스(루리웹·알구몬·어미새) 구조 확인 1회",
+       "status": "ok",
+       "duration_s": 1.9
+      },
+      {
+       "id": "20261207T204322Z-job-a2b3",
+       "time": "05:43",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "핫딜 후보 사이트 robots 1회 확인(읽기 전용)",
+       "status": "ok",
+       "duration_s": 0.5
+      },
+      {
+       "id": "20261207T204133Z-job-91d5",
+       "time": "05:42",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "렛츠카트 핫딜 소스 한국 IP 접근성 1회 점검(읽기 전용)",
+       "status": "ok",
+       "duration_s": 2.2
+      },
+      {
+       "id": "20261207T155838Z-insu-repo-state-c53a",
+       "time": "00:59",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu repo state probe",
+       "status": "ok",
+       "duration_s": 0.3
+      }
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "other": 0,
+     "duration_s": 0.1,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 0.1,
+       "items": [
+        {
+         "id": "20261207T023129Z-mac-worker-2b05",
+         "time": "11:42",
+         "note": "mac-worker 설치 확인 핸드셰이크",
+         "status": "ok",
+         "duration_s": 0.1
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261207T023129Z-mac-worker-2b05",
+       "time": "11:42",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mac-worker 설치 확인 핸드셰이크",
+       "status": "ok",
+       "duration_s": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  "macmini": {
+   "id": "macmini",
+   "label": "회사 맥미니",
+   "model": "Mac14,3",
+   "os": "macOS 26.5.1 (25F80)",
+   "hostname": "bag-yeong-uui-Macmini.local",
+   "online": true,
+   "status_checked_at": "2026-12-11T07:19:28+09:00",
+   "uptime_hours": 190.9,
+   "max_parallel": 1,
+   "queue": {
+    "pending_for_host": 38,
+    "pending_total": 46
+   },
+   "agents": {
+    "total": 16,
+    "failing": 6,
+    "items": [
+     {
+      "label": "com.lets.cluster-daemon.macmini",
+      "last_exit": -15
+     },
+     {
+      "label": "com.lets.dual-mac-ownership-audit",
+      "last_exit": 1
+     },
+     {
+      "label": "com.lets.ingest.insu1",
+      "last_exit": -15
+     },
+     {
+      "label": "com.lets.ingest.law1",
+      "last_exit": 0
+     },
+     {
+      "label": "com.lets.ingest.law2",
+      "last_exit": -15
+     },
+     {
+      "label": "com.limery.external-drive-backup",
+      "last_exit": 0
+     },
+     {
+      "label": "com.limery.naver-caldav-to-imac",
+      "last_exit": 1
+     },
+     {
+      "label": "com.pyw31337.letsinsu.kr-collect",
+      "last_exit": 1
+     },
+     {
+      "label": "com.pyw31337.letsview.playback-addresses",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.mac-worker",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.newsboard-ai",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.newsboard-analyze",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.newsboard-dispatch",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.newsboard-gov",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.newsboard-journalists",
+      "last_exit": 0
+     },
+     {
+      "label": "com.pyw31337.newsboard-pol",
+      "last_exit": 0
+     }
+    ]
+   },
+   "disk": {
+    "free_gb": 57.6,
+    "percent_free": 12.5
+   },
+   "last_job": {
+    "id": "20261210T213452Z-insu-hk-shard2-b74a",
+    "status": "ok",
+    "duration_s": 1131.93,
+    "finished_at": "2026-12-11T07:19:28+09:00"
+   },
+   "series": {
+    "jobs": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 1,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 30,
+       "delta": 29
+      },
+      {
+       "date": "2026-12-09",
+       "count": 28,
+       "delta": -2
+      },
+      {
+       "date": "2026-12-10",
+       "count": 25,
+       "delta": -3
+      },
+      {
+       "date": "2026-12-11",
+       "count": 10,
+       "delta": -15
+      }
+     ]
+    },
+    "minutes": {
+     "unit": "분",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 0,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 115.3,
+       "delta": 115.3
+      },
+      {
+       "date": "2026-12-09",
+       "count": 8.3,
+       "delta": -107
+      },
+      {
+       "date": "2026-12-10",
+       "count": 285.1,
+       "delta": 276.8
+      },
+      {
+       "date": "2026-12-11",
+       "count": 125.7,
+       "delta": -159.4
+      }
+     ]
+    },
+    "failed": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 0,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 3,
+       "delta": 3
+      },
+      {
+       "date": "2026-12-09",
+       "count": 1,
+       "delta": -2
+      },
+      {
+       "date": "2026-12-10",
+       "count": 10,
+       "delta": 9
+      },
+      {
+       "date": "2026-12-11",
+       "count": 2,
+       "delta": -8
+      }
+     ]
+    }
+   },
+   "totals": {
+    "jobs": 94,
+    "ok": 76,
+    "failed": 16,
+    "other": 2,
+    "duration_s": 32065.0,
+    "since": "2026-12-07",
+    "last_at": "2026-12-11T07:44:57+09:00"
+   },
+   "days": [
+    {
+     "date": "2026-12-11",
+     "jobs": 10,
+     "ok": 8,
+     "failed": 2,
+     "other": 0,
+     "duration_s": 7543.3,
+     "services": [
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 8,
+       "ok": 6,
+       "failed": 2,
+       "duration_s": 6930.1,
+       "items": [
+        {
+         "id": "20261210T215843Z-insu-hk-shard5-3-77d8",
+         "time": "07:44",
+         "note": "insu-hk-shard5-3",
+         "status": "ok",
+         "duration_s": 1098.8
+        },
+        {
+         "id": "20261210T213452Z-insu-hk-shard2-b74a",
+         "time": "07:19",
+         "note": "insu-hk-shard2",
+         "status": "ok",
+         "duration_s": 1131.9
+        },
+        {
+         "id": "20261210T213447Z-insu-hk-shard1-d049",
+         "time": "06:53",
+         "note": "insu-hk-shard1",
+         "status": "ok",
+         "duration_s": 1102.0
+        },
+        {
+         "id": "20261210T210036Z-insu-hk-fetch-rest-9010",
+         "time": "06:33",
+         "note": "insu-hk-fetch-rest",
+         "status": "ok",
+         "duration_s": 16.5
+        },
+        {
+         "id": "20261210T210030Z-insu-hk-speed-diag-bb9b",
+         "time": "06:32",
+         "note": "insu-hk-speed-diag",
+         "status": "ok",
+         "duration_s": 28.1
+        },
+        {
+         "id": "20261210T202856Z-insu-hk-extract-pass2-bbab",
+         "time": "06:29",
+         "note": "insu-hk-extract-pass2",
+         "status": "timeout",
+         "duration_s": 1750.3
+        },
+        {
+         "id": "20261210T202850Z-insu-hk-extract-pass1-cc41",
+         "time": "05:58",
+         "note": "insu-hk-extract-pass1",
+         "status": "timeout",
+         "duration_s": 1750.1
+        },
+        {
+         "id": "20261210T202630Z-insu-hk-state-diag-3e28",
+         "time": "05:27",
+         "note": "insu-hk-state-diag",
+         "status": "ok",
+         "duration_s": 52.4
+        }
+       ]
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 2,
+       "ok": 2,
+       "failed": 0,
+       "duration_s": 613.2,
+       "items": [
+        {
+         "id": "20261210T190000Z-art-r2-plan-all-a1b2",
+         "time": "07:26",
+         "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+         "status": "ok",
+         "duration_s": 308.1
+        },
+        {
+         "id": "20261210T200000Z-art-r2-plan-a1b2",
+         "time": "07:00",
+         "note": "렛츠아트 R2 고아 객체 실측(읽기 전용, 3분)",
+         "status": "ok",
+         "duration_s": 305.1
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261210T215843Z-insu-hk-shard5-3-77d8",
+       "time": "07:44",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-shard5-3",
+       "status": "ok",
+       "duration_s": 1098.8
+      },
+      {
+       "id": "20261210T190000Z-art-r2-plan-all-a1b2",
+       "time": "07:26",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+       "status": "ok",
+       "duration_s": 308.1
+      },
+      {
+       "id": "20261210T213452Z-insu-hk-shard2-b74a",
+       "time": "07:19",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-shard2",
+       "status": "ok",
+       "duration_s": 1131.9
+      },
+      {
+       "id": "20261210T200000Z-art-r2-plan-a1b2",
+       "time": "07:00",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용, 3분)",
+       "status": "ok",
+       "duration_s": 305.1
+      },
+      {
+       "id": "20261210T213447Z-insu-hk-shard1-d049",
+       "time": "06:53",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-shard1",
+       "status": "ok",
+       "duration_s": 1102.0
+      },
+      {
+       "id": "20261210T210036Z-insu-hk-fetch-rest-9010",
+       "time": "06:33",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-fetch-rest",
+       "status": "ok",
+       "duration_s": 16.5
+      },
+      {
+       "id": "20261210T210030Z-insu-hk-speed-diag-bb9b",
+       "time": "06:32",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-speed-diag",
+       "status": "ok",
+       "duration_s": 28.1
+      },
+      {
+       "id": "20261210T202856Z-insu-hk-extract-pass2-bbab",
+       "time": "06:29",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-extract-pass2",
+       "status": "timeout",
+       "duration_s": 1750.3
+      },
+      {
+       "id": "20261210T202850Z-insu-hk-extract-pass1-cc41",
+       "time": "05:58",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-extract-pass1",
+       "status": "timeout",
+       "duration_s": 1750.1
+      },
+      {
+       "id": "20261210T202630Z-insu-hk-state-diag-3e28",
+       "time": "05:27",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-hk-state-diag",
+       "status": "ok",
+       "duration_s": 52.4
+      }
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "jobs": 25,
+     "ok": 15,
+     "failed": 10,
+     "other": 0,
+     "duration_s": 17107.2,
+     "services": [
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 25,
+       "ok": 15,
+       "failed": 10,
+       "duration_s": 17107.2,
+       "items": [
+        {
+         "id": "20261210T060258Z-insu-heungkuk-publish4-c0a5",
+         "time": "15:57",
+         "note": "insu-heungkuk-publish4",
+         "status": "ok",
+         "duration_s": 67.0
+        },
+        {
+         "id": "20261210T060253Z-insu-heungkuk-pool6-f68c",
+         "time": "15:54",
+         "note": "insu-heungkuk-pool6",
+         "status": "timeout",
+         "duration_s": 1500.1
+        },
+        {
+         "id": "20261210T060245Z-insu-heungkuk-pool5-4bfd",
+         "time": "15:28",
+         "note": "insu-heungkuk-pool5",
+         "status": "timeout",
+         "duration_s": 1500.1
+        },
+        {
+         "id": "20261210T050054Z-insu-heungkuk-publish3-343f",
+         "time": "14:56",
+         "note": "insu-heungkuk-publish3",
+         "status": "ok",
+         "duration_s": 65.5
+        },
+        {
+         "id": "20261210T050048Z-insu-heungkuk-pool4-1500",
+         "time": "14:54",
+         "note": "insu-heungkuk-pool4",
+         "status": "timeout",
+         "duration_s": 1500.1
+        },
+        {
+         "id": "20261210T050039Z-insu-heungkuk-pool3-db89",
+         "time": "14:27",
+         "note": "insu-heungkuk-pool3",
+         "status": "timeout",
+         "duration_s": 1500.2
+        },
+        {
+         "id": "20261210T044527Z-insu-heungkuk-publish2-d54f",
+         "time": "13:57",
+         "note": "insu-heungkuk-publish2",
+         "status": "ok",
+         "duration_s": 59.3
+        },
+        {
+         "id": "20261210T044523Z-insu-heungkuk-pool2-4436",
+         "time": "13:54",
+         "note": "insu-heungkuk-pool2",
+         "status": "ok",
+         "duration_s": 2.8
+        },
+        {
+         "id": "20261210T044517Z-insu-heungkuk-pool1-623b",
+         "time": "13:53",
+         "note": "insu-heungkuk-pool1",
+         "status": "ok",
+         "duration_s": 3.9
+        },
+        {
+         "id": "20261210T040955Z-insu-heungkuk-publish-4d9b",
+         "time": "13:51",
+         "note": "insu-heungkuk-publish",
+         "status": "ok",
+         "duration_s": 351.7
+        },
+        {
+         "id": "20261210T040945Z-insu-heungkuk-archive-a5c9",
+         "time": "13:43",
+         "note": "insu-heungkuk-archive",
+         "status": "ok",
+         "duration_s": 101.0
+        },
+        {
+         "id": "20261210T034106Z-insu-heungkuk-cov-probe-e850",
+         "time": "13:40",
+         "note": "insu-heungkuk-cov-probe",
+         "status": "timeout",
+         "duration_s": 1750.2
+        },
+        {
+         "id": "20261210T032942Z-insu-heungkuk-cov4-96e9",
+         "time": "13:09",
+         "note": "insu-heungkuk-cov4",
+         "status": "timeout",
+         "duration_s": 1700.1
+        },
+        {
+         "id": "20261210T030442Z-insu-heungkuk-cov3-2e14",
+         "time": "12:38",
+         "note": "insu-heungkuk-cov3",
+         "status": "timeout",
+         "duration_s": 1704.8
+        },
+        {
+         "id": "20261210T023846Z-insu-heungkuk-cov2-32c8",
+         "time": "12:08",
+         "note": "insu-heungkuk-cov2",
+         "status": "timeout",
+         "duration_s": 1700.0
+        },
+        {
+         "id": "20261210T022709Z-insu-heungkuk-cov1-55f6",
+         "time": "11:35",
+         "note": "insu-heungkuk-cov1",
+         "status": "ok",
+         "duration_s": 446.2
+        },
+        {
+         "id": "20261210T022205Z-insu-heungkuk-fetch5-73e0",
+         "time": "11:24",
+         "note": "insu-heungkuk-fetch5",
+         "status": "ok",
+         "duration_s": 101.5
+        },
+        {
+         "id": "20261210T021211Z-insu-heungkuk-fetch4-dfc4",
+         "time": "11:19",
+         "note": "insu-heungkuk-fetch4",
+         "status": "ok",
+         "duration_s": 395.6
+        },
+        {
+         "id": "20261210T020915Z-insu-heungkuk-diag-478c",
+         "time": "11:09",
+         "note": "insu-heungkuk-diag",
+         "status": "ok",
+         "duration_s": 1.6
+        },
+        {
+         "id": "20261210T020409Z-insu-heungkuk-fetch-fitz-acb9",
+         "time": "11:04",
+         "note": "insu-heungkuk-fetch-fitz",
+         "status": "failed",
+         "duration_s": 1.4
+        },
+        {
+         "id": "20261210T014549Z-insu-heungkuk-speed-and--3402",
+         "time": "11:01",
+         "note": "insu-heungkuk-speed-and-resume",
+         "status": "ok",
+         "duration_s": 936.4
+        },
+        {
+         "id": "20261210T011849Z-insu-heungkuk-pdf-fetch--551b",
+         "time": "10:44",
+         "note": "insu-heungkuk-pdf-fetch-1",
+         "status": "timeout",
+         "duration_s": 1500.1
+        },
+        {
+         "id": "20261210T011622Z-insu-heungkuk-pdf-probe-e555",
+         "time": "10:17",
+         "note": "insu-heungkuk-pdf-probe",
+         "status": "ok",
+         "duration_s": 14.0
+        },
+        {
+         "id": "20261210T005703Z-insu-1618",
+         "time": "09:58",
+         "note": "insu 흥국화재 카탈로그 브랜치 커밋(kr-heungkuk)",
+         "status": "ok",
+         "duration_s": 3.1
+        },
+        {
+         "id": "20261209T234553Z-insu-8a34",
+         "time": "08:49",
+         "note": "insu 흥국화재 공시 32개 수집(kr-heungkuk 브랜치 push)",
+         "status": "ok",
+         "duration_s": 200.5
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261210T060258Z-insu-heungkuk-publish4-c0a5",
+       "time": "15:57",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-publish4",
+       "status": "ok",
+       "duration_s": 67.0
+      },
+      {
+       "id": "20261210T060253Z-insu-heungkuk-pool6-f68c",
+       "time": "15:54",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pool6",
+       "status": "timeout",
+       "duration_s": 1500.1
+      },
+      {
+       "id": "20261210T060245Z-insu-heungkuk-pool5-4bfd",
+       "time": "15:28",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pool5",
+       "status": "timeout",
+       "duration_s": 1500.1
+      },
+      {
+       "id": "20261210T050054Z-insu-heungkuk-publish3-343f",
+       "time": "14:56",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-publish3",
+       "status": "ok",
+       "duration_s": 65.5
+      },
+      {
+       "id": "20261210T050048Z-insu-heungkuk-pool4-1500",
+       "time": "14:54",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pool4",
+       "status": "timeout",
+       "duration_s": 1500.1
+      },
+      {
+       "id": "20261210T050039Z-insu-heungkuk-pool3-db89",
+       "time": "14:27",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pool3",
+       "status": "timeout",
+       "duration_s": 1500.2
+      },
+      {
+       "id": "20261210T044527Z-insu-heungkuk-publish2-d54f",
+       "time": "13:57",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-publish2",
+       "status": "ok",
+       "duration_s": 59.3
+      },
+      {
+       "id": "20261210T044523Z-insu-heungkuk-pool2-4436",
+       "time": "13:54",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pool2",
+       "status": "ok",
+       "duration_s": 2.8
+      },
+      {
+       "id": "20261210T044517Z-insu-heungkuk-pool1-623b",
+       "time": "13:53",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pool1",
+       "status": "ok",
+       "duration_s": 3.9
+      },
+      {
+       "id": "20261210T040955Z-insu-heungkuk-publish-4d9b",
+       "time": "13:51",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-publish",
+       "status": "ok",
+       "duration_s": 351.7
+      },
+      {
+       "id": "20261210T040945Z-insu-heungkuk-archive-a5c9",
+       "time": "13:43",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-archive",
+       "status": "ok",
+       "duration_s": 101.0
+      },
+      {
+       "id": "20261210T034106Z-insu-heungkuk-cov-probe-e850",
+       "time": "13:40",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-cov-probe",
+       "status": "timeout",
+       "duration_s": 1750.2
+      },
+      {
+       "id": "20261210T032942Z-insu-heungkuk-cov4-96e9",
+       "time": "13:09",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-cov4",
+       "status": "timeout",
+       "duration_s": 1700.1
+      },
+      {
+       "id": "20261210T030442Z-insu-heungkuk-cov3-2e14",
+       "time": "12:38",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-cov3",
+       "status": "timeout",
+       "duration_s": 1704.8
+      },
+      {
+       "id": "20261210T023846Z-insu-heungkuk-cov2-32c8",
+       "time": "12:08",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-cov2",
+       "status": "timeout",
+       "duration_s": 1700.0
+      },
+      {
+       "id": "20261210T022709Z-insu-heungkuk-cov1-55f6",
+       "time": "11:35",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-cov1",
+       "status": "ok",
+       "duration_s": 446.2
+      },
+      {
+       "id": "20261210T022205Z-insu-heungkuk-fetch5-73e0",
+       "time": "11:24",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-fetch5",
+       "status": "ok",
+       "duration_s": 101.5
+      },
+      {
+       "id": "20261210T021211Z-insu-heungkuk-fetch4-dfc4",
+       "time": "11:19",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-fetch4",
+       "status": "ok",
+       "duration_s": 395.6
+      },
+      {
+       "id": "20261210T020915Z-insu-heungkuk-diag-478c",
+       "time": "11:09",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-diag",
+       "status": "ok",
+       "duration_s": 1.6
+      },
+      {
+       "id": "20261210T020409Z-insu-heungkuk-fetch-fitz-acb9",
+       "time": "11:04",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-fetch-fitz",
+       "status": "failed",
+       "duration_s": 1.4
+      },
+      {
+       "id": "20261210T014549Z-insu-heungkuk-speed-and--3402",
+       "time": "11:01",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-speed-and-resume",
+       "status": "ok",
+       "duration_s": 936.4
+      },
+      {
+       "id": "20261210T011849Z-insu-heungkuk-pdf-fetch--551b",
+       "time": "10:44",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pdf-fetch-1",
+       "status": "timeout",
+       "duration_s": 1500.1
+      },
+      {
+       "id": "20261210T011622Z-insu-heungkuk-pdf-probe-e555",
+       "time": "10:17",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu-heungkuk-pdf-probe",
+       "status": "ok",
+       "duration_s": 14.0
+      },
+      {
+       "id": "20261210T005703Z-insu-1618",
+       "time": "09:58",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 흥국화재 카탈로그 브랜치 커밋(kr-heungkuk)",
+       "status": "ok",
+       "duration_s": 3.1
+      },
+      {
+       "id": "20261209T234553Z-insu-8a34",
+       "time": "08:49",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 흥국화재 공시 32개 수집(kr-heungkuk 브랜치 push)",
+       "status": "ok",
+       "duration_s": 200.5
+      }
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "jobs": 28,
+     "ok": 26,
+     "failed": 1,
+     "other": 1,
+     "duration_s": 496.5,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 27,
+       "ok": 25,
+       "failed": 1,
+       "duration_s": 496.4,
+       "items": [
+        {
+         "id": "20261208T232424Z-kr-compare-collect-run4-6bb7",
+         "time": "13:35",
+         "note": "(설명 없음)",
+         "status": "expired",
+         "duration_s": 0
+        },
+        {
+         "id": "20261208T232030Z-kr-compare-collect-run3-9818",
+         "time": "08:21",
+         "note": "kr compare collect run3",
+         "status": "ok",
+         "duration_s": 27.3
+        },
+        {
+         "id": "20261208T231419Z-kr-compare-collect-run2-2f11",
+         "time": "08:16",
+         "note": "kr compare collect run2",
+         "status": "ok",
+         "duration_s": 38.4
+        },
+        {
+         "id": "20261208T230954Z-kr-compare-collect-run-1a4b",
+         "time": "08:11",
+         "note": "kr compare collect run",
+         "status": "ok",
+         "duration_s": 29.9
+        },
+        {
+         "id": "20261208T230152Z-kr-compare-disclosure-pr-98df",
+         "time": "08:04",
+         "note": "kr compare disclosure probe",
+         "status": "ok",
+         "duration_s": 46.6
+        },
+        {
+         "id": "20261208T224655Z-mini-final-verify-6192",
+         "time": "07:49",
+         "note": "mini final verify",
+         "status": "ok",
+         "duration_s": 46.0
+        },
+        {
+         "id": "20261208T224340Z-mini-queue-counts-delta-06d3",
+         "time": "07:45",
+         "note": "mini queue counts delta",
+         "status": "ok",
+         "duration_s": 41.1
+        },
+        {
+         "id": "20261208T224222Z-mini-ingest-db-check-adca",
+         "time": "07:43",
+         "note": "mini ingest db check",
+         "status": "ok",
+         "duration_s": 0.5
+        },
+        {
+         "id": "20261208T224033Z-mini-ingest-verify-70ba",
+         "time": "07:41",
+         "note": "mini ingest verify",
+         "status": "ok",
+         "duration_s": 0.6
+        },
+        {
+         "id": "20261208T223717Z-mini-moyeora-media-analy-ce3c",
+         "time": "07:39",
+         "note": "mini moyeora media analysis stop",
+         "status": "failed",
+         "duration_s": 63.5
+        },
+        {
+         "id": "20261208T223710Z-mini-ingest-kickstart-81ee",
+         "time": "07:38",
+         "note": "mini ingest kickstart",
+         "status": "ok",
+         "duration_s": 45.3
+        },
+        {
+         "id": "20261208T223519Z-mini-lets-pull-ff-d03d",
+         "time": "07:36",
+         "note": "mini lets pull ff",
+         "status": "ok",
+         "duration_s": 1.7
+        },
+        {
+         "id": "20261208T223307Z-mini-git-head-fetch-27f5",
+         "time": "07:34",
+         "note": "mini git head fetch",
+         "status": "ok",
+         "duration_s": 1.2
+        },
+        {
+         "id": "20261208T222932Z-baseline-lets-state-bf18",
+         "time": "07:29",
+         "note": "baseline lets state",
+         "status": "ok",
+         "duration_s": 2.5
+        },
+        {
+         "id": "20261208T220354Z-diag-o-moyeora-3bd2",
+         "time": "07:04",
+         "note": "diag-o-moyeora-agent",
+         "status": "ok",
+         "duration_s": 0.4
+        },
+        {
+         "id": "20261208T220008Z-diag-n-ingest-3b13",
+         "time": "07:01",
+         "note": "diag-n-ingest-live",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261208T215636Z-diag-k2-lets-9a7d",
+         "time": "06:56",
+         "note": "diag-k2-lets-version",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261208T215449Z-diag-j-runsh-51a3",
+         "time": "06:55",
+         "note": "diag-j-runsh",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261208T215300Z-diag-h-ingest-a045",
+         "time": "06:53",
+         "note": "diag-h-ingest-status",
+         "status": "ok",
+         "duration_s": 2.2
+        },
+        {
+         "id": "20261208T214928Z-diag-g-agentlogs-e136",
+         "time": "06:51",
+         "note": "diag-g-agentlogs",
+         "status": "ok",
+         "duration_s": 0.4
+        },
+        {
+         "id": "20261208T214803Z-diag-f-moyeora-1e99",
+         "time": "06:51",
+         "note": "diag-f-moyeora",
+         "status": "ok",
+         "duration_s": 1.6
+        },
+        {
+         "id": "20261208T214803Z-diag-e-util-fb7b",
+         "time": "06:51",
+         "note": "diag-e-util-sample",
+         "status": "ok",
+         "duration_s": 126.6
+        },
+        {
+         "id": "20261208T213946Z-diag-d-worker-33df",
+         "time": "06:40",
+         "note": "diag-d-worker-moyeora",
+         "status": "ok",
+         "duration_s": 1.2
+        },
+        {
+         "id": "20261208T213946Z-diag-c-launchd-59b6",
+         "time": "06:40",
+         "note": "diag-c-launchd-sched",
+         "status": "ok",
+         "duration_s": 2.3
+        },
+        {
+         "id": "20261208T213945Z-diag-b-cpu-1d3d",
+         "time": "06:40",
+         "note": "diag-b-cpu-procs",
+         "status": "ok",
+         "duration_s": 4.8
+        },
+        {
+         "id": "20261208T213945Z-diag-a-spec-c174",
+         "time": "06:40",
+         "note": "diag-a-spec-mem",
+         "status": "ok",
+         "duration_s": 1.1
+        },
+        {
+         "id": "20261208T213559Z-resource-diag-20261209b-4dfc",
+         "time": "06:36",
+         "note": "resource diag 20261209b",
+         "status": "ok",
+         "duration_s": 10.7
+        }
+       ]
+      },
+      {
+       "id": "metro",
+       "label": "렛츠메트로",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 0.1,
+       "items": [
+        {
+         "id": "20261208T205636Z-firebase-0e10",
+         "time": "05:57",
+         "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+         "status": "ok",
+         "duration_s": 0.1
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261208T232424Z-kr-compare-collect-run4-6bb7",
+       "time": "13:35",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "(설명 없음)",
+       "status": "expired",
+       "duration_s": 0
+      },
+      {
+       "id": "20261208T232030Z-kr-compare-collect-run3-9818",
+       "time": "08:21",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "kr compare collect run3",
+       "status": "ok",
+       "duration_s": 27.3
+      },
+      {
+       "id": "20261208T231419Z-kr-compare-collect-run2-2f11",
+       "time": "08:16",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "kr compare collect run2",
+       "status": "ok",
+       "duration_s": 38.4
+      },
+      {
+       "id": "20261208T230954Z-kr-compare-collect-run-1a4b",
+       "time": "08:11",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "kr compare collect run",
+       "status": "ok",
+       "duration_s": 29.9
+      },
+      {
+       "id": "20261208T230152Z-kr-compare-disclosure-pr-98df",
+       "time": "08:04",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "kr compare disclosure probe",
+       "status": "ok",
+       "duration_s": 46.6
+      },
+      {
+       "id": "20261208T224655Z-mini-final-verify-6192",
+       "time": "07:49",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini final verify",
+       "status": "ok",
+       "duration_s": 46.0
+      },
+      {
+       "id": "20261208T224340Z-mini-queue-counts-delta-06d3",
+       "time": "07:45",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini queue counts delta",
+       "status": "ok",
+       "duration_s": 41.1
+      },
+      {
+       "id": "20261208T224222Z-mini-ingest-db-check-adca",
+       "time": "07:43",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini ingest db check",
+       "status": "ok",
+       "duration_s": 0.5
+      },
+      {
+       "id": "20261208T224033Z-mini-ingest-verify-70ba",
+       "time": "07:41",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini ingest verify",
+       "status": "ok",
+       "duration_s": 0.6
+      },
+      {
+       "id": "20261208T223717Z-mini-moyeora-media-analy-ce3c",
+       "time": "07:39",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini moyeora media analysis stop",
+       "status": "failed",
+       "duration_s": 63.5
+      },
+      {
+       "id": "20261208T223710Z-mini-ingest-kickstart-81ee",
+       "time": "07:38",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini ingest kickstart",
+       "status": "ok",
+       "duration_s": 45.3
+      },
+      {
+       "id": "20261208T223519Z-mini-lets-pull-ff-d03d",
+       "time": "07:36",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini lets pull ff",
+       "status": "ok",
+       "duration_s": 1.7
+      },
+      {
+       "id": "20261208T223307Z-mini-git-head-fetch-27f5",
+       "time": "07:34",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mini git head fetch",
+       "status": "ok",
+       "duration_s": 1.2
+      },
+      {
+       "id": "20261208T222932Z-baseline-lets-state-bf18",
+       "time": "07:29",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "baseline lets state",
+       "status": "ok",
+       "duration_s": 2.5
+      },
+      {
+       "id": "20261208T220354Z-diag-o-moyeora-3bd2",
+       "time": "07:04",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-o-moyeora-agent",
+       "status": "ok",
+       "duration_s": 0.4
+      },
+      {
+       "id": "20261208T220008Z-diag-n-ingest-3b13",
+       "time": "07:01",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-n-ingest-live",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261208T215636Z-diag-k2-lets-9a7d",
+       "time": "06:56",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-k2-lets-version",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261208T215449Z-diag-j-runsh-51a3",
+       "time": "06:55",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-j-runsh",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261208T215300Z-diag-h-ingest-a045",
+       "time": "06:53",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-h-ingest-status",
+       "status": "ok",
+       "duration_s": 2.2
+      },
+      {
+       "id": "20261208T214928Z-diag-g-agentlogs-e136",
+       "time": "06:51",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-g-agentlogs",
+       "status": "ok",
+       "duration_s": 0.4
+      },
+      {
+       "id": "20261208T214803Z-diag-f-moyeora-1e99",
+       "time": "06:51",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-f-moyeora",
+       "status": "ok",
+       "duration_s": 1.6
+      },
+      {
+       "id": "20261208T214803Z-diag-e-util-fb7b",
+       "time": "06:51",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-e-util-sample",
+       "status": "ok",
+       "duration_s": 126.6
+      },
+      {
+       "id": "20261208T213946Z-diag-d-worker-33df",
+       "time": "06:40",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-d-worker-moyeora",
+       "status": "ok",
+       "duration_s": 1.2
+      },
+      {
+       "id": "20261208T213946Z-diag-c-launchd-59b6",
+       "time": "06:40",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-c-launchd-sched",
+       "status": "ok",
+       "duration_s": 2.3
+      },
+      {
+       "id": "20261208T213945Z-diag-b-cpu-1d3d",
+       "time": "06:40",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-b-cpu-procs",
+       "status": "ok",
+       "duration_s": 4.8
+      },
+      {
+       "id": "20261208T213945Z-diag-a-spec-c174",
+       "time": "06:40",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "diag-a-spec-mem",
+       "status": "ok",
+       "duration_s": 1.1
+      },
+      {
+       "id": "20261208T213559Z-resource-diag-20261209b-4dfc",
+       "time": "06:36",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "resource diag 20261209b",
+       "status": "ok",
+       "duration_s": 10.7
+      },
+      {
+       "id": "20261208T205636Z-firebase-0e10",
+       "time": "05:57",
+       "service": "metro",
+       "service_label": "렛츠메트로",
+       "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+       "status": "ok",
+       "duration_s": 0.1
+      }
+     ]
+    },
+    {
+     "date": "2026-12-08",
+     "jobs": 30,
+     "ok": 26,
+     "failed": 3,
+     "other": 1,
+     "duration_s": 6917.9,
+     "services": [
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 23,
+       "ok": 20,
+       "failed": 2,
+       "duration_s": 6876.8,
+       "items": [
+        {
+         "id": "20261208T092508Z-insu---3-260d",
+         "time": "18:54",
+         "note": "insu 현대해상 3차 확대",
+         "status": "ok",
+         "duration_s": 1676.3
+        },
+        {
+         "id": "20261208T092028Z-insu-f8b9",
+         "time": "18:23",
+         "note": "insu 메리츠 캡처",
+         "status": "ok",
+         "duration_s": 66.8
+        },
+        {
+         "id": "20261208T091520Z-insu-816b",
+         "time": "18:17",
+         "note": "insu 메리츠 한화 NH 확인",
+         "status": "ok",
+         "duration_s": 86.6
+        },
+        {
+         "id": "20261208T085044Z-insu-1f94",
+         "time": "18:12",
+         "note": "insu 현대해상 확대수집",
+         "status": "ok",
+         "duration_s": 1271.6
+        },
+        {
+         "id": "20261208T082535Z-insu-031f",
+         "time": "17:44",
+         "note": "insu 흥국 현대 수집",
+         "status": "ok",
+         "duration_s": 1147.3
+        },
+        {
+         "id": "20261208T081745Z-insu-b1f1",
+         "time": "17:21",
+         "note": "insu 흥국 보험다모아 수집",
+         "status": "failed",
+         "duration_s": 191.5
+        },
+        {
+         "id": "20261208T075052Z-insu-70d8",
+         "time": "17:15",
+         "note": "insu 손보 공시실 실수집",
+         "status": "failed",
+         "duration_s": 1420.8
+        },
+        {
+         "id": "20261208T074705Z-insu-a801",
+         "time": "16:49",
+         "note": "insu 자동차포털 흥국 재확인",
+         "status": "ok",
+         "duration_s": 91.2
+        },
+        {
+         "id": "20261208T074235Z-insu--url-42a7",
+         "time": "16:44",
+         "note": "insu 문서URL 최종확인",
+         "status": "ok",
+         "duration_s": 68.5
+        },
+        {
+         "id": "20261208T074043Z-insu----2-05a9",
+         "time": "16:41",
+         "note": "insu 문서경로 추적2",
+         "status": "ok",
+         "duration_s": 10.1
+        },
+        {
+         "id": "20261208T073656Z-insu--url-cf86",
+         "time": "16:38",
+         "note": "insu 문서URL 확인",
+         "status": "ok",
+         "duration_s": 6.4
+        },
+        {
+         "id": "20261208T073150Z-insu-2-4a49",
+         "time": "16:34",
+         "note": "insu 2차 엔드포인트 확인",
+         "status": "ok",
+         "duration_s": 92.6
+        },
+        {
+         "id": "20261208T072407Z-insu-313e",
+         "time": "16:28",
+         "note": "insu 원천 직접 호출 확인",
+         "status": "ok",
+         "duration_s": 196.3
+        },
+        {
+         "id": "20261208T071532Z-insu-1eb3",
+         "time": "16:22",
+         "note": "insu 공시실 브라우저 덤프2",
+         "status": "ok",
+         "duration_s": 331.3
+        },
+        {
+         "id": "20261208T070924Z-insu-2a16",
+         "time": "16:11",
+         "note": "insu 공시실 브라우저 덤프",
+         "status": "ok",
+         "duration_s": 74.3
+        },
+        {
+         "id": "20261208T070537Z-insu-ba9b",
+         "time": "16:07",
+         "note": "insu 공시실 정적 덤프 실행",
+         "status": "ok",
+         "duration_s": 86.2
+        },
+        {
+         "id": "20261208T070519Z-insu-kr-5e00",
+         "time": "16:06",
+         "note": "(설명 없음)",
+         "status": "rejected",
+         "duration_s": 0
+        },
+        {
+         "id": "20261207T155838Z-insu-repo-state-c53a",
+         "time": "00:59",
+         "note": "insu repo state probe",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261207T153346Z-job-e077",
+         "time": "00:35",
+         "note": "렛츠인슈 — 손보협회 분기 통계(종목별 보험료) 수집",
+         "status": "ok",
+         "duration_s": 17.6
+        },
+        {
+         "id": "20261207T152928Z-job-146f",
+         "time": "00:30",
+         "note": "렛츠인슈 — 손보협회 보고서 목록 전체 수집(종목별 보험료 찾기)",
+         "status": "ok",
+         "duration_s": 8.8
+        },
+        {
+         "id": "20261207T152808Z-job-13c4",
+         "time": "00:28",
+         "note": "렛츠인슈 — 손보협회 종목별 보험료·사업실적표 수집(knia)",
+         "status": "ok",
+         "duration_s": 9.7
+        },
+        {
+         "id": "20261207T151805Z-job-cabc",
+         "time": "00:19",
+         "note": "렛츠인슈 — 손보협회 통계 화면 원본 덤프(knia monthly01/02)",
+         "status": "ok",
+         "duration_s": 9.7
+        },
+        {
+         "id": "20261207T151511Z-ip-e917",
+         "time": "00:15",
+         "note": "렛츠인슈 — 한국 IP 판매실적 원천 탐색(knia/kpub/보험다모아)",
+         "status": "ok",
+         "duration_s": 13.0
+        }
+       ]
+      },
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 5,
+       "ok": 5,
+       "failed": 0,
+       "duration_s": 18.9,
+       "items": [
+        {
+         "id": "20261208T065039Z-d1-a650",
+         "time": "15:51",
+         "note": "맥미니 D1 오류 시각 확인",
+         "status": "ok",
+         "duration_s": 0.9
+        },
+        {
+         "id": "20261208T064913Z-job-3b97",
+         "time": "15:50",
+         "note": "맥미니 수집 로그 확인",
+         "status": "ok",
+         "duration_s": 0.9
+        },
+        {
+         "id": "20261208T064125Z-launchagent-66cd",
+         "time": "15:42",
+         "note": "맥미니 실패 LaunchAgent 진단",
+         "status": "ok",
+         "duration_s": 1.2
+        },
+        {
+         "id": "20261207T220105Z-macmini-launchd-audit-e5ec",
+         "time": "07:02",
+         "note": "macmini launchd audit upload",
+         "status": "ok",
+         "duration_s": 13.4
+        },
+        {
+         "id": "20261207T215834Z-macmini-launchd-audit-a85b",
+         "time": "06:59",
+         "note": "macmini launchd audit",
+         "status": "ok",
+         "duration_s": 2.5
+        }
+       ]
+      },
+      {
+       "id": "cart",
+       "label": "렛츠카트",
+       "jobs": 2,
+       "ok": 1,
+       "failed": 1,
+       "duration_s": 22.2,
+       "items": [
+        {
+         "id": "20261208T065436Z-cart-9fc5",
+         "time": "15:55",
+         "note": "cart 인기상품 맥미니 전체 수집·검증",
+         "status": "failed",
+         "duration_s": 15.2
+        },
+        {
+         "id": "20261208T065222Z-cart-585b",
+         "time": "15:53",
+         "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
+         "status": "ok",
+         "duration_s": 7.0
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261208T092508Z-insu---3-260d",
+       "time": "18:54",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 현대해상 3차 확대",
+       "status": "ok",
+       "duration_s": 1676.3
+      },
+      {
+       "id": "20261208T092028Z-insu-f8b9",
+       "time": "18:23",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 메리츠 캡처",
+       "status": "ok",
+       "duration_s": 66.8
+      },
+      {
+       "id": "20261208T091520Z-insu-816b",
+       "time": "18:17",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 메리츠 한화 NH 확인",
+       "status": "ok",
+       "duration_s": 86.6
+      },
+      {
+       "id": "20261208T085044Z-insu-1f94",
+       "time": "18:12",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 현대해상 확대수집",
+       "status": "ok",
+       "duration_s": 1271.6
+      },
+      {
+       "id": "20261208T082535Z-insu-031f",
+       "time": "17:44",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 흥국 현대 수집",
+       "status": "ok",
+       "duration_s": 1147.3
+      },
+      {
+       "id": "20261208T081745Z-insu-b1f1",
+       "time": "17:21",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 흥국 보험다모아 수집",
+       "status": "failed",
+       "duration_s": 191.5
+      },
+      {
+       "id": "20261208T075052Z-insu-70d8",
+       "time": "17:15",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 손보 공시실 실수집",
+       "status": "failed",
+       "duration_s": 1420.8
+      },
+      {
+       "id": "20261208T074705Z-insu-a801",
+       "time": "16:49",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 자동차포털 흥국 재확인",
+       "status": "ok",
+       "duration_s": 91.2
+      },
+      {
+       "id": "20261208T074235Z-insu--url-42a7",
+       "time": "16:44",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 문서URL 최종확인",
+       "status": "ok",
+       "duration_s": 68.5
+      },
+      {
+       "id": "20261208T074043Z-insu----2-05a9",
+       "time": "16:41",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 문서경로 추적2",
+       "status": "ok",
+       "duration_s": 10.1
+      },
+      {
+       "id": "20261208T073656Z-insu--url-cf86",
+       "time": "16:38",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 문서URL 확인",
+       "status": "ok",
+       "duration_s": 6.4
+      },
+      {
+       "id": "20261208T073150Z-insu-2-4a49",
+       "time": "16:34",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 2차 엔드포인트 확인",
+       "status": "ok",
+       "duration_s": 92.6
+      },
+      {
+       "id": "20261208T072407Z-insu-313e",
+       "time": "16:28",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 원천 직접 호출 확인",
+       "status": "ok",
+       "duration_s": 196.3
+      },
+      {
+       "id": "20261208T071532Z-insu-1eb3",
+       "time": "16:22",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 공시실 브라우저 덤프2",
+       "status": "ok",
+       "duration_s": 331.3
+      },
+      {
+       "id": "20261208T070924Z-insu-2a16",
+       "time": "16:11",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 공시실 브라우저 덤프",
+       "status": "ok",
+       "duration_s": 74.3
+      },
+      {
+       "id": "20261208T070537Z-insu-ba9b",
+       "time": "16:07",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu 공시실 정적 덤프 실행",
+       "status": "ok",
+       "duration_s": 86.2
+      },
+      {
+       "id": "20261208T070519Z-insu-kr-5e00",
+       "time": "16:06",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "(설명 없음)",
+       "status": "rejected",
+       "duration_s": 0
+      },
+      {
+       "id": "20261208T065436Z-cart-9fc5",
+       "time": "15:55",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "cart 인기상품 맥미니 전체 수집·검증",
+       "status": "failed",
+       "duration_s": 15.2
+      },
+      {
+       "id": "20261208T065222Z-cart-585b",
+       "time": "15:53",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
+       "status": "ok",
+       "duration_s": 7.0
+      },
+      {
+       "id": "20261208T065039Z-d1-a650",
+       "time": "15:51",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "맥미니 D1 오류 시각 확인",
+       "status": "ok",
+       "duration_s": 0.9
+      },
+      {
+       "id": "20261208T064913Z-job-3b97",
+       "time": "15:50",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "맥미니 수집 로그 확인",
+       "status": "ok",
+       "duration_s": 0.9
+      },
+      {
+       "id": "20261208T064125Z-launchagent-66cd",
+       "time": "15:42",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "맥미니 실패 LaunchAgent 진단",
+       "status": "ok",
+       "duration_s": 1.2
+      },
+      {
+       "id": "20261207T220105Z-macmini-launchd-audit-e5ec",
+       "time": "07:02",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "macmini launchd audit upload",
+       "status": "ok",
+       "duration_s": 13.4
+      },
+      {
+       "id": "20261207T215834Z-macmini-launchd-audit-a85b",
+       "time": "06:59",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "macmini launchd audit",
+       "status": "ok",
+       "duration_s": 2.5
+      },
+      {
+       "id": "20261207T155838Z-insu-repo-state-c53a",
+       "time": "00:59",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu repo state probe",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261207T153346Z-job-e077",
+       "time": "00:35",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "렛츠인슈 — 손보협회 분기 통계(종목별 보험료) 수집",
+       "status": "ok",
+       "duration_s": 17.6
+      },
+      {
+       "id": "20261207T152928Z-job-146f",
+       "time": "00:30",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "렛츠인슈 — 손보협회 보고서 목록 전체 수집(종목별 보험료 찾기)",
+       "status": "ok",
+       "duration_s": 8.8
+      },
+      {
+       "id": "20261207T152808Z-job-13c4",
+       "time": "00:28",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "렛츠인슈 — 손보협회 종목별 보험료·사업실적표 수집(knia)",
+       "status": "ok",
+       "duration_s": 9.7
+      },
+      {
+       "id": "20261207T151805Z-job-cabc",
+       "time": "00:19",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "렛츠인슈 — 손보협회 통계 화면 원본 덤프(knia monthly01/02)",
+       "status": "ok",
+       "duration_s": 9.7
+      },
+      {
+       "id": "20261207T151511Z-ip-e917",
+       "time": "00:15",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "렛츠인슈 — 한국 IP 판매실적 원천 탐색(knia/kpub/보험다모아)",
+       "status": "ok",
+       "duration_s": 13.0
+      }
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "other": 0,
+     "duration_s": 0.1,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 0.1,
+       "items": [
+        {
+         "id": "20261207T023129Z-mac-worker-2b05",
+         "time": "11:34",
+         "note": "mac-worker 설치 확인 핸드셰이크",
+         "status": "ok",
+         "duration_s": 0.1
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261207T023129Z-mac-worker-2b05",
+       "time": "11:34",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "mac-worker 설치 확인 핸드셰이크",
+       "status": "ok",
+       "duration_s": 0.1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "days": [
+  {
+   "date": "2026-12-11",
+   "jobs": 17,
+   "ok": 13,
+   "failed": 3,
+   "duration_s": 7923.0,
+   "machines": {
+    "imac": {
+     "jobs": 7,
+     "ok": 5,
+     "failed": 1,
+     "duration_s": 379.7,
+     "services": [
+      {
+       "id": "cctv",
+       "label": "렛츠뷰",
+       "jobs": 4,
+       "failed": 1
+      },
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 2,
+       "failed": 0
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 1,
+       "failed": 0
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 10,
+     "ok": 8,
+     "failed": 2,
+     "duration_s": 7543.3,
+     "services": [
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 8,
+       "failed": 2
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 2,
+       "failed": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "jobs": 25,
+   "ok": 15,
+   "failed": 10,
+   "duration_s": 17107.2,
+   "machines": {
+    "macmini": {
+     "jobs": 25,
+     "ok": 15,
+     "failed": 10,
+     "duration_s": 17107.2,
+     "services": [
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 25,
+       "failed": 10
+      }
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "jobs": 57,
+   "ok": 53,
+   "failed": 2,
+   "duration_s": 907.1,
+   "machines": {
+    "imac": {
+     "jobs": 29,
+     "ok": 27,
+     "failed": 1,
+     "duration_s": 410.6,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 27,
+       "failed": 1
+      },
+      {
+       "id": "other",
+       "label": "기타",
+       "jobs": 1,
+       "failed": 0
+      },
+      {
+       "id": "metro",
+       "label": "렛츠메트로",
+       "jobs": 1,
+       "failed": 0
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 28,
+     "ok": 26,
+     "failed": 1,
+     "duration_s": 496.5,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 27,
+       "failed": 1
+      },
+      {
+       "id": "metro",
+       "label": "렛츠메트로",
+       "jobs": 1,
+       "failed": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "jobs": 83,
+   "ok": 74,
+   "failed": 8,
+   "duration_s": 9680.4,
+   "machines": {
+    "imac": {
+     "jobs": 53,
+     "ok": 48,
+     "failed": 5,
+     "duration_s": 2762.5,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 31,
+       "failed": 2
+      },
+      {
+       "id": "cart",
+       "label": "렛츠카트",
+       "jobs": 13,
+       "failed": 2
+      },
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 5,
+       "failed": 1
+      },
+      {
+       "id": "other",
+       "label": "기타",
+       "jobs": 2,
+       "failed": 0
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 2,
+       "failed": 0
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 30,
+     "ok": 26,
+     "failed": 3,
+     "duration_s": 6917.9,
+     "services": [
+      {
+       "id": "insu",
+       "label": "렛츠인슈",
+       "jobs": 23,
+       "failed": 2
+      },
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 5,
+       "failed": 0
+      },
+      {
+       "id": "cart",
+       "label": "렛츠카트",
+       "jobs": 2,
+       "failed": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "jobs": 2,
+   "ok": 2,
+   "failed": 0,
+   "duration_s": 0.2,
+   "machines": {
+    "imac": {
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "duration_s": 0.1,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 1,
+       "failed": 0
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "duration_s": 0.1,
+     "services": [
+      {
+       "id": "ops",
+       "label": "운영·진단",
+       "jobs": 1,
+       "failed": 0
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "services": {
+  "cctv": {
+   "id": "cctv",
+   "label": "렛츠뷰",
+   "jobs": 4,
+   "ok": 3,
+   "failed": 1,
+   "duration_s": 40.6,
+   "last_at": "2026-12-11T06:54",
+   "machines": {
+    "imac": {
+     "jobs": 4,
+     "ok": 3,
+     "failed": 1,
+     "duration_s": 40.6,
+     "days": [
+      {
+       "date": "2026-12-11",
+       "jobs": 4,
+       "failed": 1,
+       "duration_s": 40.6
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-11T06:54",
+       "date": "2026-12-11",
+       "machine": "imac",
+       "note": "렛츠뷰 고속도로 서해안선 한국 IP Playwright 실재생 진단",
+       "status": "ok",
+       "duration_s": 17.6,
+       "id": "20261210T215408Z-job-d7ec"
+      },
+      {
+       "at": "2026-12-11T06:48",
+       "date": "2026-12-11",
+       "machine": "imac",
+       "note": "렛츠뷰 고속도로 스트림 URL 한국 IP 실측(HTTP 응답)",
+       "status": "ok",
+       "duration_s": 1.5,
+       "id": "20261210T214751Z-job-061b"
+      },
+      {
+       "at": "2026-12-11T06:46",
+       "date": "2026-12-11",
+       "machine": "imac",
+       "note": "렛츠뷰 라이브 cctv_core.json 및 스트림 URL 한국 IP 점검",
+       "status": "ok",
+       "duration_s": 1.4,
+       "id": "20261210T214456Z-cctv-30cf"
+      },
+      {
+       "at": "2026-12-11T06:43",
+       "date": "2026-12-11",
+       "machine": "imac",
+       "note": "렛츠뷰 서울역·고속도로 CCTV 한국 IP 스트림 실측 1차",
+       "status": "failed",
+       "duration_s": 20.1,
+       "id": "20261210T214147Z-job-59d7"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 0,
+     "ok": 0,
+     "failed": 0,
+     "duration_s": 0.0,
+     "days": [],
+     "recent": []
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-11T06:54",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "렛츠뷰 고속도로 서해안선 한국 IP Playwright 실재생 진단",
+     "status": "ok",
+     "duration_s": 17.6,
+     "id": "20261210T215408Z-job-d7ec"
+    },
+    {
+     "at": "2026-12-11T06:48",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "렛츠뷰 고속도로 스트림 URL 한국 IP 실측(HTTP 응답)",
+     "status": "ok",
+     "duration_s": 1.5,
+     "id": "20261210T214751Z-job-061b"
+    },
+    {
+     "at": "2026-12-11T06:46",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "렛츠뷰 라이브 cctv_core.json 및 스트림 URL 한국 IP 점검",
+     "status": "ok",
+     "duration_s": 1.4,
+     "id": "20261210T214456Z-cctv-30cf"
+    },
+    {
+     "at": "2026-12-11T06:43",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "렛츠뷰 서울역·고속도로 CCTV 한국 IP 스트림 실측 1차",
+     "status": "failed",
+     "duration_s": 20.1,
+     "id": "20261210T214147Z-job-59d7"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-11",
+       "count": 4,
+       "delta": null
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": []
+    }
+   }
+  },
+  "ops": {
+   "id": "ops",
+   "label": "운영·진단",
+   "jobs": 94,
+   "ok": 87,
+   "failed": 4,
+   "duration_s": 1623.7,
+   "last_at": "2026-12-11T06:45",
+   "machines": {
+    "imac": {
+     "jobs": 61,
+     "ok": 56,
+     "failed": 3,
+     "duration_s": 1108.3,
+     "days": [
+      {
+       "date": "2026-12-07",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.1
+      },
+      {
+       "date": "2026-12-08",
+       "jobs": 31,
+       "failed": 2,
+       "duration_s": 698.1
+      },
+      {
+       "date": "2026-12-09",
+       "jobs": 27,
+       "failed": 1,
+       "duration_s": 409.8
+      },
+      {
+       "date": "2026-12-11",
+       "jobs": 2,
+       "failed": 0,
+       "duration_s": 0.3
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-11T06:45",
+       "date": "2026-12-11",
+       "machine": "imac",
+       "note": "아이맥 리소스·로컬 에이전트·도구 현황 점검",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261210T214203Z-job-bfdb"
+      },
+      {
+       "at": "2026-12-11T06:40",
+       "date": "2026-12-11",
+       "machine": "imac",
+       "note": "(설명 없음)",
+       "status": "expired",
+       "duration_s": 0,
+       "id": "20261208T233421Z-kr-compare-collect-imac2-4b94"
+      },
+      {
+       "at": "2026-12-09T08:30",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "kr compare collect imac",
+       "status": "ok",
+       "duration_s": 31.0,
+       "id": "20261208T232908Z-kr-compare-collect-imac-1a7c"
+      },
+      {
+       "at": "2026-12-09T08:03",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "kr compare disclosure probe imac",
+       "status": "failed",
+       "duration_s": 1.5,
+       "id": "20261208T230232Z-kr-compare-disclosure-pr-f1cc"
+      },
+      {
+       "at": "2026-12-09T07:48",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "probe p3 same repo as p1",
+       "status": "ok",
+       "duration_s": 12.2,
+       "id": "20261208T224218Z-probe-p3-same-repo-as-p1-a406"
+      },
+      {
+       "at": "2026-12-09T07:46",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "probe p1 developer 12s",
+       "status": "ok",
+       "duration_s": 12.2,
+       "id": "20261208T224209Z-probe-p1-developer-12s-c520"
+      },
+      {
+       "at": "2026-12-09T07:46",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "probe p2 tmp 12s",
+       "status": "ok",
+       "duration_s": 12.2,
+       "id": "20261208T224214Z-probe-p2-tmp-12s-30ac"
+      },
+      {
+       "at": "2026-12-09T07:44",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "imac ollama keepalive test",
+       "status": "ok",
+       "duration_s": 164.7,
+       "id": "20261208T223921Z-imac-ollama-keepalive-te-2e40"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 33,
+     "ok": 31,
+     "failed": 1,
+     "duration_s": 515.4,
+     "days": [
+      {
+       "date": "2026-12-07",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.1
+      },
+      {
+       "date": "2026-12-08",
+       "jobs": 5,
+       "failed": 0,
+       "duration_s": 18.9
+      },
+      {
+       "date": "2026-12-09",
+       "jobs": 27,
+       "failed": 1,
+       "duration_s": 496.4
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-09T13:35",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "(설명 없음)",
+       "status": "expired",
+       "duration_s": 0,
+       "id": "20261208T232424Z-kr-compare-collect-run4-6bb7"
+      },
+      {
+       "at": "2026-12-09T08:21",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "kr compare collect run3",
+       "status": "ok",
+       "duration_s": 27.3,
+       "id": "20261208T232030Z-kr-compare-collect-run3-9818"
+      },
+      {
+       "at": "2026-12-09T08:16",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "kr compare collect run2",
+       "status": "ok",
+       "duration_s": 38.4,
+       "id": "20261208T231419Z-kr-compare-collect-run2-2f11"
+      },
+      {
+       "at": "2026-12-09T08:11",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "kr compare collect run",
+       "status": "ok",
+       "duration_s": 29.9,
+       "id": "20261208T230954Z-kr-compare-collect-run-1a4b"
+      },
+      {
+       "at": "2026-12-09T08:04",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "kr compare disclosure probe",
+       "status": "ok",
+       "duration_s": 46.6,
+       "id": "20261208T230152Z-kr-compare-disclosure-pr-98df"
+      },
+      {
+       "at": "2026-12-09T07:49",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "mini final verify",
+       "status": "ok",
+       "duration_s": 46.0,
+       "id": "20261208T224655Z-mini-final-verify-6192"
+      },
+      {
+       "at": "2026-12-09T07:45",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "mini queue counts delta",
+       "status": "ok",
+       "duration_s": 41.1,
+       "id": "20261208T224340Z-mini-queue-counts-delta-06d3"
+      },
+      {
+       "at": "2026-12-09T07:43",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "mini ingest db check",
+       "status": "ok",
+       "duration_s": 0.5,
+       "id": "20261208T224222Z-mini-ingest-db-check-adca"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-11T06:45",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "아이맥 리소스·로컬 에이전트·도구 현황 점검",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261210T214203Z-job-bfdb"
+    },
+    {
+     "at": "2026-12-11T06:40",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "(설명 없음)",
+     "status": "expired",
+     "duration_s": 0,
+     "id": "20261208T233421Z-kr-compare-collect-imac2-4b94"
+    },
+    {
+     "at": "2026-12-09T13:35",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "(설명 없음)",
+     "status": "expired",
+     "duration_s": 0,
+     "id": "20261208T232424Z-kr-compare-collect-run4-6bb7"
+    },
+    {
+     "at": "2026-12-09T08:30",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "kr compare collect imac",
+     "status": "ok",
+     "duration_s": 31.0,
+     "id": "20261208T232908Z-kr-compare-collect-imac-1a7c"
+    },
+    {
+     "at": "2026-12-09T08:21",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "kr compare collect run3",
+     "status": "ok",
+     "duration_s": 27.3,
+     "id": "20261208T232030Z-kr-compare-collect-run3-9818"
+    },
+    {
+     "at": "2026-12-09T08:16",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "kr compare collect run2",
+     "status": "ok",
+     "duration_s": 38.4,
+     "id": "20261208T231419Z-kr-compare-collect-run2-2f11"
+    },
+    {
+     "at": "2026-12-09T08:11",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "kr compare collect run",
+     "status": "ok",
+     "duration_s": 29.9,
+     "id": "20261208T230954Z-kr-compare-collect-run-1a4b"
+    },
+    {
+     "at": "2026-12-09T08:04",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "kr compare disclosure probe",
+     "status": "ok",
+     "duration_s": 46.6,
+     "id": "20261208T230152Z-kr-compare-disclosure-pr-98df"
+    },
+    {
+     "at": "2026-12-09T08:03",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "kr compare disclosure probe imac",
+     "status": "failed",
+     "duration_s": 1.5,
+     "id": "20261208T230232Z-kr-compare-disclosure-pr-f1cc"
+    },
+    {
+     "at": "2026-12-09T07:49",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "mini final verify",
+     "status": "ok",
+     "duration_s": 46.0,
+     "id": "20261208T224655Z-mini-final-verify-6192"
+    },
+    {
+     "at": "2026-12-09T07:48",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "probe p3 same repo as p1",
+     "status": "ok",
+     "duration_s": 12.2,
+     "id": "20261208T224218Z-probe-p3-same-repo-as-p1-a406"
+    },
+    {
+     "at": "2026-12-09T07:46",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "probe p1 developer 12s",
+     "status": "ok",
+     "duration_s": 12.2,
+     "id": "20261208T224209Z-probe-p1-developer-12s-c520"
+    },
+    {
+     "at": "2026-12-09T07:46",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "probe p2 tmp 12s",
+     "status": "ok",
+     "duration_s": 12.2,
+     "id": "20261208T224214Z-probe-p2-tmp-12s-30ac"
+    },
+    {
+     "at": "2026-12-09T07:45",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "mini queue counts delta",
+     "status": "ok",
+     "duration_s": 41.1,
+     "id": "20261208T224340Z-mini-queue-counts-delta-06d3"
+    },
+    {
+     "at": "2026-12-09T07:44",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "imac ollama keepalive test",
+     "status": "ok",
+     "duration_s": 164.7,
+     "id": "20261208T223921Z-imac-ollama-keepalive-te-2e40"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 1,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 31,
+       "delta": 30
+      },
+      {
+       "date": "2026-12-09",
+       "count": 27,
+       "delta": -4
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -27
+      },
+      {
+       "date": "2026-12-11",
+       "count": 2,
+       "delta": 2
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-07",
+       "count": 1,
+       "delta": null
+      },
+      {
+       "date": "2026-12-08",
+       "count": 5,
+       "delta": 4
+      },
+      {
+       "date": "2026-12-09",
+       "count": 27,
+       "delta": 22
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -27
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    }
+   }
+  },
+  "art": {
+   "id": "art",
+   "label": "렛츠아트",
+   "jobs": 5,
+   "ok": 5,
+   "failed": 0,
+   "duration_s": 1030.5,
+   "last_at": "2026-12-11T07:26",
+   "machines": {
+    "imac": {
+     "jobs": 3,
+     "ok": 3,
+     "failed": 0,
+     "duration_s": 417.3,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 2,
+       "failed": 0,
+       "duration_s": 78.5
+      },
+      {
+       "date": "2026-12-11",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 338.8
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-11T07:13",
+       "date": "2026-12-11",
+       "machine": "imac",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+       "status": "ok",
+       "duration_s": 338.8,
+       "id": "20261210T190000Z-art-r2-plan-all-a1b2"
+      },
+      {
+       "at": "2026-12-08T08:36",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "imac art ollama tune apply",
+       "status": "ok",
+       "duration_s": 76.8,
+       "id": "20261207T233405Z-imac-art-ollama-27d0"
+      },
+      {
+       "at": "2026-12-08T07:59",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "imac art ollama state 2",
+       "status": "ok",
+       "duration_s": 1.7,
+       "id": "20261207T225757Z-imac-art-ollama-f547"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 2,
+     "ok": 2,
+     "failed": 0,
+     "duration_s": 613.2,
+     "days": [
+      {
+       "date": "2026-12-11",
+       "jobs": 2,
+       "failed": 0,
+       "duration_s": 613.2
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-11T07:26",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+       "status": "ok",
+       "duration_s": 308.1,
+       "id": "20261210T190000Z-art-r2-plan-all-a1b2"
+      },
+      {
+       "at": "2026-12-11T07:00",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용, 3분)",
+       "status": "ok",
+       "duration_s": 305.1,
+       "id": "20261210T200000Z-art-r2-plan-a1b2"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-11T07:26",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+     "status": "ok",
+     "duration_s": 308.1,
+     "id": "20261210T190000Z-art-r2-plan-all-a1b2"
+    },
+    {
+     "at": "2026-12-11T07:13",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+     "status": "ok",
+     "duration_s": 338.8,
+     "id": "20261210T190000Z-art-r2-plan-all-a1b2"
+    },
+    {
+     "at": "2026-12-11T07:00",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "렛츠아트 R2 고아 객체 실측(읽기 전용, 3분)",
+     "status": "ok",
+     "duration_s": 305.1,
+     "id": "20261210T200000Z-art-r2-plan-a1b2"
+    },
+    {
+     "at": "2026-12-08T08:36",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "imac art ollama tune apply",
+     "status": "ok",
+     "duration_s": 76.8,
+     "id": "20261207T233405Z-imac-art-ollama-27d0"
+    },
+    {
+     "at": "2026-12-08T07:59",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "imac art ollama state 2",
+     "status": "ok",
+     "duration_s": 1.7,
+     "id": "20261207T225757Z-imac-art-ollama-f547"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 2,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -2
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-11",
+       "count": 1,
+       "delta": 1
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-11",
+       "count": 2,
+       "delta": null
+      }
+     ]
+    }
+   }
+  },
+  "other": {
+   "id": "other",
+   "label": "기타",
+   "jobs": 3,
+   "ok": 3,
+   "failed": 0,
+   "duration_s": 1.3,
+   "last_at": "2026-12-09T07:40",
+   "machines": {
+    "imac": {
+     "jobs": 3,
+     "ok": 3,
+     "failed": 0,
+     "duration_s": 1.3,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 2,
+       "failed": 0,
+       "duration_s": 0.6
+      },
+      {
+       "date": "2026-12-09",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.7
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-09T07:40",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "imac max parallel env",
+       "status": "ok",
+       "duration_s": 0.7,
+       "id": "20261208T223913Z-imac-max-parallel-env-c48a"
+      },
+      {
+       "at": "2026-12-08T08:13",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "imac last report line and big py",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261207T231306Z-imac-last-report-c11f"
+      },
+      {
+       "at": "2026-12-08T07:14",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "imac failing agent logs",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261207T221248Z-imac-failing-agent-3ec5"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 0,
+     "ok": 0,
+     "failed": 0,
+     "duration_s": 0.0,
+     "days": [],
+     "recent": []
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-09T07:40",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "imac max parallel env",
+     "status": "ok",
+     "duration_s": 0.7,
+     "id": "20261208T223913Z-imac-max-parallel-env-c48a"
+    },
+    {
+     "at": "2026-12-08T08:13",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "imac last report line and big py",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261207T231306Z-imac-last-report-c11f"
+    },
+    {
+     "at": "2026-12-08T07:14",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "imac failing agent logs",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261207T221248Z-imac-failing-agent-3ec5"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 2,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 1,
+       "delta": -1
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -1
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": []
+    }
+   }
+  },
+  "metro": {
+   "id": "metro",
+   "label": "렛츠메트로",
+   "jobs": 2,
+   "ok": 2,
+   "failed": 0,
+   "duration_s": 0.2,
+   "last_at": "2026-12-09T05:57",
+   "machines": {
+    "imac": {
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "duration_s": 0.1,
+     "days": [
+      {
+       "date": "2026-12-09",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.1
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-09T05:57",
+       "date": "2026-12-09",
+       "machine": "imac",
+       "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261208T205636Z-firebase-0e10"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "duration_s": 0.1,
+     "days": [
+      {
+       "date": "2026-12-09",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.1
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-09T05:57",
+       "date": "2026-12-09",
+       "machine": "macmini",
+       "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261208T205636Z-firebase-0e10"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-09T05:57",
+     "date": "2026-12-09",
+     "machine": "imac",
+     "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261208T205636Z-firebase-0e10"
+    },
+    {
+     "at": "2026-12-09T05:57",
+     "date": "2026-12-09",
+     "machine": "macmini",
+     "note": "렛츠헤어 Firebase 분리 검수: 맥 미디어 워커가 어느 Firebase 프로젝트를 보고 있는지 읽기 전용 확인(metro-live-2918e 결제 해제 후속)",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261208T205636Z-firebase-0e10"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-09",
+       "count": 1,
+       "delta": null
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -1
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-09",
+       "count": 1,
+       "delta": null
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": -1
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    }
+   }
+  },
+  "cart": {
+   "id": "cart",
+   "label": "렛츠카트",
+   "jobs": 15,
+   "ok": 12,
+   "failed": 3,
+   "duration_s": 213.6,
+   "last_at": "2026-12-08T15:55",
+   "machines": {
+    "imac": {
+     "jobs": 13,
+     "ok": 11,
+     "failed": 2,
+     "duration_s": 191.4,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 13,
+       "failed": 2,
+       "duration_s": 191.4
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-08T07:16",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "imac bunjang css fix cycle",
+       "status": "ok",
+       "duration_s": 38.3,
+       "id": "20261207T221527Z-imac-bunjang-css-fad8"
+      },
+      {
+       "at": "2026-12-08T07:14",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "bunjang render conditions",
+       "status": "ok",
+       "duration_s": 30.5,
+       "id": "20261207T221245Z-bunjang-render-condition-e665"
+      },
+      {
+       "at": "2026-12-08T07:06",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "bunjang url probe",
+       "status": "ok",
+       "duration_s": 35.2,
+       "id": "20261207T220456Z-bunjang-url-probe-e0a8"
+      },
+      {
+       "at": "2026-12-08T07:00",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "imac playwright install + quasarzone robots",
+       "status": "ok",
+       "duration_s": 25.6,
+       "id": "20261207T215826Z-imac-playwright-install-6461"
+      },
+      {
+       "at": "2026-12-08T06:30",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "한국 IP 핫딜 수집 4차 + launchd 설치(30분)",
+       "status": "ok",
+       "duration_s": 23.4,
+       "id": "20261207T212829Z-ip-ce19"
+      },
+      {
+       "at": "2026-12-08T06:25",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "한국 IP 핫딜 수집 3차(루리웹 파서 수정)",
+       "status": "failed",
+       "duration_s": 10.5,
+       "id": "20261207T212436Z-ip-1ae2"
+      },
+      {
+       "at": "2026-12-08T06:23",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "한국 IP 핫딜 수집 2차 + hotdeal-data 업로드",
+       "status": "ok",
+       "duration_s": 12.7,
+       "id": "20261207T212226Z-ip-fb6b"
+      },
+      {
+       "at": "2026-12-08T06:20",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "한국 IP 핫딜 수집(루리웹·알구몬·어미새) + hotdeal-data 브랜치 업로드",
+       "status": "failed",
+       "duration_s": 7.3,
+       "id": "20261207T211914Z-ip-8878"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 2,
+     "ok": 1,
+     "failed": 1,
+     "duration_s": 22.2,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 2,
+       "failed": 1,
+       "duration_s": 22.2
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-08T15:55",
+       "date": "2026-12-08",
+       "machine": "macmini",
+       "note": "cart 인기상품 맥미니 전체 수집·검증",
+       "status": "failed",
+       "duration_s": 15.2,
+       "id": "20261208T065436Z-cart-9fc5"
+      },
+      {
+       "at": "2026-12-08T15:53",
+       "date": "2026-12-08",
+       "machine": "macmini",
+       "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
+       "status": "ok",
+       "duration_s": 7.0,
+       "id": "20261208T065222Z-cart-585b"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-08T15:55",
+     "date": "2026-12-08",
+     "machine": "macmini",
+     "note": "cart 인기상품 맥미니 전체 수집·검증",
+     "status": "failed",
+     "duration_s": 15.2,
+     "id": "20261208T065436Z-cart-9fc5"
+    },
+    {
+     "at": "2026-12-08T15:53",
+     "date": "2026-12-08",
+     "machine": "macmini",
+     "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
+     "status": "ok",
+     "duration_s": 7.0,
+     "id": "20261208T065222Z-cart-585b"
+    },
+    {
+     "at": "2026-12-08T07:16",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "imac bunjang css fix cycle",
+     "status": "ok",
+     "duration_s": 38.3,
+     "id": "20261207T221527Z-imac-bunjang-css-fad8"
+    },
+    {
+     "at": "2026-12-08T07:14",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "bunjang render conditions",
+     "status": "ok",
+     "duration_s": 30.5,
+     "id": "20261207T221245Z-bunjang-render-condition-e665"
+    },
+    {
+     "at": "2026-12-08T07:06",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "bunjang url probe",
+     "status": "ok",
+     "duration_s": 35.2,
+     "id": "20261207T220456Z-bunjang-url-probe-e0a8"
+    },
+    {
+     "at": "2026-12-08T07:00",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "imac playwright install + quasarzone robots",
+     "status": "ok",
+     "duration_s": 25.6,
+     "id": "20261207T215826Z-imac-playwright-install-6461"
+    },
+    {
+     "at": "2026-12-08T06:30",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "한국 IP 핫딜 수집 4차 + launchd 설치(30분)",
+     "status": "ok",
+     "duration_s": 23.4,
+     "id": "20261207T212829Z-ip-ce19"
+    },
+    {
+     "at": "2026-12-08T06:25",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "한국 IP 핫딜 수집 3차(루리웹 파서 수정)",
+     "status": "failed",
+     "duration_s": 10.5,
+     "id": "20261207T212436Z-ip-1ae2"
+    },
+    {
+     "at": "2026-12-08T06:23",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "한국 IP 핫딜 수집 2차 + hotdeal-data 업로드",
+     "status": "ok",
+     "duration_s": 12.7,
+     "id": "20261207T212226Z-ip-fb6b"
+    },
+    {
+     "at": "2026-12-08T06:20",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "한국 IP 핫딜 수집(루리웹·알구몬·어미새) + hotdeal-data 브랜치 업로드",
+     "status": "failed",
+     "duration_s": 7.3,
+     "id": "20261207T211914Z-ip-8878"
+    },
+    {
+     "at": "2026-12-08T06:09",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "어미새 목록 구조 확인",
+     "status": "ok",
+     "duration_s": 1.5,
+     "id": "20261207T210817Z-job-fc20"
+    },
+    {
+     "at": "2026-12-08T05:58",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "핫딜 소스 행 구조 2차 확인",
+     "status": "ok",
+     "duration_s": 1.8,
+     "id": "20261207T205730Z-job-fd2b"
+    },
+    {
+     "at": "2026-12-08T05:56",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "핫딜 소스(루리웹·알구몬·어미새) 구조 확인 1회",
+     "status": "ok",
+     "duration_s": 1.9,
+     "id": "20261207T205557Z-job-4e67"
+    },
+    {
+     "at": "2026-12-08T05:43",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "핫딜 후보 사이트 robots 1회 확인(읽기 전용)",
+     "status": "ok",
+     "duration_s": 0.5,
+     "id": "20261207T204322Z-job-a2b3"
+    },
+    {
+     "at": "2026-12-08T05:42",
+     "date": "2026-12-08",
+     "machine": "imac",
+     "note": "렛츠카트 핫딜 소스 한국 IP 접근성 1회 점검(읽기 전용)",
+     "status": "ok",
+     "duration_s": 2.2,
+     "id": "20261207T204133Z-job-91d5"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 13,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -13
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 2,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -2
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    }
+   }
+  },
+  "insu": {
+   "id": "insu",
+   "label": "렛츠인슈",
+   "jobs": 61,
+   "ok": 45,
+   "failed": 15,
+   "duration_s": 32708.0,
+   "last_at": "2026-12-11T07:44",
+   "machines": {
+    "imac": {
+     "jobs": 5,
+     "ok": 4,
+     "failed": 1,
+     "duration_s": 1793.9,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 5,
+       "failed": 1,
+       "duration_s": 1793.9
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-08T16:21",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "insu KR 공시실 구조 덤프",
+       "status": "timeout",
+       "duration_s": 1700.1,
+       "id": "20261208T065228Z-insu-kr-9628"
+      },
+      {
+       "at": "2026-12-08T15:48",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "insu playwright 설치 후 7개 손보사 수집",
+       "status": "ok",
+       "duration_s": 66.1,
+       "id": "20261208T064627Z-insu-playwright-2bce"
+      },
+      {
+       "at": "2026-12-08T15:45",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "insu 7개 손보사 playwright 수집",
+       "status": "ok",
+       "duration_s": 4.5,
+       "id": "20261208T064453Z-insu-7-b74c"
+      },
+      {
+       "at": "2026-12-08T15:42",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "insu KR-local 협회·보험다모아 백필",
+       "status": "ok",
+       "duration_s": 22.9,
+       "id": "20261208T064049Z-insu-kr-local-3664"
+      },
+      {
+       "at": "2026-12-08T00:59",
+       "date": "2026-12-08",
+       "machine": "imac",
+       "note": "insu repo state probe",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261207T155838Z-insu-repo-state-c53a"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 56,
+     "ok": 41,
+     "failed": 14,
+     "duration_s": 30914.1,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 23,
+       "failed": 2,
+       "duration_s": 6876.8
+      },
+      {
+       "date": "2026-12-10",
+       "jobs": 25,
+       "failed": 10,
+       "duration_s": 17107.2
+      },
+      {
+       "date": "2026-12-11",
+       "jobs": 8,
+       "failed": 2,
+       "duration_s": 6930.1
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-11T07:44",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-shard5-3",
+       "status": "ok",
+       "duration_s": 1098.8,
+       "id": "20261210T215843Z-insu-hk-shard5-3-77d8"
+      },
+      {
+       "at": "2026-12-11T07:19",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-shard2",
+       "status": "ok",
+       "duration_s": 1131.9,
+       "id": "20261210T213452Z-insu-hk-shard2-b74a"
+      },
+      {
+       "at": "2026-12-11T06:53",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-shard1",
+       "status": "ok",
+       "duration_s": 1102.0,
+       "id": "20261210T213447Z-insu-hk-shard1-d049"
+      },
+      {
+       "at": "2026-12-11T06:33",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-fetch-rest",
+       "status": "ok",
+       "duration_s": 16.5,
+       "id": "20261210T210036Z-insu-hk-fetch-rest-9010"
+      },
+      {
+       "at": "2026-12-11T06:32",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-speed-diag",
+       "status": "ok",
+       "duration_s": 28.1,
+       "id": "20261210T210030Z-insu-hk-speed-diag-bb9b"
+      },
+      {
+       "at": "2026-12-11T06:29",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-extract-pass2",
+       "status": "timeout",
+       "duration_s": 1750.3,
+       "id": "20261210T202856Z-insu-hk-extract-pass2-bbab"
+      },
+      {
+       "at": "2026-12-11T05:58",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-extract-pass1",
+       "status": "timeout",
+       "duration_s": 1750.1,
+       "id": "20261210T202850Z-insu-hk-extract-pass1-cc41"
+      },
+      {
+       "at": "2026-12-11T05:27",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "insu-hk-state-diag",
+       "status": "ok",
+       "duration_s": 52.4,
+       "id": "20261210T202630Z-insu-hk-state-diag-3e28"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-11T07:44",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-shard5-3",
+     "status": "ok",
+     "duration_s": 1098.8,
+     "id": "20261210T215843Z-insu-hk-shard5-3-77d8"
+    },
+    {
+     "at": "2026-12-11T07:19",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-shard2",
+     "status": "ok",
+     "duration_s": 1131.9,
+     "id": "20261210T213452Z-insu-hk-shard2-b74a"
+    },
+    {
+     "at": "2026-12-11T06:53",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-shard1",
+     "status": "ok",
+     "duration_s": 1102.0,
+     "id": "20261210T213447Z-insu-hk-shard1-d049"
+    },
+    {
+     "at": "2026-12-11T06:33",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-fetch-rest",
+     "status": "ok",
+     "duration_s": 16.5,
+     "id": "20261210T210036Z-insu-hk-fetch-rest-9010"
+    },
+    {
+     "at": "2026-12-11T06:32",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-speed-diag",
+     "status": "ok",
+     "duration_s": 28.1,
+     "id": "20261210T210030Z-insu-hk-speed-diag-bb9b"
+    },
+    {
+     "at": "2026-12-11T06:29",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-extract-pass2",
+     "status": "timeout",
+     "duration_s": 1750.3,
+     "id": "20261210T202856Z-insu-hk-extract-pass2-bbab"
+    },
+    {
+     "at": "2026-12-11T05:58",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-extract-pass1",
+     "status": "timeout",
+     "duration_s": 1750.1,
+     "id": "20261210T202850Z-insu-hk-extract-pass1-cc41"
+    },
+    {
+     "at": "2026-12-11T05:27",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "insu-hk-state-diag",
+     "status": "ok",
+     "duration_s": 52.4,
+     "id": "20261210T202630Z-insu-hk-state-diag-3e28"
+    },
+    {
+     "at": "2026-12-10T15:57",
+     "date": "2026-12-10",
+     "machine": "macmini",
+     "note": "insu-heungkuk-publish4",
+     "status": "ok",
+     "duration_s": 67.0,
+     "id": "20261210T060258Z-insu-heungkuk-publish4-c0a5"
+    },
+    {
+     "at": "2026-12-10T15:54",
+     "date": "2026-12-10",
+     "machine": "macmini",
+     "note": "insu-heungkuk-pool6",
+     "status": "timeout",
+     "duration_s": 1500.1,
+     "id": "20261210T060253Z-insu-heungkuk-pool6-f68c"
+    },
+    {
+     "at": "2026-12-10T15:28",
+     "date": "2026-12-10",
+     "machine": "macmini",
+     "note": "insu-heungkuk-pool5",
+     "status": "timeout",
+     "duration_s": 1500.1,
+     "id": "20261210T060245Z-insu-heungkuk-pool5-4bfd"
+    },
+    {
+     "at": "2026-12-10T14:56",
+     "date": "2026-12-10",
+     "machine": "macmini",
+     "note": "insu-heungkuk-publish3",
+     "status": "ok",
+     "duration_s": 65.5,
+     "id": "20261210T050054Z-insu-heungkuk-publish3-343f"
+    },
+    {
+     "at": "2026-12-10T14:54",
+     "date": "2026-12-10",
+     "machine": "macmini",
+     "note": "insu-heungkuk-pool4",
+     "status": "timeout",
+     "duration_s": 1500.1,
+     "id": "20261210T050048Z-insu-heungkuk-pool4-1500"
+    },
+    {
+     "at": "2026-12-10T14:27",
+     "date": "2026-12-10",
+     "machine": "macmini",
+     "note": "insu-heungkuk-pool3",
+     "status": "timeout",
+     "duration_s": 1500.2,
+     "id": "20261210T050039Z-insu-heungkuk-pool3-db89"
+    },
+    {
+     "at": "2026-12-10T13:57",
+     "date": "2026-12-10",
+     "machine": "macmini",
+     "note": "insu-heungkuk-publish2",
+     "status": "ok",
+     "duration_s": 59.3,
+     "id": "20261210T044527Z-insu-heungkuk-publish2-d54f"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 5,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -5
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 23,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -23
+      },
+      {
+       "date": "2026-12-10",
+       "count": 25,
+       "delta": 25
+      },
+      {
+       "date": "2026-12-11",
+       "count": 8,
+       "delta": -17
+      }
+     ]
+    }
+   }
+  }
+ },
+ "summary": {
+  "today": {
+   "date": "2026-12-11",
+   "jobs": 17,
+   "failed": 3,
+   "machines": {
+    "imac": {
+     "jobs": 7,
+     "failed": 1
+    },
+    "macmini": {
+     "jobs": 10,
+     "failed": 2
+    }
+   }
+  },
+  "yesterday": {
+   "date": "2026-12-10",
+   "jobs": 25,
+   "failed": 10,
+   "machines": {
+    "macmini": {
+     "jobs": 25,
+     "failed": 10
+    }
+   }
+  },
+  "week": {
+   "jobs": 184,
+   "failed": 23,
+   "from": "2026-12-07",
+   "to": "2026-12-11"
+  },
+  "by_machine": {
+   "imac": {
+    "jobs": 90,
+    "ok": 81,
+    "failed": 7,
+    "other": 2,
+    "duration_s": 3552.9,
+    "since": "2026-12-07",
+    "last_at": "2026-12-11T07:13:07+09:00"
+   },
+   "macmini": {
+    "jobs": 94,
+    "ok": 76,
+    "failed": 16,
+    "other": 2,
+    "duration_s": 32065.0,
+    "since": "2026-12-07",
+    "last_at": "2026-12-11T07:44:57+09:00"
+   }
+  },
+  "by_service": {
+   "ops": {
+    "label": "운영·진단",
+    "jobs": 94,
+    "failed": 4
+   },
+   "insu": {
+    "label": "렛츠인슈",
+    "jobs": 61,
+    "failed": 15
+   },
+   "cart": {
+    "label": "렛츠카트",
+    "jobs": 15,
+    "failed": 3
+   },
+   "art": {
+    "label": "렛츠아트",
+    "jobs": 5,
+    "failed": 0
+   },
+   "cctv": {
+    "label": "렛츠뷰",
+    "jobs": 4,
+    "failed": 1
+   },
+   "other": {
+    "label": "기타",
+    "jobs": 3,
+    "failed": 0
+   },
+   "metro": {
+    "label": "렛츠메트로",
+    "jobs": 2,
+    "failed": 0
+   }
+  },
+  "by_service_today": {
+   "cctv": 4,
+   "ops": 2,
+   "art": 3,
+   "insu": 8
+  },
+  "dates_observed": 5
+ },
+ "reference_date": "2026-12-11",
+ "last_observed_at": "2026-12-11T07:44:57+09:00"
+}
