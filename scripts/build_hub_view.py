@@ -86,6 +86,64 @@ def snapshot_increment(service_id, history, now):
     return last_count - prev_count, f"{prev_day} → {last_day}"
 
 
+def load_ledger_history(path):
+    """data_ledger/history.jsonl — 하루 한 줄씩 쌓이는 서비스별 실측 원장."""
+    rows = []
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    except FileNotFoundError:
+        pass
+    return rows
+
+
+def daily_series(service_id, snapshot_history, ledger_rows, now, baseline=None, days=14):
+    """서비스별 일자별(KST) 누적 건수와 일일 증가량.
+
+    원천: observability/snapshot_history.json(관측 스냅샷) + data_ledger/history.jsonl(일일 원장).
+    같은 날짜에 두 원천이 있으면 더 나중 관측(원장)을 쓴다. 값이 없는 날은 만들지 않는다.
+    스냅샷은 서비스마다 다른 지표(증분·부분 표본)를 records 자리에 넣은 날이 있어,
+    현재 누적 기록(baseline)과 자릿수가 맞는(0.5~2배) 관측만 같은 지표로 본다.
+    """
+    counts = {}
+    rows = ((snapshot_history.get("services") or {}).get(service_id) or {})
+    keep = (lambda v: True) if not isinstance(baseline, (int, float)) or baseline <= 0 else (
+        lambda v: 0.5 <= v / baseline <= 2.0)
+    for day, row in rows.items():
+        count = row.get("count") if isinstance(row, dict) else None
+        if isinstance(count, (int, float)) and keep(count):
+            counts[str(day)] = int(count)
+    for row in ledger_rows:
+        service = ((row.get("services") or {}).get(service_id) or {})
+        count = service.get("count") if isinstance(service, dict) else None
+        at = row.get("at")
+        if isinstance(count, (int, float)) and at:
+            counts[str(at)[:10]] = int(count)
+    today = now.astimezone(KST).date().isoformat()
+    dates = sorted(day for day in counts if day <= today)[-days:]
+    if not dates:
+        return None
+    points = []
+    previous = None
+    previous_day = None
+    for day in dates:
+        count = counts[day]
+        point = {"date": day, "count": count, "delta": None if previous is None else count - previous}
+        if previous_day:
+            gap = (datetime.fromisoformat(day) - datetime.fromisoformat(previous_day)).days
+            point["gap_days"] = gap
+        points.append(point)
+        previous = count
+        previous_day = day
+    return {"unit": "records", "points": points}
+
+
 def stage_rows(observation):
     stages = (observation or {}).get("stages") or {}
     rows = []
@@ -180,6 +238,7 @@ def main() -> int:
     master = load(DATA / "master_ecosystem_pulse.json", {})
     evidence_doc = load(DATA / "service_evidence.json", {})
     remediation = load(DATA / "observability" / "remediation_history.json", {})
+    ledger_rows = load_ledger_history(DATA / "data_ledger" / "history.jsonl")
 
     services = []
     for entry in REGISTRY.get("services", []):
@@ -189,10 +248,27 @@ def main() -> int:
         metrics = ((evidence_doc.get("services") or {}).get(sid) or {}).get("metrics") or {}
         volume = volumes.get(sid) or {}
         snapshot_delta, snapshot_basis = snapshot_increment(sid, history, now)
+        kind = entry.get("kind") or "collector"
         evidence, count, unit, increment, increment_basis, stages = build_evidence(
             entry, live, volume, snapshot_delta, snapshot_basis, metrics
         )
-        kind = entry.get("kind") or "collector"
+        series = None
+        if kind not in {"static", "paused"}:
+            # 같은 지표(누적 기록)와 자릿수가 맞는 관측만 일별 추이로 쓴다.
+            series = daily_series(sid, history, ledger_rows, now, baseline=count)
+            if series and len(series["points"]) >= 2:
+                last = series["points"][-1]
+                if last["delta"] is not None:
+                    # §20 — 화면의 증분은 전일(KST) 대비 단일 기준으로 보여 준다.
+                    increment = last["delta"]
+                    consecutive = last.get("gap_days") == 1
+                    increment_basis = f"{'전일 대비' if consecutive else '직전 관측 대비'} {series['points'][-2]['date'][5:]} → {last['date'][5:]}"
+                    evidence = [r for r in evidence if r.get("label") != "증분"]
+                    evidence.insert(min(1, len(evidence)), {
+                        "label": "증분",
+                        "value": f"{increment:+,}건",
+                        "note": increment_basis,
+                    })
         base_status = live.get("status")
         attention = False
         if kind == "paused":
@@ -250,6 +326,7 @@ def main() -> int:
             "unit": unit,
             "increment": increment,
             "increment_basis": increment_basis,
+            "series": series,
             "today": volume.get("today"),
             "yesterday": volume.get("yesterday"),
             "volume_mode": volume.get("volume_mode"),

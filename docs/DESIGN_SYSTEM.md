@@ -843,3 +843,62 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 | 라임리 | `limery` | 가족 온톨로지 타임라인·관리포인트·수집 데이터 일별 추이 |
 | 렛츠허브 | `lets` | 전 서비스 데이터 집계 및 일별 수집 총량 추이 |
 
+### 20.3 공통 구현 — `js/lets-daily-chart.js` + 서비스 관리 대시보드
+
+누적 데이터 차트는 서비스마다 다시 만들지 않고 같은 부품과 같은 데이터 계약을 쓴다.
+
+**1) 허브 공통 부품 — `js/lets-daily-chart.js`** (의존성 없음, 원격에서 그대로 불러 쓴다)
+
+```html
+<script src="https://pyw31337.github.io/lets/js/lets-daily-chart.js" defer></script>
+```
+
+```js
+// points: [{ date: '2026-12-09', count: 8622, delta: 217, gap_days: 2 }, ...]
+el.innerHTML = LetsDailyChart.chart(points, { label: '관측 원장 일별 기록 수', unit: '건' }); // 큰 차트
+el.insertAdjacentHTML('beforeend', LetsDailyChart.spark(points, { width: 84, unit: '건' })); // 행 안 스파크라인
+```
+
+- `chart()`: 위쪽에 누적 추이선(면 채움), 아래쪽에 일일 증가량 막대(0 증가는 회색, 감소는 빨강)를 한 그림에 그린다. 막대·점을 누르면(터치 포함) 그날 값과 증가량을 아래 리더 줄에 읽어 준다.
+- `spark()`: 표·행 안에서 쓰는 축소판. 누적선 + 작은 증가량 막대.
+- viewBox로 그리므로 390px~1440px 어디서도 가로 스크롤이 생기지 않는다(실측: 허브 index·pulse 390/1440 넘침 0).
+
+**2) 데이터 계약 — 일별 시계열은 서버(빌더)에서 만든다**
+
+| 필드 | 의미 |
+|---|---|
+| `date` | KST 날짜 `YYYY-MM-DD` |
+| `count` | 그날 관측한 누적 값 (추이선) |
+| `delta` | 직전 관측 대비 증가량 (막대). 첫 점은 `null` |
+| `gap_days` | 직전 점과의 날짜 차이. 2 이상이면 결측이 있었다는 뜻 |
+
+- 원천은 각 서비스의 공개 원장(`data/observability/latest.json`, `data/admin/history.json`, `data/data_ledger/history.jsonl`)만 쓴다. 값이 없는 날은 0으로 채우지 않고 비운다.
+- 지표가 바뀐 구간(예: 표본 수 → 전체 색인 수)은 같은 선으로 잇지 않는다. `scripts/build_hub_view.py`의 `daily_series()`는 현재 누적값과 자릿수가 0.5~2배를 벗어난 스냅샷을 같은 지표로 보지 않고 제외한다.
+- `built_at`이 UTC인 원장은 화면에서 KST 날짜로 묶는다(같은 KST 날짜에 여러 빌드가 있으면 그날 마지막 값).
+
+**3) 허브 화면 적용 (`lets`)**
+
+- `index.html` — 상단 `14일 관측 수집량`에 `+N 전일 대비` 배지, 0건은 회색 막대, 막대 클릭 시 그날 값·증가량 리더. 서비스 행의 수집량 칸에 누적선 + 증가량 스파크라인, 행을 펼치면 `관측 원장 일별 기록 수` 차트.
+- `pulse.html` — 같은 14일 차트에 `+N 전일 대비`·0건 구분·클릭 리더, 서비스 표에 `14일 증가` 열(스파크라인). (기존 `.bar-area` 높이 규칙 누락으로 막대가 보이지 않던 결함도 함께 수정)
+- 서비스별 `series`는 `data/hub_view.json` → `services[].series.points`로 내려간다.
+
+**4) 서비스 관리 대시보드 (`admin/`) 공통 적용 현황**
+
+`data/admin/history.json`(빌드마다 하루 한 점)을 가진 서비스는 관리 화면 개요에 `누적 데이터 증가` 섹션이 자동으로 생긴다. KPI 카드의 증분도 `지난 빌드 대비` 대신 **KST 전일 대비**로 계산한다.
+
+| 저장소 | 관리 화면 일별 차트 | 비고 |
+|---|---|---|
+| `cart` | 적용 | 카탈로그·비교 품목·라임리 피드·트래킹 상품 |
+| `insu` | 적용 | 보험 문서·보험사·청구 규칙·금감원 공지 |
+| `asset` | 적용 | DART 공시·상장사 재무·임원·대량보유·부동산·원장 전체 |
+| `law` | 적용 | 판례·법령해석·법령 DB 등 |
+| `meat` | 적용 | 가격·KAMIS·분석 |
+| `pick` | 적용 | 프로필·출처 |
+| `metro` | 적용 | 이력이 없어 '추이 쌓는 중'으로 표시 |
+| `news` `people` `music` `culture` `camp` `cctv` `limery` `hair` | 다음 차수 | `data/admin/history.json` 생산이 먼저 필요(관리 원장을 만드는 빌드 단계 추가). 허브에서는 `series`로 이미 추이를 보여 준다. |
+
+**5) 검증 기준**
+
+- 1440px·390px에서 `document.scrollWidth == clientWidth`(가로 넘침 0), 콘솔 오류 0.
+- 데이터가 1점뿐이면 차트 대신 `추이를 쌓는 중` 문구를 보여 주고, 2점 이상이면 즉시 선을 그린다.
+- 값이 변하지 않은 구간은 선을 영역 가운데에 두고 막대를 회색으로 남겨 '수집이 멈춘 것'이 보이게 한다.

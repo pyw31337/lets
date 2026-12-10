@@ -305,6 +305,30 @@
     .trend-labels span { flex: 1; min-width: 0; }
     .trend-foot { margin-top: 8px; font-size: 10.5px; color: var(--faint); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
+    /* ---------- 누적 데이터 데일리 차트 (§20) ---------- */
+    .ldc { margin-top: 4px; }
+    .ldc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
+    .ldc-title { font-size: 11.5px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+    .ldc-now { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .ldc-delta { font-size: 10.5px; font-weight: 800; border-radius: 4px; padding: 0 5px; margin-left: 3px; }
+    .ldc-delta.up { color: var(--green); background: var(--green-soft); }
+    .ldc-delta.down { color: var(--red); background: var(--red-soft); }
+    .ldc-delta.flat { color: var(--muted); background: var(--gray-soft); }
+    .ldc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .ldc-bar, .ldc-dot { cursor: pointer; }
+    .ldc-bar:hover { opacity: .8 !important; }
+    .ldc-bar.is-picked { stroke: var(--ink); stroke-width: 1.2; stroke-opacity: .55; }
+    .ldc-dot.is-picked { stroke-width: 3; }
+    .ldc-read { font-size: 10.5px; color: var(--faint); margin-top: 2px; min-height: 14px; }
+    .ldc-empty { font-size: 11px; color: var(--faint); padding: 10px 0; }
+    .ldc-spark { display: block; margin-top: 3px; overflow: visible; }
+    .spark-wrap { display: flex; align-items: flex-end; gap: 6px; }
+    .spark-cap { font-size: 9.5px; color: var(--faint); }
+    .chart-live { margin-top: 6px; font-size: 10.5px; color: var(--faint); min-height: 14px; }
+    .trend-col.is-zero .trend-bar { background: var(--line-2); }
+    .trend-col.is-zero.today .trend-bar { background: #8fa6c8; }
+    .trend-col.is-empty .trend-bar { background: transparent; border-bottom: 1px dashed var(--line-3); }
+
     .qlist { margin-top: 16px; display: grid; gap: 0; }
     .qrow { padding: 10px 0 11px; border-bottom: 1px solid var(--line); }
     .qrow:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -476,6 +500,7 @@
     .detail-links a { color: var(--blue); text-decoration: none; }
     .detail-links a:hover { text-decoration: underline; }
     .detail-grid { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 34px; }
+    .detail-daily { margin: 6px 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); max-width: 720px; }
     .detail-grid h4 { font-size: 10.5px; font-weight: 800; color: var(--faint); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 8px; }
     .ev-line { display: grid; grid-template-columns: minmax(70px, .8fr) minmax(0, 1.3fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; }
     .ev-line:last-child { border-bottom: 0; }
@@ -842,7 +867,8 @@
             </div>
             <div class="trend" id="trendChart" role="img" aria-label="14일 관측 수집량 막대 그래프"></div>
             <div class="trend-labels mono" id="trendLabels"></div>
-            <div class="trend-foot"><span>막대 높이는 제곱근 축 · 오늘 막대는 진한 파랑</span><span id="trendRange" class="mono"></span></div>
+            <div class="trend-foot"><span>막대 높이는 제곱근 축 · 오늘 막대는 진한 파랑 · 수집 0건은 회색 막대</span><span id="trendRange" class="mono"></span></div>
+            <div class="chart-live mono" id="trendRead" aria-live="polite"></div>
           </div>
           <div>
             <div class="chart-head">
@@ -908,6 +934,7 @@
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   <input type="file" id="snapshotFileInput" style="display:none;" accept=".json" onchange="handleSnapshotFile(event)">
 
+  <script src="js/lets-daily-chart.js"></script>
   <script>
     /* ==========================================================
        Let's 허브 — 실데이터 운영 관제 (2026-12-07 디자인 개편)
@@ -932,6 +959,12 @@
     function num(v) { return (typeof v === 'number' && isFinite(v)) ? v.toLocaleString('ko-KR') : '—'; }
     function pct(v) { return (typeof v === 'number' && isFinite(v)) ? v.toFixed(1) + '%' : '—'; }
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function seriesRange(s) {
+      if (!s || !s.points || !s.points.length) return '';
+      var first = s.points[0], last = s.points[s.points.length - 1];
+      return '관측 원장 일별 기록 수 · ' + first.date + ' → ' + last.date
+        + (typeof last.delta === 'number' ? ' · 마지막 ' + (last.delta > 0 ? '+' : '') + num(last.delta) : '');
+    }
     function kst(iso, withTime) {
       if (!iso) return '—';
       var d = new Date(iso); if (isNaN(d)) return '—';
@@ -1051,6 +1084,7 @@
       renderHero();
       renderKpis();
       renderTrend();
+      bindTrendReadout();
       renderQuality();
       renderEvidenceGate();
       renderBanner();
@@ -1244,12 +1278,21 @@
       if (!rows.length) { $('trendChart').innerHTML = '<div class="chart-meta">관측 추이 없음</div>'; return; }
       var values = rows.map(function (r) { return typeof r.collected === 'number' ? r.collected : null; });
       var max = Math.max.apply(null, values.filter(function (v) { return v != null; }).concat([1]));
+      var deltas = [], prevVal = null;
+      values.forEach(function (v) {
+        if (v == null) { deltas.push(null); return; }
+        deltas.push(prevVal == null ? null : v - prevVal);
+        prevVal = v;
+      });
       $('trendChart').innerHTML = rows.map(function (r, i) {
         var v = values[i];
-        var h = v == null ? 2 : Math.max(3, Math.round(Math.sqrt(v / max) * 100));
+        var h = v == null ? 2 : v === 0 ? 2 : Math.max(3, Math.round(Math.sqrt(v / max) * 100));
         var today = i === rows.length - 1 ? ' today' : '';
-        var label = r.date + ' · ' + (v == null ? '관측 없음' : num(v) + '건');
-        return '<div class="trend-col' + today + '" title="' + esc(label) + '"><div class="trend-bar" style="height:' + h + '%"></div></div>';
+        var zero = v === 0 ? ' is-zero' : v == null ? ' is-empty' : '';
+        var d = deltas[i];
+        var dText = d == null ? '' : ' · ' + (d > 0 ? '+' : '') + num(d);
+        var label = r.date + ' · ' + (v == null ? '관측 없음' : num(v) + '건' + dText);
+        return '<div class="trend-col' + today + zero + '" tabindex="0" role="button" data-date="' + esc(r.date) + '" data-count="' + (v == null ? '' : v) + '" data-delta="' + (d == null ? '' : d) + '" title="' + esc(label) + '"><div class="trend-bar" style="height:' + h + '%"></div></div>';
       }).join('');
       var peak = rows.reduce(function (a, b) { return (b.collected || 0) > (a.collected || 0) ? b : a; }, rows[0]);
       var peakIdx = rows.indexOf(peak), lastIdx = rows.length - 1;
@@ -1261,12 +1304,45 @@
           col.insertBefore(sp, col.firstChild);
         }
       });
-      $('trendPeak').textContent = '최고 ' + num(peak.collected) + '건 · ' + peak.date;
+      var lastDelta = deltas[lastIdx];
+      $('trendPeak').innerHTML = (lastDelta == null ? '' : '<b style="font-weight:800;color:' + (lastDelta > 0 ? 'var(--green)' : lastDelta < 0 ? 'var(--red)' : 'var(--muted)') + '">전일 대비 ' + (lastDelta > 0 ? '+' : '') + num(lastDelta) + '건</b> · ')
+        + '최고 ' + num(peak.collected) + '건 (' + esc(peak.date.slice(5)) + ')';
       $('trendRange').textContent = rows[0].date.slice(5) + ' → ' + rows[rows.length - 1].date.slice(5);
       var labelRows = [rows[0], rows[Math.floor(rows.length / 2)], rows[rows.length - 1]];
       $('trendLabels').innerHTML = labelRows.map(function (r, i) {
         return '<span style="text-align:' + (i === 0 ? 'left' : i === 1 ? 'center' : 'right') + ';">' + esc(r.date.slice(5)) + '</span>';
       }).join('');
+      var zeroDays = values.filter(function (v) { return v === 0; }).length;
+      var emptyDays = values.filter(function (v) { return v == null; }).length;
+      var live = $('trendRead');
+      if (live && !live.textContent) {
+        live.textContent = '최근 관측 ' + rows[lastIdx].date + ' · ' + num(values[lastIdx]) + '건'
+          + (lastDelta == null ? '' : ' (' + (lastDelta > 0 ? '+' : '') + num(lastDelta) + ' 전일 대비)')
+          + (zeroDays ? ' · 0건 ' + zeroDays + '일' : '') + (emptyDays ? ' · 미보고 ' + emptyDays + '일' : '');
+      }
+    }
+
+    function bindTrendReadout() {
+      var box = $('trendChart');
+      if (!box || box.__bound) return;
+      box.__bound = true;
+      var read = function (col) {
+        if (!col || !col.getAttribute) return;
+        var count = col.getAttribute('data-count');
+        if (count === '') return;
+        var delta = col.getAttribute('data-delta');
+        $('trendRead').textContent = col.getAttribute('data-date') + ' · ' + num(Number(count)) + '건'
+          + (delta === '' ? ' · 비교 없음' : ' · ' + (Number(delta) > 0 ? '+' : '') + num(Number(delta)) + '건');
+      };
+      box.addEventListener('click', function (ev) {
+        var col = ev.target.closest ? ev.target.closest('.trend-col') : null;
+        read(col);
+      });
+      box.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        ev.preventDefault();
+        read(ev.target.closest ? ev.target.closest('.trend-col') : null);
+      });
     }
 
     function renderQuality() {
@@ -1422,9 +1498,15 @@
         var inc = '';
         if (s.increment != null) {
           var cls = s.increment > 0 ? 'inc-up' : s.increment < 0 ? 'inc-down' : 'inc-zero';
-          inc = '<div class="vol-sub"><span class="' + cls + ' mono" title="' + esc(s.increment_basis || '') + '">' + (s.increment > 0 ? '+' : '') + num(s.increment) + '</span>' + (s.increment === 0 ? ' · 신규 없음' : ' · 증분') + '</div>';
+          var basis = s.increment_basis || '';
+          var basisWord = /전일 대비/.test(basis) ? ' · 전일 대비'
+            : /직전 관측 대비/.test(basis) ? ' · 직전 관측 대비'
+              : /오늘 관측/.test(basis) ? ' · 오늘 누적' : ' · 증분';
+          inc = '<div class="vol-sub"><span class="' + cls + ' mono" title="' + esc(basis) + '">' + (s.increment > 0 ? '+' : '') + num(s.increment) + '</span>' + (s.increment === 0 ? ' · 신규 없음' : basisWord) + '</div>';
         } else inc = '<div class="vol-sub">증분 미보고</div>';
-        volume = '<div class="vol-main mono">' + num(s.count) + '<span class="vol-unit">건</span></div>' + inc;
+        var spark = (window.LetsDailyChart && s.series) ? LetsDailyChart.spark(s.series.points, { width: 78, height: 22, unit: '건' }) : '';
+        if (spark) spark = '<div class="spark-wrap" title="' + esc(seriesRange(s.series)) + '">' + spark + '</div>';
+        volume = '<div class="vol-main mono">' + num(s.count) + '<span class="vol-unit">건</span></div>' + inc + spark;
       } else {
         volume = '<div class="vol-main" style="color:var(--faint);font-weight:700;">미보고</div><div class="vol-sub">실행 증거만 있음</div>';
       }
@@ -1509,8 +1591,14 @@
         return '<div class="log-row mono"><span>' + esc(kstShort(l.at)) + '</span><span>' + esc(l.actionLabel || l.action) + '</span><span class="' + (l.ok ? 'inc-up' : 'inc-down') + '">' + esc(l.result || '') + '</span></div>';
       }).join('') : '<div class="ops-note">이 브라우저에서 보낸 제어 기록이 없습니다.</div>';
 
+      var daily = '';
+      if (window.LetsDailyChart && s.series && (s.series.points || []).length >= 2) {
+        daily = '<div class="detail-daily">' + LetsDailyChart.chart(s.series.points, { label: '관측 원장 일별 기록 수', unit: '건' })
+          + '<p class="ops-note" style="margin-top:2px;">각 서비스의 관측 원장(data/observability/latest.json)이 보고한 기록 수입니다. 보고가 없는 날은 비워 두고 선을 이어 그립니다.</p></div>';
+      }
       return '<div class="svc-detail" onclick="event.stopPropagation()">'
         + '<div class="detail-links">' + links.join('') + '</div>'
+        + daily
         + '<div class="detail-grid">'
         + '<div><h4>증거</h4>' + evidence + '</div>'
         + '<div><h4>단계별 원장</h4>' + stages + '</div>'
