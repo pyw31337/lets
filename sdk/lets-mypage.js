@@ -49,7 +49,7 @@
      quick : 그 서비스 안에서만 여는 바로가기(다른 서비스 주소는 넣지 않는다)
      extra : 그 서비스 고유의 블록(있을 때만). 아래 EXT 에 함수로 둔다. */
   const CONF = {
-    lets:    { quick: [['허브 홈', './']] },
+    lets:    { quick: [] },
     asset:   { quick: [['내 자산관리', '#/me'], ['관심 종목', '#/watch'], ['종목 비교', 'compare.html']], extra: 'asset' },
     art:     { quick: [['내 컬렉션', 'collection.html'], ['내 액자', 'settings.html'], ['액자모드', 'frame.html']] },
     cart:    { quick: [['장바구니·관심', 'my/'], ['가격 트래커', 'tracker/'], ['내 취향', 'taste.html'], ['카트 허브', 'hub/']] },
@@ -315,16 +315,16 @@
     const url = x.target_url || '';
     const img = x.image || x.image_url || '';
     const at = x.at || x.created_at || x.updated_at || x.viewed_at || '';
-    const label = { like: '좋아요', view: '최근 본', comment: '메모', pref_up: '추천해요', pref_down: '별로예요', alert: '알림' }[kind] || '';
+    /* 탭이 이미 무엇인지 말하므로 행마다 종류를 또 쓰지 않는다(취향만 추천/별로 구분) */
+    const label = { pref_up: '추천해요', pref_down: '별로예요' }[kind] || '';
     const icon = { like: 'heart', view: 'clock', comment: 'note', pref_up: 'thumbUp', pref_down: 'thumbDown', alert: 'bell' }[kind] || 'clock';
-    const inner = `<span class="mp-th">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : svg(icon)}</span>
-      <span class="mp-tx"><span class="mp-k">${label}</span><b>${esc(title)}</b>${sub ? `<span class="mp-sub">${esc(sub)}</span>` : ''}</span>
-      <time>${fmt(at)}</time>`;
     const del = kind === 'comment' && x.id ? `<button type="button" class="mp-del" data-cdel="${esc(x.id)}">지우기</button>`
       : kind === 'like' && x.item ? `<button type="button" class="mp-del" data-ldel="${esc(x.item)}">빼기</button>` : '';
-    const body = url ? `<a class="mp-row" href="${esc(url)}">${inner}${del}</a>`
-      : `<div class="mp-row">${inner}${del}</div>`;
-    return `<li>${body}</li>`;
+    const inner = `<span class="mp-th">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : svg(icon)}</span>
+      <span class="mp-tx">${label ? `<span class="mp-k">${label}</span>` : ''}<b>${esc(title)}</b>${sub ? `<span class="mp-sub">${esc(sub)}</span>` : ''}</span>
+      <span class="mp-rt"><time>${fmt(at)}</time>${del}</span>`;
+    return url ? `<li><a class="mp-row" href="${esc(url)}">${inner}</a></li>`
+      : `<li><div class="mp-row">${inner}</div></li>`;
   }
 
   function emptyHtml(tab) {
