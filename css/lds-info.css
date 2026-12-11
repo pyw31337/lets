@@ -11,6 +11,7 @@
   background: transparent; color: var(--lds-text-faint, #8b93a1);
   font: 700 11px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0;
   font-style: normal; cursor: pointer; vertical-align: middle;
+  font-size: 0; /* ⓘi 이중 렌더링 방지: 버튼 안의 텍스트 "i"를 숨기고 ::before가 그리는 동그라미 i만 보인다. ::before는 자체 font-size:10px를 가지므로 영향받지 않는다. */
   -webkit-tap-highlight-color: transparent;
 }
 .lds-info::before {
