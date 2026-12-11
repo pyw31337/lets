@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-11T04:48:20+00:00",
+ "generated_at": "2026-12-11T21:59:06+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-11T03:48:48+00:00",
-   "age_hours": 1.0,
+   "generated_at": "2026-12-11T13:44:00+00:00",
+   "age_hours": 8.3,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -20,12 +20,37 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 66591,
-     "unit": "명"
+     "value": 66584,
+     "unit": null
+    },
+    {
+     "label": "사진이 있는 프로필",
+     "value": 9594,
+     "unit": null
+    },
+    {
+     "label": "기록 타임라인",
+     "value": 11923,
+     "unit": null
+    },
+    {
+     "label": "직위·정당을 채운 인물",
+     "value": 20995,
+     "unit": null
+    },
+    {
+     "label": "중복 후보",
+     "value": 408,
+     "unit": null
+    },
+    {
+     "label": "정보 부족 프로필",
+     "value": 2978,
+     "unit": null
     }
    ],
    "datasets": {
-    "total": 0,
+    "total": 11,
     "empty": 0,
     "stale": 0,
     "missing": 0
@@ -45,7 +70,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-11T10:34:44.571171+09:00",
+    "last_success_at": "2026-12-11T22:27:04.436887+09:00",
     "stages": {
      "collect": "success",
      "analyze": "observed",
@@ -53,7 +78,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 216692379
+   "storage_bytes": 220556736
   },
   {
    "id": "asset",
@@ -64,11 +89,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-11T00:47:19+00:00",
-   "age_hours": 4.0,
-   "level": "ok",
+   "generated_at": "2026-12-11T20:55:40+00:00",
+   "age_hours": 1.1,
+   "level": "attn",
    "high": 0,
-   "medium": 0,
+   "medium": 1,
    "low": 1,
    "kpis": [
     {
@@ -83,7 +108,7 @@
     },
     {
      "label": "임원·대량보유 보고",
-     "value": 955,
+     "value": 931,
      "unit": "건"
     },
     {
@@ -93,7 +118,7 @@
     },
     {
      "label": "아파트 단지",
-     "value": 31452,
+     "value": 31477,
      "unit": "곳"
     },
     {
@@ -105,10 +130,16 @@
    "datasets": {
     "total": 13,
     "empty": 0,
-    "stale": 0,
+    "stale": 1,
     "missing": 0
    },
    "issues": [
+    {
+     "severity": "medium",
+     "key": "stale-lawyers",
+     "title": "전관 변호사 원장 갱신이 늦어요",
+     "detail": "마지막 커밋 117시간 전 (기대 주기 72시간)"
+    },
     {
      "severity": "low",
      "key": "analyze-quality",
@@ -117,7 +148,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-10T10:37:16.897492+00:00",
+    "last_success_at": "2026-12-11T13:31:51.207760+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -126,7 +157,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 165356344
+   "storage_bytes": 171286290
   },
   {
    "id": "law",
@@ -137,11 +168,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-10T22:41:31+00:00",
-   "age_hours": 6.1,
+   "generated_at": "2026-12-11T15:04:50+00:00",
+   "age_hours": 6.9,
    "level": "attn",
    "high": 0,
-   "medium": 1,
+   "medium": 4,
    "low": 0,
    "kpis": [
     {
@@ -173,15 +204,33 @@
    "datasets": {
     "total": 11,
     "empty": 0,
-    "stale": 0,
+    "stale": 3,
     "missing": 0
    },
    "issues": [
     {
      "severity": "medium",
+     "key": "stale-bills",
+     "title": "국회 법안(열린국회정보) 갱신이 늦어요",
+     "detail": "마지막 커밋 59시간 전 (기대 주기 36시간)"
+    },
+    {
+     "severity": "medium",
+     "key": "stale-lawgo",
+     "title": "법제처 최신 판례(동기화) 갱신이 늦어요",
+     "detail": "마지막 커밋 59시간 전 (기대 주기 36시간)"
+    },
+    {
+     "severity": "medium",
+     "key": "stale-precedents",
+     "title": "판례 모음(precedents_db) 갱신이 늦어요",
+     "detail": "마지막 커밋 59시간 전 (기대 주기 36시간)"
+    },
+    {
+     "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 42시간 전"
+     "detail": "마지막 관측 59시간 전"
     }
    ],
    "pipeline": {
@@ -193,7 +242,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 301627128
+   "storage_bytes": 301639012
   },
   {
    "id": "insu",
@@ -204,8 +253,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-10T22:37:43+00:00",
-   "age_hours": 6.2,
+   "generated_at": "2026-12-11T15:00:53+00:00",
+   "age_hours": 7.0,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -240,7 +289,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-10T07:20:33.640042+00:00",
+    "last_success_at": "2026-12-11T08:51:22.506970+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -248,7 +297,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 180394199
+   "storage_bytes": 189644152
   },
   {
    "id": "art",
@@ -259,8 +308,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-11T02:18:48+00:00",
-   "age_hours": 2.5,
+   "generated_at": "2026-12-11T15:17:37+00:00",
+   "age_hours": 6.7,
    "level": "attention",
    "high": 1,
    "medium": 4,
@@ -277,7 +326,7 @@
      "severity": "high",
      "key": "r2-full",
      "title": "R2 저장 한도 80% 초과",
-     "detail": "84.7% 사용"
+     "detail": "92.2% 사용"
     },
     {
      "severity": "medium",
@@ -295,13 +344,13 @@
      "severity": "medium",
      "key": "docent-gap",
      "title": "한국어 해설이 없는 작품",
-     "detail": "해설 보유율 12.5% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
+     "detail": "해설 보유율 14.1% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
     },
     {
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1079MB"
+     "detail": "1117MB"
     },
     {
      "severity": "low",
@@ -319,7 +368,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 1078919057
+   "storage_bytes": 1116908977
   },
   {
    "id": "news",
@@ -339,8 +388,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-11T04:07:12+00:00",
-   "age_hours": 0.7,
+   "generated_at": "2026-12-11T21:48:00+00:00",
+   "age_hours": 0.2,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -348,7 +397,7 @@
    "kpis": [
     {
      "label": "가격 기록",
-     "value": 841,
+     "value": 852,
      "unit": "건"
     },
     {
@@ -368,7 +417,7 @@
     },
     {
      "label": "오늘 늘어난 기록",
-     "value": 12,
+     "value": 11,
      "unit": "건"
     }
    ],
@@ -383,11 +432,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 195시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 213시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-11T04:06:51.794646+00:00",
+    "last_success_at": "2026-12-11T18:47:58.334736+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -396,7 +445,7 @@
      "kamis": "stale"
     }
    },
-   "storage_bytes": 3670586
+   "storage_bytes": 3674910
   },
   {
    "id": "metro",
@@ -407,8 +456,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-10T23:23:43+00:00",
-   "age_hours": 5.4,
+   "generated_at": "2026-12-11T21:55:28+00:00",
+   "age_hours": 0.1,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -446,7 +495,7 @@
      "severity": "high",
      "key": "stale-facilities-live",
      "title": "지하철 편의시설 실시간 상태 갱신이 늦어요",
-     "detail": "마지막 커밋 190시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 213시간 전 (기대 주기 36시간)"
     },
     {
      "severity": "medium",
@@ -456,7 +505,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-10T07:45:52.371659+00:00",
+    "last_success_at": "2026-12-11T09:19:46.129152+00:00",
     "stages": {
      "collect": "success",
      "analyze": "not_started",
@@ -464,7 +513,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 370250480
+   "storage_bytes": 370252408
   },
   {
    "id": "cart",
@@ -475,11 +524,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-10T22:39:10+00:00",
-   "age_hours": 6.2,
+   "generated_at": "2026-12-11T15:02:41+00:00",
+   "age_hours": 6.9,
    "level": "attn",
    "high": 0,
-   "medium": 1,
+   "medium": 2,
    "low": 0,
    "kpis": [
     {
@@ -506,7 +555,7 @@
    "datasets": {
     "total": 5,
     "empty": 0,
-    "stale": 1,
+    "stale": 2,
     "missing": 0
    },
    "issues": [
@@ -514,11 +563,17 @@
      "severity": "medium",
      "key": "stale-rivals",
      "title": "라이벌 가격 비교(다나와) 갱신이 늦어요",
-     "detail": "마지막 커밋 478시간 전 (기대 주기 168시간)"
+     "detail": "마지막 커밋 447시간 전 (기대 주기 168시간)"
+    },
+    {
+     "severity": "medium",
+     "key": "stale-tracker",
+     "title": "가격 트래커(data.json) 갱신이 늦어요",
+     "detail": "마지막 커밋 63시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-10T07:53:19.433981+00:00",
+    "last_success_at": "2026-12-11T09:24:59.158529+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -526,7 +581,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 33480745
+   "storage_bytes": 33636400
   },
   {
    "id": "pick",
@@ -537,8 +592,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-10T22:54:03+00:00",
-   "age_hours": 5.9,
+   "generated_at": "2026-12-11T15:13:51+00:00",
+   "age_hours": 6.8,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -571,7 +626,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 190시간 전"
+     "detail": "마지막 관측 207시간 전"
     }
    ],
    "pipeline": {
@@ -583,7 +638,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 12503292
+   "storage_bytes": 12507842
   },
   {
    "id": "culture",
@@ -594,8 +649,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-10T07:38:41+00:00",
-   "age_hours": 21.2,
+   "generated_at": "2026-12-11T09:15:13+00:00",
+   "age_hours": 12.7,
    "level": "attn",
    "high": 0,
    "medium": 5,
@@ -608,12 +663,12 @@
     },
     {
      "label": "7일 내 종료",
-     "value": 954,
+     "value": 942,
      "unit": "건"
     },
     {
      "label": "30일 내 종료",
-     "value": 3465,
+     "value": 3466,
      "unit": "건"
     },
     {
@@ -638,7 +693,7 @@
      "severity": "low",
      "key": "past",
      "title": "종료일이 지난 일정이 게시되고 있어요",
-     "detail": "99건 — 생성 단계의 종료일 필터를 통과한 항목이에요."
+     "detail": "186건 — 생성 단계의 종료일 필터를 통과한 항목이에요."
     },
     {
      "severity": "medium",
@@ -668,11 +723,11 @@
      "severity": "medium",
      "key": "health-stale",
      "title": "수집기 상태 리포트가 오래됐어요",
-     "detail": "마지막 생성 106일 전 — 수집기 신선도를 이 값으로 판단할 수 없어요."
+     "detail": "마지막 생성 107일 전 — 수집기 신선도를 이 값으로 판단할 수 없어요."
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-10T07:38:41.609988+00:00",
+    "last_success_at": "2026-12-11T09:15:13.050025+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -700,8 +755,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-09T00:02:34+00:00",
-   "age_hours": 52.8,
+   "generated_at": "2026-12-11T06:19:04+00:00",
+   "age_hours": 15.7,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -709,22 +764,22 @@
    "kpis": [
     {
      "label": "카탈로그 카메라",
-     "value": 20454,
+     "value": 20643,
      "unit": "대"
     },
     {
      "label": "최근 앱 내 재생 확인",
-     "value": 15045,
+     "value": 15142,
      "unit": "대"
     },
     {
      "label": "카나리 검사",
-     "value": 66,
+     "value": 65,
      "unit": "대"
     },
     {
      "label": "카나리 실패",
-     "value": 15,
+     "value": 9,
      "unit": "대"
     },
     {
@@ -744,35 +799,35 @@
      "severity": "low",
      "key": "dup-urls",
      "title": "같은 재생주소를 쓰는 카메라",
-     "detail": "46건 — 한 스트림이 여러 이름으로 중복 등록됐을 수 있어요."
+     "detail": "55건 — 한 스트림이 여러 이름으로 중복 등록됐을 수 있어요."
     },
     {
      "severity": "high",
      "key": "bad-url",
      "title": "재생주소가 비었거나 형식이 잘못된 카메라",
-     "detail": "312건 — 재생할 수 없는 목록이에요."
+     "detail": "276건 — 재생할 수 없는 목록이에요."
     },
     {
      "severity": "low",
      "key": "placeholder-url",
      "title": "주소에 빈 값(null·%25)이 섞인 카메라",
-     "detail": "277건 — 원천 데이터의 인코딩 오류로 보여요."
+     "detail": "283건 — 원천 데이터의 인코딩 오류로 보여요."
     },
     {
      "severity": "high",
      "key": "canary",
      "title": "핵심 카나리 재생이 실패하고 있어요",
-     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 66대 중 실패 15대"
+     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 65대 중 실패 9대"
     },
     {
      "severity": "medium",
      "key": "region-fail",
      "title": "절반 이상 실패한 지역이 있어요",
-     "detail": "dokdo 100%, daejeon 50%"
+     "detail": "dokdo 100%, jeju 50%"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-09T00:02:34.051523+00:00",
+    "last_success_at": "2026-12-11T06:19:04.315980+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -791,8 +846,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-10T07:43:21+00:00",
-   "age_hours": 21.1,
+   "generated_at": "2026-12-11T09:18:20+00:00",
+   "age_hours": 12.7,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -805,12 +860,12 @@
     },
     {
      "label": "앞으로 열리는 일정",
-     "value": 4082,
+     "value": 4003,
      "unit": "건"
     },
     {
      "label": "7일 내 종료",
-     "value": 842,
+     "value": 835,
      "unit": "건"
     },
     {
@@ -820,7 +875,7 @@
     },
     {
      "label": "종료 지난 일정",
-     "value": 3126,
+     "value": 3205,
      "unit": "건"
     },
     {
@@ -840,7 +895,7 @@
      "severity": "low",
      "key": "expired-culture-performances.json",
      "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "3100건 / 앞으로 열리는 3599건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "3176건 / 앞으로 열리는 3523건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "low",
@@ -852,7 +907,7 @@
      "severity": "low",
      "key": "expired-culture-sports.json",
      "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "6건 / 앞으로 열리는 399건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "9건 / 앞으로 열리는 396건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "low",
@@ -874,7 +929,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-10T07:43:20.859356+00:00",
+    "last_success_at": "2026-12-11T09:18:20.080987+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -898,7 +953,7 @@
   "services": 15,
   "with_status": 12,
   "without_status": 3,
-  "attention": 10,
+  "attention": 11,
   "high": 5
  }
 }
