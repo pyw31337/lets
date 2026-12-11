@@ -3,7 +3,7 @@
 
   python3 install.py <저장소 경로> --service services/<id>.json [--admin-dir admin] [--data-prefix ""] [--pages pages.yml]
 
-복사하는 것: <admin-dir>/{index.html,admin.css,admin.js,auth.js,service.json}, scripts/admin_status.py, .github/workflows/admin-status.yml
+복사하는 것: <admin-dir>/{index.html,admin.css,admin.js,service.json}, scripts/admin_status.py, .github/workflows/admin-status.yml
 service.json 이 서비스마다 다른 유일한 파일이다(자료 경로·주기·KPI·링크).
 """
 import argparse, json, shutil
@@ -24,7 +24,7 @@ def main():
     target, cfg = Path(a.target), json.loads(Path(a.service).read_text(encoding="utf-8"))
     admin = target / a.admin_dir
     admin.mkdir(parents=True, exist_ok=True)
-    for name in ("admin.css", "admin.js", "auth.js"):
+    for name in ("admin.css", "admin.js"):
         shutil.copyfile(HERE / "template/admin" / name, admin / name)
     html = (HERE / "template/admin/index.html").read_text(encoding="utf-8").replace("__NAME__", cfg["name"]).replace("__V__", V)
     (admin / "index.html").write_text(html, encoding="utf-8")
