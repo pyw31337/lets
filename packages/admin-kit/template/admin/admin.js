@@ -270,7 +270,7 @@
     const hubCard = hub
       ? card("허브가 보는 " + S.service_name, esc(kst(HUB.generated_at, true)) + " 집계 (" + esc(ago(HUB.generated_at)) + ")", '<div style="font-size:22px;font-weight:700;margin:16px 0 4px;letter-spacing:-.03em">' + dot(hub.status === "healthy" ? "ok" : "warn") + esc(hub.label || hub.status) + '</div><p style="font-size:14px;color:var(--ink2)">' + esc(hub.detail || "") + '</p><dl class="kv" style="margin-top:18px"><dt>다음 조치(허브 제안)</dt><dd>' + esc(hub.next || "—") + "</dd><dt>열린 이슈</dt><dd>" + num(hub.open_issues) + "건</dd></dl>")
       : card("허브가 보는 " + S.service_name, "", '<p class="empty">허브 파일을 불러오지 못했거나 이 서비스 항목이 아직 없어요. <a class="link" target="_blank" rel="noopener" href="' + esc(h.hub_url) + '">렛츠허브 열기</a></p>');
-    const eps = [["허브가 읽는 관측 원장", h.observability_url, "수집·분석·품질·배포 단계와 건수"], ["관리 상태 JSON (이 화면의 원본)", h.status_url, "KPI·자료 현황·점검 항목·저장소. 공개 읽기 전용"], ["관리 화면", h.admin_url, "Cloudflare Access로 보호되는 관리자 화면"], ["렛츠허브 관제", h.hub_url, "전체 서비스 운영 현황"]].concat(S.feeds || []);
+    const eps = [["허브가 읽는 관측 원장", h.observability_url, "수집·분석·품질·배포 단계와 건수"], ["관리 상태 JSON (이 화면의 원본)", h.status_url, "KPI·자료 현황·점검 항목·저장소. 공개 읽기 전용"], ["관리 화면", h.admin_url, "Cloudflare Access 뒤의 관리 화면"], ["렛츠허브 관제", h.hub_url, "전체 서비스 운영 현황"]].concat(S.feeds || []);
     const ep = eps.map((e) => '<div class="ep"><div><b>' + esc(e[0]) + "</b><code>" + esc(e[1]) + '</code><div style="font-size:12px;color:var(--mute);margin-top:3px">' + esc(e[2]) + '</div></div><div class="acts"><button class="link" data-copy="' + esc(e[1]) + '">복사</button><a class="link" target="_blank" rel="noopener" href="' + esc(e[1]) + '">열기</a></div></div>').join("");
     return head("연동", "허브와 이어지는 데이터", "렛츠허브는 서비스마다 <code>data/observability/latest.json</code> 과 <code>data/admin/status.json</code> 을 읽어 운영 현황을 만들어요.")
       + '<div class="grid g2">' + card("허브 원장 계약 점검", "", chk) + hubCard + "</div>"
@@ -302,7 +302,7 @@
     $("#rail").innerHTML = '<div class="grp">운영</div>' + ROUTES.map((x) => '<a href="#/' + x[0] + '" class="' + (x[0] === r ? "on" : "") + '"' + (x[0] === r ? ' aria-current="page"' : "") + ">" + x[1] + (x[0] === "quality" && nIssues ? '<span class="n">' + nIssues + "</span>" : "") + "</a>").join("")
       + '<div class="grp">바로가기</div><a class="ext" target="_blank" rel="noopener" href="../">사이트 보기</a><a class="ext" target="_blank" rel="noopener" href="' + esc(S.links.actions) + '">Actions</a><a class="ext" target="_blank" rel="noopener" href="' + esc(S.hub.hub_url) + '">렛츠허브</a>';
     $("#topMeta").innerHTML = "<span>빌드 <b>" + esc(ago(S.build.built_at)) + "</b></span><span>읽기 전용</span>";
-    $("#main").innerHTML = V[r]() + '<p class="foot">이 화면의 수치는 빌드가 남긴 실측 파일(data/admin/status.json)과 GitHub·렛츠허브의 공개 파일을 그대로 보여 줘요. 수정 기능과 비밀값은 없어요. 이 화면은 Cloudflare Access(구글 로그인)로 보호돼요.</p>';
+    $("#main").innerHTML = V[r]() + '<p class="foot">이 화면의 수치는 빌드가 남긴 실측 파일(data/admin/status.json)과 GitHub·렛츠허브의 공개 파일을 그대로 보여 줘요. 수정 기능과 비밀값은 없어요. 이 화면은 Cloudflare Access(구글 로그인)뒤에서만 열려요.</p>';
     document.title = ROUTES.filter((x) => x[0] === r)[0][1] + " · 관리 · " + S.service_name;
     const chips = $("#wfChips");
     if (chips) chips.addEventListener("click", (e) => { const b = e.target.closest("[data-wf]"); if (!b) return; sessionStorage.setItem(KEY + "_wf", b.getAttribute("data-wf")); render(); });
@@ -317,10 +317,10 @@
   $("#main").addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (!b) return; if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute("data-copy")); b.textContent = "복사됨"; setTimeout(() => { b.textContent = "복사"; }, 1400); });
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
-  /* Cloudflare Access 뒤에서 동작한다. 이 파일은 lets-admin Worker가 서빙한다.
-     기기별 화면 잠금은 제거했다. */
-  var btnOut = document.querySelector("#btnOut");
-  if (btnOut) btnOut.addEventListener("click", function () { location.href = "/"; });
+  /* ---------------- 새로고침 (잠금 없음: 이 화면은 Cloudflare Access 뒤에서만 열린다) */
+     
+  
+  
   var btnRefresh = document.querySelector("#btnRefresh");
   if (btnRefresh) btnRefresh.addEventListener("click", function () {
     var mn = document.querySelector("#main");
