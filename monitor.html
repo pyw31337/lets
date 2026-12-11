@@ -320,7 +320,7 @@
     return '<div class="svc ' + cls + '"><h3><span>' + esc(s.name) + "</span>" + tag + "</h3>"
       + '<div class="meta"><span>마지막 실행 <b>' + esc(runInfo) + '</b></span><span>원장 <b>' + esc(s.observed_at ? ago(s.observed_at) : "관측 없음") + '</b></span>' + (s.open_issues != null ? '<span>열린 이슈 <b>' + num(s.open_issues) + '</b></span>' : "") + '</div>'
       + std + kv + (a ? seg(a.datasets) : "") + iss + note + controls
-      + '<div class="acts">' + (a ? '<a href="' + esc(a.admin_url) + '" target="_blank" rel="noopener">관리 화면 ↗</a>' : "") + '<a href="' + esc(s.repo) + '" target="_blank" rel="noopener">저장소 ↗</a><a href="' + esc(s.actions_url) + '" target="_blank" rel="noopener">Actions ↗</a>' + (s.observability_url ? '<a href="' + esc(s.observability_url) + '" target="_blank" rel="noopener">원장 ↗</a>' : "") + "</div></div>";
+      + '<div class="acts">' + (a ? '<a href="' + esc(a.admin_url) + '" target="_blank" rel="noopener">관리 화면 ↗</a>' : "") + '<a href="' + esc(s.repo.indexOf('http') === 0 ? s.repo : 'https://github.com/' + s.repo) + '" target="_blank" rel="noopener">저장소 ↗</a><a href="' + esc(s.actions_url) + '" target="_blank" rel="noopener">Actions ↗</a>' + (s.observability_url ? '<a href="' + esc(s.observability_url) + '" target="_blank" rel="noopener">원장 ↗</a>' : "") + "</div></div>";
   }
   function renderKpis(rows) {
     var hub = S.hub || {}, sum = hub.summary || {};
