@@ -1,4 +1,4 @@
-/* 렛츠 통합 계정·활동 SDK — lets-auth.js (v2 · 2026-12-08)
+/* 렛츠 통합 계정·활동 SDK — lets-auth.js (v2 · 2026-12-11)
    ────────────────────────────────────────────────────────────────────────
    pyw31337.github.io 의 모든 렛츠 서비스가 이 파일 하나로 함께 쓴다.
      <script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso2"></script>
@@ -21,13 +21,37 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261211b';
+  const VERSION = '20261211d';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
     asset: '렛츠에셋', music: '렛츠뮤직', art: '렛츠아트', calendar: '렛츠캘린더', cctv: '렛츠뷰',
     culture: '렛츠컬처', camp: '렛츠캠핑', meat: '렛츠미트', pick: '렛츠픽', hair: '렛츠헤어',
     all: '포트폴리오', cart: '렛츠카트', metro: '렛츠메트로',
+  };
+
+  /* 서비스별 마이페이지 '페이지'(2026-12-11 사용자 지시)
+     모달·바텀시트가 아니라 서비스마다 자기 마이페이지 페이지로 이동한다.
+     그 페이지는 lets-mypage.js 가 그리고, 자기 서비스 기록(?app=)만 보여 준다. */
+  const MY_PAGE = {
+    lets: 'https://pyw31337.github.io/lets/me.html',
+    asset: 'https://pyw31337.github.io/asset/me.html',
+    art: 'https://pyw31337.github.io/art/me.html',
+    cart: 'https://pyw31337.github.io/cart/me.html',
+    insu: 'https://pyw31337.github.io/insu/me.html',
+    law: 'https://pyw31337.github.io/law/me.html',
+    news: 'https://pyw31337.github.io/news/me.html',
+    people: 'https://pyw31337.github.io/people/me.html',
+    music: 'https://pyw31337.github.io/music/me.html',
+    culture: 'https://pyw31337.github.io/culture/me.html',
+    camp: 'https://pyw31337.github.io/camp/me.html',
+    cctv: 'https://pyw31337.github.io/cctv/me.html',
+    hair: 'https://pyw31337.github.io/hair/me.html',
+    pick: 'https://pyw31337.github.io/pick/me.html',
+    meat: 'https://pyw31337.github.io/meat/me.html',
+    metro: 'https://pyw31337.github.io/metro/me.html',
+    all: 'https://pyw31337.github.io/all/me.html',
+    calendar: 'https://pyw31337.github.io/calendar/me.html',
   };
 
   /* 서비스별 '내 화면' — 마이페이지 안에서 바로 연다 */
@@ -856,6 +880,8 @@
   }
 
   function autoMount() {
+    /* 마이페이지 페이지처럼 자기 머리말을 직접 그리는 화면은 통합 바를 붙이지 않는다 */
+    if (document.documentElement.hasAttribute('data-lets-nobar')) return true;
     if (document.querySelector('[data-lets-account]')) { paintBar(); return true; }
     let host = null;
     const trySel = (sel) => {
@@ -909,6 +935,8 @@
     setTimeout(() => m.remove(), 220);
     searchEls = null;
     if (modalCleanup) { modalCleanup(); modalCleanup = null; }
+    /* 로그인하지 않고 로그인 창을 닫았으면 '로그인 뒤 마이페이지로' 표시를 버린다 */
+    if (!A.user) sstore.set('lets.auth.next.v1', '');
     A.emit('panel', false);
   }
   A.closePanel = closePanel;
@@ -946,16 +974,33 @@
     renderShell(s);
   }
   A.openPanel = openPanel;
-  /* 마이페이지 — 각 서비스의 마이페이지 '페이지'로 이동한다. SERVICE_LINKS에 없는 서비스는 모달 폴백. */
+  /* 마이페이지 — 각 서비스의 마이페이지 '페이지'로 이동한다(모달 금지 · 2026-12-11).
+     · 로그인 상태: 그 서비스의 마이페이지 페이지로 바로 간다. 이미 그 페이지면 아무것도 띄우지 않는다.
+     · 로그아웃 상태: 로그인 창을 띄우고, 로그인을 마치면 그 서비스의 마이페이지 페이지로 이어 간다. */
+  const NEXT_KEY = 'lets.auth.next.v1';
+  function myPageUrl() {
+    if (MY_PAGE[A.app]) return MY_PAGE[A.app];
+    return (SITE_BASE || (location.origin + '/' + A.app + '/')) + 'me.html';
+  }
+  A.myPageUrl = myPageUrl;
   function goMyPage() {
-    if (!A.user) { openPanel('login'); return; }
-    const links = SERVICE_LINKS[A.app] || [];
-    const first = links.length ? String(links[0][1] || '') : '';
-    // 목적지가 지금 화면이면 이동해도 아무 일이 없다 — 그때는 마이페이지 패널을 연다.
-    const here = (location.origin + location.pathname).replace(/\/index\.html$/, '/');
-    const target = first.split('#')[0];
-    if (first && target && target !== here && target !== location.href) { location.href = first; return; }
-    openPanel('activity');
+    const url = myPageUrl();
+    let target = null;
+    try { target = new URL(url, location.href); } catch (e) { target = null; }
+    const here = location.origin + location.pathname.replace(/\/index\.html$/, '/');
+    const there = target ? target.origin + target.pathname.replace(/\/index\.html$/, '/') : '';
+    if (A.user) {
+      sstore.set(NEXT_KEY, '');
+      if (there && (here === there || here === there.replace(/\/me\.html$/, '/me/'))) {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* 무시 */ }
+        return;
+      }
+      location.href = url;
+      return;
+    }
+    // 로그인을 마치면 마이페이지 페이지로 이어 간다
+    sstore.set(NEXT_KEY, url);
+    openPanel('login');
   }
   A.goMyPage = goMyPage;
   A.openActivity = function (tab) { if (tab) { activeTab = tab === 'alerts' ? 'alerts' : 'activity'; if (tab !== 'alerts') activitySub = tab; } openPanel('activity'); };
@@ -1813,7 +1858,20 @@
 
   document.addEventListener('lets:prefs', () => { A.tasteClear(); A.repaint(document); });
   document.addEventListener('lets:likes', () => A.repaint(document));
-  A.on('auth', () => { A.repaint(document); paintBar(); if (A.user) { loadLikes(); loadPrefs(); startPolling(); } else stopPolling(); });
+  A.on('auth', () => {
+    A.repaint(document); paintBar();
+    if (A.user) { loadLikes(); loadPrefs(); startPolling(); } else stopPolling();
+    /* 마이페이지 버튼으로 로그인을 시작했으면, 로그인을 마친 뒤 그 서비스 마이페이지 페이지로 이어 간다 */
+    let next = '';
+    try { next = sstore.get(NEXT_KEY, '') || ''; } catch (e) { next = ''; }
+    if (A.user && next) {
+      sstore.set(NEXT_KEY, '');
+      let t = null;
+      try { t = new URL(next, location.href); } catch (e) { t = null; }
+      const here = location.origin + location.pathname.replace(/\/index\.html$/, '/');
+      if (t && here !== t.origin + t.pathname.replace(/\/index\.html$/, '/')) location.href = next;
+    }
+  });
   A.on('prefs', () => A.repaint(document));
   A.on('likes', () => A.repaint(document));
 
@@ -1838,6 +1896,8 @@
   /* ------------------------------------------------------------ 최근 본 자동 기록 */
   function scheduleView() {
     if (!A.token) return;
+    /* 마이페이지 페이지는 '최근 본'에 남기지 않는다 */
+    if (document.documentElement.hasAttribute('data-lets-noview')) return;
     clearTimeout(viewTimer);
     viewTimer = setTimeout(() => { recordView(); }, 1400);
   }

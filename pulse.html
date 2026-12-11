@@ -168,6 +168,14 @@
     .bar, .chart-tip { animation:none !important; }
     .bar { transition:none !important; }
   }
+
+    /* (i) 정보 마크 — index.html의 .info-icon과 같은 패턴. 클릭·터치로 고정한 상태(.tip-open)도 같은 말풍선을 보여준다. */
+    .info-icon { position: relative; display: inline-flex; width: 13px; height: 13px; color: var(--faint); cursor: help; vertical-align: -2px; }
+    .info-icon::before { content: ""; position: absolute; inset: -6px; }
+    .info-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .info-icon::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; transform: translate(-50%, 2px); bottom: 100%; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: 7px 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 500; line-height: 1.45; border-radius: 6px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .14s ease .15s, transform .14s ease .15s, visibility 0s linear .15s; }
+    .info-icon:hover::after, .info-icon:focus-visible::after, .info-icon.tip-open::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .14s ease, transform .14s ease, visibility 0s; }
+    .info-icon.tip-open { color: var(--blue); }
 </style>
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -196,12 +204,10 @@
 <body>
   <div class="page-head">
     <div>
-      <h1>수집 펄스</h1>
-      <div class="mono faint" id="updated" style="margin-top:6px;">로딩 중</div>
+      <h1>수집 펄스 <span class="info-icon" tabindex="0" data-tip="로딩 중" id="updated" role="button" aria-label="데이터 기준 시각"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></h1>
     </div>
     <div class="links"><a href="index.html">← 허브</a><a href="monitor.html">실시간 관제</a><a href="handoff.html">인계 센터</a></div>
   </div>
-  <p class="lead">원장에 기록된 수집량과 단계별 검증 결과를 확인합니다. 값이 없는 날은 비워 둡니다.</p>
 
   <div class="kpis" id="kpis"></div>
   <div class="alert-strip" id="alerts"></div>
@@ -233,6 +239,23 @@
   <script src="js/lets-daily-chart.js" defer></script>
 
   <script>
+
+  /* (i) 정보 마크: hover/focus-visible 외에 클릭·터치 토글도 지원. 바깥 클릭·Esc로 닫는다. */
+  (function () {
+    function closeAll(except) {
+      var icons = document.querySelectorAll('.info-icon.tip-open');
+      for (var i = 0; i < icons.length; i++) { if (icons[i] !== except) icons[i].classList.remove('tip-open'); }
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.info-icon[data-tip]') : null;
+      if (t) { var wasOpen = t.classList.contains('tip-open'); closeAll(); if (!wasOpen) t.classList.add('tip-open'); return; }
+      closeAll();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeAll(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+    });
+  })();
+
     async function load() {
       try {
         const [pulseRes, hubRes] = await Promise.all([
@@ -244,7 +267,7 @@
         const hub = hubRes && hubRes.ok ? await hubRes.json() : null;
         render(d, hub);
       } catch (e) {
-        document.getElementById('updated').textContent = '데이터 로드 실패';
+        document.getElementById('updated').setAttribute('data-tip', '데이터 로드 실패');
         console.error(e);
       }
     }
@@ -273,7 +296,7 @@
       const trackHealthy = tracked.filter((s) => s.state === 'healthy').length;
       const aggIso = hub?.summary?.last_aggregate_at;
       const min = aggIso ? Math.max(0, Math.round((Date.now() - new Date(aggIso).getTime()) / 60000)) : null;
-      document.getElementById('updated').textContent = localTime(d.generated_at) + ' KST 기준 · 집계 ' + (min == null ? '—' : (min < 60 ? min + '분' : Math.round(min / 60) + '시간') + ' 전');
+      document.getElementById('updated').setAttribute('data-tip', localTime(d.generated_at) + ' KST 기준 · 집계 ' + (min == null ? '—' : (min < 60 ? min + '분' : Math.round(min / 60) + '시간') + ' 전') + ' — 원장에 기록된 수집량과 단계별 검증 결과입니다. 값이 없는 날은 비워 둡니다.');
       const weekNote = o.week_comparable_services
         ? `동일한 ${num(o.week_comparable_services)}개 서비스 · 전주 ${num(o.week_previous)}건${o.week_delta_pct == null ? '' : ' · ' + (o.week_delta_pct > 0 ? '+' : '') + num(o.week_delta_pct) + '%'}`
         : '비교 가능한 14일 관측 자료 부족';

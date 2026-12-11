@@ -1,4 +1,4 @@
-/* LDS §24 — 상태 UI + 진입 모션 (v5.6, 의존성 없음)
+/* LDS §25 — 상태 UI + 진입 모션 (v5.6, 의존성 없음)
  *
  *   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
  *   <script src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0" defer></script>

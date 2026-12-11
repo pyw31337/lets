@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="lets">
 <head>
-  <script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211a"></script>
+  <script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
   <script src="js/hub-gate.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -164,7 +164,7 @@
     .more-menu.open { display: block; }
     .more-menu a, .more-menu button {
       display: block; width: 100%; text-align: left; border: 0; background: none;
-      padding: 9px 10px; border-radius: 7px; font-size: 12.5px; color: var(--body);
+      padding: 9px 10px; border-radius: 7px; font-size: 12.5px; color: var(--body); min-height: 44px;
       cursor: pointer; text-decoration: none;
     }
     .more-menu a:hover, .more-menu button:hover { background: var(--gray-soft); color: var(--ink); }
@@ -176,7 +176,7 @@
       flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
       border: 1px solid var(--line-2); background:var(--lds-surface-1); border-radius: 999px;
       padding: 8px 12px; font-size: 12px; font-weight: 600; color: var(--body);
-      cursor: pointer; text-decoration: none; min-height: 38px;
+      cursor: pointer; text-decoration: none; min-height: 44px;
     }
     .mnav-item b { font-weight: 800; color: var(--ink); font-size: 11.5px; }
     .mnav-item.active { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -279,15 +279,23 @@
       position: relative; display: inline-flex; width: 13px; height: 13px; color: var(--faint); cursor: help;
       vertical-align: -2px;
     }
+    /* 320px P2: 13px 아이콘의 히트 영역을 45px로 확대하는 투명 영역 */
+    .info-icon::before {
+      content: ""; position: absolute; inset: -16px;
+    }
     .ifno-icon svg, .info-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .info-icon::after {
-      content: attr(data-tip); position: absolute; z-index: 30; left: 50%; transform: translate(-50%, 2px);
-      bottom: calc(100% + 7px); width: max-content; max-width: min(250px, calc(100vw - 40px));
-      padding: 7px 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 500;
-      line-height: 1.45; border-radius: 6px; opacity: 0; pointer-events: none;
-      transition: opacity .14s ease, transform .14s ease;
+      content: attr(data-tip); position: absolute; z-index: 60; left: var(--tip-left, 50%); transform: translate(var(--tip-tx, -50%), 2px);
+      bottom: 100%; width: max-content; max-width: min(250px, calc(100vw - 40px));
+      padding: 7px 9px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 500;
+      line-height: 1.45; border-radius: 6px; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity .14s ease .15s, transform .14s ease .15s, visibility 0s linear .15s;
     }
-    .info-icon:hover::after, .info-icon:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+    .info-icon:hover::after, .info-icon:focus-visible::after { opacity: 1; visibility: visible; transform: translate(var(--tip-tx, -50%), 0); transition: opacity .14s ease, transform .14s ease, visibility 0s; }
+    .info-icon.tip-open::after { opacity: 1; visibility: visible; transform: translate(var(--tip-tx, -50%), 0); transition: opacity .14s ease, transform .14s ease, visibility 0s; }
+    /* 320px P1 LE-P1-1: 아이콘이 뷰포트 상단 근처면 툴팁을 아래로 뒤집는다. */
+    .info-icon.tip-below::after { bottom: auto; top: calc(100% + 8px); }
+    .info-icon.tip-open { color: var(--blue); }
 
     .trend { position: relative; height: 190px; margin-top: 18px; padding-top: 18px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid var(--line-2); }
     .trend::before {
@@ -363,8 +371,8 @@
     .svc-title .n { color: var(--faint); font-weight: 700; font-size: 15px; margin-left: 6px; letter-spacing: 0; }
     .svc-sub { font-size: 11.5px; color: var(--faint); margin-top: 3px; }
     .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-mini { display: none; align-items: center; gap: 7px; border: 1px solid var(--line-2); border-radius: 999px; padding: 0 12px; height: 38px; color: var(--faint); }
-    .search-mini input { border: 0; outline: none; background: transparent; font-size: 12.5px; color: var(--ink); width: 118px; }
+    .search-mini { display: none; align-items: center; gap: 7px; border: 1px solid var(--line-2); border-radius: 999px; padding: 0 12px; height: 44px; color: var(--faint); }
+    .search-mini input { border: 0; outline: none; background: transparent; font-size: 16px; color: var(--ink); width: 118px; }
     .custom-select { position: relative; }
     .custom-select-button { border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 13px; background:var(--lds-surface-1); color: var(--ink-2); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 38px; }
     .custom-select-button:hover { border-color: var(--line-3); }
@@ -534,11 +542,11 @@
     .modal h3 { font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.025em; margin-bottom: 12px; }
     .modal-text { font-size: 12.5px; line-height: 1.65; color: var(--body); margin-bottom: 10px; }
     .modal-text.muted { color: var(--muted); }
-    .modal input { width: 100%; height: 46px; border: 1.5px solid var(--line-2); border-radius: 9px; padding: 0 12px; font: inherit; font-size: 14px; background:var(--lds-surface-1); margin-top: 4px; }
+    .modal input { width: 100%; height: 46px; border: 1.5px solid var(--line-2); border-radius: 9px; padding: 0 12px; font: inherit; font-size: 16px; background:var(--lds-surface-1); margin-top: 4px; }
     .modal input:focus { outline: none; border-color: var(--blue); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
     .alert-preview { background: var(--gray-soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 11px; line-height: 1.6; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow-y: auto; }
-    .toast-stack { position: fixed; right: 20px; bottom: 20px; z-index: 100001; display: flex; flex-direction: column; gap: 8px; max-width: min(400px, calc(100vw - 32px)); }
+    .toast-stack { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 100001; display: flex; flex-direction: column; gap: 8px; max-width: min(400px, calc(100vw - 32px)); }
     .toast { background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 12px; line-height: 1.5; box-shadow: 0 10px 30px -12px rgba(11,18,32,.5); }
     .toast.err { background: #7f1d1d; }
 
@@ -594,7 +602,7 @@
       .c-vol, .c-ev { padding-top: 2px; border-top: 1px solid var(--line); }
       .c-ops { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 9px; }
       .c-ctl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-      .ctl-btn { min-height: 40px; font-size: 12px; }
+      .ctl-btn { min-height: 44px; font-size: 12px; }
       .wf-name { grid-column: 1 / -1; }
       .vol-main { font-size: 16px; }
       .svc-detail { margin: 0; border: 1px solid var(--line-2); border-top: 0; border-radius: 0 0 12px 12px; padding: 16px; grid-column: 1 / -1; }
@@ -618,12 +626,12 @@
       .topbar { min-height: 0; padding: 14px var(--pad) 12px; gap: 10px; }
       .title-block h1 { font-size: 19px; }
       .title-block .eyebrow { display: none; }
-      .live-clock { font-size: 10.5px; }
+      .live-clock { font-size: 12px; }
       .top-actions { gap: 6px; }
-      .top-actions .btn { padding: 9px 8px; font-size: 11.5px; }
+      .top-actions .btn { padding: 9px 8px; font-size: 11.5px; min-height: 44px; }
       .top-actions .btn.ghost { border-color: var(--line-2); color: var(--ink-2); }
       .top-actions .more-wrap { flex: 0 0 42px; display: block; }
-      .top-actions .more-wrap .btn { width: 42px; padding: 9px 0; font-size: 16px; line-height: 1; }
+      .top-actions .more-wrap .btn { width: 42px; padding: 9px 0; font-size: 16px; line-height: 1; min-height: 44px; }
       .hide-sm { display: none !important; }
       .hero { grid-template-columns: 1fr; gap: 26px; padding: 22px 0 24px; }
       .gauge-wrap { width: 180px; height: 180px; margin-top: 8px; }
@@ -654,11 +662,14 @@
       .svc-row { padding: 14px; gap: 10px 12px; }
       .svc-name { font-size: 13.5px; }
       .vol-main { font-size: 15px; }
-      .ctl-btn { font-size: 11px; padding: 6px 6px; }
+      .ctl-btn { font-size: 12px; padding: 6px 6px; min-height: 44px; }
       .evidence .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ev-item:nth-child(odd) { border-left: 0; padding-left: 0; }
       .ev-item:nth-child(4) { border-left: 1px solid var(--line); padding-left: 14px; }
       .modal { padding: 20px 18px 16px; }
+      /* 320px P2: 10~11.5px 메타 텍스트 하한 12px */
+      .live-clock, .nav-label, .control-note, .log-row, .hub-footer, .detail-note,
+      .kpi-note, .chart-meta, .trend-labels, .tbar-val { font-size: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -861,13 +872,13 @@
           <div>
             <div class="chart-head">
               <div class="chart-title">14일 관측 수집량
-                <span class="info-icon" tabindex="0" data-tip="수집기가 실제로 보고한 증분만 막대로 표시합니다. 보고가 없는 날은 빈칸입니다. 세로축은 제곱근 축입니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span>
+                <span class="info-icon" tabindex="0" data-tip="수집기가 실제로 보고한 증분만 막대로 표시합니다. 보고가 없는 날은 빈칸입니다. 세로축은 제곱근 축입니다. 오늘 막대는 진한 파랑, 수집 0건은 회색 막대입니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span>
               </div>
               <span class="chart-meta mono" id="trendPeak">—</span>
             </div>
             <div class="trend" id="trendChart" role="img" aria-label="14일 관측 수집량 막대 그래프"></div>
             <div class="trend-labels mono" id="trendLabels"></div>
-            <div class="trend-foot"><span>막대 높이는 제곱근 축 · 오늘 막대는 진한 파랑 · 수집 0건은 회색 막대</span><span id="trendRange" class="mono"></span></div>
+            <div class="trend-foot"><span id="trendRange" class="mono"></span></div>
             <div class="chart-live mono" id="trendRead" aria-live="polite"></div>
           </div>
           <div>
@@ -875,7 +886,7 @@
               <div class="chart-title">품질 흐름
                 <span class="info-icon" tabindex="0" data-tip="수집 성공과 품질 통과를 구분합니다. 값이 없는 단계는 비워 둡니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span>
               </div>
-              <span class="chart-meta mono" id="qualityObservedAt">원장 대기</span>
+              <span class="info-icon" tabindex="0" data-tip="원장 대기" id="qualityObservedAt" role="button" aria-label="품질 관측 시각"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span>
             </div>
             <div class="qlist" id="qualityFlowList"></div>
           </div>
@@ -885,7 +896,7 @@
         <section class="evidence" aria-label="생태계 원장 증거 계약">
           <div class="ev-head">
             <div class="ev-title">생태계 원장 증거 계약 <span class="pill pill-muted" id="masterPulseStatus">확인 중</span></div>
-            <span class="chart-meta mono" id="masterPulseUpdated"></span>
+            <span class="info-icon" tabindex="0" data-tip="" id="masterPulseUpdated" role="button" aria-label="원장 갱신 시각" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span>
           </div>
           <div class="ev-grid" id="masterPulseBody"></div>
           <div class="ev-note" id="masterPulseNote"></div>
@@ -895,8 +906,8 @@
         <section class="services" aria-label="서비스 관제">
           <div class="svc-headline">
             <div>
-              <div class="svc-title">서비스 관제 <span class="n" id="serviceCount">—</span></div>
-              <div class="svc-sub" id="tableSubtitle">실행 성공과 수집량을 구분해 표시합니다.</div>
+              <div class="svc-title">서비스 관제 <span class="n" id="serviceCount">—</span> <span class="info-icon" tabindex="0" data-tip="실행 성공은 수집량이 아니며, 누적 건수는 각 서비스 원장이 보고한 값만 표시합니다. 정적·잠정 보류 서비스는 수집 지표에서 제외합니다. 행을 누르면 상세가 열리고, 점 4개는 수집·분석·품질·게시 단계입니다."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 10v6M12 7h.01"></path></svg></span></div>
+              <div class="svc-sub" id="tableSubtitle"></div>
             </div>
             <div class="tools">
               <div class="search-mini">
@@ -924,7 +935,6 @@
 
         <div class="hub-footer">
           <div><b>자료</b> · <a href="data/hub/hub_view.json" target="_blank" rel="noopener">hub_view.json</a> · <a href="data/live_operations.json" target="_blank" rel="noopener">live_operations.json</a> · <a href="data/collection_pulse.json" target="_blank" rel="noopener">collection_pulse.json</a> · <a href="data/master_ecosystem_pulse.json" target="_blank" rel="noopener">master_ecosystem_pulse.json</a></div>
-          <div id="footerNote">실행 성공은 수집량이 아니며, 누적 건수는 각 서비스 원장이 보고한 값만 표시합니다. 정적·잠정 보류 서비스는 수집 지표에서 제외합니다.</div>
         </div>
       </main>
     </div>
@@ -1345,6 +1355,43 @@
       });
     }
 
+
+  /* (i) 정보 마크: hover/focus-visible 외에 클릭·터치 토글도 지원. 바깥 클릭·Esc로 닫는다.
+     320px P1 LE-P1-1: 툴팁을 뷰포트 안에 클램프하고, 아이콘이 상단 근처면 아래로 뒤집는다.
+     (--tip-left/--tip-tx는 아이콘별 인라인 커스텀 프로퍼티. JS가 못 돌면 기존 중앙 정렬로 폴백.) */
+  (function () {
+    function positionTip(t) {
+      if (!t || !t.getAttribute('data-tip')) return;
+      var vw = window.innerWidth || document.documentElement.clientWidth;
+      var w = Math.min(250, vw - 40);
+      var r = t.getBoundingClientRect();
+      var cx = r.left + r.width / 2;
+      var left = Math.max(8, Math.min(cx - w / 2, vw - 8 - w));
+      t.style.setProperty('--tip-left', (left - r.left) + 'px');
+      t.style.setProperty('--tip-tx', '0px');
+      if (r.top < 140) t.classList.add('tip-below'); else t.classList.remove('tip-below');
+    }
+    var _icons = document.querySelectorAll('.info-icon[data-tip]');
+    for (var _i = 0; _i < _icons.length; _i++) {
+      (function (ic) {
+        ic.addEventListener('mouseenter', function () { positionTip(ic); });
+        ic.addEventListener('focus', function () { positionTip(ic); });
+      })(_icons[_i]);
+    }
+    function closeAll(except) {
+      var icons = document.querySelectorAll('.info-icon.tip-open');
+      for (var i = 0; i < icons.length; i++) { if (icons[i] !== except) icons[i].classList.remove('tip-open'); }
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.info-icon[data-tip]') : null;
+      if (t) { var wasOpen = t.classList.contains('tip-open'); closeAll(); if (!wasOpen) { positionTip(t); t.classList.add('tip-open'); } return; }
+      closeAll();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeAll(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+    });
+  })();
+
     function renderQuality() {
       var q = HUB.quality || {};
       var rows = [
@@ -1360,7 +1407,7 @@
           + (r[3] == null ? '' : '<div class="qtrack"><i style="width:' + clamp(r[3], 0, 100) + '%;background:' + (r[3] >= 95 ? 'var(--green)' : '#e08a1e') + '"></i></div>')
           + '<div class="ops-note">' + esc(r[2]) + '</div></div>';
       }).join('');
-      $('qualityObservedAt').textContent = q.observed_at ? '관측 ' + kstShort(q.observed_at) : '원장 대기';
+      $('qualityObservedAt').setAttribute('data-tip', q.observed_at ? '관측 ' + kstShort(q.observed_at) : '원장 대기');
     }
 
     function renderEvidenceGate() {
@@ -1368,12 +1415,12 @@
       var pill = $('masterPulseStatus');
       pill.className = 'pill ' + (mp.evidence_required ? 'pill-warn' : 'pill-ok');
       pill.textContent = mp.evidence_required ? '근거 필요' : (mp.status || '확인');
-      $('masterPulseUpdated').textContent = mp.updated_at ? '갱신 ' + kstShort(mp.updated_at) : '';
+      var mpu = $('masterPulseUpdated');
+      if (mp.updated_at) { mpu.style.display = ''; mpu.setAttribute('data-tip', '갱신 ' + kstShort(mp.updated_at)); } else { mpu.style.display = 'none'; }
       var rows = [
         ['일별 검증 기록', mp.verified_records == null ? '—' : num(mp.verified_records) + '건'],
         ['서비스 원장 보고', mp.live_reported_services == null ? '—' : num(mp.live_reported_services) + ' / ' + num(mp.live_services_total) + '곳'],
         ['오늘 수집', mp.today_ingested == null ? '—' : num(mp.today_ingested) + '건'],
-        ['원장 갱신', mp.updated_at ? kstShort(mp.updated_at) : '생성 시각 없음'],
         ['외장 볼트', mp.external_vault_online ? '연결' : '미연결'],
         ['활성 장치', mp.active_devices == null ? '—' : num(mp.active_devices) + '대']
       ];
@@ -1386,10 +1433,8 @@
     function renderBanner() {
       var notes = [];
       if (RESTORED) notes.push(['info', '오프라인 스냅샷을 표시하고 있습니다. 새로고침하면 라이브 원장으로 돌아갑니다.']);
-      // 데이터 갱신 배너: data/hub/hub_view.json의 generated_at을 그대로 표시한다.
       // 오래됨 기준은 이 저장소 SLA(30분 주기 집계, 65분 초과 시 지연)를 따른다.
       if (LOAD_FAILED) notes.push(['warn', '허브 원장을 읽지 못했습니다. 원장 새로고침을 눌러 다시 시도하거나, 잠시 후 다시 확인하세요.']);
-      else if (HUB && HUB.generated_at) notes.push(['info', '데이터 마지막 갱신 ' + kstShort(HUB.generated_at) + ' KST']);
       else if (HUB) notes.push(['info', '데이터 갱신 시각을 확인하지 못했습니다. 원장 새로고침을 눌러 다시 시도하세요.']);
       var aggMin = aggAgeMinutes();
       if (aggMin != null && aggMin > 65) notes.push(['warn', '마지막 집계가 ' + aggMin + '분 전입니다. 예약 집계(30분 주기)가 밀려 실시간 상태가 아닐 수 있습니다.']);
@@ -1436,7 +1481,7 @@
       if (!HUB) return;
       var rows = visibleServices();
       $('serviceCount').textContent = rows.length + '개';
-      $('tableSubtitle').textContent = viewLabel() + ' · 실행 성공과 수집량을 구분합니다. 행을 누르면 상세가 열리고, 점 4개는 수집·분석·품질·게시 단계입니다.';
+      $('tableSubtitle').textContent = viewLabel();
       if (!rows.length) {
         $('serviceGroups').innerHTML = '<div style="padding:34px 0;color:var(--faint);">조건에 맞는 서비스가 없습니다. 검색어·필터를 바꾸거나 전체 보기로 돌아가세요.</div>';
         return;
@@ -1454,8 +1499,8 @@
       var html = '';
       if (attn.length) html += groupBlock('attn', '지금 봐야 할 주의 서비스', attnMeta(attn), attn);
       if (rest.length) html += groupBlock('', '수집 대상', '', rest);
-      if (ok.length) html += groupBlock('ok', '정상 가동', '실행과 원장이 모두 정상 주기 안에 있습니다.', ok);
-      if (quiet.length) html += groupBlock('mute', '정적·보류', '수집 제어 대상이 아니며 수집 지표에서 제외합니다.', quiet);
+      if (ok.length) html += groupBlock('ok', '정상 가동', '', ok);
+      if (quiet.length) html += groupBlock('mute', '정적·보류', '', quiet);
       $('serviceGroups').innerHTML = html;
     }
 

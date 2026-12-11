@@ -285,6 +285,14 @@ h1, h2, h3, h4, p, span, div, td, th, button, pre, code {
   opacity: 1; visibility: visible; transform: translate(-50%, 0);
   transition: opacity .14s ease, transform .14s ease, visibility 0s;
 }
+/* 클릭·터치로 고정한 상태(.tip-open)도 같은 말풍선을 보여준다. */
+.lds-info-icon[data-tip].tip-open::after {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  transition: opacity .14s ease, transform .14s ease, visibility 0s;
+}
+.lds-info-icon.tip-open {
+  color: var(--lds-brand-600);
+}
 
 /* Inline Cockpit Sheet (Deep Drilldown) */
 .lds-cockpit-sheet {
