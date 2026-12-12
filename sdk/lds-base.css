@@ -1,0 +1,118 @@
+/* 렛츠 디자인시스템 컴포넌트 기본형 — 단일 원본 (lets 저장소 sdk/lds-base.css)
+   버전: 1.0.0 (2026-12-12). lds-tokens.css를 먼저 링크한 뒤 이 파일을 링크한다.
+   여기 있는 것은 뼈대 기본형뿐이다. 서비스는 액센트·카드 반경 단계·세리프
+   제목만 배리에이션으로 바꾸고, 크기·간격·터치 규칙은 바꾸지 않는다.
+   모든 글자는 12px 이상, 모든 터치 타깃은 44px 이상이다. */
+
+/* ── 버튼 ─────────────────────────────────────────────────────── */
+.lds-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-sp-2);
+  min-height: var(--lds-hit); padding: 0 var(--lds-sp-5);
+  border: 1px solid transparent; border-radius: var(--lds-r-md);
+  background: var(--lds-accent); color: var(--lds-accent-ink);
+  font: var(--lds-fw-semibold) var(--lds-fs-body)/var(--lds-lh-tight) var(--lds-font-sans);
+  text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background var(--lds-dur-fast) var(--lds-ease), border-color var(--lds-dur-fast) var(--lds-ease);
+}
+.lds-btn:hover { background: var(--lds-accent-deep); }
+.lds-btn--sub {
+  background: var(--lds-surface); color: var(--lds-ink);
+  border-color: var(--lds-line-strong);
+}
+.lds-btn--sub:hover { background: var(--lds-surface-2); }
+.lds-btn--danger { background: var(--lds-danger); color: #fff; }
+.lds-btn[disabled], .lds-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.lds-btn:focus-visible, .lds-chip:focus-visible, .lds-input:focus-visible,
+.lds-row:focus-visible, .lds-card--link:focus-visible {
+  outline: 2px solid var(--lds-focus); outline-offset: 2px;
+}
+
+/* ── 칩/토글 — 시각 높이 32px, 히트 영역은 ::after로 44px ────── */
+.lds-chip {
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--lds-sp-1);
+  min-height: 32px; padding: 0 var(--lds-sp-3);
+  border: 1px solid var(--lds-line-strong); border-radius: var(--lds-r-full);
+  background: var(--lds-surface); color: var(--lds-ink-2);
+  font: var(--lds-fw-medium) var(--lds-fs-sm)/var(--lds-lh-tight) var(--lds-font-sans);
+  text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.lds-chip::after { content: ""; position: absolute; inset: -6px 0; }
+.lds-chip[aria-pressed="true"], .lds-chip[aria-selected="true"], .lds-chip.is-on {
+  background: var(--lds-accent-soft); border-color: var(--lds-accent); color: var(--lds-accent);
+  font-weight: var(--lds-fw-bold);
+}
+
+/* ── 카드 — 보더 또는 그림자 중 하나만(둘 다 금지) ───────────── */
+.lds-card {
+  background: var(--lds-surface); border: 1px solid var(--lds-line);
+  border-radius: var(--lds-r-lg); padding: var(--lds-card-pad);
+  color: var(--lds-ink);
+}
+.lds-card--shadow { border-color: transparent; box-shadow: var(--lds-shadow-sm); }
+.lds-card--link { display: block; text-decoration: none; }
+.lds-card__title {
+  font: var(--lds-fw-bold) var(--lds-fs-h3)/var(--lds-lh-tight) var(--lds-font-sans);
+  letter-spacing: -.02em; word-break: keep-all;
+}
+.lds-card__body { font-size: var(--lds-fs-body); line-height: var(--lds-lh-body); }
+.lds-card__meta { font-size: var(--lds-fs-sm); color: var(--lds-muted); line-height: var(--lds-lh-caption); }
+
+/* ── 배지 ─────────────────────────────────────────────────────── */
+.lds-badge {
+  display: inline-flex; align-items: center; gap: var(--lds-sp-1);
+  padding: 2px var(--lds-sp-2); border-radius: var(--lds-r-full);
+  background: var(--lds-accent-soft); color: var(--lds-accent);
+  font: var(--lds-fw-bold) var(--lds-fs-caption)/var(--lds-lh-caption) var(--lds-font-sans);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.lds-badge--ok { background: var(--lds-ok-soft); color: var(--lds-ok); }
+.lds-badge--warn { background: var(--lds-warn-soft); color: var(--lds-warn); }
+.lds-badge--danger { background: var(--lds-danger-soft); color: var(--lds-danger); }
+.lds-badge--mute { background: var(--lds-surface-2); color: var(--lds-muted); }
+
+/* ── 목록 행 ──────────────────────────────────────────────────── */
+.lds-row {
+  display: flex; align-items: center; gap: var(--lds-sp-3);
+  min-height: var(--lds-hit); padding: var(--lds-sp-3) 0;
+  border-bottom: 1px solid var(--lds-line);
+  color: var(--lds-ink); text-decoration: none;
+}
+.lds-row__main { flex: 1; min-width: 0; }
+.lds-row__title {
+  font-size: var(--lds-fs-body); font-weight: var(--lds-fw-semibold);
+  line-height: var(--lds-lh-tight); word-break: keep-all;
+}
+.lds-row__sub { font-size: var(--lds-fs-sm); color: var(--lds-muted); line-height: var(--lds-lh-caption); }
+.lds-row__num { font-variant-numeric: tabular-nums; font-weight: var(--lds-fw-bold); white-space: nowrap; }
+
+/* ── (i) 정보 마크 ────────────────────────────────────────────────
+   모양·동작 원본은 lets css/lds-info.css + js/lds-info.js다(인라인 배치,
+   hover+click+touch 열림, 바깥 클릭·Esc 닫힘). 여기서는 히트 영역만
+   44px로 넓힌다. 시각 크기 16px와 ::before 글리프는 원본 그대로 둔다.
+   타임스탬프·출처·설명 문구는 전부 (i) 뒤에 둔다. */
+.lds-info { position: relative; }
+.lds-info::after { content: ""; position: absolute; inset: -14px; }
+
+/* ── 입력 ─────────────────────────────────────────────────────── */
+.lds-input {
+  width: 100%; min-height: var(--lds-hit); padding: 0 var(--lds-sp-3);
+  border: 1px solid var(--lds-line-strong); border-radius: var(--lds-r-sm);
+  background: var(--lds-surface); color: var(--lds-ink);
+  font: var(--lds-fw-regular) var(--lds-input-fs)/var(--lds-lh-tight) var(--lds-font-sans);
+}
+.lds-input::placeholder { color: var(--lds-muted); }
+.lds-label {
+  display: block; margin-bottom: var(--lds-sp-2);
+  font-size: var(--lds-fs-sm); font-weight: var(--lds-fw-semibold); color: var(--lds-ink-2);
+}
+
+/* ── 섹션·컨테이너 뼈대 ───────────────────────────────────────── */
+.lds-page { max-width: var(--lds-page-max); margin-inline: auto; padding-inline: var(--lds-gutter); }
+.lds-page--narrow { max-width: var(--lds-page-max-narrow); }
+.lds-sec { margin-top: var(--lds-sec-gap); }
+.lds-sec__title {
+  font: var(--lds-fw-bold) var(--lds-fs-h2)/var(--lds-lh-tight) var(--lds-font-sans);
+  letter-spacing: -.02em; word-break: keep-all;
+}
+.lds-num { font-variant-numeric: tabular-nums; }
