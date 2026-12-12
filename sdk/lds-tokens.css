@@ -1,0 +1,150 @@
+/* 렛츠 디자인시스템 토큰 — 단일 원본 (lets 저장소 sdk/lds-tokens.css)
+   버전: 1.0.0 (2026-12-12). 서비스는 아래처럼 링크하고, 버전 쿼리로 반영 시점을 통제한다.
+     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+   규칙: font-size·간격·반경·색상은 이 토큰으로만 선언한다.
+   서비스가 덮어쓸 수 있는 것은 --lds-accent 계열과 폰트 배리에이션뿐이다.
+   다크는 SDK와 같은 스위치(html[data-lets-theme="dark"])로만 바뀐다.
+   폰트 파일은 여기서 불러오지 않는다(@import 렌더 차단 금지) — 서비스가
+   <link> 또는 자체 호스팅으로 Pretendard Variable을 로드한다. */
+:root {
+  --lds-version: "1.0.0";
+
+  /* 타이포 */
+  --lds-font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --lds-font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --lds-font-mono: "DM Mono", ui-monospace, monospace;
+  --lds-fs-caption: 12px;   /* 최소 크기. 이보다 작은 글자 금지 */
+  --lds-fs-sm: 13px;
+  --lds-fs-body: 15px;
+  --lds-fs-lg: 17px;
+  --lds-fs-h3: 20px;
+  --lds-fs-h2: 24px;
+  --lds-fs-h1: 32px;
+  --lds-fs-display: clamp(32px, 5vw, 48px);
+  --lds-fw-regular: 400;
+  --lds-fw-medium: 500;
+  --lds-fw-semibold: 600;
+  --lds-fw-bold: 700;
+  --lds-fw-extrabold: 800;
+  --lds-lh-tight: 1.3;
+  --lds-lh-body: 1.6;
+  --lds-lh-caption: 1.5;
+
+  /* 간격 — 4px 기반. 6/10/14px 직접 기입 금지(8/12/16으로 흡수) */
+  --lds-sp-1: 4px;
+  --lds-sp-2: 8px;
+  --lds-sp-3: 12px;
+  --lds-sp-4: 16px;
+  --lds-sp-5: 20px;
+  --lds-sp-6: 24px;
+  --lds-sp-8: 32px;
+  --lds-sp-10: 40px;
+  --lds-sp-12: 48px;
+  --lds-sp-16: 64px;
+  --lds-sec-gap: clamp(40px, 6vw, 72px);
+  --lds-card-pad: 20px;
+  --lds-gutter: clamp(16px, 4vw, 32px);
+  --lds-page-max: 1320px;
+  --lds-page-max-narrow: 880px;
+
+  /* 반경 — 서비스는 카드 반경을 md/lg/xl 중 하나로 골라 일관 적용 */
+  --lds-r-sm: 6px;
+  --lds-r-md: 10px;
+  --lds-r-lg: 16px;
+  --lds-r-xl: 24px;
+  --lds-r-full: 999px;
+
+  /* 색상 — 의미 토큰. accent 값은 기존 SDK 화면 토큰(#1d4ed8)과 동일하게 맞췄다 */
+  --lds-bg: #f8fafc;
+  --lds-surface: #ffffff;
+  --lds-surface-2: #f1f5f9;
+  --lds-surface-3: #e8edf3;
+  --lds-ink: #0f172a;
+  --lds-ink-2: #334155;
+  --lds-ink-3: #64748b;
+  --lds-muted: #64748b;
+  --lds-line: #e2e8f0;
+  --lds-line-strong: #cbd5e1;
+  --lds-accent: #1d4ed8;
+  --lds-accent-deep: #1e40af;
+  --lds-accent-ink: #ffffff;
+  --lds-on-accent: #ffffff;
+  --lds-accent-soft: #eef2ff;
+  --lds-ok: #117c49;
+  --lds-ok-soft: #e6f4ec;
+  --lds-warn: #b7791f;
+  --lds-warn-soft: #faf0dc;
+  --lds-danger: #d33a3a;
+  --lds-negative: #d33a3a;
+  --lds-danger-soft: #fbeaea;
+  --lds-focus: #1d4ed8;
+
+  /* 터치·입력 */
+  --lds-hit: 44px;
+  --lds-input-fs: 16px;
+
+  /* 그림자·모션 */
+  --lds-shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+  --lds-shadow-md: 0 4px 16px rgba(15, 23, 42, .08);
+  --lds-ease: cubic-bezier(.2, .7, .3, 1);
+  --lds-dur-fast: 120ms;
+  --lds-dur: 200ms;
+
+  /* ── 구 이름 별칭 ──────────────────────────────────────────────
+     기존 자산(lets-auth.css 화면 토큰, css/lets-design-system.css,
+     css/lds-info.css, 서비스별 lds-controls 복사본)이 쓰는 이름을
+     새 의미 토큰에 연결한다. 복사본이 사라지면 이 블록도 지운다.
+     새 코드에서 구 이름을 쓰지 않는다. */
+  --lds-surface-1: var(--lds-surface);
+  --lds-canvas-1: var(--lds-bg);
+  --lds-canvas-bg: var(--lds-bg);
+  --lds-tint-1: var(--lds-surface-2);
+  --lds-surface-subtle: var(--lds-surface);
+  --lds-surface-inverse: var(--lds-ink);
+  --lds-ink-inverse: var(--lds-surface);
+  --lds-text-strong: var(--lds-ink);
+  --lds-text-body: var(--lds-ink-2);
+  --lds-text-muted: var(--lds-muted);
+  --lds-text-faint: #8b93a1;
+  --lds-divider-faint: var(--lds-line);
+  --lds-divider-line: var(--lds-line);
+  --lds-brand-600: var(--lds-accent);
+  --lds-brand-700: var(--lds-accent-deep);
+}
+
+@media (max-width: 560px) {
+  :root { --lds-card-pad: 16px; }
+}
+
+/* 다크 — 값은 기존 SDK 다크 팔레트(lets-auth.css, 바탕 #121212 계열)와 동일.
+   lets-auth.css도 같은 이름들을 html[data-lets-theme="dark"]로 정의하므로
+   로드 순서와 무관하게 같은 값이 된다. */
+html[data-lets-theme="dark"] {
+  --lds-bg: #121212;
+  --lds-surface: #1c1c1e;
+  --lds-surface-2: #242426;
+  --lds-surface-3: #2c2c2e;
+  --lds-ink: #f4f4f5;
+  --lds-ink-2: #c4c4ca;
+  --lds-ink-3: #94949c;
+  --lds-muted: #94949c;
+  --lds-line: #2e2e31;
+  --lds-line-strong: #3a3a3d;
+  --lds-accent: #8fb2ff;
+  --lds-accent-deep: #8fb2ff;
+  --lds-accent-ink: #121212;
+  --lds-on-accent: #121212;
+  --lds-accent-soft: #1d2a47;
+  --lds-ok-soft: #12301f;
+  --lds-warn-soft: #38300f;
+  --lds-danger-soft: #3d1a1a;
+  --lds-focus: #8fb2ff;
+  --lds-text-faint: #7c7c84;
+  --lds-shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --lds-shadow-md: 0 4px 16px rgba(0, 0, 0, .5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --lds-dur-fast: 0ms; --lds-dur: 0ms; }
+}
