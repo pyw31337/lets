@@ -1,0 +1,49 @@
+name: CI history ledger
+
+# 전 서비스 Actions 실행 이력을 렛츠허브에 쌓고, 당장 고쳐야 하는 장애만 알립니다.
+# (GitHub 자체 'Run failed' 메일은 계정 설정 https://github.com/settings/notifications 에서 끕니다.)
+on:
+  schedule:
+    - cron: '22,52 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-history-ledger
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collect run history and decide critical incidents
+        env:
+          LETS_STATUS_TOKEN: ${{ secrets.LETS_STATUS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          ALERT_SMTP_HOST: ${{ secrets.ALERT_SMTP_HOST }}
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_MAIL_TO: ${{ secrets.ALERT_MAIL_TO }}
+        run: python scripts/ci_history/ledger.py
+      - name: Commit ledger
+        run: |
+          git config user.name "LetsHub Operations Bot"
+          git config user.email "action@github.com"
+          git add data/ci_history/
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore(ops): CI 실행 이력 원장 갱신 [skip ci]"
+            for i in 1 2 3; do git pull --rebase origin main && git push && break || sleep 5; done
+          fi
