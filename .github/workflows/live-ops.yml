@@ -87,6 +87,7 @@ jobs:
             gh issue create --title "Truth contract attention" --body "$body" || true
           fi
       - name: Publish changed snapshot
+        if: always()
         run: |
           git config user.name "LetsHub Operations Bot"
           git config user.email "action@github.com"
