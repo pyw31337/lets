@@ -2025,10 +2025,8 @@
       }) : null;
       if (obs) obs.observe(document.body, { childList: true, subtree: true });
     }
-    /* 하단 탭바·머리말이 늦게 그려지는 화면(React·SPA)에서도 중복 판정을 다시 한다 */
-    [400, 1200, 2600, 5200, 9000].forEach((ms) => setTimeout(() => {
-      if (ownMypageEntry() !== A._ownMypage) paintBar();
-    }, ms));
+    /* 하단 탭바·머리말·검색이 늦게 그려지는 화면(React·SPA)에서도 중복 판정을 다시 한다 */
+    [400, 1200, 2600, 5200, 9000].forEach((ms) => setTimeout(paintBar, ms));
     A.init();
     applyQueryParam();
     setTimeout(applyQueryParam, 1600);
