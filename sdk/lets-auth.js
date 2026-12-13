@@ -854,7 +854,7 @@
   /* 머리말 띠(상단 140px) 안에 서비스 자체 검색 입력/버튼이 보이는가 */
   function ownSearchEntry(slot) {
     if (document.documentElement.hasAttribute('data-lets-nosearch')) return true;
-    for (const el of document.querySelectorAll('input[type="search"], input[type="text"], [class*="search"], [role="search"]')) {
+    for (const el of document.querySelectorAll('input, [class*="search"], [role="search"]')) {
       if (el.closest('.lauth-slot, .lauth-modal')) continue;
       if (el.hasAttribute('data-lauth')) continue;
       const r = el.getBoundingClientRect();
