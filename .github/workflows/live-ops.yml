@@ -96,5 +96,5 @@ jobs:
             echo "No operational change"
           else
             git commit -m "chore(ops): refresh live GitHub operations snapshot [skip ci]"
-            git push
+            git pull --rebase origin main && git push
           fi
