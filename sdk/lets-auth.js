@@ -842,12 +842,28 @@
   }
   A.ownMypageEntry = ownMypageEntry;
 
-  function barHtml(own) {
+  function barHtml(own, ownSearch) {
     const u = A.user;
-    /* 서비스가 머리말에 자기 검색을 이미 그렸으면(<html data-lets-nosearch>) 검색 버튼도 중복이다 */
-    const search = document.documentElement.hasAttribute('data-lets-nosearch') ? '' : SEARCH;
+    /* 서비스가 머리말에 자기 검색을 이미 그렸으면 통합 바의 검색은 중복이다
+       (<html data-lets-nosearch> 로 직접 끌 수도 있다) */
+    const search = (ownSearch || document.documentElement.hasAttribute('data-lets-nosearch')) ? '' : SEARCH;
     if (!u) return own ? search : search + LOGIN;
     return search + BELL + (own ? '' : avatarHtml(u));
+  }
+
+  /* 머리말 안에 서비스 자체 검색 입력/버튼이 보이는가 */
+  function ownSearchEntry(slot) {
+    const host = (slot && (slot.closest('header') || slot.parentElement)) || document.querySelector('header');
+    if (!host) return false;
+    for (const el of host.querySelectorAll('input[type="search"], input[type="text"], [class*="search"]')) {
+      if (el.closest('.lauth-slot, .lauth-modal')) continue;
+      if (el.hasAttribute('data-lauth')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) continue;
+      const text = `${el.getAttribute('placeholder') || ''} ${el.getAttribute('aria-label') || ''} ${el.textContent || ''}`;
+      if (/검색|search|찾기/i.test(text)) return true;
+    }
+    return false;
   }
 
   function paintBar() {
@@ -856,7 +872,7 @@
     document.querySelectorAll('[data-lets-account]').forEach((slot) => {
       slot.classList.add('lauth-slot');
       slot.classList.toggle('lauth-slot--solo', own);
-      slot.innerHTML = barHtml(own);
+      slot.innerHTML = barHtml(own, ownSearchEntry(slot));
     });
     paintBadge();
   }
