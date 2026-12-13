@@ -21,7 +21,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261211d';
+  const VERSION = '20261213a';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -794,20 +794,67 @@
   /* 검색은 모든 서비스의 머리말 우측 끝, 로그인 바로 왼쪽에 같은 모양으로 선다 */
   const SEARCH = `<button type="button" class="lauth-btn lauth-searchbtn" data-lauth="search" aria-haspopup="dialog" aria-label="검색" title="검색 — 이 서비스의 내용에서 찾기">${svg('search')}<span class="lauth-bn">검색</span></button>`;
 
-  function barHtml() {
-    const u = A.user;
-    if (!u) {
-      return SEARCH + `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog" aria-label="로그인" title="로그인">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
-    }
-    return SEARCH + BELL + `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" aria-label="마이페이지" title="마이페이지">
+  const LOGIN = `<button type="button" class="lauth-btn" data-lauth="login" aria-haspopup="dialog" aria-label="로그인" title="로그인">${svg('user')}<span class="lauth-bn">로그인</span></button>`;
+  function avatarHtml(u) {
+    return `<button type="button" class="lauth-btn is-user" data-lauth="panel" aria-haspopup="dialog" aria-label="마이페이지" title="마이페이지">
       <span class="lauth-av">${esc((u.name || u.email || '?').trim().slice(0, 1).toUpperCase())}</span>
       <span class="lauth-bn">마이페이지</span></button>`;
   }
 
+  /* 서비스가 이미 자기 마이페이지 진입을 그렸는가 — 2026-12-13 사용자 지시
+     하단 탭바(또는 서비스 머리말)에 그 서비스의 마이페이지·내 화면 진입이 있으면
+     통합 계정의 머리말 계정 버튼(로그인·'박' 아바타)은 같은 곳으로 가는 중복이다.
+     그때는 검색(로그인 상태면 알림 벨까지)만 남긴다.
+     <html data-lets-noaccount> 로 서비스가 직접 끌 수도 있다. */
+  const MY_LINK = /(^|[/#?])(me\.html|me\/|mypage\.html)([?#]|$)|\/me([?#]|$)|^#\/me([/?]|$)/i;
+  const MY_LABEL = /^(마이\s*페이지|마이|내\s*(것|액자|정보|계정|화면|공간|서비스))$/;
+  function ownMypageEntry() {
+    if (document.documentElement.hasAttribute('data-lets-noaccount')) return true;
+    const els = document.querySelectorAll('a[href], button, [role="tab"], [role="button"]');
+    for (const el of els) {
+      if (el.hasAttribute('data-lauth')) continue;
+      if (el.closest('.lauth-slot, .lauth-modal, .lauth-toast')) continue;
+      const href = el.getAttribute('href') || '';
+      const label = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      const aria = (el.getAttribute('aria-label') || '').trim();
+      const hit = (href && MY_LINK.test(href)) || MY_LABEL.test(label) || MY_LABEL.test(aria);
+      if (!hit) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) continue;
+      /* 그 진입이 서비스 크롬(하단 탭바·독, 머리말·내비게이션) 안에 있는지 본다.
+         본문·바닥글의 링크는 중복으로 치지 않는다. */
+      let inChrome = false;
+      let node = el;
+      for (let i = 0; i < 7 && node && node !== document.body; i++, node = node.parentElement) {
+        const cs = getComputedStyle(node);
+        const pr = node.getBoundingClientRect();
+        const cls = String(node.className || '');
+        if (/tabbar|tab-bar|bottom-?nav|bottom-?bar|dock|mnav|mobile-?nav/i.test(cls) && pr.height < 220) inChrome = true;
+        if ((cs.position === 'fixed' || cs.position === 'sticky') && pr.height > 12 && pr.height < 220) {
+          if (pr.top > innerHeight * 0.55) inChrome = true;
+          else if (pr.top < 140) inChrome = true;
+        }
+        if (node.tagName === 'HEADER') inChrome = true;
+      }
+      if (inChrome) return true;
+    }
+    return false;
+  }
+  A.ownMypageEntry = ownMypageEntry;
+
+  function barHtml(own) {
+    const u = A.user;
+    if (!u) return own ? SEARCH : SEARCH + LOGIN;
+    return SEARCH + BELL + (own ? '' : avatarHtml(u));
+  }
+
   function paintBar() {
+    const own = ownMypageEntry();
+    A._ownMypage = own;
     document.querySelectorAll('[data-lets-account]').forEach((slot) => {
       slot.classList.add('lauth-slot');
-      slot.innerHTML = barHtml();
+      slot.classList.toggle('lauth-slot--solo', own);
+      slot.innerHTML = barHtml(own);
     });
     paintBadge();
   }
@@ -1961,6 +2008,10 @@
       }) : null;
       if (obs) obs.observe(document.body, { childList: true, subtree: true });
     }
+    /* 하단 탭바·머리말이 늦게 그려지는 화면(React·SPA)에서도 중복 판정을 다시 한다 */
+    [400, 1200, 2600, 5200, 9000].forEach((ms) => setTimeout(() => {
+      if (ownMypageEntry() !== A._ownMypage) paintBar();
+    }, ms));
     A.init();
     applyQueryParam();
     setTimeout(applyQueryParam, 1600);
