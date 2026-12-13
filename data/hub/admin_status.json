@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-13T04:25:39+00:00",
+ "generated_at": "2026-12-13T19:34:02+00:00",
  "services": [
   {
    "id": "people",
@@ -11,16 +11,16 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-13T04:07:35+00:00",
-   "age_hours": 0.3,
+   "generated_at": "2026-12-13T18:09:22+00:00",
+   "age_hours": 1.4,
    "level": "attn",
-   "high": 1,
+   "high": 0,
    "medium": 2,
    "low": 0,
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 66597,
+     "value": 66598,
      "unit": null
     },
     {
@@ -30,7 +30,7 @@
     },
     {
      "label": "기록 타임라인",
-     "value": 12656,
+     "value": 12883,
      "unit": null
     },
     {
@@ -57,12 +57,6 @@
    },
    "issues": [
     {
-     "severity": "high",
-     "key": "collect-stage",
-     "title": "수집 단계가 정상이 아니에요",
-     "detail": "마지막 수집 상태: degraded"
-    },
-    {
      "severity": "medium",
      "key": "positions-coverage",
      "title": "상위 인물의 직위 이력 수집이 진행 중이에요",
@@ -76,15 +70,15 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-12T19:50:00.723132+09:00",
+    "last_success_at": "2026-12-13T17:51:47.024616+09:00",
     "stages": {
-     "collect": "degraded",
+     "collect": "success",
      "analyze": "observed",
      "quality": "recorded",
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 230437798
+   "storage_bytes": 233883133
   },
   {
    "id": "asset",
@@ -95,8 +89,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-13T04:07:22+00:00",
-   "age_hours": 0.3,
+   "generated_at": "2026-12-13T14:38:06+00:00",
+   "age_hours": 4.9,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -144,7 +138,7 @@
      "severity": "medium",
      "key": "stale-lawyers",
      "title": "전관 변호사 원장 갱신이 늦어요",
-     "detail": "마지막 커밋 148시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 158시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "low",
@@ -154,7 +148,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-12T21:39:54.259018+00:00",
+    "last_success_at": "2026-12-13T09:58:50.893182+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -163,7 +157,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 176109380
+   "storage_bytes": 176801771
   },
   {
    "id": "law",
@@ -174,8 +168,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-12T09:33:47+00:00",
-   "age_hours": 18.9,
+   "generated_at": "2026-12-13T04:25:17+00:00",
+   "age_hours": 15.1,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -183,7 +177,7 @@
    "kpis": [
     {
      "label": "수집한 법안",
-     "value": 537,
+     "value": 565,
      "unit": "건"
     },
     {
@@ -215,7 +209,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-12T09:00:41.971284+00:00",
+    "last_success_at": "2026-12-12T11:10:21.811450+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -223,7 +217,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 303886747
+   "storage_bytes": 303971719
   },
   {
    "id": "insu",
@@ -235,7 +229,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-13T04:23:12+00:00",
-   "age_hours": 0.0,
+   "age_hours": 15.2,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -289,10 +283,10 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-12T12:50:27+00:00",
-   "age_hours": 15.6,
-   "level": "attention",
-   "high": 1,
+   "generated_at": "2026-12-13T11:28:20+00:00",
+   "age_hours": 8.1,
+   "level": "notice",
+   "high": 0,
    "medium": 4,
    "low": 2,
    "kpis": [],
@@ -303,12 +297,6 @@
     "missing": 0
    },
    "issues": [
-    {
-     "severity": "high",
-     "key": "r2-full",
-     "title": "R2 저장 한도 80% 초과",
-     "detail": "100.1% 사용"
-    },
     {
      "severity": "medium",
      "key": "source-met",
@@ -325,19 +313,25 @@
      "severity": "medium",
      "key": "docent-gap",
      "title": "한국어 해설이 없는 작품",
-     "detail": "해설 보유율 16.6% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
+     "detail": "해설 보유율 17.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
     },
     {
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1036MB"
+     "detail": "1003MB"
     },
     {
      "severity": "low",
      "key": "rights-unverified",
      "title": "이용조건을 확인하지 못한 작품",
      "detail": "7,865점은 공개 카탈로그에서 제외된 상태(화면에 나가지 않음)입니다. 출처(ECO 디지털 갤러리) 원문이 자동 접근을 막아(403) 이용조건을 기계로 확인할 수 없어 사람이 원문에서 확인해야 하고, 확인되면 그때 카탈로그에 넣습니다."
+    },
+    {
+     "severity": "low",
+     "key": "voice-gap",
+     "title": "녹음된 음성 도슨트가 적음",
+     "detail": "138점 / 88917점"
     }
    ],
    "pipeline": {
@@ -349,7 +343,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 1036392833
+   "storage_bytes": 1002809568
   },
   {
    "id": "news",
@@ -369,8 +363,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-13T04:06:52+00:00",
-   "age_hours": 0.3,
+   "generated_at": "2026-12-13T16:47:43+00:00",
+   "age_hours": 2.8,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -378,7 +372,7 @@
    "kpis": [
     {
      "label": "가격 기록",
-     "value": 865,
+     "value": 866,
      "unit": "건"
     },
     {
@@ -388,7 +382,7 @@
     },
     {
      "label": "분석 상품",
-     "value": 25,
+     "value": 23,
      "unit": "개"
     },
     {
@@ -398,7 +392,7 @@
     },
     {
      "label": "오늘 늘어난 기록",
-     "value": 12,
+     "value": 11,
      "unit": "건"
     }
    ],
@@ -413,11 +407,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 243시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 256시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-13T02:32:46.836754+00:00",
+    "last_success_at": "2026-12-13T16:47:21.137498+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -426,7 +420,7 @@
      "kamis": "stale"
     }
    },
-   "storage_bytes": 3681918
+   "storage_bytes": 3689651
   },
   {
    "id": "metro",
@@ -437,8 +431,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-13T03:55:53+00:00",
-   "age_hours": 0.5,
+   "generated_at": "2026-12-13T04:51:19+00:00",
+   "age_hours": 14.7,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -476,7 +470,7 @@
      "severity": "high",
      "key": "stale-facilities-live",
      "title": "지하철 편의시설 실시간 상태 갱신이 늦어요",
-     "detail": "마지막 커밋 243시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 244시간 전 (기대 주기 36시간)"
     },
     {
      "severity": "medium",
@@ -506,7 +500,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-13T04:24:07+00:00",
-   "age_hours": 0.0,
+   "age_hours": 15.2,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -567,8 +561,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-12T09:39:51+00:00",
-   "age_hours": 18.8,
+   "generated_at": "2026-12-13T04:32:30+00:00",
+   "age_hours": 15.0,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -601,7 +595,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 225시간 전"
+     "detail": "마지막 관측 244시간 전"
     }
    ],
    "pipeline": {
@@ -613,7 +607,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 12508399
+   "storage_bytes": 12994170
   },
   {
    "id": "culture",
@@ -624,8 +618,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-12T09:35:24+00:00",
-   "age_hours": 18.8,
+   "generated_at": "2026-12-13T07:34:31+00:00",
+   "age_hours": 12.0,
    "level": "attn",
    "high": 0,
    "medium": 5,
@@ -638,12 +632,12 @@
     },
     {
      "label": "7일 내 종료",
-     "value": 1126,
+     "value": 1131,
      "unit": "건"
     },
     {
      "label": "30일 내 종료",
-     "value": 3480,
+     "value": 3221,
      "unit": "건"
     },
     {
@@ -668,7 +662,7 @@
      "severity": "low",
      "key": "past",
      "title": "종료일이 지난 일정이 게시되고 있어요",
-     "detail": "30건 — 생성 단계의 종료일 필터를 통과한 항목이에요."
+     "detail": "300건 — 생성 단계의 종료일 필터를 통과한 항목이에요."
     },
     {
      "severity": "medium",
@@ -698,11 +692,11 @@
      "severity": "medium",
      "key": "health-stale",
      "title": "수집기 상태 리포트가 오래됐어요",
-     "detail": "마지막 생성 108일 전 — 수집기 신선도를 이 값으로 판단할 수 없어요."
+     "detail": "마지막 생성 109일 전 — 수집기 신선도를 이 값으로 판단할 수 없어요."
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-12T09:35:24.102025+00:00",
+    "last_success_at": "2026-12-13T07:34:30.929255+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -731,7 +725,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-11T06:19:04+00:00",
-   "age_hours": 46.1,
+   "age_hours": 61.3,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -821,41 +815,41 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-12T09:47:13+00:00",
-   "age_hours": 18.6,
+   "generated_at": "2026-12-13T07:37:54+00:00",
+   "age_hours": 11.9,
    "level": "attn",
    "high": 0,
    "medium": 2,
-   "low": 5,
+   "low": 4,
    "kpis": [
     {
      "label": "달력 일정",
-     "value": 7328,
+     "value": 7379,
      "unit": "건"
     },
     {
      "label": "앞으로 열리는 일정",
-     "value": 3931,
+     "value": 3848,
      "unit": "건"
     },
     {
      "label": "7일 내 종료",
-     "value": 990,
+     "value": 1002,
      "unit": "건"
     },
     {
      "label": "중복 의심",
-     "value": 68,
+     "value": 69,
      "unit": "건"
     },
     {
      "label": "종료 지난 일정",
-     "value": 3277,
+     "value": 3411,
      "unit": "건"
     },
     {
      "label": "분석 경고",
-     "value": 7,
+     "value": 6,
      "unit": "건"
     }
    ],
@@ -870,41 +864,41 @@
      "severity": "low",
      "key": "expired-culture-performances.json",
      "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "3246건 / 앞으로 열리는 3453건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "3387건 / 앞으로 열리는 3373건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "low",
      "key": "expired-culture-festivals.json",
      "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "18건 / 앞으로 열리는 30건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "19건 / 앞으로 열리는 28건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "low",
      "key": "expired-culture-sports.json",
      "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "11건 / 앞으로 열리는 394건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
-    },
-    {
-     "severity": "low",
-     "key": "expired-culture-movies.json",
-     "title": "영화: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "2건 / 앞으로 열리는 54건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "5건 / 앞으로 열리는 389건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "medium",
      "key": "coords-culture-movies.json",
      "title": "영화: 좌표 없는 항목이 30%를 넘어요",
-     "detail": "42/59"
+     "detail": "44/61"
     },
     {
      "severity": "medium",
      "key": "dup",
      "title": "같은 제목·같은 종료일 항목이 여러 번 있어요",
-     "detail": "68건(피드 간 중복 0건)"
+     "detail": "69건(피드 간 중복 0건)"
+    },
+    {
+     "severity": "low",
+     "key": "owner-gap",
+     "title": "원본(컬처플로우) 전체 건수와 달력에 싣는 건수가 달라요",
+     "detail": "원본 8540건 → 달력 7379건(차이 1161) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다."
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-12T09:47:12.560713+00:00",
+    "last_success_at": "2026-12-13T07:37:54.173625+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -929,6 +923,6 @@
   "with_status": 12,
   "without_status": 3,
   "attention": 10,
-  "high": 6
+  "high": 4
  }
 }
