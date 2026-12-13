@@ -1,10 +1,10 @@
 {
  "schema": "lets_hub_view_v1",
- "generated_at": "2026-12-14T07:57:02.430548+09:00",
+ "generated_at": "2026-12-14T08:45:47.902230+09:00",
  "sources": {
-  "live_operations": "2026-12-13T22:55:38.020859+00:00",
+  "live_operations": "2026-12-13T23:44:30.582872+00:00",
   "live_operations_age_minutes": 1,
-  "collection_pulse": "2026-12-14T07:57:02.394245+09:00",
+  "collection_pulse": "2026-12-14T08:45:47.843547+09:00",
   "master_pulse": "2026-12-03T09:05:19.679984+09:00",
   "service_evidence": "2026-12-13T09:13:21.581135+00:00"
  },
@@ -12,8 +12,8 @@
   "services_total": 20,
   "tracked_total": 15,
   "counts": {
-   "healthy": 5,
-   "attention": 9,
+   "healthy": 6,
+   "attention": 8,
    "blocked": 0,
    "paused": 1,
    "static": 4,
@@ -21,13 +21,12 @@
    "experimental": 0,
    "unknown": 0
   },
-  "attention_count": 10,
+  "attention_count": 9,
   "attention_ids": [
    "news",
    "culture",
    "meat",
    "camp",
-   "cctv",
    "insu",
    "asset",
    "art",
@@ -38,9 +37,9 @@
   "yesterday_collected": 105,
   "week_current": 81,
   "week_previous": 78,
-  "collectors_healthy": 7,
+  "collectors_healthy": 8,
   "collectors_total": 20,
-  "last_aggregate_at": "2026-12-13T22:55:38.020859+00:00",
+  "last_aggregate_at": "2026-12-13T23:44:30.582872+00:00",
   "last_aggregate_age_minutes": 1,
   "aggregation_reliable": true,
   "volume_evidence": "observed"
@@ -55,7 +54,7 @@
   "external_vault_online": false,
   "active_devices": 10,
   "live_reported_services": 13,
-  "live_reported_records": 325819,
+  "live_reported_records": 325973,
   "live_services_total": 15,
   "note": "일별 master_ecosystem_pulse가 0이거나 생성 시각이 없으면 초록이 아니라 근거 필요(EVIDENCE_REQUIRED)로 표시합니다. 아래 '서비스 원장 보고'는 각 서비스가 지금 보고한 누적 기록의 합(중복 포함 가능)입니다."
  },
@@ -132,10 +131,10 @@
   }
  ],
  "quality": {
-  "collect_success_pct": 97.7,
-  "analyze_success_pct": 97.1,
+  "collect_success_pct": 96.1,
+  "analyze_success_pct": 95.9,
   "quality_issue_count": 10,
-  "observed_at": "2026-12-13T22:50:39+00:00",
+  "observed_at": "2026-12-13T22:27:04+00:00",
   "services_observed": 16,
   "services_quality_pass": 11,
   "services_total": 20
@@ -143,21 +142,12 @@
  "incidents": [
   {
    "severity": "high",
-   "title": "office-macmini 기기 89.3시간째 소식 없음",
+   "title": "office-macmini 기기 90.1시간째 소식 없음",
    "service": "렛츠아트",
    "why": "로컬 노드 하트비트",
    "action": "해당 기기의 예약 작업·네트워크·git 상태 확인",
    "href": "https://github.com/pyw31337/art/blob/main/data/state/office-macmini/heartbeat.json",
    "updated_at": "2026-12-10T05:35:56+00:00"
-  },
-  {
-   "severity": "high",
-   "title": "art 실행 실패: PR checks",
-   "service": "렛츠아트",
-   "why": "failure · fix/art-hub-link",
-   "action": "자동 재실행 또는 실패 로그 확인",
-   "href": "https://github.com/pyw31337/art/actions/runs/49102710949",
-   "updated_at": "2026-12-13T11:18:46Z"
   },
   {
    "severity": "high",
@@ -167,6 +157,42 @@
    "action": "자동 재실행 또는 실패 로그 확인",
    "href": "https://github.com/pyw31337/insu/actions/runs/49162787134",
    "updated_at": "2026-12-13T20:58:14Z"
+  },
+  {
+   "severity": "high",
+   "title": "art 실행 실패: PR checks",
+   "service": "렛츠아트",
+   "why": "failure · fix/art-design-guard",
+   "action": "자동 재실행 또는 실패 로그 확인",
+   "href": "https://github.com/pyw31337/art/actions/runs/49177701971",
+   "updated_at": "2026-12-13T23:20:35Z"
+  },
+  {
+   "severity": "high",
+   "title": "news 실행 실패: collect-news",
+   "service": "뉴스보드",
+   "why": "failure · main",
+   "action": "자동 재실행 또는 실패 로그 확인",
+   "href": "https://github.com/pyw31337/news/actions/runs/49177213766",
+   "updated_at": "2026-12-13T23:20:55Z"
+  },
+  {
+   "severity": "high",
+   "title": "camp 실행 실패: Deploy GitHub Pages",
+   "service": "렛츠캠핑",
+   "why": "failure · main",
+   "action": "자동 재실행 또는 실패 로그 확인",
+   "href": "https://github.com/pyw31337/camp/actions/runs/49178753489",
+   "updated_at": "2026-12-13T23:28:41Z"
+  },
+  {
+   "severity": "high",
+   "title": "news 실행 실패: Deploy current site",
+   "service": "뉴스보드",
+   "why": "failure · main",
+   "action": "자동 재실행 또는 실패 로그 확인",
+   "href": "https://github.com/pyw31337/news/actions/runs/49180378708",
+   "updated_at": "2026-12-13T23:44:14Z"
   },
   {
    "severity": "medium",
@@ -212,24 +238,6 @@
    "action": "이슈 확인 및 대응",
    "href": "https://github.com/pyw31337/art/issues/61",
    "updated_at": "2026-12-13T11:28:21Z"
-  },
-  {
-   "severity": "medium",
-   "title": "culture 이슈 #29: Mac mini local data update is failing",
-   "service": "컬처플로우",
-   "why": "GitHub 운영 조치 필요",
-   "action": "이슈 확인 및 대응",
-   "href": "https://github.com/pyw31337/culture/issues/29",
-   "updated_at": "2026-12-13T20:17:12Z"
-  },
-  {
-   "severity": "medium",
-   "title": "camp 예약 취소: Data sync",
-   "service": "렛츠캠핑",
-   "why": "schedule_cancelled · main",
-   "action": "자동 재실행 또는 실패 로그 확인",
-   "href": "https://github.com/pyw31337/camp/actions/runs/49168191204",
-   "updated_at": "2026-12-13T22:19:33Z"
   }
  ],
  "warnings": [],
@@ -325,33 +333,58 @@
    "today": null,
    "yesterday": null,
    "volume_mode": "not_connected",
-   "observed_at": "2026-12-13T22:50:39+00:00",
-   "observed_age_hours": 0.08,
+   "observed_at": "2026-12-13T22:27:04+00:00",
+   "observed_age_hours": 1.29,
    "last_run": {
     "name": "collect-news",
     "status": "in_progress",
     "conclusion": null,
-    "url": "https://github.com/pyw31337/news/actions/runs/49174068517",
+    "url": "https://github.com/pyw31337/news/actions/runs/49180315113",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:42:12Z",
-   "age_hours": 0.22,
+   "updated_at": "2026-12-13T23:42:13Z",
+   "age_hours": 0.04,
    "open_issues": 3,
-   "broken_workflows": [],
+   "broken_workflows": [
+    {
+     "name": "Deploy current site",
+     "workflow_id": 400974743,
+     "run_id": 49180378708,
+     "run_attempt": 1,
+     "conclusion": "failure",
+     "event": "push",
+     "created_at": "2026-12-13T23:42:45Z",
+     "updated_at": "2026-12-13T23:44:14Z",
+     "url": "https://github.com/pyw31337/news/actions/runs/49180378708",
+     "active_now": true
+    },
+    {
+     "name": "collect-news",
+     "workflow_id": 399020150,
+     "run_id": 49177213766,
+     "run_attempt": 1,
+     "conclusion": "failure",
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-13T23:12:05Z",
+     "updated_at": "2026-12-13T23:20:55Z",
+     "url": "https://github.com/pyw31337/news/actions/runs/49177213766",
+     "active_now": true
+    }
+   ],
    "stages": [
     {
      "id": "collect",
      "label": "수집",
      "status": "degraded",
-     "ok": 304,
-     "note": "304건"
+     "ok": 298,
+     "note": "298건"
     },
     {
      "id": "analyze",
      "label": "분석",
      "status": "degraded",
-     "ok": 441,
-     "note": "441건"
+     "ok": 442,
+     "note": "442건"
     },
     {
      "id": "quality",
@@ -372,7 +405,7 @@
     {
      "label": "수집",
      "value": "degraded",
-     "note": "304건"
+     "note": "298건"
     },
     {
      "label": "증분",
@@ -382,7 +415,7 @@
     {
      "label": "분석",
      "value": "degraded",
-     "note": "441건"
+     "note": "442건"
     },
     {
      "label": "품질",
@@ -397,15 +430,19 @@
     {
      "label": "최근 실행",
      "value": "collect-news",
-     "note": "in_progress · 0.2시간 전"
+     "note": "in_progress · 0.1시간 전"
     },
     {
      "label": "원장 관측",
-     "value": "2026-12-13 22:50Z"
+     "value": "2026-12-13 22:27Z"
     },
     {
      "label": "열린 이슈",
      "value": "3건"
+    },
+    {
+     "label": "깨진 워크플로",
+     "value": "2개"
     }
    ],
    "evidence_status": "observed",
@@ -421,7 +458,7 @@
      "pages.yml",
      "backup.yml"
     ],
-    "run_id": 49174068517,
+    "run_id": 49180315113,
     "run_status": "in_progress",
     "run_conclusion": null,
     "can_dispatch": true,
@@ -438,9 +475,9 @@
    "subtitle": "문화·전시·공연 일정",
    "state": "attention",
    "state_label": "원장 신선도 경과",
-   "state_detail": "관측 원장이 37.3시간 경과했습니다 (기준 36시간)",
+   "state_detail": "관측 원장이 38.1시간 경과했습니다 (기준 36시간)",
    "attention": true,
-   "attention_reason": "관측 원장이 37.3시간 경과했습니다 (기준 36시간)",
+   "attention_reason": "관측 원장이 38.1시간 경과했습니다 (기준 36시간)",
    "count": 8540,
    "unit": "records",
    "increment": -250,
@@ -537,17 +574,17 @@
    "yesterday": null,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-12T09:35:24.102025+00:00",
-   "observed_age_hours": 37.34,
+   "observed_age_hours": 38.15,
    "last_run": {
     "name": "Deploy to GitHub Pages",
-    "status": "in_progress",
-    "conclusion": null,
-    "url": "https://github.com/pyw31337/culture/actions/runs/49175203159",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/pyw31337/culture/actions/runs/49177748011",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:55:28Z",
-   "age_hours": 0.0,
-   "open_issues": 1,
+   "updated_at": "2026-12-13T23:21:51Z",
+   "age_hours": 0.38,
+   "open_issues": 0,
    "broken_workflows": [],
    "stages": [
     {
@@ -612,15 +649,11 @@
     {
      "label": "최근 실행",
      "value": "Deploy to GitHub Pages",
-     "note": "in_progress · 0.0시간 전"
+     "note": "success · 0.4시간 전"
     },
     {
      "label": "원장 관측",
      "value": "2026-12-12 09:35Z"
-    },
-    {
-     "label": "열린 이슈",
-     "value": "1건"
     },
     {
      "label": "신규·변경",
@@ -640,12 +673,12 @@
      "observability.yml",
      "deploy.yml"
     ],
-    "run_id": 49175203159,
-    "run_status": "in_progress",
-    "run_conclusion": null,
+    "run_id": 49177748011,
+    "run_status": "completed",
+    "run_conclusion": "success",
     "can_dispatch": true,
     "can_rerun": false,
-    "can_cancel": true
+    "can_cancel": false
    }
   },
   {
@@ -671,14 +704,14 @@
    "observed_at": null,
    "observed_age_hours": null,
    "last_run": {
-    "name": "pages build and deployment",
+    "name": "디자인 가드",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/pick/actions/runs/49167942146",
+    "url": "https://github.com/pyw31337/pick/actions/runs/49178901397",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T21:45:41Z",
-   "age_hours": 1.17,
+   "updated_at": "2026-12-13T23:28:31Z",
+   "age_hours": 0.27,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -718,8 +751,8 @@
     },
     {
      "label": "최근 실행",
-     "value": "pages build and deployment",
-     "note": "success · 1.2시간 전"
+     "value": "디자인 가드",
+     "note": "success · 0.3시간 전"
     },
     {
      "label": "외부 실수집",
@@ -743,7 +776,7 @@
    "control": {
     "workflow": null,
     "workflows": [],
-    "run_id": 49167942146,
+    "run_id": 49178901397,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": false,
@@ -772,16 +805,16 @@
    "yesterday": null,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-03T01:02:10.214903+00:00",
-   "observed_age_hours": 261.89,
+   "observed_age_hours": 262.71,
    "last_run": {
     "name": "Deploy J.Hair Demo to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/hair/actions/runs/49097567372",
+    "url": "https://github.com/pyw31337/hair/actions/runs/49177720940",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T10:19:54Z",
-   "age_hours": 12.6,
+   "updated_at": "2026-12-13T23:17:47Z",
+   "age_hours": 0.45,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -842,7 +875,7 @@
     {
      "label": "최근 실행",
      "value": "Deploy J.Hair Demo to GitHub Pages",
-     "note": "success · 12.6시간 전"
+     "note": "success · 0.5시간 전"
     },
     {
      "label": "원장 관측",
@@ -862,7 +895,7 @@
    "control": {
     "workflow": null,
     "workflows": [],
-    "run_id": 49097567372,
+    "run_id": 49177720940,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": false,
@@ -956,16 +989,16 @@
    "yesterday": 12,
    "volume_mode": "increment",
    "observed_at": "2026-12-13T22:40:18.161147+00:00",
-   "observed_age_hours": 0.26,
+   "observed_age_hours": 1.07,
    "last_run": {
     "name": "Meat Tracker Health Monitor",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/meat/actions/runs/49173958046",
+    "url": "https://github.com/pyw31337/meat/actions/runs/49179585150",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:41:19Z",
-   "age_hours": 0.24,
+   "updated_at": "2026-12-13T23:35:08Z",
+   "age_hours": 0.16,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -1031,7 +1064,7 @@
     {
      "label": "최근 실행",
      "value": "Meat Tracker Health Monitor",
-     "note": "success · 0.3시간 전"
+     "note": "success · 0.2시간 전"
     },
     {
      "label": "원장 관측",
@@ -1063,7 +1096,7 @@
      "health_monitor.yml",
      "pages.yml"
     ],
-    "run_id": 49173958046,
+    "run_id": 49179585150,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": true,
@@ -1139,16 +1172,16 @@
    "yesterday": 21,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T07:43:29.375875+00:00",
-   "observed_age_hours": 15.2,
+   "observed_age_hours": 16.02,
    "last_run": {
     "name": "pages build and deployment",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/cart/actions/runs/49173523519",
+    "url": "https://github.com/pyw31337/cart/actions/runs/49179716023",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:37:25Z",
-   "age_hours": 0.3,
+   "updated_at": "2026-12-13T23:36:46Z",
+   "age_hours": 0.13,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -1214,7 +1247,7 @@
     {
      "label": "최근 실행",
      "value": "pages build and deployment",
-     "note": "success · 0.3시간 전"
+     "note": "success · 0.1시간 전"
     },
     {
      "label": "원장 관측",
@@ -1238,7 +1271,7 @@
      "limery-feed.yml",
      "admin-status.yml"
     ],
-    "run_id": 49173523519,
+    "run_id": 49179716023,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": true,
@@ -1254,10 +1287,10 @@
    "kind": "collector",
    "subtitle": "캠핑장·주변 편의시설",
    "state": "attention",
-   "state_label": "예약 취소",
-   "state_detail": "1개 워크플로우 이상: Data sync",
+   "state_label": "워크플로우 실패",
+   "state_detail": "1개 워크플로우 이상: Deploy GitHub Pages",
    "attention": true,
-   "attention_reason": "1개 워크플로우 이상: Data sync",
+   "attention_reason": "1개 워크플로우 이상: Deploy GitHub Pages",
    "count": 7827,
    "unit": "records",
    "increment": 0,
@@ -1348,29 +1381,31 @@
    "yesterday": 0,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T08:54:19.035587+00:00",
-   "observed_age_hours": 14.02,
+   "observed_age_hours": 14.84,
    "last_run": {
-    "name": "Web quality",
+    "name": "Deploy GitHub Pages",
     "status": "completed",
-    "conclusion": "action_required",
-    "url": "https://github.com/pyw31337/camp/actions/runs/49174793860",
-    "failed_steps": []
+    "conclusion": "failure",
+    "url": "https://github.com/pyw31337/camp/actions/runs/49178753489",
+    "failed_steps": [
+     "build: Add self-hosted official images from the media branch"
+    ]
    },
-   "updated_at": "2026-12-13T22:49:06Z",
-   "age_hours": 0.11,
+   "updated_at": "2026-12-13T23:28:41Z",
+   "age_hours": 0.26,
    "open_issues": 3,
    "broken_workflows": [
     {
-     "name": "Data sync",
-     "workflow_id": 382660353,
-     "run_id": 49168191204,
+     "name": "Deploy GitHub Pages",
+     "workflow_id": 382691988,
+     "run_id": 49178753489,
      "run_attempt": 1,
-     "conclusion": "cancelled",
-     "event": "schedule",
-     "created_at": "2026-12-13T21:46:47Z",
-     "updated_at": "2026-12-13T22:19:33Z",
-     "url": "https://github.com/pyw31337/camp/actions/runs/49168191204",
-     "active_now": true
+     "conclusion": "failure",
+     "event": "workflow_run",
+     "created_at": "2026-12-13T23:26:51Z",
+     "updated_at": "2026-12-13T23:28:41Z",
+     "url": "https://github.com/pyw31337/camp/actions/runs/49178753489",
+     "active_now": false
     }
    ],
    "stages": [
@@ -1435,8 +1470,8 @@
     },
     {
      "label": "최근 실행",
-     "value": "Web quality",
-     "note": "action_required · 0.1시간 전"
+     "value": "Deploy GitHub Pages",
+     "note": "failure · 0.3시간 전"
     },
     {
      "label": "원장 관측",
@@ -1464,11 +1499,11 @@
      "conditions-sync.yml",
      "observability.yml"
     ],
-    "run_id": 49174793860,
+    "run_id": 49178753489,
     "run_status": "completed",
-    "run_conclusion": "action_required",
+    "run_conclusion": "failure",
     "can_dispatch": true,
-    "can_rerun": false,
+    "can_rerun": true,
     "can_cancel": false
    }
   },
@@ -1479,28 +1514,22 @@
    "category": "transport",
    "kind": "collector",
    "subtitle": "도로·교통 CCTV 재생주소",
-   "state": "attention",
-   "state_label": "원장 신선도 경과",
-   "state_detail": "관측 원장이 64.6시간 경과했습니다 (기준 12시간)",
-   "attention": true,
-   "attention_reason": "관측 원장이 64.6시간 경과했습니다 (기준 12시간)",
-   "count": 20643,
+   "state": "healthy",
+   "state_label": "실측 수집",
+   "state_detail": "Persisted CCTV catalog snapshot + analysis.",
+   "attention": false,
+   "attention_reason": null,
+   "count": 20750,
    "unit": "records",
-   "increment": 0,
-   "increment_basis": "전일 대비 12-12 → 12-13",
+   "increment": 107,
+   "increment_basis": "전일 대비 12-13 → 12-14",
    "series": {
     "unit": "records",
     "points": [
      {
-      "date": "2026-11-25",
-      "count": 18292,
-      "delta": null
-     },
-     {
       "date": "2026-11-26",
       "count": 18292,
-      "delta": 0,
-      "gap_days": 1
+      "delta": null
      },
      {
       "date": "2026-11-27",
@@ -1573,23 +1602,29 @@
       "count": 20643,
       "delta": 0,
       "gap_days": 1
+     },
+     {
+      "date": "2026-12-14",
+      "count": 20750,
+      "delta": 107,
+      "gap_days": 1
      }
     ]
    },
    "today": null,
    "yesterday": null,
    "volume_mode": "snapshot_only",
-   "observed_at": "2026-12-11T06:19:04.315980+00:00",
-   "observed_age_hours": 64.61,
+   "observed_at": "2026-12-13T23:39:06.296008+00:00",
+   "observed_age_hours": 0.09,
    "last_run": {
     "name": "Actions Failure Auto-Remediation",
     "status": "completed",
     "conclusion": "skipped",
-    "url": "https://github.com/pyw31337/cctv/actions/runs/49171316020",
+    "url": "https://github.com/pyw31337/cctv/actions/runs/49180038298",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:16:10Z",
-   "age_hours": 0.66,
+   "updated_at": "2026-12-13T23:39:28Z",
+   "age_hours": 0.08,
    "open_issues": 1,
    "broken_workflows": [],
    "stages": [
@@ -1597,14 +1632,14 @@
      "id": "collect",
      "label": "수집",
      "status": "success",
-     "ok": 20643,
-     "note": "20,643건"
+     "ok": 20750,
+     "note": "20,750건"
     },
     {
      "id": "analyze",
      "label": "분석",
      "status": "success",
-     "ok": 20643,
+     "ok": 20750,
      "note": "카탈로그·재생 가능성·카나리·품질 요약 분석"
     },
     {
@@ -1625,17 +1660,17 @@
    "evidence": [
     {
      "label": "누적 기록",
-     "value": "20,643건"
+     "value": "20,750건"
     },
     {
      "label": "증분",
-     "value": "+0건",
-     "note": "전일 대비 12-12 → 12-13"
+     "value": "+107건",
+     "note": "전일 대비 12-13 → 12-14"
     },
     {
      "label": "수집",
      "value": "success",
-     "note": "20,643건"
+     "note": "20,750건"
     },
     {
      "label": "분석",
@@ -1655,11 +1690,11 @@
     {
      "label": "최근 실행",
      "value": "Actions Failure Auto-Remediation",
-     "note": "skipped · 0.7시간 전"
+     "note": "skipped · 0.1시간 전"
     },
     {
      "label": "원장 관측",
-     "value": "2026-12-11 06:19Z"
+     "value": "2026-12-13 23:39Z"
     },
     {
      "label": "열린 이슈",
@@ -1679,7 +1714,7 @@
      "health-monitor.yml",
      "daily-quality-maintenance.yml"
     ],
-    "run_id": 49171316020,
+    "run_id": 49180038298,
     "run_status": "completed",
     "run_conclusion": "skipped",
     "can_dispatch": true,
@@ -1708,7 +1743,7 @@
    "yesterday": 0,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T07:39:34.899576+00:00",
-   "observed_age_hours": 15.27,
+   "observed_age_hours": 16.08,
    "last_run": {
     "name": "Publish LetsHub observability",
     "status": "completed",
@@ -1717,7 +1752,7 @@
     "failed_steps": []
    },
    "updated_at": "2026-12-13T07:39:43Z",
-   "age_hours": 15.27,
+   "age_hours": 16.08,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -1773,7 +1808,7 @@
     {
      "label": "최근 실행",
      "value": "Publish LetsHub observability",
-     "note": "success · 15.3시간 전"
+     "note": "success · 16.1시간 전"
     },
     {
      "label": "원장 관측",
@@ -1905,16 +1940,16 @@
    "yesterday": 51,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T07:37:54.173625+00:00",
-   "observed_age_hours": 15.3,
+   "observed_age_hours": 16.11,
    "last_run": {
     "name": "pages build and deployment",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "url": "https://github.com/pyw31337/calendar/actions/runs/49175432972",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:55:25Z",
-   "age_hours": 0.0,
+   "updated_at": "2026-12-13T22:57:07Z",
+   "age_hours": 0.79,
    "open_issues": 1,
    "broken_workflows": [],
    "stages": [
@@ -1980,7 +2015,7 @@
     {
      "label": "최근 실행",
      "value": "pages build and deployment",
-     "note": "in_progress · 0.0시간 전"
+     "note": "success · 0.8시간 전"
     },
     {
      "label": "원장 관측",
@@ -2009,11 +2044,11 @@
      "tag-maintenance-daily.yml"
     ],
     "run_id": 49175432972,
-    "run_status": "in_progress",
-    "run_conclusion": null,
+    "run_status": "completed",
+    "run_conclusion": "success",
     "can_dispatch": true,
     "can_rerun": false,
-    "can_cancel": true
+    "can_cancel": false
    }
   },
   {
@@ -2084,16 +2119,16 @@
    "yesterday": 19,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T08:15:54.120477+00:00",
-   "observed_age_hours": 14.66,
+   "observed_age_hours": 15.48,
    "last_run": {
     "name": "legal-archive",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "url": "https://github.com/pyw31337/law/actions/runs/49171840934",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:21:11Z",
-   "age_hours": 0.57,
+   "updated_at": "2026-12-13T23:07:36Z",
+   "age_hours": 0.62,
    "open_issues": 1,
    "broken_workflows": [],
    "stages": [
@@ -2159,7 +2194,7 @@
     {
      "label": "최근 실행",
      "value": "legal-archive",
-     "note": "in_progress · 0.6시간 전"
+     "note": "success · 0.6시간 전"
     },
     {
      "label": "원장 관측",
@@ -2208,11 +2243,11 @@
      "admin-status.yml"
     ],
     "run_id": 49171840934,
-    "run_status": "in_progress",
-    "run_conclusion": null,
+    "run_status": "completed",
+    "run_conclusion": "success",
     "can_dispatch": true,
     "can_rerun": false,
-    "can_cancel": true
+    "can_cancel": false
    }
   },
   {
@@ -2227,10 +2262,10 @@
    "state_detail": "1개 워크플로우 이상: LDS smoke — 라이브 핵심 동작",
    "attention": true,
    "attention_reason": "1개 워크플로우 이상: LDS smoke — 라이브 핵심 동작",
-   "count": 6369,
+   "count": 6416,
    "unit": "records",
    "increment": 0,
-   "increment_basis": "수집기가 보고한 증분(observability)",
+   "increment_basis": "오늘 관측 증분(collection_pulse)",
    "series": {
     "unit": "건",
     "metric": "보험 문서",
@@ -2279,20 +2314,20 @@
      }
     ]
    },
-   "today": null,
+   "today": 0,
    "yesterday": 0,
-   "volume_mode": "snapshot_only",
-   "observed_at": "2026-12-13T07:18:14.976107+00:00",
-   "observed_age_hours": 15.62,
+   "volume_mode": "increment",
+   "observed_at": "2026-12-13T23:17:18.259965+00:00",
+   "observed_age_hours": 0.45,
    "last_run": {
     "name": "Deploy Let's Insu to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/insu/actions/runs/49172683089",
+    "url": "https://github.com/pyw31337/insu/actions/runs/49177812609",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:30:43Z",
-   "age_hours": 0.42,
+   "updated_at": "2026-12-13T23:19:44Z",
+   "age_hours": 0.41,
    "open_issues": 0,
    "broken_workflows": [
     {
@@ -2320,7 +2355,7 @@
      "id": "analyze",
      "label": "분석",
      "status": "success",
-     "ok": 6007,
+     "ok": 6054,
      "note": "Official insurer document index & law precedent/bill cross-l"
     },
     {
@@ -2341,12 +2376,12 @@
    "evidence": [
     {
      "label": "누적 기록",
-     "value": "6,369건"
+     "value": "6,416건"
     },
     {
      "label": "증분",
      "value": "+0건",
-     "note": "수집기가 보고한 증분(observability)"
+     "note": "오늘 관측 증분(collection_pulse)"
     },
     {
      "label": "수집",
@@ -2375,7 +2410,7 @@
     },
     {
      "label": "원장 관측",
-     "value": "2026-12-13 07:18Z"
+     "value": "2026-12-13 23:17Z"
     },
     {
      "label": "깨진 워크플로",
@@ -2411,7 +2446,7 @@
      "insu-archive.yml",
      "admin-status.yml"
     ],
-    "run_id": 49172683089,
+    "run_id": 49177812609,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": true,
@@ -2473,16 +2508,16 @@
    "yesterday": 0,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T08:51:47.068111+00:00",
-   "observed_age_hours": 14.06,
+   "observed_age_hours": 14.88,
    "last_run": {
-    "name": "Deploy Let's People to GitHub Pages",
-    "status": "completed",
-    "conclusion": "success",
-    "url": "https://github.com/pyw31337/people/actions/runs/49159630451",
+    "name": "NEC candidates (quick run)",
+    "status": "in_progress",
+    "conclusion": null,
+    "url": "https://github.com/pyw31337/people/actions/runs/49179754947",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T20:59:19Z",
-   "age_hours": 1.94,
+   "updated_at": "2026-12-13T23:36:41Z",
+   "age_hours": 0.13,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -2547,8 +2582,8 @@
     },
     {
      "label": "최근 실행",
-     "value": "Deploy Let's People to GitHub Pages",
-     "note": "success · 2.0시간 전"
+     "value": "NEC candidates (quick run)",
+     "note": "in_progress · 0.1시간 전"
     },
     {
      "label": "원장 관측",
@@ -2572,12 +2607,12 @@
      "people-catalog.yml",
      "capital-holdings.yml"
     ],
-    "run_id": 49159630451,
-    "run_status": "completed",
-    "run_conclusion": "success",
+    "run_id": 49179754947,
+    "run_status": "in_progress",
+    "run_conclusion": null,
     "can_dispatch": true,
     "can_rerun": false,
-    "can_cancel": false
+    "can_cancel": true
    }
   },
   {
@@ -2666,16 +2701,16 @@
    "yesterday": 2,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T09:58:50.893182+00:00",
-   "observed_age_hours": 12.95,
+   "observed_age_hours": 13.76,
    "last_run": {
-    "name": "Deploy Let's Asset to GitHub Pages",
+    "name": "Design Guard",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/asset/actions/runs/49170313546",
+    "url": "https://github.com/pyw31337/asset/actions/runs/49178865015",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:07:57Z",
-   "age_hours": 0.79,
+   "updated_at": "2026-12-13T23:28:16Z",
+   "age_hours": 0.27,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -2740,8 +2775,8 @@
     },
     {
      "label": "최근 실행",
-     "value": "Deploy Let's Asset to GitHub Pages",
-     "note": "success · 0.8시간 전"
+     "value": "Design Guard",
+     "note": "success · 0.3시간 전"
     },
     {
      "label": "원장 관측",
@@ -2765,7 +2800,7 @@
      "collect_rent.yml",
      "collect_market.yml"
     ],
-    "run_id": 49170313546,
+    "run_id": 49178865015,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": true,
@@ -2827,28 +2862,28 @@
    "yesterday": null,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T11:28:16.628642+00:00",
-   "observed_age_hours": 11.46,
+   "observed_age_hours": 12.27,
    "last_run": {
     "name": "Pages 슬림 배포",
-    "status": "in_progress",
-    "conclusion": null,
-    "url": "https://github.com/pyw31337/art/actions/runs/49175273413",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/pyw31337/art/actions/runs/49180316931",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T22:53:48Z",
-   "age_hours": 0.03,
+   "updated_at": "2026-12-13T23:44:36Z",
+   "age_hours": -0.0,
    "open_issues": 1,
    "broken_workflows": [
     {
      "name": "PR checks",
      "workflow_id": 437774646,
-     "run_id": 49102710949,
+     "run_id": 49177701971,
      "run_attempt": 1,
      "conclusion": "failure",
      "event": "pull_request",
-     "created_at": "2026-12-13T11:15:21Z",
-     "updated_at": "2026-12-13T11:18:46Z",
-     "url": "https://github.com/pyw31337/art/actions/runs/49102710949",
+     "created_at": "2026-12-13T23:16:40Z",
+     "updated_at": "2026-12-13T23:20:35Z",
+     "url": "https://github.com/pyw31337/art/actions/runs/49177701971",
      "active_now": false
     }
    ],
@@ -2915,7 +2950,7 @@
     {
      "label": "최근 실행",
      "value": "Pages 슬림 배포",
-     "note": "in_progress · 0.1시간 전"
+     "note": "success · 0.0시간 전"
     },
     {
      "label": "원장 관측",
@@ -2951,12 +2986,12 @@
      "collect_now.yml",
      "pages_slim.yml"
     ],
-    "run_id": 49175273413,
-    "run_status": "in_progress",
-    "run_conclusion": null,
+    "run_id": 49180316931,
+    "run_status": "completed",
+    "run_conclusion": "success",
     "can_dispatch": true,
     "can_rerun": false,
-    "can_cancel": true
+    "can_cancel": false
    }
   },
   {
@@ -2970,7 +3005,7 @@
    "state_label": "수동 수집(로컬 아이맥)",
    "state_detail": "집 아이맥에서 수동으로 수집·검증합니다. 저장소에는 검증 워크플로만 있습니다.",
    "attention": true,
-   "attention_reason": "관측 원장이 49.9시간 경과했습니다 (기준 36시간)",
+   "attention_reason": "관측 원장이 50.7시간 경과했습니다 (기준 36시간)",
    "count": 19035,
    "unit": "records",
    "increment": 0,
@@ -3013,16 +3048,16 @@
    "yesterday": null,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-11T21:02:41.160657+00:00",
-   "observed_age_hours": 49.88,
+   "observed_age_hours": 50.7,
    "last_run": {
     "name": "Validate Music Catalog Package",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/music/actions/runs/48882393141",
+    "url": "https://github.com/pyw31337/music/actions/runs/49178443809",
     "failed_steps": []
    },
-   "updated_at": "2026-12-11T21:45:40Z",
-   "age_hours": 49.17,
+   "updated_at": "2026-12-13T23:23:57Z",
+   "age_hours": 0.34,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -3088,7 +3123,7 @@
     {
      "label": "최근 실행",
      "value": "Validate Music Catalog Package",
-     "note": "success · 49.2시간 전"
+     "note": "success · 0.4시간 전"
     },
     {
      "label": "원장 관측",
@@ -3104,7 +3139,7 @@
    "control": {
     "workflow": null,
     "workflows": [],
-    "run_id": 48882393141,
+    "run_id": 49178443809,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": false,
@@ -3196,16 +3231,16 @@
    "yesterday": null,
    "volume_mode": "snapshot_only",
    "observed_at": "2026-12-13T22:15:42.344258+00:00",
-   "observed_age_hours": 0.67,
+   "observed_age_hours": 1.48,
    "last_run": {
     "name": null,
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "url": null,
     "failed_steps": []
    },
    "updated_at": "2026-12-13T22:15:42.344258+00:00",
-   "age_hours": 0.67,
+   "age_hours": 1.48,
    "open_issues": null,
    "broken_workflows": [],
    "stages": [
@@ -3271,7 +3306,7 @@
     {
      "label": "최근 실행",
      "value": "—",
-     "note": "in_progress · 0.7시간 전"
+     "note": "success · 1.5시간 전"
     },
     {
      "label": "원장 관측",
@@ -3301,8 +3336,8 @@
      "work24-collect.yml"
     ],
     "run_id": null,
-    "run_status": "in_progress",
-    "run_conclusion": null,
+    "run_status": "completed",
+    "run_conclusion": "success",
     "can_dispatch": true,
     "can_rerun": false,
     "can_cancel": false
@@ -3331,14 +3366,14 @@
    "observed_at": null,
    "observed_age_hours": null,
    "last_run": {
-    "name": "Deploy Portfolio Hub to GitHub Pages",
+    "name": "Design Guard",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/pyw31337/all/actions/runs/49064841757",
+    "url": "https://github.com/pyw31337/all/actions/runs/49179554402",
     "failed_steps": []
    },
-   "updated_at": "2026-12-13T04:05:53Z",
-   "age_hours": 18.83,
+   "updated_at": "2026-12-13T23:34:48Z",
+   "age_hours": 0.16,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -3374,8 +3409,8 @@
    "evidence": [
     {
      "label": "최근 실행",
-     "value": "Deploy Portfolio Hub to GitHub Pages",
-     "note": "success · 18.9시간 전"
+     "value": "Design Guard",
+     "note": "success · 0.2시간 전"
     }
    ],
    "evidence_status": "workflow_only",
@@ -3387,7 +3422,7 @@
    "control": {
     "workflow": null,
     "workflows": [],
-    "run_id": 49064841757,
+    "run_id": 49179554402,
     "run_status": "completed",
     "run_conclusion": "success",
     "can_dispatch": false,
@@ -3425,7 +3460,7 @@
     "failed_steps": []
    },
    "updated_at": "2026-12-09T08:21:06Z",
-   "age_hours": 110.58,
+   "age_hours": 111.39,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -3462,7 +3497,7 @@
     {
      "label": "최근 실행",
      "value": "Deploy to GitHub Pages",
-     "note": "success · 110.6시간 전"
+     "note": "success · 111.4시간 전"
     }
    ],
    "evidence_status": "workflow_only",
@@ -3512,7 +3547,7 @@
     "failed_steps": []
    },
    "updated_at": "2026-12-13T07:54:43Z",
-   "age_hours": 15.02,
+   "age_hours": 15.83,
    "open_issues": 0,
    "broken_workflows": [],
    "stages": [
@@ -3549,7 +3584,7 @@
     {
      "label": "최근 실행",
      "value": "Daily Data Update",
-     "note": "success · 15.0시간 전"
+     "note": "success · 15.8시간 전"
     }
    ],
    "evidence_status": "workflow_only",
