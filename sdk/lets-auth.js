@@ -851,15 +851,14 @@
     return search + BELL + (own ? '' : avatarHtml(u));
   }
 
-  /* 머리말 안에 서비스 자체 검색 입력/버튼이 보이는가 */
+  /* 머리말 띠(상단 140px) 안에 서비스 자체 검색 입력/버튼이 보이는가 */
   function ownSearchEntry(slot) {
-    const host = (slot && (slot.closest('header') || slot.parentElement)) || document.querySelector('header');
-    if (!host) return false;
-    for (const el of host.querySelectorAll('input[type="search"], input[type="text"], [class*="search"]')) {
+    if (document.documentElement.hasAttribute('data-lets-nosearch')) return true;
+    for (const el of document.querySelectorAll('input[type="search"], input[type="text"], [class*="search"], [role="search"]')) {
       if (el.closest('.lauth-slot, .lauth-modal')) continue;
       if (el.hasAttribute('data-lauth')) continue;
       const r = el.getBoundingClientRect();
-      if (r.width < 8 || r.height < 8) continue;
+      if (r.width < 8 || r.height < 8 || r.top > 140) continue;
       const text = `${el.getAttribute('placeholder') || ''} ${el.getAttribute('aria-label') || ''} ${el.textContent || ''}`;
       if (/검색|search|찾기/i.test(text)) return true;
     }
