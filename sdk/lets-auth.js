@@ -844,8 +844,10 @@
 
   function barHtml(own) {
     const u = A.user;
-    if (!u) return own ? SEARCH : SEARCH + LOGIN;
-    return SEARCH + BELL + (own ? '' : avatarHtml(u));
+    /* 서비스가 머리말에 자기 검색을 이미 그렸으면(<html data-lets-nosearch>) 검색 버튼도 중복이다 */
+    const search = document.documentElement.hasAttribute('data-lets-nosearch') ? '' : SEARCH;
+    if (!u) return own ? search : search + LOGIN;
+    return search + BELL + (own ? '' : avatarHtml(u));
   }
 
   function paintBar() {
