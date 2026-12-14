@@ -111,17 +111,20 @@ if (self) {
   add('(repo)', 'token-link', 'lds-tokens.css 링크가 없음');
 }
 const seenVar = new Set();
-for (const u of usedVars)
+for (const u of usedVars) {
   if (!definedVars.has(u.name) && !u.name.startsWith('--lds-') && !seenVar.has(u.name)) {
     seenVar.add(u.name);
-    add(u.file, 'undefined-var', `미정의 변수 var(${u.name}) — 폴백 없음`);
+    add(u.file, 'undefined-var', `미정의 변수 참조(폴백 없음): var(${u.name})`);
   }
-
-if (!issues.length) {
-  console.log('design-check: 위반 없음');
-} else {
-  for (const i of issues)
-    console.log(`::warning file=${i.file}::[${i.rule}] ${i.msg}`);
-  console.log(`design-check: ${issues.length}건 (${strict ? 'strict' : '경고 모드'})`);
-  if (strict) process.exit(1);
 }
+
+const byRule = {};
+for (const i of issues) (byRule[i.rule] ??= []).push(i);
+for (const [rule, list] of Object.entries(byRule)) {
+  console.log(`\n[${rule}] ${list.length}건`);
+  for (const i of list.slice(0, 20))
+    console.log(`  ${strict ? '::error' : '::warning'} file=${i.file}::${i.msg}`);
+  if (list.length > 20) console.log(`  ... 외 ${list.length - 20}건`);
+}
+console.log(`\n총 ${issues.length}건 (${strict ? 'strict' : 'warning'} 모드)`);
+process.exit(strict && issues.length ? 1 : 0);
