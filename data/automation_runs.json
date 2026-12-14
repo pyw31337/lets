@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-14T08:47:37.550297+00:00",
+  "generated_at": "2026-12-14T23:48:52.786052+00:00",
   "runs": [
     {
       "source_run_id": "news-observability:observed-news-20261120-094927",
@@ -16356,6 +16356,331 @@
       "stage": "UNCLASSIFIED",
       "status": "SUCCESS",
       "completed_at": "2026-12-14T08:04:58Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "meat-observability:meat-20261214T180558Z",
+      "service_id": "meat",
+      "source": "megamart + kamis.or.kr",
+      "workflow": null,
+      "stage": "INGEST",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T18:05:58.641022+00:00",
+      "observed": {
+        "count": 11,
+        "unit": "records",
+        "kind": "increment",
+        "basis": "explicit_increment"
+      },
+      "note": "Source-backed public observability ledger."
+    },
+    {
+      "source_run_id": "camp-observability:camp-20261214T091037Z",
+      "service_id": "camp",
+      "source": "persisted_campground_catalog",
+      "workflow": null,
+      "stage": "INGEST",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T09:10:37.340380+00:00",
+      "observed": {
+        "count": 2,
+        "unit": "records",
+        "kind": "increment",
+        "basis": "snapshot_delta",
+        "prev_date": "2026-12-13",
+        "prev_count": 7827,
+        "current_count": 7829
+      },
+      "note": "Source-backed public observability ledger."
+    },
+    {
+      "source_run_id": "law-observability:law-20261214T091416Z",
+      "service_id": "law",
+      "source": "open.assembly.go.kr(news:politicians) + law.go.kr(news:legal) + legislation.gov.uk",
+      "workflow": null,
+      "stage": "INGEST",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T09:14:16.166795+00:00",
+      "observed": {
+        "count": 0,
+        "unit": "records",
+        "kind": "increment",
+        "basis": "explicit_increment"
+      },
+      "note": "Source-backed public observability ledger."
+    },
+    {
+      "source_run_id": "insu-observability:insu-20261214T222156Z",
+      "service_id": "insu",
+      "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
+      "workflow": null,
+      "stage": "INGEST",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T22:21:56.729102+00:00",
+      "observed": {
+        "count": 0,
+        "unit": "records",
+        "kind": "increment",
+        "basis": "explicit_increment"
+      },
+      "note": "Source-backed public observability ledger."
+    },
+    {
+      "source_run_id": "people-observability:people-20261214T092243Z",
+      "service_id": "people",
+      "source": "wikidata_wikipedia_elite_pipeline",
+      "workflow": null,
+      "stage": "INGEST",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T09:22:43.379818+00:00",
+      "observed": {
+        "count": 0,
+        "unit": "records",
+        "kind": "increment",
+        "basis": "explicit_increment"
+      },
+      "note": "Source-backed public observability ledger."
+    },
+    {
+      "source_run_id": "asset-observability:asset-20261214T163953Z",
+      "service_id": "asset",
+      "source": "ledgers+analysis",
+      "workflow": null,
+      "stage": "INGEST",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T16:39:53.094934+00:00",
+      "observed": {
+        "count": 0,
+        "unit": "records",
+        "kind": "increment",
+        "basis": "explicit_increment"
+      },
+      "note": "Source-backed public observability ledger."
+    },
+    {
+      "source_run_id": "music-observability:music-20261214T210527.861265+0000-3cc5484481",
+      "service_id": "music",
+      "source": "service_observability",
+      "workflow": null,
+      "stage": "INGEST",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T21:05:27.861265+00:00",
+      "observed": {
+        "count": 0,
+        "unit": "records",
+        "kind": "increment",
+        "basis": "explicit_increment"
+      },
+      "note": "Source-backed public observability ledger."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/news/actions/runs/49421945989",
+      "service_id": "news",
+      "source": "github_actions",
+      "workflow": "collect-news",
+      "stage": "UNCLASSIFIED",
+      "status": "PENDING",
+      "completed_at": "2026-12-14T23:42:11Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/culture/actions/runs/49385378590",
+      "service_id": "culture",
+      "source": "github_actions",
+      "workflow": "Deploy to GitHub Pages",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T20:35:02Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/pick/actions/runs/49306623478",
+      "service_id": "pick",
+      "source": "github_actions",
+      "workflow": "pages build and deployment",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T14:16:18Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/meat/actions/runs/49356121571",
+      "service_id": "meat",
+      "source": "github_actions",
+      "workflow": "Meat Tracker Health Monitor",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T18:07:05Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/cart/actions/runs/49421005744",
+      "service_id": "cart",
+      "source": "github_actions",
+      "workflow": "pages build and deployment",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T23:36:54Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/camp/actions/runs/49415236951",
+      "service_id": "camp",
+      "source": "github_actions",
+      "workflow": "Culture events",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T23:04:06Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/cctv/actions/runs/49408670125",
+      "service_id": "cctv",
+      "source": "github_actions",
+      "workflow": "Actions Failure Auto-Remediation",
+      "stage": "UNCLASSIFIED",
+      "status": "PENDING",
+      "completed_at": "2026-12-14T22:26:59Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/calendar/actions/runs/49348183621",
+      "service_id": "calendar",
+      "source": "github_actions",
+      "workflow": "Daily Photo Tag Maintenance",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T17:31:11Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/law/actions/runs/49401728686",
+      "service_id": "law",
+      "source": "github_actions",
+      "workflow": "Design Guard",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T21:51:13Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/insu/actions/runs/49418633698",
+      "service_id": "insu",
+      "source": "github_actions",
+      "workflow": "Deploy Let's Insu to GitHub Pages",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T23:22:58Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/people/actions/runs/49391740670",
+      "service_id": "people",
+      "source": "github_actions",
+      "workflow": "Design Guard",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T21:01:34Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/asset/actions/runs/49404809981",
+      "service_id": "asset",
+      "source": "github_actions",
+      "workflow": "Deploy Let's Asset to GitHub Pages",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T22:08:01Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/art/actions/runs/49421141262",
+      "service_id": "art",
+      "source": "github_actions",
+      "workflow": "Pages 슬림 배포",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T23:40:04Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/music/actions/runs/49397171703",
+      "service_id": "music",
+      "source": "github_actions",
+      "workflow": "Validate Music Catalog Package",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T21:28:05Z",
+      "observed": {
+        "count": null,
+        "unit": null
+      },
+      "note": "Workflow execution evidence only; collection volume was not reported by the workflow."
+    },
+    {
+      "source_run_id": "https://github.com/pyw31337/all/actions/runs/49418099474",
+      "service_id": "all",
+      "source": "github_actions",
+      "workflow": "Design Guard",
+      "stage": "UNCLASSIFIED",
+      "status": "SUCCESS",
+      "completed_at": "2026-12-14T23:19:25Z",
       "observed": {
         "count": null,
         "unit": null
