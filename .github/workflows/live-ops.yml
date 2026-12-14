@@ -12,6 +12,11 @@ on:
       - 'scripts/decide_ops_actions.py'
       - 'data/service_lifecycle.json'
       - 'data/observability/source_registry.json'
+      - 'config/sla_registry.json'
+      - 'scripts/observability/judge.py'
+      - 'scripts/observability/probes.py'
+      - 'scripts/build_ledger.py'
+      - 'tests/test_judge.py'
   schedule:
     - cron: '12,42 * * * *'
   workflow_dispatch:
@@ -42,6 +47,10 @@ jobs:
         run: |
           python scripts/collect_live_status.py
           python scripts/aggregate_collection_pulse.py
+      - name: Build Wave 0 SLA ledger (dry-run alerts)
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/build_ledger.py
       - name: Collect each service admin status and ops log
         continue-on-error: true
         run: python scripts/collect_admin_status.py
@@ -77,7 +86,7 @@ jobs:
           for a in d['actions']:
               rows.append(f"- **{a['priority']} · {a['service_id']}**: `{a['action']}` — {a['reason']}")
           rows += ['', '자동화는 원장 연결과 진단만 수행하며, 수집량을 임의로 만들지 않습니다.']
-          print('\\n'.join(rows))
+          print('\n'.join(rows))
           PY
           )
           issue=$(gh issue list --state open --search 'Truth contract attention in:title' --json number --jq '.[0].number // empty')
@@ -91,7 +100,7 @@ jobs:
         run: |
           git config user.name "LetsHub Operations Bot"
           git config user.email "action@github.com"
-          git add data/live_operations.json data/collection_pulse.json data/automation_runs.json data/observability/source_validation.json data/observability/self_audit.json data/observability/action_plan.json data/observability/snapshot_history.json data/observability/remediation_history.json data/hub/
+          git add data/live_operations.json data/collection_pulse.json data/automation_runs.json data/observability/source_validation.json data/observability/self_audit.json data/observability/action_plan.json data/observability/snapshot_history.json data/observability/remediation_history.json data/observability/sla_ledger.json data/hub/
           if git diff --cached --quiet; then
             echo "No operational change"
           else
