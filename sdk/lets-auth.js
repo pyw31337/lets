@@ -845,10 +845,11 @@
   function barHtml(own, ownSearch) {
     const u = A.user;
     /* 서비스가 머리말에 자기 검색을 이미 그렸으면 통합 바의 검색은 중복이다
-       (<html data-lets-nosearch> 로 직접 끌 수도 있다) */
+       (<html data-lets-nosearch> 로 직접 끌 수도 있다). 알림 발송자가 없는 서비스는 <html data-lets-nobell> 로 벨만 끈다 */
     const search = (ownSearch || document.documentElement.hasAttribute('data-lets-nosearch')) ? '' : SEARCH;
     if (!u) return own ? search : search + LOGIN;
-    return search + BELL + (own ? '' : avatarHtml(u));
+    const bell = document.documentElement.hasAttribute('data-lets-nobell') ? '' : BELL;
+    return search + bell + (own ? '' : avatarHtml(u));
   }
 
   /* 머리말 띠(상단 140px) 안에 서비스 자체 검색 입력/버튼이 보이는가 */
