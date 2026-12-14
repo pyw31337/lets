@@ -1,0 +1,1365 @@
+{
+  "schema": "lets_sla_ledger_v1",
+  "wave": 0,
+  "generated_at": "2026-12-14T01:46:32.122679+00:00",
+  "alerts": {
+    "enabled": false,
+    "mode": "dry-run"
+  },
+  "alerts_enabled": false,
+  "dry_run": true,
+  "source_pulse_generated_at": "2026-12-14T10:46:30.499104+09:00",
+  "summary": {
+    "ok": 20,
+    "suppressed": 0,
+    "unknown": 0,
+    "warn": 1,
+    "critical": 0,
+    "total": 21,
+    "would_notify": 0
+  },
+  "entries": [
+    {
+      "id": "lets",
+      "name": "렛츠허브",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 0.0,
+        "run": 0.0,
+        "publish": 0.0,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "ok",
+        "probe": "ok"
+      },
+      "warn_age_hours": 2.0,
+      "critical_age_hours": 6.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/lets/main/data/collection_pulse.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.229620+00:00",
+          "latency_ms": 106,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/lets/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.309476+00:00",
+          "latency_ms": 80,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "news",
+      "name": "뉴스보드",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 0.425,
+        "run": 0.072,
+        "publish": 0.406,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "ok",
+        "probe": "ok"
+      },
+      "warn_age_hours": 6.0,
+      "critical_age_hours": 12.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/news/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.175426+00:00",
+          "latency_ms": 51,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/news/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.225834+00:00",
+          "latency_ms": 50,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "culture",
+      "name": "컬처플로우",
+      "status": "warn",
+      "underlying_status": "warn",
+      "reasons": [
+        "data_age_warn"
+      ],
+      "ages_hours": {
+        "data": 40.186,
+        "run": 2.411,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "warn",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/culture/main/public/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.170738+00:00",
+          "latency_ms": 46,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/culture/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.259046+00:00",
+          "latency_ms": 88,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "warn",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "pick",
+      "name": "렛츠픽",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 2.3,
+        "run": 2.3,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 720.0,
+      "critical_age_hours": 2160.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/pick/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.171518+00:00",
+          "latency_ms": 47,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/pick/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.256014+00:00",
+          "latency_ms": 84,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "hair",
+      "name": "렛츠헤어",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 264.739,
+        "run": 2.479,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 720.0,
+      "critical_age_hours": 2160.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/hair/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.165242+00:00",
+          "latency_ms": 40,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/hair/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.257070+00:00",
+          "latency_ms": 92,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "meat",
+      "name": "렛츠미트",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 3.104,
+        "run": 2.19,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/meat/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.176536+00:00",
+          "latency_ms": 51,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/meat/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.260595+00:00",
+          "latency_ms": 84,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "cart",
+      "name": "렛츠카트",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 18.051,
+        "run": 1.459,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/cart/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.169284+00:00",
+          "latency_ms": 44,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/cart/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.216846+00:00",
+          "latency_ms": 48,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "camp",
+      "name": "렛츠캠프",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 16.87,
+        "run": 0.391,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/camp/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.181570+00:00",
+          "latency_ms": 56,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/camp/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.265201+00:00",
+          "latency_ms": 84,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "cctv",
+      "name": "렛츠CCTV",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 2.124,
+        "run": 2.118,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 6.0,
+      "critical_age_hours": 12.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/cctv/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.244022+00:00",
+          "latency_ms": 27,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/cctv/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.293336+00:00",
+          "latency_ms": 49,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "metro",
+      "name": "렛츠메트로",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 18.116,
+        "run": 18.114,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 720.0,
+      "critical_age_hours": 2160.0,
+      "known_issue": {
+        "present": true,
+        "active": true,
+        "expired": false,
+        "reason": "실시간 위치정보 수급 불가로 잠정 보류",
+        "expires_at": "2026-12-31T23:59:59+09:00"
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/metro/main/public/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.263428+00:00",
+          "latency_ms": 38,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/metro/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.457476+00:00",
+          "latency_ms": 194,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "calendar",
+      "name": "모여라달력",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 18.144,
+        "run": 0.33,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/calendar/main/public-vite/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.307281+00:00",
+          "latency_ms": 51,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/calendar/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.399014+00:00",
+          "latency_ms": 92,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "law",
+      "name": "렛츠로",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 17.511,
+        "run": 1.342,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/law/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.294703+00:00",
+          "latency_ms": 38,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/law/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.357446+00:00",
+          "latency_ms": 63,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "insu",
+      "name": "렛츠인슈",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 2.487,
+        "run": 0.652,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.304484+00:00",
+          "latency_ms": 45,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/insu/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.374434+00:00",
+          "latency_ms": 70,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "people",
+      "name": "렛츠피플",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 0.596,
+        "run": 0.553,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/people/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.302477+00:00",
+          "latency_ms": 42,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/people/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.388931+00:00",
+          "latency_ms": 86,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "asset",
+      "name": "렛츠에셋",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 15.795,
+        "run": 0.311,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/asset/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.311682+00:00",
+          "latency_ms": 46,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/asset/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.387208+00:00",
+          "latency_ms": 75,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "art",
+      "name": "렛츠아트",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 14.304,
+        "run": 0.019,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 36.0,
+      "critical_age_hours": 72.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.371733+00:00",
+          "latency_ms": 78,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/art/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.439600+00:00",
+          "latency_ms": 68,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "music",
+      "name": "렛츠뮤직",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 2.251,
+        "run": 1.179,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 168.0,
+      "critical_age_hours": 336.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://raw.githubusercontent.com/pyw31337/music/main/data/observability/latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.375663+00:00",
+          "latency_ms": 66,
+          "error": null
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/music/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.532608+00:00",
+          "latency_ms": 157,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "limery",
+      "name": "라임리",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 3.514,
+        "run": 3.514,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 168.0,
+      "critical_age_hours": 336.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": "https://pyw31337.github.io/lets/data/observability/limery_latest.json",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.403364+00:00",
+          "latency_ms": 46,
+          "error": null
+        },
+        "live": {
+          "url": null,
+          "skipped": true,
+          "ok": false,
+          "status": null,
+          "rate_limited": false,
+          "attempts": 0,
+          "checked_at": "2026-12-14T01:46:32.403380+00:00",
+          "error": "not_configured"
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "all",
+      "name": "올(all)",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 0.089,
+        "run": 0.089,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 720.0,
+      "critical_age_hours": 2160.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": null,
+          "skipped": true,
+          "ok": false,
+          "status": null,
+          "rate_limited": false,
+          "attempts": 0,
+          "checked_at": "2026-12-14T01:46:32.374487+00:00",
+          "error": "not_configured"
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/all/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.449289+00:00",
+          "latency_ms": 75,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "yasu",
+      "name": "야스(yasu)",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 113.424,
+        "run": 113.424,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 720.0,
+      "critical_age_hours": 2160.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": null,
+          "skipped": true,
+          "ok": false,
+          "status": null,
+          "rate_limited": false,
+          "attempts": 0,
+          "checked_at": "2026-12-14T01:46:32.387248+00:00",
+          "error": "not_configured"
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/yasu/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.476560+00:00",
+          "latency_ms": 89,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    },
+    {
+      "id": "cultureflow-ai-test",
+      "name": "컬처플로우 AI 테스트",
+      "status": "ok",
+      "underlying_status": "ok",
+      "reasons": [],
+      "ages_hours": {
+        "data": 17.864,
+        "run": 17.864,
+        "publish": null,
+        "probe": -0.0
+      },
+      "age_states": {
+        "data": "ok",
+        "run": "ok",
+        "publish": "unknown",
+        "probe": "ok"
+      },
+      "warn_age_hours": 168.0,
+      "critical_age_hours": 336.0,
+      "known_issue": {
+        "present": false,
+        "active": false,
+        "expired": false,
+        "reason": null,
+        "expires_at": null
+      },
+      "probes": {
+        "raw": {
+          "url": null,
+          "skipped": true,
+          "ok": false,
+          "status": null,
+          "rate_limited": false,
+          "attempts": 0,
+          "checked_at": "2026-12-14T01:46:32.388978+00:00",
+          "error": "not_configured"
+        },
+        "live": {
+          "url": "https://pyw31337.github.io/cultureflow-ai-test/",
+          "skipped": false,
+          "ok": true,
+          "status": 200,
+          "rate_limited": false,
+          "attempts": 1,
+          "checked_at": "2026-12-14T01:46:32.493648+00:00",
+          "latency_ms": 105,
+          "error": null
+        }
+      },
+      "alert": {
+        "from": null,
+        "to": "ok",
+        "changed": false,
+        "escalated": false,
+        "recovered": false,
+        "alerts_enabled": false,
+        "dry_run": true,
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
+      }
+    }
+  ]
+}
