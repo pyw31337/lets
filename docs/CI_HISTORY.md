@@ -16,3 +16,10 @@ Telegram(`TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID`), Discord/Slack 웹훅, 메일(
 
 ## GitHub 기본 메일 끄기
 `Run failed` 메일은 계정 설정이라 코드로 못 끕니다: https://github.com/settings/notifications → Actions → Email 해제.
+
+## 자동 복구 (self-heal, 메일 없이 허브에서 종합 관제)
+- 주의·치명 장애: 실패한 작업만 자동 재실행 (같은 장애 최대 2회, 3시간 간격). 품질/배포 계열 워크플로는 제외.
+- 재실행으로 안 풀린 치명 장애: lets 저장소에 `[CI 치명] …` 이슈 1건으로 승격 (코드·설정 수정 필요).
+- 복구되면 이슈 자동 종료. 모든 조치는 `data/ci_history/heal_log.jsonl` 에 남음.
+- 토큰: `LETS_REMEDIATION_TOKEN`(타 저장소 재실행 권한). 없으면 읽기·기록만 하고 조치는 건너뜀.
+- 한계: 자동화가 하는 일은 재실행·승격·종료까지입니다. 코드 수정은 승격 이슈를 보고 에이전트/사람이 처리합니다.

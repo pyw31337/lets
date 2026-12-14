@@ -14,6 +14,7 @@ concurrency:
 permissions:
   contents: write
   actions: read
+  issues: write
 
 jobs:
   ledger:
@@ -26,6 +27,7 @@ jobs:
       - name: Collect run history and decide critical incidents
         env:
           LETS_STATUS_TOKEN: ${{ secrets.LETS_STATUS_TOKEN }}
+          LETS_REMEDIATION_TOKEN: ${{ secrets.LETS_REMEDIATION_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -40,7 +42,7 @@ jobs:
         run: |
           git config user.name "LetsHub Operations Bot"
           git config user.email "action@github.com"
-          git add data/ci_history/
+          git add data/ci_history/ data/ci_history/heal_log.jsonl 2>/dev/null || git add data/ci_history/
           if git diff --cached --quiet; then
             echo "no changes"
           else

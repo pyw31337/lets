@@ -155,9 +155,80 @@ def classify(rows: dict[str, dict]) -> list[dict]:
             "first_failed_at": streak[-1].get("created"), "last_failed_at": streak[0].get("updated"),
             "last_success_at": last_ok.get("updated") if last_ok else None,
             "latest_url": streak[0].get("url"), "incident_id": f"{repo}:{wf}:{streak[-1]['key']}",
+            "latest_run_id": streak[0]["key"].split(":")[1],
         })
     out.sort(key=lambda x: ({"critical": 0, "warning": 1, "noise": 2}[x["severity"]], -x["streak"]))
     return out
+
+
+HEAL_MAX_ATTEMPTS = 2        # 같은 장애에 자동 재실행은 최대 2회
+HEAL_COOLDOWN_H = 3          # 재시도 간격
+HEAL_SKIP = {"Quality supervisor", "Web quality", "Pipeline quality", "Deploy site to Pages", "pages-build-deployment", "Publish to GitHub Pages"}
+HEAL_LOG = OUT_DIR / "heal_log.jsonl"
+
+
+def gh_write(method: str, path: str, token: str, body: dict | None = None):
+    req = Request("https://api.github.com" + path, method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers={"Accept": "application/vnd.github+json", "User-Agent": "letshub-ci-heal",
+                           "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    try:
+        with urlopen(req, timeout=20) as r:
+            return r.status, json.loads(r.read().decode() or "{}")
+    except HTTPError as exc:
+        return exc.code, {"error": exc.read().decode("utf-8", "ignore")[:200]}
+    except (URLError, TimeoutError) as exc:
+        return 0, {"error": str(exc)}
+
+
+def log_heal(event: dict) -> None:
+    event["at"] = datetime.now(timezone.utc).isoformat()
+    with HEAL_LOG.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
+def self_heal(incidents: list[dict], state: dict, token: str | None) -> dict:
+    """1) 실패한 작업만 자동 재실행(일시 오류 복구)  2) 재실행으로 안 풀린 치명 장애는 허브 이슈로 승격
+    3) 복구되면 이슈를 자동으로 닫는다. 코드 수정이 필요한 건 사람이/에이전트가 이슈를 보고 처리합니다."""
+    heal = state.setdefault("heal", {})
+    issues = state.setdefault("issues", {})
+    live = {i["incident_id"]: i for i in incidents if i["severity"] in ("warning", "critical")}
+    stats = {"reruns": 0, "escalated": 0, "closed": 0, "healed": 0}
+    now = datetime.now(timezone.utc)
+    # 복구 감지
+    for iid in [k for k in heal if k not in live]:
+        log_heal({"event": "healed", "incident": iid, "attempts": heal[iid].get("attempts", 0)})
+        stats["healed"] += 1
+        heal.pop(iid)
+    for iid in [k for k in issues if k not in live]:
+        if token and gh_write("PATCH", f"/repos/{OWNER}/lets/issues/{issues[iid]}", token, {"state": "closed", "state_reason": "completed"})[0] == 200:
+            stats["closed"] += 1
+        issues.pop(iid)
+    if not token:
+        return stats
+    for iid, inc in live.items():
+        h = heal.setdefault(iid, {"attempts": 0, "last_at": None})
+        last = parse(h["last_at"])
+        if (inc["workflow"] or "") in HEAL_SKIP:
+            continue
+        if h["attempts"] < HEAL_MAX_ATTEMPTS and (not last or now - last >= timedelta(hours=HEAL_COOLDOWN_H)):
+            code, res = gh_write("POST", f"/repos/{OWNER}/{inc['repo']}/actions/runs/{inc['latest_run_id']}/rerun-failed-jobs", token)
+            h["attempts"] += 1
+            h["last_at"] = now.isoformat()
+            log_heal({"event": "rerun", "incident": iid, "repo": inc["repo"], "http": code, "ok": code in (201, 204), "error": res.get("error")})
+            stats["reruns"] += 1 if code in (201, 204) else 0
+        elif inc["severity"] == "critical" and h["attempts"] >= HEAL_MAX_ATTEMPTS and iid not in issues:
+            title = f"[CI 치명] {inc['service']} · {inc['workflow'] or '비공개 워크플로'} {inc['streak']}회 연속 실패"
+            body = (f"자동 재실행 {h['attempts']}회로 복구되지 않아 코드·설정 수정이 필요한 장애입니다.\n\n"
+                    f"- 서비스: {inc['service']} (`{inc['repo']}`)\n- 연속 실패: {inc['streak']}회 / {inc['span_hours']}시간째 미복구\n"
+                    f"- 첫 실패: {inc['first_failed_at']}\n- 마지막 성공: {inc['last_success_at'] or '기록 없음'}\n"
+                    f"- 최근 실행: {inc['latest_url'] or '(비공개 저장소)'}\n\n복구되면 이 이슈는 자동으로 닫힙니다. 이력: data/ci_history/")
+            code, res = gh_write("POST", f"/repos/{OWNER}/lets/issues", token, {"title": title, "body": body})
+            if code == 201:
+                issues[iid] = res.get("number")
+                stats["escalated"] += 1
+                log_heal({"event": "escalated", "incident": iid, "issue": res.get("number")})
+    return stats
 
 
 def notify(text: str) -> list[str]:
@@ -208,6 +279,8 @@ def main() -> int:
     live_ids = {i["incident_id"] for i in crit}
     for iid in [k for k in alerted if k not in live_ids]:
         alerted.pop(iid)  # 복구됨 → 해제 (복구 알림은 보내지 않음)
+    heal_token = os.environ.get("LETS_REMEDIATION_TOKEN") or token
+    heal_stats = self_heal(incidents, state, heal_token) if not args.no_alert else {}
     fresh = [i for i in crit if i["incident_id"] not in alerted]
     sent = []
     if fresh and not args.no_alert:
@@ -228,10 +301,11 @@ def main() -> int:
                    "failed_24h": sum(1 for r in last24 if r["conclusion"] in FAIL),
                    "success_24h": sum(1 for r in last24 if r["conclusion"] == "success"),
                    "critical": len(crit), "warning": sum(1 for i in incidents if i["severity"] == "warning")},
-        "unreadable_repos": unreadable, "incidents": incidents, "alerts_sent": sent,
+        "unreadable_repos": unreadable, "incidents": incidents, "alerts_sent": sent, "self_heal": heal_stats,
+        "open_escalations": len(state.get("issues", {})),
     }
     SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({**summary["totals"], "unreadable": len(unreadable), "alerts_sent": sent}, ensure_ascii=False))
+    print(json.dumps({**summary["totals"], "unreadable": len(unreadable), "alerts_sent": sent, "self_heal": heal_stats}, ensure_ascii=False))
     return 0
 
 
