@@ -1,7 +1,7 @@
 {
  "schema": "lets_machine_daily_v1",
- "generated_at": "2026-12-14T07:28:25+09:00",
- "generated_at_kst": "2026-12-14 07:28 KST",
+ "generated_at": "2026-12-15T07:26:06+09:00",
+ "generated_at_kst": "2026-12-15 07:26 KST",
  "window_days": 14,
  "source": {
   "repo": "pyw31337/macmini-workflow-handoff",
@@ -23,16 +23,16 @@
    "os": "macOS 27.2.1 (26B131)",
    "hostname": "bag-yeong-uui-iMac.local",
    "online": true,
-   "status_checked_at": "2026-12-14T07:00:58+09:00",
-   "uptime_hours": 42.1,
+   "status_checked_at": "2026-12-15T06:57:06+09:00",
+   "uptime_hours": 66.1,
    "max_parallel": 2,
    "queue": {
-    "pending_for_host": 9,
-    "pending_total": 19
+    "pending_for_host": 0,
+    "pending_total": 0
    },
    "agents": {
     "total": 20,
-    "failing": 6,
+    "failing": 5,
     "items": [
      {
       "label": "com.lets.imac-parallel-pipelines",
@@ -72,7 +72,7 @@
      },
      {
       "label": "com.lets.music.collect",
-      "last_exit": 1
+      "last_exit": 0
      },
      {
       "label": "com.limery.caldav-vault",
@@ -117,8 +117,8 @@
     ]
    },
    "disk": {
-    "free_gb": 216.6,
-    "percent_free": 47.1
+    "free_gb": 210.6,
+    "percent_free": 45.7
    },
    "last_job": null,
    "series": {
@@ -162,8 +162,13 @@
       },
       {
        "date": "2026-12-14",
+       "count": 32,
+       "delta": 32
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
-       "delta": 0
+       "delta": -32
       }
      ]
     },
@@ -207,8 +212,13 @@
       },
       {
        "date": "2026-12-14",
+       "count": 81.7,
+       "delta": 81.7
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
-       "delta": 0
+       "delta": -81.7
       }
      ]
     },
@@ -252,22 +262,591 @@
       },
       {
        "date": "2026-12-14",
+       "count": 3,
+       "delta": 3
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
-       "delta": 0
+       "delta": -3
       }
      ]
     }
    },
    "totals": {
-    "jobs": 100,
-    "ok": 88,
-    "failed": 10,
+    "jobs": 132,
+    "ok": 117,
+    "failed": 13,
     "other": 2,
-    "duration_s": 8603.0,
+    "duration_s": 13506.8,
     "since": "2026-12-07",
-    "last_at": "2026-12-12T10:48:51+09:00"
+    "last_at": "2026-12-14T11:37:45+09:00"
    },
    "days": [
+    {
+     "date": "2026-12-14",
+     "jobs": 32,
+     "ok": 29,
+     "failed": 3,
+     "other": 0,
+     "duration_s": 4903.8,
+     "services": [
+      {
+       "id": "culture",
+       "label": "컬처플로우",
+       "jobs": 14,
+       "ok": 12,
+       "failed": 2,
+       "duration_s": 4535.2,
+       "items": [
+        {
+         "id": "20261214T022645Z-culture-a314",
+         "time": "11:37",
+         "note": "culture 아이맥 시스템 크롬으로 수집 시험(발행 없이)",
+         "status": "ok",
+         "duration_s": 629.4
+        },
+        {
+         "id": "20261214T014741Z-culture---playwright-c59c",
+         "time": "11:17",
+         "note": "culture 아이맥 Playwright chromium 재설치·런치 확인",
+         "status": "timeout",
+         "duration_s": 1800.1
+        },
+        {
+         "id": "20261214T013327Z-culture-4b1a",
+         "time": "10:33",
+         "note": "culture 아이맥 수집 실패 로그 확인",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261214T005811Z-culture-a959",
+         "time": "10:02",
+         "note": "culture 아이맥 수집 재시험(크로미움 설치 후, 발행 없이)",
+         "status": "ok",
+         "duration_s": 217.7
+        },
+        {
+         "id": "20261214T004744Z-culture---playwright-8393",
+         "time": "09:48",
+         "note": "culture 아이맥 playwright 캐시·실행파일 상태 확인",
+         "status": "ok",
+         "duration_s": 2.1
+        },
+        {
+         "id": "20261214T000728Z-culture---playwright-e644",
+         "time": "09:33",
+         "note": "culture 아이맥 Playwright chromium(고정 리비전) 설치",
+         "status": "timeout",
+         "duration_s": 1500.1
+        },
+        {
+         "id": "20261214T000131Z-culture---puppeteer-155a",
+         "time": "09:02",
+         "note": "culture 아이맥 puppeteer 크로미움 설치(npm rebuild)",
+         "status": "ok",
+         "duration_s": 3.1
+        },
+        {
+         "id": "20261213T234947Z-culture-8a27",
+         "time": "08:50",
+         "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261213T232714Z-cultureflow-env-presence-96e2",
+         "time": "08:29",
+         "note": "cultureflow env presence probe",
+         "status": "ok",
+         "duration_s": 0.8
+        },
+        {
+         "id": "20261213T232203Z-culture-14bc",
+         "time": "08:26",
+         "note": "culture 아이맥 로컬 수집 시험(발행 없이 12분)",
+         "status": "ok",
+         "duration_s": 247.8
+        },
+        {
+         "id": "20261213T231613Z-culture---launchd-239b",
+         "time": "08:17",
+         "note": "culture 아이맥 launchd 예약 설치 후 컷오버 전까지 비활성화",
+         "status": "ok",
+         "duration_s": 1.0
+        },
+        {
+         "id": "20261213T225244Z-culture-17ff",
+         "time": "07:53",
+         "note": "culture 아이맥 드라이런·브라우저·원격 접근 점검",
+         "status": "ok",
+         "duration_s": 16.4
+        },
+        {
+         "id": "20261213T224729Z-culture-7f45",
+         "time": "07:49",
+         "note": "culture 아이맥 체크아웃 최신화·의존성 설치 준비",
+         "status": "ok",
+         "duration_s": 115.1
+        },
+        {
+         "id": "20261213T223918Z-culture-2038",
+         "time": "07:39",
+         "note": "culture 아이맥 이관 조건 점검(읽기 전용)",
+         "status": "ok",
+         "duration_s": 1.4
+        }
+       ]
+      },
+      {
+       "id": "music",
+       "label": "렛츠뮤직",
+       "jobs": 9,
+       "ok": 8,
+       "failed": 1,
+       "duration_s": 9.6,
+       "items": [
+        {
+         "id": "20261214T000956Z-music-push-rebase-654b",
+         "time": "09:35",
+         "note": "music push rebase retry",
+         "status": "ok",
+         "duration_s": 5.0
+        },
+        {
+         "id": "20261214T000456Z-music-collect-progress4-cc7e",
+         "time": "09:05",
+         "note": "music collect progress4",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261213T235204Z-music-manual-collect-e9e2",
+         "time": "08:53",
+         "note": "music manual collect progress3",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261213T234212Z-music-manual-collect-a03a",
+         "time": "08:43",
+         "note": "music manual collect progress2",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261213T233059Z-music-manual-collect-6567",
+         "time": "08:31",
+         "note": "music manual collect progress",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261213T232358Z-music-collect-bg-5c93",
+         "time": "08:28",
+         "note": "music collect bg after fix",
+         "status": "ok",
+         "duration_s": 3.2
+        },
+        {
+         "id": "20261213T231803Z-music-collector-log-1692",
+         "time": "08:19",
+         "note": "music collector log tail",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261213T231651Z-music-collect-launchd-c8ca",
+         "time": "08:17",
+         "note": "music collect launchd log read",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261213T231446Z-music-ledger-diag-7829",
+         "time": "08:16",
+         "note": "music ledger diag volume launchd git",
+         "status": "failed",
+         "duration_s": 0.3
+        }
+       ]
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 8,
+       "ok": 8,
+       "failed": 0,
+       "duration_s": 355.4,
+       "items": [
+        {
+         "id": "20261213T234500Z-art-runcheck-b1d4",
+         "time": "08:20",
+         "note": "렛츠아트 — 실제 수집 노드 경로(run)로 40점 처리·git push·하트비트까지 확인해 사이트 반영까지 이어지게",
+         "status": "ok",
+         "duration_s": 84.8
+        },
+        {
+         "id": "20261213T233500Z-art-deadhost-a8c3",
+         "time": "08:08",
+         "note": "렛츠아트 — 죽은 원본 호스트 차단·3시간 기억 동작을 아이맥 실제 코드로 확인(업로드 끔)",
+         "status": "ok",
+         "duration_s": 47.8
+        },
+        {
+         "id": "20261213T232500Z-art-r2verify-f7b2",
+         "time": "08:04",
+         "note": "렛츠아트 — 새로 올린 이미지가 R2 공개 주소에서 실제로 열리는지 확인(읽기 전용)",
+         "status": "ok",
+         "duration_s": 3.4
+        },
+        {
+         "id": "20261213T231500Z-art-matfix2-e6a1",
+         "time": "08:02",
+         "note": "렛츠아트 materialize — 노드 전용 venv 파이썬으로 40점 시험 실행(PIL 확인 포함)",
+         "status": "ok",
+         "duration_s": 147.1
+        },
+        {
+         "id": "20261213T230500Z-art-matfix-d4e5",
+         "time": "07:58",
+         "note": "렛츠아트 materialize 수정(713c11e2) 반영 후 60점 시험 실행 — 이미지 업로드 회복 확인",
+         "status": "ok",
+         "duration_s": 23.7
+        },
+        {
+         "id": "20261213T225900Z-art-hosts-c5d2",
+         "time": "07:48",
+         "note": "렛츠아트 materialize — 대기 작품의 이미지 호스트 분포와 출처별 실제 다운로드 시험",
+         "status": "ok",
+         "duration_s": 39.6
+        },
+        {
+         "id": "20261213T224600Z-art-materr-b2c1",
+         "time": "07:43",
+         "note": "렛츠아트 materialize 실패 — 다운로드 오류 원문과 샘플 URL 실제 응답 확인",
+         "status": "ok",
+         "duration_s": 5.5
+        },
+        {
+         "id": "20261213T224110Z-art-matlog-a7f3",
+         "time": "07:41",
+         "note": "렛츠아트 materialize 300건 실패 원인 — 아이맥 노드 로그·R2 예산 읽기 전용 확인",
+         "status": "ok",
+         "duration_s": 3.5
+        }
+       ]
+      },
+      {
+       "id": "hair",
+       "label": "렛츠헤어",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 3.6,
+       "items": [
+        {
+         "id": "20261213T231959Z-hair-salon-daily-8aeb",
+         "time": "08:22",
+         "note": "hair salon daily collect push",
+         "status": "ok",
+         "duration_s": 3.6
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261214T022645Z-culture-a314",
+       "time": "11:37",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 시스템 크롬으로 수집 시험(발행 없이)",
+       "status": "ok",
+       "duration_s": 629.4
+      },
+      {
+       "id": "20261214T014741Z-culture---playwright-c59c",
+       "time": "11:17",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 Playwright chromium 재설치·런치 확인",
+       "status": "timeout",
+       "duration_s": 1800.1
+      },
+      {
+       "id": "20261214T013327Z-culture-4b1a",
+       "time": "10:33",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 수집 실패 로그 확인",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261214T005811Z-culture-a959",
+       "time": "10:02",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 수집 재시험(크로미움 설치 후, 발행 없이)",
+       "status": "ok",
+       "duration_s": 217.7
+      },
+      {
+       "id": "20261214T004744Z-culture---playwright-8393",
+       "time": "09:48",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 playwright 캐시·실행파일 상태 확인",
+       "status": "ok",
+       "duration_s": 2.1
+      },
+      {
+       "id": "20261214T000956Z-music-push-rebase-654b",
+       "time": "09:35",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music push rebase retry",
+       "status": "ok",
+       "duration_s": 5.0
+      },
+      {
+       "id": "20261214T000728Z-culture---playwright-e644",
+       "time": "09:33",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 Playwright chromium(고정 리비전) 설치",
+       "status": "timeout",
+       "duration_s": 1500.1
+      },
+      {
+       "id": "20261214T000456Z-music-collect-progress4-cc7e",
+       "time": "09:05",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music collect progress4",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261214T000131Z-culture---puppeteer-155a",
+       "time": "09:02",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 puppeteer 크로미움 설치(npm rebuild)",
+       "status": "ok",
+       "duration_s": 3.1
+      },
+      {
+       "id": "20261213T235204Z-music-manual-collect-e9e2",
+       "time": "08:53",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music manual collect progress3",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261213T234947Z-culture-8a27",
+       "time": "08:50",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261213T234212Z-music-manual-collect-a03a",
+       "time": "08:43",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music manual collect progress2",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261213T233059Z-music-manual-collect-6567",
+       "time": "08:31",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music manual collect progress",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261213T232714Z-cultureflow-env-presence-96e2",
+       "time": "08:29",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "cultureflow env presence probe",
+       "status": "ok",
+       "duration_s": 0.8
+      },
+      {
+       "id": "20261213T232358Z-music-collect-bg-5c93",
+       "time": "08:28",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music collect bg after fix",
+       "status": "ok",
+       "duration_s": 3.2
+      },
+      {
+       "id": "20261213T232203Z-culture-14bc",
+       "time": "08:26",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 로컬 수집 시험(발행 없이 12분)",
+       "status": "ok",
+       "duration_s": 247.8
+      },
+      {
+       "id": "20261213T231959Z-hair-salon-daily-8aeb",
+       "time": "08:22",
+       "service": "hair",
+       "service_label": "렛츠헤어",
+       "note": "hair salon daily collect push",
+       "status": "ok",
+       "duration_s": 3.6
+      },
+      {
+       "id": "20261213T234500Z-art-runcheck-b1d4",
+       "time": "08:20",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 — 실제 수집 노드 경로(run)로 40점 처리·git push·하트비트까지 확인해 사이트 반영까지 이어지게",
+       "status": "ok",
+       "duration_s": 84.8
+      },
+      {
+       "id": "20261213T231803Z-music-collector-log-1692",
+       "time": "08:19",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music collector log tail",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261213T231613Z-culture---launchd-239b",
+       "time": "08:17",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 launchd 예약 설치 후 컷오버 전까지 비활성화",
+       "status": "ok",
+       "duration_s": 1.0
+      },
+      {
+       "id": "20261213T231651Z-music-collect-launchd-c8ca",
+       "time": "08:17",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music collect launchd log read",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261213T231446Z-music-ledger-diag-7829",
+       "time": "08:16",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music ledger diag volume launchd git",
+       "status": "failed",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261213T233500Z-art-deadhost-a8c3",
+       "time": "08:08",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 — 죽은 원본 호스트 차단·3시간 기억 동작을 아이맥 실제 코드로 확인(업로드 끔)",
+       "status": "ok",
+       "duration_s": 47.8
+      },
+      {
+       "id": "20261213T232500Z-art-r2verify-f7b2",
+       "time": "08:04",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 — 새로 올린 이미지가 R2 공개 주소에서 실제로 열리는지 확인(읽기 전용)",
+       "status": "ok",
+       "duration_s": 3.4
+      },
+      {
+       "id": "20261213T231500Z-art-matfix2-e6a1",
+       "time": "08:02",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 materialize — 노드 전용 venv 파이썬으로 40점 시험 실행(PIL 확인 포함)",
+       "status": "ok",
+       "duration_s": 147.1
+      },
+      {
+       "id": "20261213T230500Z-art-matfix-d4e5",
+       "time": "07:58",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 materialize 수정(713c11e2) 반영 후 60점 시험 실행 — 이미지 업로드 회복 확인",
+       "status": "ok",
+       "duration_s": 23.7
+      },
+      {
+       "id": "20261213T225244Z-culture-17ff",
+       "time": "07:53",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 드라이런·브라우저·원격 접근 점검",
+       "status": "ok",
+       "duration_s": 16.4
+      },
+      {
+       "id": "20261213T224729Z-culture-7f45",
+       "time": "07:49",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 체크아웃 최신화·의존성 설치 준비",
+       "status": "ok",
+       "duration_s": 115.1
+      },
+      {
+       "id": "20261213T225900Z-art-hosts-c5d2",
+       "time": "07:48",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 materialize — 대기 작품의 이미지 호스트 분포와 출처별 실제 다운로드 시험",
+       "status": "ok",
+       "duration_s": 39.6
+      },
+      {
+       "id": "20261213T224600Z-art-materr-b2c1",
+       "time": "07:43",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 materialize 실패 — 다운로드 오류 원문과 샘플 URL 실제 응답 확인",
+       "status": "ok",
+       "duration_s": 5.5
+      },
+      {
+       "id": "20261213T224110Z-art-matlog-a7f3",
+       "time": "07:41",
+       "service": "art",
+       "service_label": "렛츠아트",
+       "note": "렛츠아트 materialize 300건 실패 원인 — 아이맥 노드 로그·R2 예산 읽기 전용 확인",
+       "status": "ok",
+       "duration_s": 3.5
+      },
+      {
+       "id": "20261213T223918Z-culture-2038",
+       "time": "07:39",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 아이맥 이관 조건 점검(읽기 전용)",
+       "status": "ok",
+       "duration_s": 1.4
+      }
+     ]
+    },
     {
      "date": "2026-12-12",
      "jobs": 7,
@@ -2076,13 +2655,13 @@
    "model": "Mac14,3",
    "os": "macOS 26.5.1 (25F80)",
    "hostname": "bag-yeong-uui-Macmini.local",
-   "online": true,
-   "status_checked_at": "2026-12-14T07:21:09+09:00",
-   "uptime_hours": 262.9,
+   "online": false,
+   "status_checked_at": "2026-12-14T18:43:41+09:00",
+   "uptime_hours": 274.3,
    "max_parallel": 1,
    "queue": {
-    "pending_for_host": 13,
-    "pending_total": 19
+    "pending_for_host": 0,
+    "pending_total": 0
    },
    "agents": {
     "total": 16,
@@ -2155,8 +2734,8 @@
     ]
    },
    "disk": {
-    "free_gb": 17.4,
-    "percent_free": 3.8
+    "free_gb": 15.0,
+    "percent_free": 3.3
    },
    "last_job": null,
    "series": {
@@ -2200,8 +2779,13 @@
       },
       {
        "date": "2026-12-14",
+       "count": 6,
+       "delta": 6
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
-       "delta": 0
+       "delta": -6
       }
      ]
     },
@@ -2245,8 +2829,13 @@
       },
       {
        "date": "2026-12-14",
+       "count": 28.4,
+       "delta": 28.4
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
-       "delta": 0
+       "delta": -28.4
       }
      ]
     },
@@ -2292,20 +2881,143 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
    },
    "totals": {
-    "jobs": 111,
-    "ok": 91,
+    "jobs": 117,
+    "ok": 97,
     "failed": 18,
     "other": 2,
-    "duration_s": 44383.8,
+    "duration_s": 46088.0,
     "since": "2026-12-07",
-    "last_at": "2026-12-12T09:31:06+09:00"
+    "last_at": "2026-12-14T08:51:00+09:00"
    },
    "days": [
+    {
+     "date": "2026-12-14",
+     "jobs": 6,
+     "ok": 6,
+     "failed": 0,
+     "other": 0,
+     "duration_s": 1704.2,
+     "services": [
+      {
+       "id": "culture",
+       "label": "컬처플로우",
+       "jobs": 6,
+       "ok": 6,
+       "failed": 0,
+       "duration_s": 1704.2,
+       "items": [
+        {
+         "id": "20261213T234947Z-culture-8a27",
+         "time": "08:51",
+         "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+         "status": "ok",
+         "duration_s": 0.2
+        },
+        {
+         "id": "20261213T224719Z-culture---light-3bcb",
+         "time": "08:14",
+         "note": "culture 로컬 light 실행 검증(강제, 18분 예산)",
+         "status": "ok",
+         "duration_s": 1629.4
+        },
+        {
+         "id": "20261213T224458Z-culture-2ea9",
+         "time": "07:46",
+         "note": "culture 맥미니 체크아웃 정리(무효 로컬 변경 되돌림)+최신 pull+드라이런",
+         "status": "ok",
+         "duration_s": 13.6
+        },
+        {
+         "id": "20261213T224259Z-culture-ca61",
+         "time": "07:44",
+         "note": "culture 변경 스크립트 diff 확인 및 백업",
+         "status": "ok",
+         "duration_s": 60.0
+        },
+        {
+         "id": "20261213T224028Z-culture-dirty-6ed2",
+         "time": "07:41",
+         "note": "culture dirty 파일 목록 확인",
+         "status": "ok",
+         "duration_s": 0.4
+        },
+        {
+         "id": "20261213T223903Z-culture-7838",
+         "time": "07:40",
+         "note": "culture 맥미니 체크아웃 dirty 진단(읽기 전용)",
+         "status": "ok",
+         "duration_s": 0.6
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261213T234947Z-culture-8a27",
+       "time": "08:51",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+       "status": "ok",
+       "duration_s": 0.2
+      },
+      {
+       "id": "20261213T224719Z-culture---light-3bcb",
+       "time": "08:14",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 로컬 light 실행 검증(강제, 18분 예산)",
+       "status": "ok",
+       "duration_s": 1629.4
+      },
+      {
+       "id": "20261213T224458Z-culture-2ea9",
+       "time": "07:46",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 맥미니 체크아웃 정리(무효 로컬 변경 되돌림)+최신 pull+드라이런",
+       "status": "ok",
+       "duration_s": 13.6
+      },
+      {
+       "id": "20261213T224259Z-culture-ca61",
+       "time": "07:44",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 변경 스크립트 diff 확인 및 백업",
+       "status": "ok",
+       "duration_s": 60.0
+      },
+      {
+       "id": "20261213T224028Z-culture-dirty-6ed2",
+       "time": "07:41",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture dirty 파일 목록 확인",
+       "status": "ok",
+       "duration_s": 0.4
+      },
+      {
+       "id": "20261213T223903Z-culture-7838",
+       "time": "07:40",
+       "service": "culture",
+       "service_label": "컬처플로우",
+       "note": "culture 맥미니 체크아웃 dirty 진단(읽기 전용)",
+       "status": "ok",
+       "duration_s": 0.6
+      }
+     ]
+    },
     {
      "date": "2026-12-12",
      "jobs": 4,
@@ -4259,6 +4971,61 @@
  },
  "days": [
   {
+   "date": "2026-12-14",
+   "jobs": 38,
+   "ok": 35,
+   "failed": 3,
+   "duration_s": 6608.0,
+   "machines": {
+    "imac": {
+     "jobs": 32,
+     "ok": 29,
+     "failed": 3,
+     "duration_s": 4903.8,
+     "services": [
+      {
+       "id": "culture",
+       "label": "컬처플로우",
+       "jobs": 14,
+       "failed": 2
+      },
+      {
+       "id": "music",
+       "label": "렛츠뮤직",
+       "jobs": 9,
+       "failed": 1
+      },
+      {
+       "id": "art",
+       "label": "렛츠아트",
+       "jobs": 8,
+       "failed": 0
+      },
+      {
+       "id": "hair",
+       "label": "렛츠헤어",
+       "jobs": 1,
+       "failed": 0
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 6,
+     "ok": 6,
+     "failed": 0,
+     "duration_s": 1704.2,
+     "services": [
+      {
+       "id": "culture",
+       "label": "컬처플로우",
+       "jobs": 6,
+       "failed": 0
+      }
+     ]
+    }
+   }
+  },
+  {
    "date": "2026-12-12",
    "jobs": 11,
    "ok": 10,
@@ -4546,6 +5313,1023 @@
   }
  ],
  "services": {
+  "culture": {
+   "id": "culture",
+   "label": "컬처플로우",
+   "jobs": 20,
+   "ok": 18,
+   "failed": 2,
+   "duration_s": 6239.4,
+   "last_at": "2026-12-14T11:37",
+   "machines": {
+    "imac": {
+     "jobs": 14,
+     "ok": 12,
+     "failed": 2,
+     "duration_s": 4535.2,
+     "days": [
+      {
+       "date": "2026-12-14",
+       "jobs": 14,
+       "failed": 2,
+       "duration_s": 4535.2
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-14T11:37",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 아이맥 시스템 크롬으로 수집 시험(발행 없이)",
+       "status": "ok",
+       "duration_s": 629.4,
+       "id": "20261214T022645Z-culture-a314"
+      },
+      {
+       "at": "2026-12-14T11:17",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 아이맥 Playwright chromium 재설치·런치 확인",
+       "status": "timeout",
+       "duration_s": 1800.1,
+       "id": "20261214T014741Z-culture---playwright-c59c"
+      },
+      {
+       "at": "2026-12-14T10:33",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 아이맥 수집 실패 로그 확인",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261214T013327Z-culture-4b1a"
+      },
+      {
+       "at": "2026-12-14T10:02",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 아이맥 수집 재시험(크로미움 설치 후, 발행 없이)",
+       "status": "ok",
+       "duration_s": 217.7,
+       "id": "20261214T005811Z-culture-a959"
+      },
+      {
+       "at": "2026-12-14T09:48",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 아이맥 playwright 캐시·실행파일 상태 확인",
+       "status": "ok",
+       "duration_s": 2.1,
+       "id": "20261214T004744Z-culture---playwright-8393"
+      },
+      {
+       "at": "2026-12-14T09:33",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 아이맥 Playwright chromium(고정 리비전) 설치",
+       "status": "timeout",
+       "duration_s": 1500.1,
+       "id": "20261214T000728Z-culture---playwright-e644"
+      },
+      {
+       "at": "2026-12-14T09:02",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 아이맥 puppeteer 크로미움 설치(npm rebuild)",
+       "status": "ok",
+       "duration_s": 3.1,
+       "id": "20261214T000131Z-culture---puppeteer-155a"
+      },
+      {
+       "at": "2026-12-14T08:50",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261213T234947Z-culture-8a27"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 6,
+     "ok": 6,
+     "failed": 0,
+     "duration_s": 1704.2,
+     "days": [
+      {
+       "date": "2026-12-14",
+       "jobs": 6,
+       "failed": 0,
+       "duration_s": 1704.2
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-14T08:51",
+       "date": "2026-12-14",
+       "machine": "macmini",
+       "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261213T234947Z-culture-8a27"
+      },
+      {
+       "at": "2026-12-14T08:14",
+       "date": "2026-12-14",
+       "machine": "macmini",
+       "note": "culture 로컬 light 실행 검증(강제, 18분 예산)",
+       "status": "ok",
+       "duration_s": 1629.4,
+       "id": "20261213T224719Z-culture---light-3bcb"
+      },
+      {
+       "at": "2026-12-14T07:46",
+       "date": "2026-12-14",
+       "machine": "macmini",
+       "note": "culture 맥미니 체크아웃 정리(무효 로컬 변경 되돌림)+최신 pull+드라이런",
+       "status": "ok",
+       "duration_s": 13.6,
+       "id": "20261213T224458Z-culture-2ea9"
+      },
+      {
+       "at": "2026-12-14T07:44",
+       "date": "2026-12-14",
+       "machine": "macmini",
+       "note": "culture 변경 스크립트 diff 확인 및 백업",
+       "status": "ok",
+       "duration_s": 60.0,
+       "id": "20261213T224259Z-culture-ca61"
+      },
+      {
+       "at": "2026-12-14T07:41",
+       "date": "2026-12-14",
+       "machine": "macmini",
+       "note": "culture dirty 파일 목록 확인",
+       "status": "ok",
+       "duration_s": 0.4,
+       "id": "20261213T224028Z-culture-dirty-6ed2"
+      },
+      {
+       "at": "2026-12-14T07:40",
+       "date": "2026-12-14",
+       "machine": "macmini",
+       "note": "culture 맥미니 체크아웃 dirty 진단(읽기 전용)",
+       "status": "ok",
+       "duration_s": 0.6,
+       "id": "20261213T223903Z-culture-7838"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-14T11:37",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 시스템 크롬으로 수집 시험(발행 없이)",
+     "status": "ok",
+     "duration_s": 629.4,
+     "id": "20261214T022645Z-culture-a314"
+    },
+    {
+     "at": "2026-12-14T11:17",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 Playwright chromium 재설치·런치 확인",
+     "status": "timeout",
+     "duration_s": 1800.1,
+     "id": "20261214T014741Z-culture---playwright-c59c"
+    },
+    {
+     "at": "2026-12-14T10:33",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 수집 실패 로그 확인",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261214T013327Z-culture-4b1a"
+    },
+    {
+     "at": "2026-12-14T10:02",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 수집 재시험(크로미움 설치 후, 발행 없이)",
+     "status": "ok",
+     "duration_s": 217.7,
+     "id": "20261214T005811Z-culture-a959"
+    },
+    {
+     "at": "2026-12-14T09:48",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 playwright 캐시·실행파일 상태 확인",
+     "status": "ok",
+     "duration_s": 2.1,
+     "id": "20261214T004744Z-culture---playwright-8393"
+    },
+    {
+     "at": "2026-12-14T09:33",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 Playwright chromium(고정 리비전) 설치",
+     "status": "timeout",
+     "duration_s": 1500.1,
+     "id": "20261214T000728Z-culture---playwright-e644"
+    },
+    {
+     "at": "2026-12-14T09:02",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 puppeteer 크로미움 설치(npm rebuild)",
+     "status": "ok",
+     "duration_s": 3.1,
+     "id": "20261214T000131Z-culture---puppeteer-155a"
+    },
+    {
+     "at": "2026-12-14T08:51",
+     "date": "2026-12-14",
+     "machine": "macmini",
+     "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T234947Z-culture-8a27"
+    },
+    {
+     "at": "2026-12-14T08:50",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 스크래퍼 실패 원인 확인(크로미움 존재·로그 오류)",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261213T234947Z-culture-8a27"
+    },
+    {
+     "at": "2026-12-14T08:29",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "cultureflow env presence probe",
+     "status": "ok",
+     "duration_s": 0.8,
+     "id": "20261213T232714Z-cultureflow-env-presence-96e2"
+    },
+    {
+     "at": "2026-12-14T08:26",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 로컬 수집 시험(발행 없이 12분)",
+     "status": "ok",
+     "duration_s": 247.8,
+     "id": "20261213T232203Z-culture-14bc"
+    },
+    {
+     "at": "2026-12-14T08:17",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 launchd 예약 설치 후 컷오버 전까지 비활성화",
+     "status": "ok",
+     "duration_s": 1.0,
+     "id": "20261213T231613Z-culture---launchd-239b"
+    },
+    {
+     "at": "2026-12-14T08:14",
+     "date": "2026-12-14",
+     "machine": "macmini",
+     "note": "culture 로컬 light 실행 검증(강제, 18분 예산)",
+     "status": "ok",
+     "duration_s": 1629.4,
+     "id": "20261213T224719Z-culture---light-3bcb"
+    },
+    {
+     "at": "2026-12-14T07:53",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 드라이런·브라우저·원격 접근 점검",
+     "status": "ok",
+     "duration_s": 16.4,
+     "id": "20261213T225244Z-culture-17ff"
+    },
+    {
+     "at": "2026-12-14T07:49",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "culture 아이맥 체크아웃 최신화·의존성 설치 준비",
+     "status": "ok",
+     "duration_s": 115.1,
+     "id": "20261213T224729Z-culture-7f45"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-14",
+       "count": 14,
+       "delta": null
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": -14
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-14",
+       "count": 6,
+       "delta": null
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": -6
+      }
+     ]
+    }
+   }
+  },
+  "music": {
+   "id": "music",
+   "label": "렛츠뮤직",
+   "jobs": 9,
+   "ok": 8,
+   "failed": 1,
+   "duration_s": 9.6,
+   "last_at": "2026-12-14T09:35",
+   "machines": {
+    "imac": {
+     "jobs": 9,
+     "ok": 8,
+     "failed": 1,
+     "duration_s": 9.6,
+     "days": [
+      {
+       "date": "2026-12-14",
+       "jobs": 9,
+       "failed": 1,
+       "duration_s": 9.6
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-14T09:35",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music push rebase retry",
+       "status": "ok",
+       "duration_s": 5.0,
+       "id": "20261214T000956Z-music-push-rebase-654b"
+      },
+      {
+       "at": "2026-12-14T09:05",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music collect progress4",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261214T000456Z-music-collect-progress4-cc7e"
+      },
+      {
+       "at": "2026-12-14T08:53",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music manual collect progress3",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261213T235204Z-music-manual-collect-e9e2"
+      },
+      {
+       "at": "2026-12-14T08:43",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music manual collect progress2",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261213T234212Z-music-manual-collect-a03a"
+      },
+      {
+       "at": "2026-12-14T08:31",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music manual collect progress",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261213T233059Z-music-manual-collect-6567"
+      },
+      {
+       "at": "2026-12-14T08:28",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music collect bg after fix",
+       "status": "ok",
+       "duration_s": 3.2,
+       "id": "20261213T232358Z-music-collect-bg-5c93"
+      },
+      {
+       "at": "2026-12-14T08:19",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music collector log tail",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261213T231803Z-music-collector-log-1692"
+      },
+      {
+       "at": "2026-12-14T08:17",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music collect launchd log read",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261213T231651Z-music-collect-launchd-c8ca"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 0,
+     "ok": 0,
+     "failed": 0,
+     "duration_s": 0.0,
+     "days": [],
+     "recent": []
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-14T09:35",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music push rebase retry",
+     "status": "ok",
+     "duration_s": 5.0,
+     "id": "20261214T000956Z-music-push-rebase-654b"
+    },
+    {
+     "at": "2026-12-14T09:05",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collect progress4",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261214T000456Z-music-collect-progress4-cc7e"
+    },
+    {
+     "at": "2026-12-14T08:53",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music manual collect progress3",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T235204Z-music-manual-collect-e9e2"
+    },
+    {
+     "at": "2026-12-14T08:43",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music manual collect progress2",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T234212Z-music-manual-collect-a03a"
+    },
+    {
+     "at": "2026-12-14T08:31",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music manual collect progress",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T233059Z-music-manual-collect-6567"
+    },
+    {
+     "at": "2026-12-14T08:28",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collect bg after fix",
+     "status": "ok",
+     "duration_s": 3.2,
+     "id": "20261213T232358Z-music-collect-bg-5c93"
+    },
+    {
+     "at": "2026-12-14T08:19",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collector log tail",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261213T231803Z-music-collector-log-1692"
+    },
+    {
+     "at": "2026-12-14T08:17",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collect launchd log read",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T231651Z-music-collect-launchd-c8ca"
+    },
+    {
+     "at": "2026-12-14T08:16",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music ledger diag volume launchd git",
+     "status": "failed",
+     "duration_s": 0.3,
+     "id": "20261213T231446Z-music-ledger-diag-7829"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-14",
+       "count": 9,
+       "delta": null
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": -9
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": []
+    }
+   }
+  },
+  "art": {
+   "id": "art",
+   "label": "렛츠아트",
+   "jobs": 22,
+   "ok": 18,
+   "failed": 4,
+   "duration_s": 9644.6,
+   "last_at": "2026-12-14T08:20",
+   "machines": {
+    "imac": {
+     "jobs": 17,
+     "ok": 15,
+     "failed": 2,
+     "duration_s": 5221.2,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 2,
+       "failed": 0,
+       "duration_s": 78.5
+      },
+      {
+       "date": "2026-12-11",
+       "jobs": 4,
+       "failed": 2,
+       "duration_s": 4096.1
+      },
+      {
+       "date": "2026-12-12",
+       "jobs": 3,
+       "failed": 0,
+       "duration_s": 691.2
+      },
+      {
+       "date": "2026-12-14",
+       "jobs": 8,
+       "failed": 0,
+       "duration_s": 355.4
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-14T08:20",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 — 실제 수집 노드 경로(run)로 40점 처리·git push·하트비트까지 확인해 사이트 반영까지 이어지게",
+       "status": "ok",
+       "duration_s": 84.8,
+       "id": "20261213T234500Z-art-runcheck-b1d4"
+      },
+      {
+       "at": "2026-12-14T08:08",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 — 죽은 원본 호스트 차단·3시간 기억 동작을 아이맥 실제 코드로 확인(업로드 끔)",
+       "status": "ok",
+       "duration_s": 47.8,
+       "id": "20261213T233500Z-art-deadhost-a8c3"
+      },
+      {
+       "at": "2026-12-14T08:04",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 — 새로 올린 이미지가 R2 공개 주소에서 실제로 열리는지 확인(읽기 전용)",
+       "status": "ok",
+       "duration_s": 3.4,
+       "id": "20261213T232500Z-art-r2verify-f7b2"
+      },
+      {
+       "at": "2026-12-14T08:02",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 materialize — 노드 전용 venv 파이썬으로 40점 시험 실행(PIL 확인 포함)",
+       "status": "ok",
+       "duration_s": 147.1,
+       "id": "20261213T231500Z-art-matfix2-e6a1"
+      },
+      {
+       "at": "2026-12-14T07:58",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 materialize 수정(713c11e2) 반영 후 60점 시험 실행 — 이미지 업로드 회복 확인",
+       "status": "ok",
+       "duration_s": 23.7,
+       "id": "20261213T230500Z-art-matfix-d4e5"
+      },
+      {
+       "at": "2026-12-14T07:48",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 materialize — 대기 작품의 이미지 호스트 분포와 출처별 실제 다운로드 시험",
+       "status": "ok",
+       "duration_s": 39.6,
+       "id": "20261213T225900Z-art-hosts-c5d2"
+      },
+      {
+       "at": "2026-12-14T07:43",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 materialize 실패 — 다운로드 오류 원문과 샘플 URL 실제 응답 확인",
+       "status": "ok",
+       "duration_s": 5.5,
+       "id": "20261213T224600Z-art-materr-b2c1"
+      },
+      {
+       "at": "2026-12-14T07:41",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "렛츠아트 materialize 300건 실패 원인 — 아이맥 노드 로그·R2 예산 읽기 전용 확인",
+       "status": "ok",
+       "duration_s": 3.5,
+       "id": "20261213T224110Z-art-matlog-a7f3"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 5,
+     "ok": 3,
+     "failed": 2,
+     "duration_s": 4423.4,
+     "days": [
+      {
+       "date": "2026-12-11",
+       "jobs": 5,
+       "failed": 2,
+       "duration_s": 4423.4
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-11T09:45",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "렛츠아트 R2 ECO 이미지 보관+삭제(이어하기)",
+       "status": "timeout",
+       "duration_s": 1750.3,
+       "id": "20261210T180000Z-art-r2-archive-mini-b2c3"
+      },
+      {
+       "at": "2026-12-11T08:56",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "렛츠아트 R2 — 화면 미참조 ECO 이미지 보관 후 삭제(맥미니)",
+       "status": "timeout",
+       "duration_s": 1750.1,
+       "id": "20261210T190300Z-art-r2-archive-mini-a1b2"
+      },
+      {
+       "at": "2026-12-11T07:51",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "렛츠아트 R2 — 어디서도 참조하지 않는 고아 객체 삭제",
+       "status": "ok",
+       "duration_s": 309.8,
+       "id": "20261210T191000Z-art-r2-prune-a1b2"
+      },
+      {
+       "at": "2026-12-11T07:26",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
+       "status": "ok",
+       "duration_s": 308.1,
+       "id": "20261210T190000Z-art-r2-plan-all-a1b2"
+      },
+      {
+       "at": "2026-12-11T07:00",
+       "date": "2026-12-11",
+       "machine": "macmini",
+       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용, 3분)",
+       "status": "ok",
+       "duration_s": 305.1,
+       "id": "20261210T200000Z-art-r2-plan-a1b2"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-14T08:20",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 — 실제 수집 노드 경로(run)로 40점 처리·git push·하트비트까지 확인해 사이트 반영까지 이어지게",
+     "status": "ok",
+     "duration_s": 84.8,
+     "id": "20261213T234500Z-art-runcheck-b1d4"
+    },
+    {
+     "at": "2026-12-14T08:08",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 — 죽은 원본 호스트 차단·3시간 기억 동작을 아이맥 실제 코드로 확인(업로드 끔)",
+     "status": "ok",
+     "duration_s": 47.8,
+     "id": "20261213T233500Z-art-deadhost-a8c3"
+    },
+    {
+     "at": "2026-12-14T08:04",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 — 새로 올린 이미지가 R2 공개 주소에서 실제로 열리는지 확인(읽기 전용)",
+     "status": "ok",
+     "duration_s": 3.4,
+     "id": "20261213T232500Z-art-r2verify-f7b2"
+    },
+    {
+     "at": "2026-12-14T08:02",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 materialize — 노드 전용 venv 파이썬으로 40점 시험 실행(PIL 확인 포함)",
+     "status": "ok",
+     "duration_s": 147.1,
+     "id": "20261213T231500Z-art-matfix2-e6a1"
+    },
+    {
+     "at": "2026-12-14T07:58",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 materialize 수정(713c11e2) 반영 후 60점 시험 실행 — 이미지 업로드 회복 확인",
+     "status": "ok",
+     "duration_s": 23.7,
+     "id": "20261213T230500Z-art-matfix-d4e5"
+    },
+    {
+     "at": "2026-12-14T07:48",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 materialize — 대기 작품의 이미지 호스트 분포와 출처별 실제 다운로드 시험",
+     "status": "ok",
+     "duration_s": 39.6,
+     "id": "20261213T225900Z-art-hosts-c5d2"
+    },
+    {
+     "at": "2026-12-14T07:43",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 materialize 실패 — 다운로드 오류 원문과 샘플 URL 실제 응답 확인",
+     "status": "ok",
+     "duration_s": 5.5,
+     "id": "20261213T224600Z-art-materr-b2c1"
+    },
+    {
+     "at": "2026-12-14T07:41",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "렛츠아트 materialize 300건 실패 원인 — 아이맥 노드 로그·R2 예산 읽기 전용 확인",
+     "status": "ok",
+     "duration_s": 3.5,
+     "id": "20261213T224110Z-art-matlog-a7f3"
+    },
+    {
+     "at": "2026-12-12T10:48",
+     "date": "2026-12-12",
+     "machine": "imac",
+     "note": "렛츠아트 사진 안내 페이지 최소화",
+     "status": "ok",
+     "duration_s": 490.4,
+     "id": "20261212T013957Z-job-3459"
+    },
+    {
+     "at": "2026-12-12T07:08",
+     "date": "2026-12-12",
+     "machine": "imac",
+     "note": "렛츠아트 MET DLQ 재수집 재시도",
+     "status": "ok",
+     "duration_s": 52.0,
+     "id": "20261211T220629Z-met-dlq-6281"
+    },
+    {
+     "at": "2026-12-12T07:04",
+     "date": "2026-12-12",
+     "machine": "imac",
+     "note": "렛츠아트 MET DLQ 84건 재수집",
+     "status": "ok",
+     "duration_s": 148.8,
+     "id": "20261211T220116Z-met-dlq-3724"
+    },
+    {
+     "at": "2026-12-11T09:45",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "렛츠아트 R2 ECO 이미지 보관+삭제(이어하기)",
+     "status": "timeout",
+     "duration_s": 1750.3,
+     "id": "20261210T180000Z-art-r2-archive-mini-b2c3"
+    },
+    {
+     "at": "2026-12-11T09:10",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "렛츠아트 R2 ECO 이미지 보관+삭제(이어하기)",
+     "status": "timeout",
+     "duration_s": 1750.3,
+     "id": "20261210T180000Z-art-r2-archive-imac-b2c3"
+    },
+    {
+     "at": "2026-12-11T08:56",
+     "date": "2026-12-11",
+     "machine": "macmini",
+     "note": "렛츠아트 R2 — 화면 미참조 ECO 이미지 보관 후 삭제(맥미니)",
+     "status": "timeout",
+     "duration_s": 1750.1,
+     "id": "20261210T190300Z-art-r2-archive-mini-a1b2"
+    },
+    {
+     "at": "2026-12-11T08:27",
+     "date": "2026-12-11",
+     "machine": "imac",
+     "note": "렛츠아트 R2 — 화면 미참조 ECO 이미지 보관 후 삭제",
+     "status": "timeout",
+     "duration_s": 1750.3,
+     "id": "20261210T190200Z-art-r2-archive-imac-a1b2"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 2,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -2
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-11",
+       "count": 4,
+       "delta": 4
+      },
+      {
+       "date": "2026-12-12",
+       "count": 3,
+       "delta": -1
+      },
+      {
+       "date": "2026-12-13",
+       "count": 0,
+       "delta": -3
+      },
+      {
+       "date": "2026-12-14",
+       "count": 8,
+       "delta": 8
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": -8
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-11",
+       "count": 5,
+       "delta": null
+      },
+      {
+       "date": "2026-12-12",
+       "count": 0,
+       "delta": -5
+      },
+      {
+       "date": "2026-12-13",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-14",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    }
+   }
+  },
+  "hair": {
+   "id": "hair",
+   "label": "렛츠헤어",
+   "jobs": 1,
+   "ok": 1,
+   "failed": 0,
+   "duration_s": 3.6,
+   "last_at": "2026-12-14T08:22",
+   "machines": {
+    "imac": {
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "duration_s": 3.6,
+     "days": [
+      {
+       "date": "2026-12-14",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 3.6
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-14T08:22",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "hair salon daily collect push",
+       "status": "ok",
+       "duration_s": 3.6,
+       "id": "20261213T231959Z-hair-salon-daily-8aeb"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 0,
+     "ok": 0,
+     "failed": 0,
+     "duration_s": 0.0,
+     "days": [],
+     "recent": []
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-14T08:22",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "hair salon daily collect push",
+     "status": "ok",
+     "duration_s": 3.6,
+     "id": "20261213T231959Z-hair-salon-daily-8aeb"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-14",
+       "count": 1,
+       "delta": null
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": -1
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": []
+    }
+   }
+  },
   "cart": {
    "id": "cart",
    "label": "렛츠카트",
@@ -4901,6 +6685,11 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -4941,371 +6730,9 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
-      }
-     ]
-    }
-   }
-  },
-  "art": {
-   "id": "art",
-   "label": "렛츠아트",
-   "jobs": 14,
-   "ok": 10,
-   "failed": 4,
-   "duration_s": 9289.2,
-   "last_at": "2026-12-12T10:48",
-   "machines": {
-    "imac": {
-     "jobs": 9,
-     "ok": 7,
-     "failed": 2,
-     "duration_s": 4865.8,
-     "days": [
-      {
-       "date": "2026-12-08",
-       "jobs": 2,
-       "failed": 0,
-       "duration_s": 78.5
       },
       {
-       "date": "2026-12-11",
-       "jobs": 4,
-       "failed": 2,
-       "duration_s": 4096.1
-      },
-      {
-       "date": "2026-12-12",
-       "jobs": 3,
-       "failed": 0,
-       "duration_s": 691.2
-      }
-     ],
-     "recent": [
-      {
-       "at": "2026-12-12T10:48",
-       "date": "2026-12-12",
-       "machine": "imac",
-       "note": "렛츠아트 사진 안내 페이지 최소화",
-       "status": "ok",
-       "duration_s": 490.4,
-       "id": "20261212T013957Z-job-3459"
-      },
-      {
-       "at": "2026-12-12T07:08",
-       "date": "2026-12-12",
-       "machine": "imac",
-       "note": "렛츠아트 MET DLQ 재수집 재시도",
-       "status": "ok",
-       "duration_s": 52.0,
-       "id": "20261211T220629Z-met-dlq-6281"
-      },
-      {
-       "at": "2026-12-12T07:04",
-       "date": "2026-12-12",
-       "machine": "imac",
-       "note": "렛츠아트 MET DLQ 84건 재수집",
-       "status": "ok",
-       "duration_s": 148.8,
-       "id": "20261211T220116Z-met-dlq-3724"
-      },
-      {
-       "at": "2026-12-11T09:10",
-       "date": "2026-12-11",
-       "machine": "imac",
-       "note": "렛츠아트 R2 ECO 이미지 보관+삭제(이어하기)",
-       "status": "timeout",
-       "duration_s": 1750.3,
-       "id": "20261210T180000Z-art-r2-archive-imac-b2c3"
-      },
-      {
-       "at": "2026-12-11T08:27",
-       "date": "2026-12-11",
-       "machine": "imac",
-       "note": "렛츠아트 R2 — 화면 미참조 ECO 이미지 보관 후 삭제",
-       "status": "timeout",
-       "duration_s": 1750.3,
-       "id": "20261210T190200Z-art-r2-archive-imac-a1b2"
-      },
-      {
-       "at": "2026-12-11T07:56",
-       "date": "2026-12-11",
-       "machine": "imac",
-       "note": "렛츠아트 R2 — 참조 없는 고아 객체 삭제",
-       "status": "ok",
-       "duration_s": 256.7,
-       "id": "20261210T190100Z-art-r2-prune-imac-a1b2"
-      },
-      {
-       "at": "2026-12-11T07:13",
-       "date": "2026-12-11",
-       "machine": "imac",
-       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
-       "status": "ok",
-       "duration_s": 338.8,
-       "id": "20261210T190000Z-art-r2-plan-all-a1b2"
-      },
-      {
-       "at": "2026-12-08T08:36",
-       "date": "2026-12-08",
-       "machine": "imac",
-       "note": "imac art ollama tune apply",
-       "status": "ok",
-       "duration_s": 76.8,
-       "id": "20261207T233405Z-imac-art-ollama-27d0"
-      }
-     ]
-    },
-    "macmini": {
-     "jobs": 5,
-     "ok": 3,
-     "failed": 2,
-     "duration_s": 4423.4,
-     "days": [
-      {
-       "date": "2026-12-11",
-       "jobs": 5,
-       "failed": 2,
-       "duration_s": 4423.4
-      }
-     ],
-     "recent": [
-      {
-       "at": "2026-12-11T09:45",
-       "date": "2026-12-11",
-       "machine": "macmini",
-       "note": "렛츠아트 R2 ECO 이미지 보관+삭제(이어하기)",
-       "status": "timeout",
-       "duration_s": 1750.3,
-       "id": "20261210T180000Z-art-r2-archive-mini-b2c3"
-      },
-      {
-       "at": "2026-12-11T08:56",
-       "date": "2026-12-11",
-       "machine": "macmini",
-       "note": "렛츠아트 R2 — 화면 미참조 ECO 이미지 보관 후 삭제(맥미니)",
-       "status": "timeout",
-       "duration_s": 1750.1,
-       "id": "20261210T190300Z-art-r2-archive-mini-a1b2"
-      },
-      {
-       "at": "2026-12-11T07:51",
-       "date": "2026-12-11",
-       "machine": "macmini",
-       "note": "렛츠아트 R2 — 어디서도 참조하지 않는 고아 객체 삭제",
-       "status": "ok",
-       "duration_s": 309.8,
-       "id": "20261210T191000Z-art-r2-prune-a1b2"
-      },
-      {
-       "at": "2026-12-11T07:26",
-       "date": "2026-12-11",
-       "machine": "macmini",
-       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
-       "status": "ok",
-       "duration_s": 308.1,
-       "id": "20261210T190000Z-art-r2-plan-all-a1b2"
-      },
-      {
-       "at": "2026-12-11T07:00",
-       "date": "2026-12-11",
-       "machine": "macmini",
-       "note": "렛츠아트 R2 고아 객체 실측(읽기 전용, 3분)",
-       "status": "ok",
-       "duration_s": 305.1,
-       "id": "20261210T200000Z-art-r2-plan-a1b2"
-      }
-     ]
-    }
-   },
-   "recent": [
-    {
-     "at": "2026-12-12T10:48",
-     "date": "2026-12-12",
-     "machine": "imac",
-     "note": "렛츠아트 사진 안내 페이지 최소화",
-     "status": "ok",
-     "duration_s": 490.4,
-     "id": "20261212T013957Z-job-3459"
-    },
-    {
-     "at": "2026-12-12T07:08",
-     "date": "2026-12-12",
-     "machine": "imac",
-     "note": "렛츠아트 MET DLQ 재수집 재시도",
-     "status": "ok",
-     "duration_s": 52.0,
-     "id": "20261211T220629Z-met-dlq-6281"
-    },
-    {
-     "at": "2026-12-12T07:04",
-     "date": "2026-12-12",
-     "machine": "imac",
-     "note": "렛츠아트 MET DLQ 84건 재수집",
-     "status": "ok",
-     "duration_s": 148.8,
-     "id": "20261211T220116Z-met-dlq-3724"
-    },
-    {
-     "at": "2026-12-11T09:45",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "렛츠아트 R2 ECO 이미지 보관+삭제(이어하기)",
-     "status": "timeout",
-     "duration_s": 1750.3,
-     "id": "20261210T180000Z-art-r2-archive-mini-b2c3"
-    },
-    {
-     "at": "2026-12-11T09:10",
-     "date": "2026-12-11",
-     "machine": "imac",
-     "note": "렛츠아트 R2 ECO 이미지 보관+삭제(이어하기)",
-     "status": "timeout",
-     "duration_s": 1750.3,
-     "id": "20261210T180000Z-art-r2-archive-imac-b2c3"
-    },
-    {
-     "at": "2026-12-11T08:56",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "렛츠아트 R2 — 화면 미참조 ECO 이미지 보관 후 삭제(맥미니)",
-     "status": "timeout",
-     "duration_s": 1750.1,
-     "id": "20261210T190300Z-art-r2-archive-mini-a1b2"
-    },
-    {
-     "at": "2026-12-11T08:27",
-     "date": "2026-12-11",
-     "machine": "imac",
-     "note": "렛츠아트 R2 — 화면 미참조 ECO 이미지 보관 후 삭제",
-     "status": "timeout",
-     "duration_s": 1750.3,
-     "id": "20261210T190200Z-art-r2-archive-imac-a1b2"
-    },
-    {
-     "at": "2026-12-11T07:56",
-     "date": "2026-12-11",
-     "machine": "imac",
-     "note": "렛츠아트 R2 — 참조 없는 고아 객체 삭제",
-     "status": "ok",
-     "duration_s": 256.7,
-     "id": "20261210T190100Z-art-r2-prune-imac-a1b2"
-    },
-    {
-     "at": "2026-12-11T07:51",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "렛츠아트 R2 — 어디서도 참조하지 않는 고아 객체 삭제",
-     "status": "ok",
-     "duration_s": 309.8,
-     "id": "20261210T191000Z-art-r2-prune-a1b2"
-    },
-    {
-     "at": "2026-12-11T07:26",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
-     "status": "ok",
-     "duration_s": 308.1,
-     "id": "20261210T190000Z-art-r2-plan-all-a1b2"
-    },
-    {
-     "at": "2026-12-11T07:13",
-     "date": "2026-12-11",
-     "machine": "imac",
-     "note": "렛츠아트 R2 고아 객체 실측(읽기 전용)",
-     "status": "ok",
-     "duration_s": 338.8,
-     "id": "20261210T190000Z-art-r2-plan-all-a1b2"
-    },
-    {
-     "at": "2026-12-11T07:00",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "렛츠아트 R2 고아 객체 실측(읽기 전용, 3분)",
-     "status": "ok",
-     "duration_s": 305.1,
-     "id": "20261210T200000Z-art-r2-plan-a1b2"
-    },
-    {
-     "at": "2026-12-08T08:36",
-     "date": "2026-12-08",
-     "machine": "imac",
-     "note": "imac art ollama tune apply",
-     "status": "ok",
-     "duration_s": 76.8,
-     "id": "20261207T233405Z-imac-art-ollama-27d0"
-    },
-    {
-     "at": "2026-12-08T07:59",
-     "date": "2026-12-08",
-     "machine": "imac",
-     "note": "imac art ollama state 2",
-     "status": "ok",
-     "duration_s": 1.7,
-     "id": "20261207T225757Z-imac-art-ollama-f547"
-    }
-   ],
-   "series": {
-    "imac": {
-     "unit": "건",
-     "points": [
-      {
-       "date": "2026-12-08",
-       "count": 2,
-       "delta": null
-      },
-      {
-       "date": "2026-12-09",
-       "count": 0,
-       "delta": -2
-      },
-      {
-       "date": "2026-12-10",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-11",
-       "count": 4,
-       "delta": 4
-      },
-      {
-       "date": "2026-12-12",
-       "count": 3,
-       "delta": -1
-      },
-      {
-       "date": "2026-12-13",
-       "count": 0,
-       "delta": -3
-      },
-      {
-       "date": "2026-12-14",
-       "count": 0,
-       "delta": 0
-      }
-     ]
-    },
-    "macmini": {
-     "unit": "건",
-     "points": [
-      {
-       "date": "2026-12-11",
-       "count": 5,
-       "delta": null
-      },
-      {
-       "date": "2026-12-12",
-       "count": 0,
-       "delta": -5
-      },
-      {
-       "date": "2026-12-13",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-14",
+       "date": "2026-12-15",
        "count": 0,
        "delta": 0
       }
@@ -5442,6 +6869,11 @@
       },
       {
        "date": "2026-12-14",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
        "delta": 0
       }
@@ -5849,6 +7281,11 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -5892,6 +7329,11 @@
       },
       {
        "date": "2026-12-14",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
        "delta": 0
       }
@@ -6033,6 +7475,11 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -6155,6 +7602,11 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -6188,6 +7640,11 @@
       },
       {
        "date": "2026-12-14",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-15",
        "count": 0,
        "delta": 0
       }
@@ -6541,6 +7998,11 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -6581,6 +8043,11 @@
        "date": "2026-12-14",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
@@ -6589,41 +8056,50 @@
  },
  "summary": {
   "today": {
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "jobs": 0,
    "failed": 0,
    "machines": {}
   },
   "yesterday": {
-   "date": "2026-12-13",
-   "jobs": 0,
-   "failed": 0,
-   "machines": {}
+   "date": "2026-12-14",
+   "jobs": 38,
+   "failed": 3,
+   "machines": {
+    "imac": {
+     "jobs": 32,
+     "failed": 3
+    },
+    "macmini": {
+     "jobs": 6,
+     "failed": 0
+    }
+   }
   },
   "week": {
-   "jobs": 209,
-   "failed": 28,
-   "from": "2026-12-08",
-   "to": "2026-12-14"
+   "jobs": 164,
+   "failed": 23,
+   "from": "2026-12-09",
+   "to": "2026-12-15"
   },
   "by_machine": {
    "imac": {
-    "jobs": 100,
-    "ok": 88,
-    "failed": 10,
+    "jobs": 132,
+    "ok": 117,
+    "failed": 13,
     "other": 2,
-    "duration_s": 8603.0,
+    "duration_s": 13506.8,
     "since": "2026-12-07",
-    "last_at": "2026-12-12T10:48:51+09:00"
+    "last_at": "2026-12-14T11:37:45+09:00"
    },
    "macmini": {
-    "jobs": 111,
-    "ok": 91,
+    "jobs": 117,
+    "ok": 97,
     "failed": 18,
     "other": 2,
-    "duration_s": 44383.8,
+    "duration_s": 46088.0,
     "since": "2026-12-07",
-    "last_at": "2026-12-12T09:31:06+09:00"
+    "last_at": "2026-12-14T08:51:00+09:00"
    }
   },
   "by_service": {
@@ -6644,8 +8120,18 @@
    },
    "art": {
     "label": "렛츠아트",
-    "jobs": 14,
+    "jobs": 22,
     "failed": 4
+   },
+   "culture": {
+    "label": "컬처플로우",
+    "jobs": 20,
+    "failed": 2
+   },
+   "music": {
+    "label": "렛츠뮤직",
+    "jobs": 9,
+    "failed": 1
    },
    "cctv": {
     "label": "렛츠뷰",
@@ -6661,11 +8147,16 @@
     "label": "렛츠메트로",
     "jobs": 2,
     "failed": 0
+   },
+   "hair": {
+    "label": "렛츠헤어",
+    "jobs": 1,
+    "failed": 0
    }
   },
   "by_service_today": {},
-  "dates_observed": 6
+  "dates_observed": 7
  },
- "reference_date": "2026-12-14",
- "last_observed_at": "2026-12-12T10:48:51+09:00"
+ "reference_date": "2026-12-15",
+ "last_observed_at": "2026-12-14T11:37:45+09:00"
 }
