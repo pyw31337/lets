@@ -56,6 +56,29 @@ NEWS_OBSERVABILITY_URL = OBSERVABILITY_SOURCES["news"]
 SERVICE_LIFECYCLE = json.loads(
     (ROOT / "data/service_lifecycle.json").read_text(encoding="utf-8")
 ).get("services", {})
+# 서버 수집을 하지 않는 것이 설계인 서비스(정적·보류·클라이언트 전용)는 원장 신선도로
+# 장애를 판정하지 않습니다. 2026-12-15 렛츠헤어는 다른 미용실 검색 없이 제이헤어
+# 단일 매장만 지원하는 정적 서비스로 확정되어, 카카오 로컬 다중 매장 주기 수집을
+# 하지 않습니다. 그래도 원장이 묵었다는 이유로 계속 '원장 신선도 경과'가 뜨면
+# 실제 수집 장애와 구분되지 않습니다.
+NO_COLLECTION_MODES = {"static", "paused", "client_local"}
+
+
+def no_collection_by_design(service_id: str) -> bool:
+    """서버 수집이 없는 설계(정적·보류·클라이언트 전용)인지 판정합니다."""
+    return SERVICE_LIFECYCLE.get(service_id, {}).get("monitoring_mode") in NO_COLLECTION_MODES
+
+
+def no_collection_state(service_id: str) -> tuple[str, str, str]:
+    """수집 없는 설계의 서비스에 보여 줄 (상태, 라벨, 사유)를 원장(lifecycle)에서 만듭니다."""
+    lifecycle = SERVICE_LIFECYCLE.get(service_id, {})
+    mode = lifecycle.get("monitoring_mode")
+    if mode not in NO_COLLECTION_MODES:
+        return "", "", ""
+    paused = mode == "paused"
+    label = lifecycle.get("state_label") or ("잠정 보류" if paused else "정적 서비스(수집 없음)")
+    detail = lifecycle.get("reason") or "서버 수집이 없는 서비스입니다."
+    return ("paused" if paused else "static"), label, detail
 
 
 def get_json(path: str, token: str | None):
@@ -461,7 +484,7 @@ def main() -> int:
             status, label = "degraded", "단계 실패"
             detail = f"workflow는 완료됐지만 실패 단계 {len(failed_steps)}개 감지"
             next_action = "실패 단계 로그 확인"
-        elif (lifecycle.get("monitoring_mode") != "client_local" and age_hours is not None
+        elif (not no_collection_by_design(repo) and age_hours is not None
               and age_hours > MAX_AGE_HOURS.get(repo, 36)):
             status, label = "degraded", "신선도 경과"
             detail = f"최근 성공 실행이 {age_hours:.1f}시간 전입니다"
@@ -642,6 +665,11 @@ def main() -> int:
             service["label"] = "단계 실패"
             service["detail"] = f"continue-on-error 단계 실패: {', '.join(str(x) for x in failed_steps[:3])}"
             service["next"] = "실패 단계 로그 확인"
+        elif no_collection_by_design(service_id):
+            # 정적·보류 서비스는 원장이 오래돼도 장애가 아닙니다. 마지막 관측값은 그대로
+            # 남겨 두어 화면이 '마지막 수집 시각'을 근거로 보여 줄 수 있게 합니다.
+            service["status"], service["label"], service["detail"] = no_collection_state(service_id)
+            service["next"] = "추가 수집 없음"
         elif obs_age is not None and obs_age > max_obs_age:
             service["status"] = "degraded"
             service["label"] = "원장 신선도 경과"
@@ -672,6 +700,10 @@ def main() -> int:
             run_time = service["latest_run"].get("updated_at")
             service["actions_age_hours"] = round((now - datetime.fromisoformat(run_time)).total_seconds() / 3600, 2) if run_time else None
         if service.get("observability"):
+            continue
+        if no_collection_by_design(service.get("id") or ""):
+            service["status"], service["label"], service["detail"] = no_collection_state(service.get("id") or "")
+            service["next"] = "추가 수집 없음"
             continue
         if service.get("id") == "limery":
             service["status"] = "degraded"
