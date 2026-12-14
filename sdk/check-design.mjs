@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 디자인시스템 회귀 방지 검사 (2026-12-12, G19 · 2026-12-14 보완)
+// 디자인시스템 회귀 방지 검사 (2026-12-12, G19 · 2026-12-14 보완 · 2026-12-15 제외 선언)
 // 사용법: node check-design.mjs [루트] [--strict] [--self]
 // 기본은 경고 모드(항상 exit 0, ::warning:: 출력), --strict면 위반 시 exit 1.
 // --self는 lets 자체 검사다. 허브 링크는 면제하되 공유 배포 디렉터리(sdk/css/js)
@@ -8,6 +8,12 @@
 // 기하 예외: 위반과 같은 줄(또는 바로 앞 줄)에 사유를 적은
 // `design-guard: allow min-font geometry: 사유` 주석이 있으면, 그 주석 1건당
 // min-font 위반 1건만 면제한다. 사유가 없으면 면제하지 않는다.
+// 제외 선언: 검사 루트의 .design-guard.json에 아래처럼 선언한 경로만 검사에서 뺀다.
+//   {"exclude": [{"path": "vendor/foo", "kind": "vendor", "reason": "사유"}]}
+// kind는 generated(생성)·legacy(레거시)·vendor(벤더)만 허용하고, 사유가 있어야 한다.
+// path는 루트 안의 상대 경로(파일 또는 디렉터리, 하위 경로 포함)만 허용한다.
+// 루트 자체(".", "./", "*", "**" 등), 절대 경로, ".." 탈출, 글로브 패턴은 원본
+// 일괄 제외로 보고 거부한다. 거부된 선언은 제외로 적용하지 않고 선언 오류로 보고한다.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join, relative, resolve, sep } from 'node:path';
 
@@ -23,10 +29,102 @@ const HUB_LINK = /pyw31337\.github\.io\/lets\/(?!(?:sdk|css|js|assets)(?![\w-])|
 const issues = [];
 const add = (file, rule, msg) => issues.push({ file, rule, msg });
 
+const EXCLUDE_KINDS = new Set(['generated', 'legacy', 'vendor']);
+const CONFIG_FILE = '.design-guard.json';
+
+// .design-guard.json 제외 선언을 읽어 검증한다. 유효한 선언의 경로만 돌려주고,
+// 잘못된 선언은 exclude-config 위반으로 보고하되 제외로는 적용하지 않는다.
+function loadExclusions() {
+  const configPath = join(root, CONFIG_FILE);
+  if (!existsSync(configPath)) return [];
+  let config;
+  try {
+    config = JSON.parse(readFileSync(configPath, 'utf8'));
+  } catch (e) {
+    add(CONFIG_FILE, 'exclude-config', `제외 선언 JSON 파싱 실패: ${e.message}`);
+    return [];
+  }
+  if (!config || typeof config !== 'object' || Array.isArray(config)) {
+    add(CONFIG_FILE, 'exclude-config', '제외 선언 최상위는 객체여야 함');
+    return [];
+  }
+  for (const key of Object.keys(config)) {
+    if (key !== 'exclude')
+      add(CONFIG_FILE, 'exclude-config', `알 수 없는 선언 키: ${key} (exclude만 허용)`);
+  }
+  if (config.exclude === undefined) return [];
+  if (!Array.isArray(config.exclude)) {
+    add(CONFIG_FILE, 'exclude-config', 'exclude는 배열이어야 함');
+    return [];
+  }
+  const exclusions = new Set();
+  config.exclude.forEach((entry, i) => {
+    const label = `exclude[${i}]`;
+    const reject = (msg) => add(CONFIG_FILE, 'exclude-config', `${label} 거부: ${msg}`);
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      reject('선언은 {path, kind, reason} 객체여야 함');
+      return;
+    }
+    const unknown = Object.keys(entry).filter((k) => !['path', 'kind', 'reason'].includes(k));
+    if (unknown.length) {
+      reject(`알 수 없는 키: ${unknown.join(', ')}`);
+      return;
+    }
+    if (!EXCLUDE_KINDS.has(entry.kind)) {
+      reject(
+        `kind는 generated·legacy·vendor 중 하나여야 함 (받은 값: ${JSON.stringify(entry.kind ?? null)})`,
+      );
+      return;
+    }
+    if (typeof entry.reason !== 'string' || !/[\p{L}\p{N}]/u.test(entry.reason)) {
+      reject('사유(reason)가 필요함');
+      return;
+    }
+    if (typeof entry.path !== 'string' || !entry.path.trim()) {
+      reject('경로(path)가 필요함');
+      return;
+    }
+    const raw = entry.path.trim();
+    // 루트 자체·절대 경로·글로브는 원본 일괄 제외이므로 거부한다.
+    if (raw.startsWith('/') || raw.startsWith('\\') || /^[a-zA-Z]:/.test(raw)) {
+      reject(`절대 경로는 제외할 수 없음: ${raw}`);
+      return;
+    }
+    if (/[*?[\]{}]/.test(raw)) {
+      reject(`글로브 패턴은 일괄 제외라 거부함: ${raw}`);
+      return;
+    }
+    const segments = raw
+      .replaceAll('\\', '/')
+      .split('/')
+      .filter((s) => s && s !== '.');
+    if (!segments.length) {
+      reject(`검사 루트 자체는 일괄 제외할 수 없음: ${raw}`);
+      return;
+    }
+    if (segments.includes('..')) {
+      reject(`검사 루트 밖 경로는 제외할 수 없음: ${raw}`);
+      return;
+    }
+    const path = segments.join('/');
+    if (path === CONFIG_FILE) {
+      reject('선언 파일 자체는 제외할 수 없음');
+      return;
+    }
+    exclusions.add(path);
+  });
+  return [...exclusions];
+}
+const exclusions = loadExclusions();
+const isExcluded = (rel) =>
+  exclusions.some((p) => rel === p || rel.startsWith(`${p}/`));
+
 function walk(dir) {
   for (const name of readdirSync(dir)) {
     if (SKIP.has(name)) continue;
     const p = join(dir, name);
+    const rel = relative(root, p).split(sep).join('/');
+    if (isExcluded(rel)) continue;
     const st = statSync(p);
     if (st.isDirectory()) walk(p);
     else if (EXTS.has(extname(name)) && st.size < 2_000_000) check(p);
@@ -126,5 +224,7 @@ for (const [rule, list] of Object.entries(byRule)) {
     console.log(`  ${strict ? '::error' : '::warning'} file=${i.file}::${i.msg}`);
   if (list.length > 20) console.log(`  ... 외 ${list.length - 20}건`);
 }
+if (exclusions.length)
+  console.log(`\n제외 선언 ${exclusions.length}건 적용: ${exclusions.join(', ')}`);
 console.log(`\n총 ${issues.length}건 (${strict ? 'strict' : 'warning'} 모드)`);
 process.exit(strict && issues.length ? 1 : 0);
