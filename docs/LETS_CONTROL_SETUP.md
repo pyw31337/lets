@@ -159,4 +159,4 @@ curl https://lets-control.<subdomain>.workers.dev/health
 - `HUB_CONTROL_KEY`가 없으면 `/control`은 `503 control_key_not_configured`, 키가 틀리면 `401`입니다.
 - `GH_CONTROL_TOKEN`은 Worker secret에만 있고 Pages·브라우저·`data/*.json`에는 없습니다.
 - CORS는 `https://pyw31337.github.io`(필요 시 `ALLOWED_ORIGIN`에 쉼표로 추가)만 허용합니다. CORS는 브라우저 보호일 뿐이므로 실제 방어는 제어 키입니다.
-- 허브의 진입 잠금(`js/hub-gate.js`)은 **화면 잠금**이며 서버 인증이 아닙니다. 공개 데이터 파일은 그대로 공개입니다.
+- 허브의 진입 잠금(`js/hub-gate.js`)은 관리자 구글 계정 로그인(lets-account)을 요구하는 **화면 잠금**이며, 데이터 파일을 막는 서버 인증은 아닙니다. 공개 데이터 파일은 그대로 공개입니다.
