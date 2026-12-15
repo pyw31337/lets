@@ -1280,12 +1280,16 @@ async function readState(env, state) {
   if (!timingSafeEqual(want, sig)) return null;
   try { return JSON.parse(new TextDecoder().decode(unb64url(data))); } catch (e) { return null; }
 }
+/* 로그인 토큰을 실어 보내므로, 돌아갈 주소는 우리 것만 허용한다. 새 pages.dev 사이트는 여기에 이름을 추가한다. */
+const REDIRECT_HOSTS = /^(pyw31337\.github\.io|([a-z0-9-]+\.)?(lets-account|lets-control|letscart)\.pages\.dev)$/;
 function safeRedirect(v) {
-  const d = String(v || '').trim();
-  if (/^https:\/\/pyw31337\.github\.io(\/|$)/.test(d)) return d;
-  if (/^https:\/\/[a-z0-9-]+\.pages\.dev(\/|$)/.test(d)) return d;
-  if (/^http:\/\/localhost(:\d+)?(\/|$)/.test(d)) return d;
-  return 'https://pyw31337.github.io/lets/';
+  const home = 'https://pyw31337.github.io/lets/';
+  let u;
+  try { u = new URL(String(v || '').trim()); } catch (e) { return home; }
+  if (u.username || u.password) return home;
+  if (u.protocol === 'https:' && REDIRECT_HOSTS.test(u.host)) return u.href;
+  if (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return u.href;
+  return home;
 }
 async function oauthStart(env, name, url) {
   const c = PROVIDERS[name];
@@ -1321,14 +1325,17 @@ async function oauthCallback(env, name, url, req) {
 
   let link = await env.DB.prepare('SELECT user_id FROM oauth_accounts WHERE provider=? AND provider_uid=?').bind(name, prof.id).first();
   let userId = link && link.user_id;
+  // 이메일이 같다고 기존 계정에 합치는 것은, 제공자가 그 이메일을 확인해 준 경우에만.
+  let taken = false;
   if (!userId && prof.email) {
     const byEmail = await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(prof.email.toLowerCase()).first();
-    if (byEmail) userId = byEmail.id;
+    if (byEmail && prof.verified) { userId = byEmail.id; await dropUnproven(env, userId, prof.email); }
+    else if (byEmail) taken = true;
   }
   const t = now();
   if (!userId) {
     userId = uid('u_');
-    const email = prof.email ? prof.email.toLowerCase() : `${name}_${prof.id}@users.lets`;
+    const email = prof.email && !taken ? prof.email.toLowerCase() : `${name}_${prof.id}@users.lets`;
     await env.DB.prepare('INSERT INTO users (id,email,pw_hash,name,avatar,created_at,updated_at) VALUES (?,?,?,?,?,?,?)')
       .bind(userId, email, null, prof.name || name, prof.avatar || '', t, t).run();
     await env.DB.prepare('INSERT INTO settings (user_id,theme,font_scale,updated_at) VALUES (?,?,?,?)').bind(userId, 'light', 'md', t).run();
@@ -1338,17 +1345,31 @@ async function oauthCallback(env, name, url, req) {
   const ses = await newSession(env, userId, req);
   return oauthDone(safeRedirect(st.r), { token: ses.token, provider: name });
 }
+/* 이메일 가입은 본인 확인이 없다. 확인된 소셜 로그인이 그 주소의 계정에 처음 붙을 때,
+   먼저 만들어 둔 사람이 남겼을 수 있는 비밀번호·세션·알림 구독·다른 연결을 버린다. */
+async function dropUnproven(env, userId, email) {
+  const proven = await env.DB.prepare("SELECT 1 AS ok FROM oauth_accounts WHERE user_id=? AND provider IN ('google','kakao') AND lower(email)=?")
+    .bind(userId, email.toLowerCase()).first();
+  if (proven) return;
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET pw_hash=NULL, updated_at=? WHERE id=?').bind(now(), userId),
+    env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(userId),
+    env.DB.prepare('DELETE FROM password_resets WHERE user_id=?').bind(userId),
+    env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id=?').bind(userId),
+    env.DB.prepare('DELETE FROM oauth_accounts WHERE user_id=?').bind(userId),
+  ]);
+}
 function oauthDone(redirect, params) {
   const u = new URL(redirect);
   u.hash = 'lets-auth?' + new URLSearchParams(params).toString();
   return Response.redirect(u.toString(), 302);
 }
 function profileOf(name, j) {
-  if (name === 'google') return { id: j.sub, email: j.email, name: j.name, avatar: j.picture };
+  if (name === 'google') return { id: j.sub, email: j.email, verified: j.email_verified === true || j.email_verified === 'true', name: j.name, avatar: j.picture };
   if (name === 'naver') {
     const r = j.response || {};
     return { id: r.id, email: r.email, name: r.nickname || r.name, avatar: r.profile_image };
   }
   const k = j.kakao_account || {};
-  return { id: j.id ? String(j.id) : '', email: k.email, name: (k.profile || {}).nickname, avatar: (k.profile || {}).profile_image_url };
+  return { id: j.id ? String(j.id) : '', email: k.email, verified: k.is_email_valid === true && k.is_email_verified === true, name: (k.profile || {}).nickname, avatar: (k.profile || {}).profile_image_url };
 }
