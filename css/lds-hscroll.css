@@ -1,0 +1,22 @@
+/* LDS §26 — 가로 스크롤 줄(rail): 스크롤바 없이 끌어서 넘기고, 양 끝에서 탄성으로 제자리에 돌아온다.
+ *   <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-hscroll.css">
+ *   <script src="https://pyw31337.github.io/lets/js/lds-hscroll.js" defer></script>
+ * js/lds-hscroll.js 가 가로로 넘치는 줄(사진 줄·카드 줄·칩 줄·탭 줄)을 찾아 .lds-hs 를 붙인다.
+ * 스크립트가 못 뜨면 .lds-hs 가 붙지 않으므로 기존 스크롤바 스크롤이 그대로 남는다(점진적 향상). */
+.lds-hs {
+  scrollbar-width: none;            /* Firefox */
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: none !important; /* 관성 스크롤과 스냅이 싸우지 않게 */
+  scroll-behavior: auto !important;
+  touch-action: pan-y;               /* 가로 움직임은 JS 가 받고, 세로는 페이지가 받는다 */
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.lds-hs::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* 탄성: 자식에 개별 translate 속성을 쓴다(transform 을 쓰는 카드 기울기·호버 효과와 겹치지 않는다) */
+.lds-hs > * { translate: var(--hs-o, 0px) 0; }
+.lds-hs.lds-hs-drag { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.lds-hs.lds-hs-drag * { cursor: grabbing !important; }
+.lds-hs img, .lds-hs a { -webkit-user-drag: none; }
+@media (prefers-reduced-motion: reduce) { .lds-hs > * { translate: 0 0; } }
