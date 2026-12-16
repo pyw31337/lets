@@ -34,7 +34,7 @@
     var css = [
       '.ldc{position:relative}',
       '.ldc-svg{display:block;width:100%;height:auto;overflow:visible}',
-      '.ldc-tip{position:absolute;z-index:5;left:0;top:0;display:grid;gap:3px;max-width:min(240px,calc(100vw - 16px));padding:8px 11px;background:rgba(23,33,43,.94);color:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(23,33,43,.18);font-size:11px;line-height:1.45;pointer-events:none;white-space:nowrap;transform:var(--ldc-tt,translate(-50%,calc(-100% - 10px)));animation:ldc-tip-in .16s ease-out both}',
+      '.ldc-tip{position:absolute;z-index:5;left:0;top:0;display:grid;gap:3px;max-width:min(240px,calc(100vw - 16px));padding:8px 11px;background:rgba(23,33,43,.94);color:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(23,33,43,.18);font-size: 12px;line-height:1.45;pointer-events:none;white-space:nowrap;transform:var(--ldc-tt,translate(-50%,calc(-100% - 10px)));animation:ldc-tip-in .16s ease-out both}',
       '.ldc-tip[hidden]{display:none}',
       '.ldc-tip.is-left{--ldc-tt:translate(0,calc(-100% - 10px))}',
       '.ldc-tip.is-right{--ldc-tt:translate(-100%,calc(-100% - 10px))}',

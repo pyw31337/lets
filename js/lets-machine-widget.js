@@ -118,7 +118,7 @@
     + '.lmw-kpis div{min-width:0}'
     + '.lmw-kpis b{display:block;font-size:23px;font-weight:800;color:var(--lmw-ink);letter-spacing:-.03em;line-height:1.25;white-space:nowrap}'
     + '.lmw-kpis b.is-bad{color:var(--lmw-red)}'
-    + '.lmw-kpis span{display:block;font-size:11.5px;font-weight:600;color:var(--lmw-mute);margin-top:2px}'
+    + '.lmw-kpis span{display:block;font-size: 12px;font-weight:600;color:var(--lmw-mute);margin-top:2px}'
     + '.lmw-chart{margin:14px 0 2px;min-width:0}'
     + '.lmw-chart .ldc-head{border:0;padding:0 0 4px}'
     + '.lmw-chart .ldc-title{font-size:12.5px;font-weight:700;color:var(--lmw-mute)}'
@@ -150,9 +150,9 @@
     /* 데일리 차트(§20) — 서비스 관리 화면처럼 공용 CSS가 없는 곳에서도 그대로 보이게 */
     + '.lmw .ldc{position:relative;margin-top:4px}'
     + '.lmw .ldc-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:2px}'
-    + '.lmw .ldc-title{font-size:11.5px;font-weight:800;color:var(--lmw-ink);letter-spacing:-.01em}'
-    + '.lmw .ldc-now{font-size:11px;color:var(--lmw-mute);white-space:nowrap}'
-    + '.lmw .ldc-delta{font-size:10.5px;font-weight:800;border-radius:4px;padding:0 5px;margin-left:3px}'
+    + '.lmw .ldc-title{font-size: 12px;font-weight:800;color:var(--lmw-ink);letter-spacing:-.01em}'
+    + '.lmw .ldc-now{font-size: 12px;color:var(--lmw-mute);white-space:nowrap}'
+    + '.lmw .ldc-delta{font-size: 12px;font-weight:800;border-radius:4px;padding:0 5px;margin-left:3px}'
     + '.lmw .ldc-delta.up{color:var(--lmw-green);background:#e7f6ef}'
     + '.lmw .ldc-delta.down{color:var(--lmw-red);background:#fdeeee}'
     + '.lmw .ldc-delta.flat{color:var(--lmw-mute);background:#f4f6f9}'
@@ -160,7 +160,7 @@
     + '.lmw .ldc-bar,.lmw .ldc-dot{cursor:pointer}'
     + '.lmw .ldc-bar:hover{opacity:.8!important}'
     + '.lmw .ldc-bar.is-picked{stroke:var(--lmw-ink);stroke-width:1.2;stroke-opacity:.55}'
-    + '.lmw .ldc-read{font-size:10.5px;color:var(--lmw-mute);margin-top:2px;min-height:14px}'
+    + '.lmw .ldc-read{font-size: 12px;color:var(--lmw-mute);margin-top:2px;min-height:14px}'
     + '.lmw .ldc-empty{font-size:12px;color:var(--lmw-mute);padding:10px 0}'
     + '.lmw .ldc-tip{position:absolute;z-index:30;background:#14161a;color:#f4f4f5;border-radius:8px;'
     + 'padding:7px 10px;font:500 12px/1.45 inherit;white-space:nowrap;pointer-events:none;'
@@ -174,7 +174,7 @@
     + '.lmw-m + .lmw-m{border-left:0;border-top:1px solid var(--lmw-line);padding-left:0;margin-top:22px}'
     + '.lmw-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}'
     + '@media (max-width:520px){.lmw-kpis b{font-size:18px;letter-spacing:-.04em}.lmw .ldc-svg text{display:none}.lmw-m-state{margin-left:0}.lmw-list li{grid-template-columns:max-content minmax(0,1fr);row-gap:2px}'
-    + '.lmw-r{grid-column:2;font-size:11.5px}}';
+    + '.lmw-r{grid-column:2;font-size: 12px}}';
 
   function injectCss() {
     if (document.getElementById('lmw-css')) return;
