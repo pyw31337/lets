@@ -18,6 +18,18 @@
   'use strict';
   if (window.LetsAuth) return;
 
+  /* 공통 UI 규칙(LDS §26 가로 스크롤 줄·§27 날짜 표기)을 이 SDK 를 쓰는 모든 서비스에 한 번에 싣는다.
+     서비스 HTML 이 이미 따로 불러왔으면(window.LdsHScroll·LdsDate, 같은 주소의 link/script) 다시 싣지 않는다. */
+  (function ldsCommon() {
+    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261216a', d = document, h = d.head || d.documentElement;
+    function has(sel) { return !!d.querySelector(sel); }
+    if (!has('link[href*="lds-hscroll.css"]')) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = B + 'css/lds-hscroll.css' + V; h.appendChild(l); }
+    [['lds-hscroll.js', 'LdsHScroll'], ['lds-date.js', 'LdsDate']].forEach(function (x) {
+      if (window[x[1]] || has('script[src*="' + x[0] + '"]')) return;
+      var sc = d.createElement('script'); sc.src = B + 'js/' + x[0] + V; sc.defer = true; h.appendChild(sc);
+    });
+  })();
+
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
