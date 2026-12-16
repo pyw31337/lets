@@ -55,3 +55,7 @@
 ## 이행 순서
 
 서비스당 한 PR: "토큰 링크 → 변수 매핑 → 리터럴 치환 → 라이브 시각 확인". 빠른 수렴(news·insu·people)부터, 무거운 곳(camp·calendar·cctv·culture·meat)은 마지막.
+
+## 공통 UI 자동 적용 (2026-12-16)
+`lets-auth.js` 가 `css/lds-hscroll.css`·`js/lds-hscroll.js`(LDS §26 가로 스크롤 줄)와 `js/lds-date.js`(§27 날짜 표기 `LdsDate`)를 자동으로 싣는다. 서비스 HTML 에 따로 태그를 넣을 필요가 없다(넣어도 중복 로드되지 않는다). 날짜는 화면 코드에서 `LdsDate.format()`·`dateOnly()`·`short()` 를 쓴다.
+
