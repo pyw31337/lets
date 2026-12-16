@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-16T02:41:19+00:00",
+ "generated_at": "2026-12-16T13:47:13+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-16T00:45:17+00:00",
-   "age_hours": 1.9,
+   "generated_at": "2026-12-16T10:25:15+00:00",
+   "age_hours": 3.4,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -20,7 +20,7 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 66605,
+     "value": 66607,
      "unit": null
     },
     {
@@ -30,7 +30,7 @@
     },
     {
      "label": "기록 타임라인",
-     "value": 14145,
+     "value": 14146,
      "unit": null
     },
     {
@@ -70,7 +70,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-15T14:11:25.476862+09:00",
+    "last_success_at": "2026-12-16T18:28:33.714221+09:00",
     "stages": {
      "collect": "success",
      "analyze": "observed",
@@ -78,7 +78,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 249675234
+   "storage_bytes": 261311478
   },
   {
    "id": "asset",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-16T00:22:14+00:00",
-   "age_hours": 2.3,
+   "generated_at": "2026-12-16T08:39:04+00:00",
+   "age_hours": 5.1,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -103,12 +103,12 @@
     },
     {
      "label": "상장사 재무",
-     "value": 2581,
+     "value": 2600,
      "unit": "곳"
     },
     {
      "label": "임원·대량보유 보고",
-     "value": 808,
+     "value": 810,
      "unit": "건"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
      "label": "아파트 단지",
-     "value": 31973,
+     "value": 31978,
      "unit": "곳"
     },
     {
@@ -138,7 +138,7 @@
      "severity": "medium",
      "key": "stale-ethics",
      "title": "퇴직공직자 취업심사 갱신이 늦어요",
-     "detail": "마지막 커밋 164시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 173시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "low",
@@ -148,7 +148,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-15T14:28:12.281128+00:00",
+    "last_success_at": "2026-12-16T08:38:35.374703+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -157,7 +157,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 179770726
+   "storage_bytes": 180393122
   },
   {
    "id": "law",
@@ -168,11 +168,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-15T13:56:11+00:00",
-   "age_hours": 12.8,
-   "level": "ok",
+   "generated_at": "2026-12-16T08:33:34+00:00",
+   "age_hours": 5.2,
+   "level": "attn",
    "high": 0,
-   "medium": 0,
+   "medium": 1,
    "low": 0,
    "kpis": [
     {
@@ -207,7 +207,14 @@
     "stale": 0,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "obs-stale",
+     "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
+     "detail": "마지막 관측 47시간 전"
+    }
+   ],
    "pipeline": {
     "last_success_at": "2026-12-14T09:14:16.166795+00:00",
     "stages": {
@@ -217,7 +224,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 304987563
+   "storage_bytes": 304987738
   },
   {
    "id": "insu",
@@ -228,16 +235,16 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-15T13:53:59+00:00",
-   "age_hours": 12.8,
-   "level": "attn",
+   "generated_at": "2026-12-16T08:32:03+00:00",
+   "age_hours": 5.3,
+   "level": "ok",
    "high": 0,
-   "medium": 1,
+   "medium": 0,
    "low": 0,
    "kpis": [
     {
      "label": "보험 문서",
-     "value": 12060,
+     "value": 8814,
      "unit": "건"
     },
     {
@@ -259,19 +266,12 @@
    "datasets": {
     "total": 9,
     "empty": 0,
-    "stale": 1,
+    "stale": 0,
     "missing": 0
    },
-   "issues": [
-    {
-     "severity": "medium",
-     "key": "stale-documents",
-     "title": "보험 문서 색인 갱신이 늦어요",
-     "detail": "마지막 커밋 108시간 전 (기대 주기 36시간)"
-    }
-   ],
+   "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-15T13:41:03.442511+00:00",
+    "last_success_at": "2026-12-16T08:21:10.803930+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -279,7 +279,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 226901942
+   "storage_bytes": 219883299
   },
   {
    "id": "art",
@@ -291,7 +291,7 @@
    "error": null,
    "schema": "lets_art_admin_status_v1",
    "generated_at": "2026-12-15T18:00:14+00:00",
-   "age_hours": 8.7,
+   "age_hours": 19.8,
    "level": "notice",
    "high": 0,
    "medium": 4,
@@ -370,8 +370,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-15T22:19:31+00:00",
-   "age_hours": 4.4,
+   "generated_at": "2026-12-16T11:37:12+00:00",
+   "age_hours": 2.2,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -414,11 +414,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 309시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 323시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-15T22:19:02.372060+00:00",
+    "last_success_at": "2026-12-16T11:36:51.770789+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -439,7 +439,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-13T04:51:19+00:00",
-   "age_hours": 69.8,
+   "age_hours": 80.9,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -506,8 +506,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-15T13:55:12+00:00",
-   "age_hours": 12.8,
+   "generated_at": "2026-12-16T08:32:05+00:00",
+   "age_hours": 5.3,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -542,7 +542,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-14T08:13:06.432725+00:00",
+    "last_success_at": "2026-12-15T14:22:14.460041+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -550,7 +550,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 39592530
+   "storage_bytes": 40731216
   },
   {
    "id": "pick",
@@ -561,8 +561,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-15T13:59:33+00:00",
-   "age_hours": 12.7,
+   "generated_at": "2026-12-16T08:38:07+00:00",
+   "age_hours": 5.2,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -595,7 +595,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 301시간 전"
+     "detail": "마지막 관측 320시간 전"
     }
    ],
    "pipeline": {
@@ -607,7 +607,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 12995012
+   "storage_bytes": 12995145
   },
   {
    "id": "culture",
@@ -618,8 +618,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-15T13:56:50+00:00",
-   "age_hours": 12.7,
+   "generated_at": "2026-12-16T08:34:55+00:00",
+   "age_hours": 5.2,
    "level": "attn",
    "high": 0,
    "medium": 5,
@@ -627,27 +627,27 @@
    "kpis": [
     {
      "label": "게시 일정",
-     "value": 8429,
+     "value": 8375,
      "unit": "건"
     },
     {
      "label": "7일 내 종료",
-     "value": 991,
+     "value": 1020,
      "unit": "건"
     },
     {
      "label": "30일 내 종료",
-     "value": 3147,
+     "value": 3104,
      "unit": "건"
     },
     {
      "label": "품질 경고",
-     "value": 254,
+     "value": 252,
      "unit": "건"
     },
     {
      "label": "중복 의심",
-     "value": 218,
+     "value": 214,
      "unit": "건"
     }
    ],
@@ -668,13 +668,13 @@
      "severity": "medium",
      "key": "dup",
      "title": "같은 제목·장소가 두 번 이상 있어요",
-     "detail": "218건 — 출처가 다른 같은 일정일 수 있어 화면에서 중복 노출됩니다."
+     "detail": "214건 — 출처가 다른 같은 일정일 수 있어 화면에서 중복 노출됩니다."
     },
     {
      "severity": "medium",
      "key": "coords",
      "title": "좌표가 없어 지도에 못 놓는 일정",
-     "detail": "935건 — 위치 검색·지도 화면에서 빠집니다."
+     "detail": "931건 — 위치 검색·지도 화면에서 빠집니다."
     },
     {
      "severity": "low",
@@ -686,7 +686,7 @@
      "severity": "medium",
      "key": "quality",
      "title": "품질 경고가 남아 있어요",
-     "detail": "outOfSeason 149, unknownPrice 100, bracketLocationMismatch 3, invalidDate 2"
+     "detail": "outOfSeason 149, unknownPrice 98, bracketLocationMismatch 3, invalidDate 2"
     },
     {
      "severity": "medium",
@@ -696,7 +696,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-15T13:56:50.678868+00:00",
+    "last_success_at": "2026-12-16T08:34:55.150087+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -724,8 +724,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-13T23:39:06+00:00",
-   "age_hours": 51.0,
+   "generated_at": "2026-12-16T06:28:02+00:00",
+   "age_hours": 7.3,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -733,12 +733,12 @@
    "kpis": [
     {
      "label": "카탈로그 카메라",
-     "value": 20750,
+     "value": 20830,
      "unit": "대"
     },
     {
      "label": "최근 앱 내 재생 확인",
-     "value": 14858,
+     "value": 14826,
      "unit": "대"
     },
     {
@@ -748,7 +748,7 @@
     },
     {
      "label": "카나리 실패",
-     "value": 6,
+     "value": 37,
      "unit": "대"
     },
     {
@@ -768,13 +768,13 @@
      "severity": "low",
      "key": "dup-urls",
      "title": "같은 재생주소를 쓰는 카메라",
-     "detail": "67건 — 한 스트림이 여러 이름으로 중복 등록됐을 수 있어요."
+     "detail": "94건 — 한 스트림이 여러 이름으로 중복 등록됐을 수 있어요."
     },
     {
      "severity": "high",
      "key": "bad-url",
      "title": "재생주소가 비었거나 형식이 잘못된 카메라",
-     "detail": "346건 — 재생할 수 없는 목록이에요."
+     "detail": "326건 — 재생할 수 없는 목록이에요."
     },
     {
      "severity": "low",
@@ -786,17 +786,17 @@
      "severity": "high",
      "key": "canary",
      "title": "핵심 카나리 재생이 실패하고 있어요",
-     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 65대 중 실패 6대"
+     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 65대 중 실패 37대"
     },
     {
      "severity": "medium",
      "key": "region-fail",
      "title": "절반 이상 실패한 지역이 있어요",
-     "detail": "dokdo 100%"
+     "detail": "dokdo 100%, jeju 100%, jindo 100%, daejeon 67%"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-13T23:39:06.296008+00:00",
+    "last_success_at": "2026-12-16T06:28:02.313519+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -815,8 +815,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-15T14:11:15+00:00",
-   "age_hours": 12.5,
+   "generated_at": "2026-12-16T08:43:07+00:00",
+   "age_hours": 5.1,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -824,17 +824,17 @@
    "kpis": [
     {
      "label": "달력 일정",
-     "value": 7169,
+     "value": 7001,
      "unit": "건"
     },
     {
      "label": "앞으로 열리는 일정",
-     "value": 3775,
+     "value": 3796,
      "unit": "건"
     },
     {
      "label": "7일 내 종료",
-     "value": 851,
+     "value": 879,
      "unit": "건"
     },
     {
@@ -844,7 +844,7 @@
     },
     {
      "label": "종료 지난 일정",
-     "value": 3272,
+     "value": 3086,
      "unit": "건"
     },
     {
@@ -864,19 +864,19 @@
      "severity": "low",
      "key": "expired-culture-performances.json",
      "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "3253건 / 앞으로 열리는 3302건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "3074건 / 앞으로 열리는 3326건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "low",
      "key": "expired-culture-festivals.json",
      "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "19건 / 앞으로 열리는 30건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "12건 / 앞으로 열리는 31건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "medium",
      "key": "coords-culture-movies.json",
      "title": "영화: 좌표 없는 항목이 30%를 넘어요",
-     "detail": "47/65"
+     "detail": "47/66"
     },
     {
      "severity": "medium",
@@ -888,11 +888,11 @@
      "severity": "low",
      "key": "owner-gap",
      "title": "원본(컬처플로우) 전체 건수와 달력에 싣는 건수가 달라요",
-     "detail": "원본 8324건 → 달력 7169건(차이 1155) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다."
+     "detail": "원본 8375건 → 달력 7001건(차이 1374) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다."
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-15T14:11:14.877480+00:00",
+    "last_success_at": "2026-12-16T08:43:06.572757+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
