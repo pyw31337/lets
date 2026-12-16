@@ -1,28 +1,58 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-16T06:00:55.075972+00:00",
+  "generated_at": "2026-12-16T17:26:00.378931+00:00",
   "criteria": {
     "critical": "같은 워크플로 연속 3회 실패 + 6시간 이상 미복구 (schedule/push/수동 실행만)",
     "warning": "연속 2회 실패",
     "noise": "단발 실패·PR 실행·취소는 알리지 않음"
   },
   "totals": {
-    "runs_tracked": 3445,
-    "added_this_run": 540,
-    "failed_24h": 26,
-    "success_24h": 631,
+    "runs_tracked": 3894,
+    "added_this_run": 449,
+    "failed_24h": 23,
+    "success_24h": 815,
     "critical": 0,
-    "warning": 0
+    "warning": 2
   },
   "unreadable_repos": {},
   "incidents": [
+    {
+      "repo": "cultureflow-ai-test",
+      "service": "컬처플로우 AI 테스트",
+      "workflow": "Daily Data Update",
+      "severity": "warning",
+      "streak": 2,
+      "span_hours": 27.6,
+      "distinct_commits": 2,
+      "first_failed_at": "2026-12-15T13:47:53Z",
+      "last_failed_at": "2026-12-16T08:53:50Z",
+      "last_success_at": "2026-12-14T08:04:58Z",
+      "latest_url": "https://github.com/pyw31337/cultureflow-ai-test/actions/runs/49753226240",
+      "incident_id": "cultureflow-ai-test:Daily Data Update:cultureflow-ai-test:49554965695:1",
+      "latest_run_id": "49753226240"
+    },
+    {
+      "repo": "camp",
+      "service": "렛츠캠핑",
+      "workflow": "Data sync",
+      "severity": "warning",
+      "streak": 2,
+      "span_hours": 27.5,
+      "distinct_commits": 2,
+      "first_failed_at": "2026-12-15T13:55:39Z",
+      "last_failed_at": "2026-12-16T10:42:50Z",
+      "last_success_at": "2026-12-14T09:28:37Z",
+      "latest_url": "https://github.com/pyw31337/camp/actions/runs/49754410069",
+      "incident_id": "camp:Data sync:camp:49556507442:1",
+      "latest_run_id": "49754410069"
+    },
     {
       "repo": "metro",
       "service": "렛츠메트로",
       "workflow": "Deploy to Firebase Hosting",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 5877.4,
+      "span_hours": 5888.8,
       "distinct_commits": 1,
       "first_failed_at": "2026-04-15T08:38:20Z",
       "last_failed_at": "2026-11-29T09:36:00Z",
@@ -32,19 +62,19 @@
       "latest_run_id": "24444824915"
     },
     {
-      "repo": "cultureflow-ai-test",
-      "service": "컬처플로우 AI 테스트",
-      "workflow": "Daily Data Update",
+      "repo": "culture",
+      "service": "컬처플로우",
+      "workflow": "Deploy to GitHub Pages",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 16.2,
+      "span_hours": 0.9,
       "distinct_commits": 1,
-      "first_failed_at": "2026-12-15T13:47:53Z",
-      "last_failed_at": "2026-12-15T14:15:10Z",
-      "last_success_at": "2026-12-14T08:04:58Z",
-      "latest_url": "https://github.com/pyw31337/cultureflow-ai-test/actions/runs/49554965695",
-      "incident_id": "cultureflow-ai-test:Daily Data Update:cultureflow-ai-test:49554965695:1",
-      "latest_run_id": "49554965695"
+      "first_failed_at": "2026-12-16T16:30:18Z",
+      "last_failed_at": "2026-12-16T16:35:39Z",
+      "last_success_at": "2026-12-16T13:54:51Z",
+      "latest_url": "https://github.com/pyw31337/culture/actions/runs/49846823655",
+      "incident_id": "culture:Deploy to GitHub Pages:culture:49846823655:1",
+      "latest_run_id": "49846823655"
     },
     {
       "repo": "asset",
@@ -52,7 +82,7 @@
       "workflow": ".github/workflows/collect.yml",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 115.4,
+      "span_hours": 126.8,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-11T10:39:00Z",
       "last_failed_at": "2026-12-11T10:39:00Z",
@@ -62,27 +92,12 @@
       "latest_run_id": "48765652960"
     },
     {
-      "repo": "camp",
-      "service": "렛츠캠핑",
-      "workflow": "Data sync",
-      "severity": "noise",
-      "streak": 1,
-      "span_hours": 16.1,
-      "distinct_commits": 1,
-      "first_failed_at": "2026-12-15T13:55:39Z",
-      "last_failed_at": "2026-12-15T15:15:35Z",
-      "last_success_at": "2026-12-14T09:28:37Z",
-      "latest_url": "https://github.com/pyw31337/camp/actions/runs/49556507442",
-      "incident_id": "camp:Data sync:camp:49556507442:1",
-      "latest_run_id": "49556507442"
-    },
-    {
       "repo": "news",
       "service": "뉴스보드",
       "workflow": ".github/workflows/r2-prune.yml",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 54.2,
+      "span_hours": 65.6,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-13T23:49:03Z",
       "last_failed_at": "2026-12-13T23:49:03Z",
@@ -90,14 +105,29 @@
       "latest_url": "https://github.com/pyw31337/news/actions/runs/49181011109",
       "incident_id": "news:.github/workflows/r2-prune.yml:news:49181011109:1",
       "latest_run_id": "49181011109"
+    },
+    {
+      "repo": "people",
+      "service": "렛츠피플",
+      "workflow": "Probe polls (research)",
+      "severity": "noise",
+      "streak": 1,
+      "span_hours": 10.6,
+      "distinct_commits": 1,
+      "first_failed_at": "2026-12-16T06:52:21Z",
+      "last_failed_at": "2026-12-16T06:54:14Z",
+      "last_success_at": "2026-12-16T06:50:29Z",
+      "latest_url": "https://github.com/pyw31337/people/actions/runs/49738633301",
+      "incident_id": "people:Probe polls (research):people:49738633301:1",
+      "latest_run_id": "49738633301"
     }
   ],
   "alerts_sent": [],
   "self_heal": {
-    "reruns": 0,
+    "reruns": 2,
     "escalated": 0,
     "closed": 0,
-    "healed": 2
+    "healed": 0
   },
   "open_escalations": 0
 }
