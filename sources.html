@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script src="js/hub-gate.js?v=google1"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>수집 모니터링 · 렛츠허브</title>
+<meta name="description" content="서비스별 수집처 신선도, 데이터 갱신·배포 결과, 열린 경고를 한 화면에서 확인합니다.">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* Let's 허브 — 수집 모니터링 (pulse.html과 같은 LDS 색·타이포) */
+  :root {
+    --ink:#0b1220; --ink-2:#2c374a; --body:#414c5e; --muted:#5c6879; --faint:#647082;
+    --line:#e9edf3; --line-2:#d9e0ea; --line-3:#c6d0dd;
+    --blue:#1d4ed8; --blue-ink:#163ea8; --blue-soft:#eef3ff;
+    --green:#0a7a54; --green-soft:#e7f6ef; --amber:#b45309; --amber-soft:#fff6e8;
+    --red:#c02626; --red-soft:#fdeeee; --gray-soft:#f4f6f9;
+    --pad:34px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { max-width:100%; overflow-x:hidden; }
+  body {
+    font-family:"Pretendard Variable",-apple-system,BlinkMacSystemFont,sans-serif;
+    background:#fff; color:var(--body); font-size:13.5px; line-height:1.55;
+    padding:26px var(--pad) 70px; max-width:1360px; margin:0 auto;
+    -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+  }
+  a { color:inherit; }
+  button { font:inherit; color:inherit; }
+  .mono { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  .muted { color:var(--muted); }
+  .faint { color:var(--faint); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  h1 { font-size:24px; font-weight:800; color:var(--ink); letter-spacing:-.035em; line-height:1.2; }
+  h2 { font-size:18px; font-weight:800; color:var(--ink); letter-spacing:-.025em; }
+  .page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--line-2); }
+  .page-head .sub { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .page-head .links { display:flex; gap:6px; flex-wrap:wrap; }
+  .page-head .links a, .page-head .links button { font-size:12px; font-weight:600; color:var(--ink-2); text-decoration:none; border:1px solid var(--line-2); border-radius:8px; padding:8px 12px; min-height:36px; display:inline-flex; align-items:center; background:#fff; cursor:pointer; }
+  .page-head .links a:hover, .page-head .links button:hover { border-color:var(--ink-2); color:var(--ink); }
+  .page-head .links button.primary { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .stamp { font-size:12px; color:var(--faint); margin-top:10px; }
+
+  /* 전체 요약 */
+  .summary { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:28px; margin-top:22px; padding-bottom:22px; border-bottom:1px solid var(--line-2); }
+  .verdict { display:flex; gap:14px; align-items:flex-start; }
+  .verdict-mark { flex:0 0 auto; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-size:20px; font-weight:800; background:var(--gray-soft); color:var(--faint); }
+  .verdict-mark.ok { background:var(--green-soft); color:var(--green); }
+  .verdict-mark.warn { background:var(--amber-soft); color:var(--amber); }
+  .verdict-mark.bad { background:var(--red-soft); color:var(--red); }
+  .verdict h2 { font-size:21px; letter-spacing:-.03em; line-height:1.3; }
+  .verdict p { font-size:13px; color:var(--muted); margin-top:5px; }
+  .verdict .chips-line { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-self:center; }
+  .kpi { padding:4px 16px 4px 0; min-width:0; }
+  .kpi + .kpi { padding-left:16px; border-left:1px solid var(--line); }
+  .kpi-label { font-size:12px; color:var(--muted); font-weight:600; }
+  .kpi-value { font-size:28px; font-weight:800; color:var(--ink); letter-spacing:-.04em; line-height:1.1; margin-top:4px; }
+  .kpi-value small { font-size:13px; font-weight:600; color:var(--faint); letter-spacing:0; margin-left:2px; }
+  .kpi-value.is-warn { color:var(--amber); }
+  .kpi-value.is-bad { color:var(--red); }
+  .kpi-value.is-ok { color:var(--green); }
+  .kpi-note { font-size:12px; color:var(--faint); margin-top:3px; }
+
+  /* 프로젝트 탭 */
+  .proj-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-top:26px; }
+  .proj-tab { border:1px solid var(--line-2); background:#fff; border-radius:999px; padding:7px 14px; min-height:36px; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
+  .proj-tab[aria-selected="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .proj-tab .cnt { font-size:12px; font-weight:800; border-radius:999px; padding:0 6px; background:var(--amber-soft); color:var(--amber); }
+  .proj-tab[aria-selected="true"] .cnt { background:rgba(255,255,255,.18); color:#fff; }
+
+  .sec-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:30px 0 12px; }
+  .sec-head .meta { font-size:12px; color:var(--faint); }
+  .sec-head .acts { display:flex; gap:10px; flex-wrap:wrap; font-size:12px; }
+  .sec-head .acts a { color:var(--blue); text-decoration:none; font-weight:700; }
+  .sec-head .acts a:hover { text-decoration:underline; }
+
+  /* 갱신·배포 */
+  .runs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2); }
+  .run { padding:14px 18px 14px 0; min-width:0; }
+  .run + .run { padding-left:18px; border-left:1px solid var(--line); }
+  .run-label { font-size:12px; color:var(--muted); font-weight:600; }
+  .run-state { display:flex; align-items:center; gap:8px; margin-top:5px; font-size:16px; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
+  .run-detail { font-size:12px; color:var(--muted); margin-top:4px; overflow-wrap:anywhere; }
+  .run-detail a { color:var(--blue); text-decoration:none; font-weight:600; }
+  .run-detail a:hover { text-decoration:underline; }
+
+  /* 배지 */
+  .badge { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; border-radius:999px; padding:2px 9px; white-space:nowrap; line-height:1.6; }
+  .badge::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex:0 0 auto; }
+  .badge.ok { background:var(--green-soft); color:var(--green); }
+  .badge.stale, .badge.warning { background:var(--amber-soft); color:var(--amber); }
+  .badge.failing, .badge.bad { background:var(--red-soft); color:var(--red); }
+  .badge.zero { background:var(--red-soft); color:var(--red); }
+  .badge.neutral { background:var(--gray-soft); color:var(--muted); }
+  .badge.info { background:var(--blue-soft); color:var(--blue-ink); }
+  .flag { display:inline-block; font-size:12px; font-weight:700; border-radius:5px; padding:0 6px; margin:1px 3px 1px 0; background:var(--gray-soft); color:var(--ink-2); white-space:nowrap; }
+  .flag.stale { background:var(--amber-soft); color:var(--amber); }
+  .flag.zero, .flag.drop { background:var(--red-soft); color:var(--red); }
+  .flag.fallback { background:var(--blue-soft); color:var(--blue-ink); }
+
+  /* 경고 이슈 */
+  .issues { border-top:1px solid var(--line-2); }
+  .issue { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); text-decoration:none; }
+  .issue:hover .issue-title { text-decoration:underline; }
+  .issue-title { font-weight:700; color:var(--ink); font-size:13px; }
+  .issue-meta { font-size:12px; color:var(--faint); margin-top:2px; }
+  .issue-go { font-size:12px; font-weight:700; color:var(--blue); white-space:nowrap; }
+  .empty { padding:16px 0; font-size:12.5px; color:var(--muted); border-bottom:1px solid var(--line); }
+  .empty.good { color:var(--green); font-weight:600; }
+
+  /* 필터 */
+  .filters { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+  .filter { border:1px solid var(--line-2); background:#fff; border-radius:8px; padding:6px 11px; min-height:34px; font-size:12px; font-weight:700; color:var(--ink-2); cursor:pointer; }
+  .filter[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .filter b { font-weight:800; margin-left:3px; }
+
+  /* 표 */
+  .tbl-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; font-size:12px; color:var(--faint); font-weight:700; letter-spacing:.04em; padding:8px 12px 9px 0; border-bottom:1px solid var(--line-2); white-space:nowrap; }
+  td { padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th.num, td.num { text-align:right; padding-right:18px; }
+  td strong { color:var(--ink); font-weight:700; }
+  .src-key { display:block; font-size:12px; color:var(--faint); margin-top:1px; }
+  .src-msg { display:block; font-size:12px; color:var(--muted); margin-top:4px; max-width:360px; }
+  tr.is-problem td:first-child { box-shadow:inset 3px 0 0 var(--amber); padding-left:10px; }
+  tr.is-problem.bad td:first-child { box-shadow:inset 3px 0 0 var(--red); }
+  .delta-up { color:var(--green); font-weight:700; }
+  .delta-down { color:var(--red); font-weight:700; }
+  .nowrap { white-space:nowrap; }
+  .flagline { display:block; margin-top:4px; }
+  .cellv { min-width:0; }
+  td .src-key { display:block; }
+  .season { font-size:12px; color:var(--faint); border:1px solid var(--line-2); border-radius:4px; padding:0 4px; margin-left:5px; font-weight:600; vertical-align:1px; }
+
+  .note { font-size:12px; color:var(--faint); margin-top:10px; line-height:1.65; }
+  .err { padding:12px 14px; border-radius:10px; background:var(--red-soft); color:var(--red); font-size:12.5px; font-weight:600; margin-top:12px; }
+
+  /* 다른 서비스 */
+  .svc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:0 26px; border-top:1px solid var(--line-2); }
+  .svc { padding:12px 0; border-bottom:1px solid var(--line); min-width:0; }
+  .svc-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .svc-name { font-weight:700; color:var(--ink); font-size:13px; }
+  .svc-name a { text-decoration:none; }
+  .svc-name a:hover { text-decoration:underline; }
+  .svc-meta { font-size:12px; color:var(--faint); margin-top:3px; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--muted); margin-top:12px; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; }
+
+  .skel { color:var(--faint); }
+
+  @media (max-width:1000px) {
+    .summary { grid-template-columns:1fr; gap:18px; }
+  }
+  @media (max-width:760px) {
+    :root { --pad:18px; }
+    body { padding-top:18px; }
+    h1 { font-size:21px; }
+    .page-head .links { width:100%; }
+    .page-head .links a, .page-head .links button { flex:1 1 auto; justify-content:center; }
+    .verdict h2 { font-size:18px; }
+    .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); }
+    .kpi { padding:13px 12px 13px 0; }
+    .kpi + .kpi { padding-left:12px; }
+    .kpi:nth-child(3) { border-left:0; padding-left:0; }
+    .kpi:nth-child(n+3) { border-top:1px solid var(--line); }
+    .kpi-value { font-size:24px; }
+    h2 { font-size:16.5px; }
+    .runs { grid-template-columns:1fr; }
+    .run { padding:12px 0; }
+    .run + .run { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+
+    table.src-table, .src-table tbody, .src-table tr, .src-table td { display:block; width:100%; }
+    .src-table thead { display:none; }
+    .src-table tr { border:1px solid var(--line-2); border-radius:12px; padding:13px 14px; margin-bottom:10px; }
+    .src-table tr.is-problem { border-color:#f1d3a6; background:#fffdf9; }
+    .src-table tr.is-problem.bad { border-color:#f3c4c4; background:#fffafa; }
+    .src-table tr.is-problem td:first-child { box-shadow:none; padding-left:0; }
+    .src-table td { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:4px 0; border:0; font-size:12.5px; text-align:right; }
+    .src-table td .cellv { text-align:right; }
+    .src-table td::before { content:attr(data-l); color:var(--faint); font-size:12px; font-weight:700; flex:0 0 auto; text-align:left; }
+    .src-table td:first-child { display:block; text-align:left; font-size:14px; padding:0 0 8px; margin-bottom:6px; border-bottom:1px solid var(--line); }
+    .src-table td:first-child::before { display:none; }
+    .src-msg { max-width:none; text-align:right; }
+    .issue { grid-template-columns:1fr; gap:4px; }
+  }
+  @media (max-width:400px) { :root { --pad:14px; } }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <div>
+      <h1>수집 모니터링</h1>
+      <div class="sub">서비스별 수집처 상태 · 데이터 갱신과 배포 결과 · 열린 경고를 한곳에서 봅니다.</div>
+    </div>
+    <div class="links">
+      <a href="index.html">← 허브</a>
+      <a href="monitor.html">실시간 관제</a>
+      <a href="pulse.html">수집 펄스</a>
+      <button type="button" class="primary" id="btnReload">새로고침</button>
+    </div>
+  </div>
+  <div class="stamp" id="stamp">불러오는 중…</div>
+
+  <section class="summary" aria-label="전체 요약">
+    <div class="verdict" id="verdict">
+      <div class="verdict-mark" id="verdictMark">…</div>
+      <div>
+        <h2 id="verdictTitle" class="skel">수집 상태를 확인하고 있어요</h2>
+        <p id="verdictText"></p>
+        <div class="chips-line" id="verdictChips"></div>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <div class="proj-tabs" id="projTabs" role="tablist" aria-label="서비스 선택"></div>
+
+  <div id="projBody"></div>
+
+  <section aria-label="다른 서비스 자체 점검">
+    <div class="sec-head">
+      <h2>다른 서비스 자체 점검</h2>
+      <span class="meta" id="adminMeta"></span>
+    </div>
+    <p class="note" style="margin:0 0 10px">수집처별 상태 파일(scraper-health.json)을 발행하는 서비스는 위 탭에 표시됩니다. 아래는 각 서비스가 스스로 발행한 관리 상태(data/admin/status.json)를 렛츠허브가 모아 둔 기록이며, 수집처 단위 판정과는 기준이 다릅니다.</p>
+    <div class="svc-grid" id="svcGrid"><div class="empty">불러오는 중…</div></div>
+  </section>
+
+  <p class="note">표시 원칙: 각 서비스가 공개한 파일과 GitHub의 공개 기록에 있는 값만 보여 줍니다. 받지 못한 값은 ‘확인 불가’로 두고 채워 넣지 않습니다. 시각은 모두 한국 시간(KST)입니다.</p>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ─────────────────────────────────────────────────────────────
+   * 모니터링 대상 서비스 목록.
+   * 다른 서비스가 같은 형식(scripts/report-source-freshness.mjs 출력)의
+   * 수집처 상태 파일을 발행하면 여기에 한 줄만 추가하면 됩니다.
+   * ───────────────────────────────────────────────────────────── */
+  var PROJECTS = [
+    {
+      id: "culture",
+      name: "컬처플로우",
+      repo: "pyw31337/culture",
+      site: "https://pyw31337.github.io/culture/",
+      health: [
+        { url: "https://pyw31337.github.io/culture/data/scraper-health.json", label: "게시본" },
+        { url: "https://raw.githubusercontent.com/pyw31337/culture/main/public/data/scraper-health.json", label: "저장소 원본" }
+      ],
+      issueLabel: "source-freshness",
+      deployWorkflow: "deploy.yml",
+      autoUpdateWorkflow: "daily-update.yml",
+      dataCommitPattern: /^chore: local (light|full) data update|^chore: fallback daily data update/
+    }
+  ];
+
+  var FLAG_LABEL = { stale: "갱신 지연", zero: "0건", drop: "건수 급감", fallback: "기존 데이터 유지" };
+  var STATUS = {
+    ok: { label: "정상", cls: "ok", rank: 4 },
+    stale: { label: "갱신 지연", cls: "stale", rank: 2 },
+    warning: { label: "주의", cls: "warning", rank: 3 },
+    failing: { label: "실패", cls: "failing", rank: 1 }
+  };
+  var ADMIN_LEVEL = {
+    ok: { label: "정상", cls: "ok" },
+    notice: { label: "참고", cls: "info" },
+    attn: { label: "주의", cls: "warning" },
+    warn: { label: "주의", cls: "warning" },
+    bad: { label: "문제", cls: "bad" },
+    fail: { label: "문제", cls: "bad" },
+    error: { label: "문제", cls: "bad" }
+  };
+
+  var esc = function (v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var fmtNum = function (n) { return typeof n === "number" ? n.toLocaleString("ko-KR") : "—"; };
+
+  function kst(iso, withYear) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "—";
+    var opt = { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false };
+    if (withYear) opt.year = "numeric";
+    return new Intl.DateTimeFormat("ko-KR", opt).format(d).replace(/\. /g, ".").replace(/\.$/, "");
+  }
+  function ago(iso) {
+    if (!iso) return "";
+    var ms = Date.now() - new Date(iso).getTime();
+    if (isNaN(ms)) return "";
+    var m = Math.round(ms / 60000);
+    if (m < 1) return "방금";
+    if (m < 60) return m + "분 전";
+    var h = Math.floor(m / 60);
+    if (h < 48) return h + "시간 전";
+    return Math.floor(h / 24) + "일 전";
+  }
+
+  function fetchJson(url, opts) {
+    var sep = url.indexOf("?") >= 0 ? "&" : "?";
+    return fetch(url + sep + "t=" + Date.now(), Object.assign({ cache: "no-store" }, opts || {})).then(function (r) {
+      if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+      return r.json();
+    });
+  }
+
+  /* GitHub 공개 API는 로그인 없이 시간당 60회까지 허용됩니다.
+     같은 브라우저에서 5분 동안은 받아 둔 결과를 다시 써서 한도를 아낍니다. */
+  function ghJson(path, fresh) {
+    var key = "lh-monitor:" + path;
+    if (!fresh) {
+      try {
+        var c = JSON.parse(sessionStorage.getItem(key) || "null");
+        if (c && Date.now() - c.t < 5 * 60000) return Promise.resolve(c.v);
+      } catch (e) { /* 캐시 없음 */ }
+    }
+    return fetchJson("https://api.github.com/" + path, { headers: { Accept: "application/vnd.github+json" } }).then(function (v) {
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) { /* 저장 불가 */ }
+      return v;
+    });
+  }
+
+  function settled(p) { return p.then(function (v) { return { ok: true, v: v }; }, function (e) { return { ok: false, e: e }; }); }
+
+  function loadHealth(p) {
+    return Promise.all(p.health.map(function (h) {
+      return settled(fetchJson(h.url)).then(function (r) { return { src: h, r: r }; });
+    })).then(function (list) {
+      var good = list.filter(function (x) { return x.r.ok && x.r.v && Array.isArray(x.r.v.sources); });
+      if (!good.length) return { ok: false, tried: list.map(function (x) { return x.src.label + " " + (x.r.e ? x.r.e.message : "형식 오류"); }) };
+      good.sort(function (a, b) { return new Date(b.r.v.generatedAt || 0) - new Date(a.r.v.generatedAt || 0); });
+      var pick = good[0];
+      var others = good.slice(1).map(function (x) { return { label: x.src.label, generatedAt: x.r.v.generatedAt }; });
+      return { ok: true, data: pick.r.v, from: pick.src.label, others: others };
+    });
+  }
+
+  function loadProject(p, fresh) {
+    return Promise.all([
+      loadHealth(p),
+      settled(ghJson("repos/" + p.repo + "/issues?labels=" + encodeURIComponent(p.issueLabel) + "&state=open&per_page=50", fresh)),
+      settled(ghJson("repos/" + p.repo + "/actions/workflows/" + p.deployWorkflow + "/runs?per_page=10", fresh)),
+      settled(ghJson("repos/" + p.repo + "/actions/workflows/" + p.autoUpdateWorkflow + "/runs?per_page=5", fresh)),
+      settled(ghJson("repos/" + p.repo + "/commits?sha=main&per_page=40", fresh))
+    ]).then(function (r) {
+      return { p: p, health: r[0], issues: r[1], deploy: r[2], auto: r[3], commits: r[4] };
+    });
+  }
+
+  function srcStatus(s) { return STATUS[s.status] || { label: s.status || "알 수 없음", cls: "neutral", rank: 3 }; }
+  function isProblem(s) { return s.status !== "ok" || (s.flags && s.flags.length > 0); }
+
+  function sortedSources(list) {
+    return list.slice().sort(function (a, b) {
+      var pa = isProblem(a) ? 0 : 1, pb = isProblem(b) ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      if (pa === 0) {
+        var ra = srcStatus(a).rank, rb = srcStatus(b).rank;
+        if (ra !== rb) return ra - rb;
+        var aa = a.ageDays || 0, bb = b.ageDays || 0;
+        if (aa !== bb) return bb - aa;
+      }
+      return String(a.label).localeCompare(String(b.label), "ko");
+    });
+  }
+
+  function runBadge(run) {
+    if (!run) return '<span class="badge neutral">기록 없음</span>';
+    if (run.status !== "completed") return '<span class="badge info">진행 중</span>';
+    if (run.conclusion === "success") return '<span class="badge ok">성공</span>';
+    if (run.conclusion === "cancelled") return '<span class="badge neutral">취소됨</span>';
+    if (run.conclusion === "skipped") return '<span class="badge neutral">건너뜀</span>';
+    return '<span class="badge bad">실패</span>';
+  }
+
+  function latestMeaningful(runs) {
+    // 취소·건너뜀은 새 실행으로 대체된 경우가 많아, 결과가 나온 가장 최근 실행을 함께 찾는다.
+    var latest = runs[0] || null;
+    var decided = runs.find(function (r) { return r.status !== "completed" || (r.conclusion !== "cancelled" && r.conclusion !== "skipped"); }) || null;
+    return { latest: latest, decided: decided };
+  }
+
+  var state = { results: [], admin: null, active: 0, filter: {}, fresh: false };
+
+  function renderSummary() {
+    var total = 0, ok = 0, problems = [], healthFail = 0, deployBad = 0, openIssues = 0, issuesUnknown = 0;
+    state.results.forEach(function (R) {
+      if (R.health.ok) {
+        var ss = R.health.data.sources;
+        total += ss.length;
+        ss.forEach(function (s) { if (isProblem(s)) problems.push({ p: R.p, s: s }); else ok++; });
+      } else healthFail++;
+      if (R.deploy.ok) {
+        var d = latestMeaningful((R.deploy.v.workflow_runs) || []).decided;
+        if (d && d.status === "completed" && d.conclusion !== "success") deployBad++;
+      }
+      if (R.issues.ok) openIssues += R.issues.v.filter(function (i) { return !i.pull_request; }).length; else issuesUnknown++;
+    });
+    var nProj = state.results.length;
+    var mark = document.getElementById("verdictMark");
+    var title = document.getElementById("verdictTitle");
+    var text = document.getElementById("verdictText");
+    var chips = document.getElementById("verdictChips");
+    title.classList.remove("skel");
+    var bad = healthFail > 0 || deployBad > 0 || problems.some(function (x) { return x.s.status === "failing"; });
+    var warn = problems.length > 0 || openIssues > 0;
+    mark.className = "verdict-mark " + (bad ? "bad" : warn ? "warn" : "ok");
+    mark.textContent = bad ? "!" : warn ? "!" : "✓";
+    if (healthFail === nProj) {
+      title.textContent = "수집 상태 파일을 받지 못했어요";
+    } else if (bad || warn) {
+      title.textContent = "확인이 필요한 수집처 " + problems.length + "곳";
+    } else {
+      title.textContent = "모든 수집처가 정상이에요";
+    }
+    var parts = [];
+    parts.push("서비스 " + nProj + "곳 · 수집처 " + total + "곳 가운데 " + ok + "곳 정상");
+    if (healthFail) parts.push("상태 파일을 받지 못한 서비스 " + healthFail + "곳");
+    text.textContent = parts.join(" · ");
+    chips.innerHTML = problems.map(function (x) {
+      var st = srcStatus(x.s);
+      return '<span class="badge ' + st.cls + '">' + esc(x.s.label) + " · " + esc(st.label) + "</span>";
+    }).join("");
+
+    var kpis = [
+      { label: "수집처", value: fmtNum(total), unit: "곳", note: "모니터링 중인 전체" },
+      { label: "정상", value: fmtNum(ok), unit: "곳", note: total ? Math.round(ok / total * 100) + "%" : "", cls: "is-ok" },
+      { label: "확인 필요", value: fmtNum(problems.length), unit: "곳", note: "지연·0건·급감·유지", cls: problems.length ? "is-warn" : "" },
+      { label: "열린 경고", value: issuesUnknown && !openIssues ? "—" : fmtNum(openIssues), unit: issuesUnknown && !openIssues ? "" : "건", note: issuesUnknown ? "GitHub 조회 불가" : "수집 신선도 이슈", cls: openIssues ? "is-warn" : "" }
+    ];
+    document.getElementById("kpis").innerHTML = kpis.map(function (k) {
+      return '<div class="kpi"><div class="kpi-label">' + k.label + '</div><div class="kpi-value ' + (k.cls || "") + '">' + k.value + (k.unit ? "<small>" + k.unit + "</small>" : "") + '</div><div class="kpi-note">' + esc(k.note) + "</div></div>";
+    }).join("");
+  }
+
+  function renderTabs() {
+    var el = document.getElementById("projTabs");
+    if (state.results.length < 2) { el.innerHTML = ""; return; }
+    el.innerHTML = state.results.map(function (R, i) {
+      var n = R.health.ok ? R.health.data.sources.filter(isProblem).length : 0;
+      return '<button type="button" class="proj-tab" role="tab" data-i="' + i + '" aria-selected="' + (i === state.active) + '">' + esc(R.p.name) + (n ? '<span class="cnt">' + n + "</span>" : "") + "</button>";
+    }).join("");
+  }
+
+  function renderRun(label, badgeHtml, detailHtml) {
+    return '<div class="run"><div class="run-label">' + label + '</div><div class="run-state">' + badgeHtml + '</div><div class="run-detail">' + detailHtml + "</div></div>";
+  }
+
+  function ghErr(r) {
+    var m = r.e && r.e.message ? r.e.message : "오류";
+    if (r.e && (r.e.status === 403 || r.e.status === 429)) m = "GitHub 조회 한도 초과 — 잠시 뒤 다시 시도";
+    return '<span class="badge neutral">확인 불가</span></div><div class="run-detail">' + esc(m);
+  }
+
+  function renderProject(R) {
+    var p = R.p;
+    var html = "";
+    var h = R.health;
+
+    // 머리
+    html += '<div class="sec-head"><h2>' + esc(p.name) + ' · 데이터 갱신과 배포</h2><div class="acts">'
+      + '<a href="' + esc(p.site) + '" target="_blank" rel="noopener">사이트 ↗</a>'
+      + '<a href="https://github.com/' + esc(p.repo) + '" target="_blank" rel="noopener">저장소 ↗</a>'
+      + '<a href="https://github.com/' + esc(p.repo) + '/actions" target="_blank" rel="noopener">Actions ↗</a>'
+      + "</div></div>";
+
+    var runs = "";
+    // 최근 데이터 갱신 커밋 (맥미니 로컬 갱신 포함)
+    if (R.commits.ok && Array.isArray(R.commits.v)) {
+      var c = R.commits.v.find(function (x) { return p.dataCommitPattern.test((x.commit && x.commit.message || "").split("\n")[0]); });
+      if (c) {
+        var msg = c.commit.message.split("\n")[0];
+        runs += renderRun("최근 데이터 갱신 (저장소 기록)", '<span class="badge info">기록됨</span>',
+          kst(c.commit.committer.date) + " · " + esc(ago(c.commit.committer.date)) + '<br><a href="' + esc(c.html_url) + '" target="_blank" rel="noopener">' + esc(msg) + "</a>");
+      } else {
+        runs += renderRun("최근 데이터 갱신 (저장소 기록)", '<span class="badge neutral">기록 없음</span>', "최근 40개 커밋 안에 데이터 갱신 기록이 없어요");
+      }
+    } else {
+      runs += '<div class="run"><div class="run-label">최근 데이터 갱신 (저장소 기록)</div><div class="run-state">' + ghErr(R.commits.ok ? { e: new Error("형식 오류") } : R.commits) + "</div></div>";
+    }
+    // 자동 수집 워크플로
+    if (R.auto.ok) {
+      var a = latestMeaningful(R.auto.v.workflow_runs || []);
+      var ar = a.decided || a.latest;
+      runs += renderRun("자동 수집 작업 (" + esc(p.autoUpdateWorkflow.replace(".yml", "")) + ")", runBadge(ar),
+        ar ? kst(ar.updated_at || ar.created_at) + " · " + esc(ago(ar.updated_at || ar.created_at)) + '<br><a href="' + esc(ar.html_url) + '" target="_blank" rel="noopener">' + esc(ar.display_title || ar.name) + "</a>" + (a.latest && ar && a.latest.id !== ar.id ? "<br>가장 최근 실행: " + esc(a.latest.conclusion || a.latest.status) : "") : "실행 기록 없음");
+    } else {
+      runs += '<div class="run"><div class="run-label">자동 수집 작업</div><div class="run-state">' + ghErr(R.auto) + "</div></div>";
+    }
+    // 배포
+    if (R.deploy.ok) {
+      var dd = latestMeaningful(R.deploy.v.workflow_runs || []);
+      var dr = dd.decided || dd.latest;
+      runs += renderRun("최근 배포 (" + esc(p.deployWorkflow.replace(".yml", "")) + ")", runBadge(dr),
+        dr ? kst(dr.updated_at || dr.created_at) + " · " + esc(ago(dr.updated_at || dr.created_at)) + '<br><a href="' + esc(dr.html_url) + '" target="_blank" rel="noopener">' + esc(dr.display_title || dr.name) + "</a>" + (dd.latest && dr && dd.latest.id !== dr.id ? "<br>가장 최근 실행: " + esc(dd.latest.conclusion || dd.latest.status) + " (" + kst(dd.latest.created_at) + ")" : "") : "실행 기록 없음");
+    } else {
+      runs += '<div class="run"><div class="run-label">최근 배포</div><div class="run-state">' + ghErr(R.deploy) + "</div></div>";
+    }
+    html += '<div class="runs">' + runs + "</div>";
+    html += '<p class="note">데이터 갱신은 맥미니 로컬 갱신처럼 작업 실행 기록 없이 저장소에 바로 올라가는 경우가 있어, 저장소의 데이터 갱신 커밋을 기준으로 보여 줍니다. 커밋 자체는 성공·실패를 담지 않으므로 ‘기록됨’으로만 표시합니다. 배포는 결과가 나온 가장 최근 실행을 기준으로 하고, 새 배포에 밀려 취소된 실행은 따로 적습니다.</p>';
+
+    // 열린 경고
+    html += '<div class="sec-head"><h2>열린 경고</h2><span class="meta">GitHub 이슈 · 라벨 ' + esc(p.issueLabel) + "</span></div>";
+    if (R.issues.ok && Array.isArray(R.issues.v)) {
+      var iss = R.issues.v.filter(function (i) { return !i.pull_request; });
+      html += '<div class="issues">';
+      if (!iss.length) html += '<div class="empty good">열린 수집 신선도 경고가 없어요.</div>';
+      iss.forEach(function (i) {
+        html += '<a class="issue" href="' + esc(i.html_url) + '" target="_blank" rel="noopener"><div><div class="issue-title">#' + i.number + " " + esc(i.title) + '</div><div class="issue-meta">열림 ' + kst(i.created_at) + (i.updated_at && i.updated_at !== i.created_at ? " · 마지막 갱신 " + kst(i.updated_at) : "") + (i.comments ? " · 댓글 " + i.comments : "") + '</div></div><span class="issue-go">이슈 보기 ↗</span></a>';
+      });
+      html += "</div>";
+    } else {
+      var m = R.issues.e && (R.issues.e.status === 403 || R.issues.e.status === 429) ? "GitHub 조회 한도를 넘어 경고 목록을 받지 못했어요. 잠시 뒤 새로고침해 주세요." : "경고 목록을 받지 못했어요.";
+      html += '<div class="issues"><div class="empty">' + m + ' <a href="https://github.com/' + esc(p.repo) + "/issues?q=is%3Aissue+is%3Aopen+label%3A" + esc(p.issueLabel) + '" target="_blank" rel="noopener">GitHub에서 보기 ↗</a></div></div>';
+    }
+
+    // 수집처 표
+    html += '<div class="sec-head"><h2>' + esc(p.name) + ' 수집처별 상태</h2>';
+    if (h.ok) {
+      var meta = "상태 파일 생성 " + kst(h.data.generatedAt, true) + " (" + esc(h.from) + ")";
+      if (h.others && h.others.length) meta += " · " + h.others.map(function (o) { return esc(o.label) + " " + kst(o.generatedAt); }).join(" · ");
+      html += '<span class="meta">' + meta + "</span>";
+    }
+    html += "</div>";
+
+    if (!h.ok) {
+      html += '<div class="err">수집처 상태 파일을 받지 못했어요. (' + esc((h.tried || []).join(", ")) + ")</div>";
+      return html;
+    }
+
+    var list = h.data.sources;
+    var nProb = list.filter(isProblem).length;
+    var f = state.filter[p.id] || "all";
+    html += '<div class="filters" role="group" aria-label="수집처 필터">'
+      + '<button type="button" class="filter" data-f="all" aria-pressed="' + (f === "all") + '">전체<b>' + list.length + "</b></button>"
+      + '<button type="button" class="filter" data-f="problem" aria-pressed="' + (f === "problem") + '">확인 필요<b>' + nProb + "</b></button>"
+      + '<button type="button" class="filter" data-f="ok" aria-pressed="' + (f === "ok") + '">정상<b>' + (list.length - nProb) + "</b></button>"
+      + "</div>";
+
+    var rows = sortedSources(list).filter(function (s) { return f === "all" ? true : f === "problem" ? isProblem(s) : !isProblem(s); });
+    html += '<div class="tbl-wrap"><table class="src-table"><thead><tr>'
+      + "<th>수집처</th><th>상태</th><th>마지막 성공 수집</th><th class=\"num\">건수</th><th class=\"num\">변화</th><th>문제 내용</th>"
+      + "</tr></thead><tbody>";
+    if (!rows.length) html += '<tr><td colspan="6" class="empty">해당하는 수집처가 없어요.</td></tr>';
+    rows.forEach(function (s) {
+      var st = srcStatus(s);
+      var prob = isProblem(s);
+      var flags = (s.flags || []).filter(function (fl) { return (FLAG_LABEL[fl.code] || fl.code) !== st.label; }).map(function (fl) { return '<span class="flag ' + esc(fl.code) + '">' + esc(FLAG_LABEL[fl.code] || fl.code) + "</span>"; }).join("");
+      var msgs = (s.flags || []).map(function (fl) { return esc(fl.message); }).join("<br>");
+      if (s.fallbackStreak > 0 && !(s.flags || []).some(function (fl) { return fl.code === "fallback"; })) {
+        msgs += (msgs ? "<br>" : "") + "기존 데이터 유지 " + s.fallbackStreak + "회 연속" + (s.lastFallbackReason ? " · " + esc(s.lastFallbackReason) : "");
+      }
+      var delta = "—";
+      if (typeof s.countDelta === "number") {
+        delta = s.countDelta === 0 ? '<span class="faint">0</span>' : '<span class="' + (s.countDelta > 0 ? "delta-up" : "delta-down") + '">' + (s.countDelta > 0 ? "+" : "−") + fmtNum(Math.abs(s.countDelta)) + "</span>";
+        if (typeof s.prevCount === "number") delta += '<span class="src-key">직전 ' + fmtNum(s.prevCount) + "</span>";
+      } else {
+        delta = '<span class="faint" title="직전 기록과 비교할 값이 없어요">—</span>';
+      }
+      var zero = s.itemCount === 0;
+      html += '<tr class="' + (prob ? "is-problem" + (st.cls === "failing" ? " bad" : "") : "") + '">'
+        + '<td data-l="수집처"><strong>' + esc(s.label) + "</strong>" + (s.seasonal ? '<span class="season">시즌제</span>' : "") + '<span class="src-key mono">' + esc(s.key) + "</span></td>"
+        + '<td data-l="상태"><span class="cellv"><span class="badge ' + st.cls + '">' + esc(st.label) + "</span>" + (flags ? '<span class="flagline">' + flags + "</span>" : "") + "</span></td>"
+        + '<td data-l="마지막 성공 수집" class="nowrap"><span class="cellv">' + (s.lastSuccessAt ? kst(s.lastSuccessAt, true) + '<span class="src-key">' + esc(ago(s.lastSuccessAt)) + (typeof s.ageDays === "number" ? " · " + s.ageDays + "일" : "") + "</span>" : "—") + "</span></td>"
+        + '<td data-l="건수" class="num"' + (zero ? ' style="color:var(--red);font-weight:800"' : "") + "><span class='cellv'>" + fmtNum(s.itemCount) + "</span></td>"
+        + '<td data-l="변화" class="num"><span class="cellv">' + delta + "</span></td>"
+        + '<td data-l="문제 내용"><span class="cellv">' + (msgs || '<span class="faint">—</span>') + "</span></td>"
+        + "</tr>";
+    });
+    html += "</tbody></table></div>";
+    html += '<div class="legend"><span><span class="flag stale">갱신 지연</span>기대 주기 안에 새 데이터가 없음</span><span><span class="flag zero">0건</span>수집 결과가 0건</span><span><span class="flag drop">건수 급감</span>직전 기록보다 크게 줄어듦</span><span><span class="flag fallback">기존 데이터 유지</span>새로 받지 못해 예전 데이터로 버팀</span></div>';
+    html += '<p class="note">‘변화’는 상태 파일에 직전 기록 대비 값(countDelta)이 있을 때만 표시하고, 없으면 ‘—’로 둡니다. ‘시즌제’는 시즌에 따라 수집 주기가 달라지는 종목입니다.</p>';
+    return html;
+  }
+
+  function renderAdmin() {
+    var grid = document.getElementById("svcGrid");
+    var meta = document.getElementById("adminMeta");
+    if (!state.admin || !state.admin.ok) { grid.innerHTML = '<div class="empty">다른 서비스 점검 기록을 받지 못했어요.</div>'; return; }
+    var d = state.admin.v;
+    meta.textContent = "허브 집계 " + kst(d.generated_at, true);
+    var monitored = {};
+    PROJECTS.forEach(function (p) { monitored[p.id] = true; });
+    var list = (d.services || []).slice().sort(function (a, b) {
+      var pa = a.ok === false ? 0 : (a.level && a.level !== "ok" ? 1 : 2);
+      var pb = b.ok === false ? 0 : (b.level && b.level !== "ok" ? 1 : 2);
+      return pa - pb;
+    });
+    grid.innerHTML = list.map(function (s) {
+      var badge;
+      if (s.ok === false) badge = '<span class="badge neutral">상태 파일 없음</span>';
+      else { var lv = ADMIN_LEVEL[s.level] || { label: s.level || "알 수 없음", cls: "neutral" }; badge = '<span class="badge ' + lv.cls + '">' + esc(lv.label) + "</span>"; }
+      var counts = [];
+      if (s.high) counts.push("높음 " + s.high);
+      if (s.medium) counts.push("중간 " + s.medium);
+      if (s.low) counts.push("낮음 " + s.low);
+      var line = s.ok === false ? esc(s.error || "받지 못함") : (s.generated_at ? "발행 " + kst(s.generated_at) + " · " + esc(ago(s.generated_at)) : "발행 시각 없음") + (counts.length ? " · 지적 " + counts.join(" · ") : "");
+      var name = s.admin_url && s.ok !== false ? '<a href="' + esc(s.admin_url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>" : esc(s.name);
+      return '<div class="svc"><div class="svc-top"><span class="svc-name">' + name + (monitored[s.id] ? ' <span class="season">수집처 감시 중</span>' : "") + "</span>" + badge + '</div><div class="svc-meta">' + line + "</div></div>";
+    }).join("");
+  }
+
+  function render() {
+    renderSummary();
+    renderTabs();
+    var R = state.results[state.active];
+    document.getElementById("projBody").innerHTML = R ? renderProject(R) : "";
+    renderAdmin();
+  }
+
+  function load(fresh) {
+    document.getElementById("stamp").textContent = "불러오는 중…";
+    return Promise.all([
+      Promise.all(PROJECTS.map(function (p) { return loadProject(p, fresh); })),
+      settled(fetchJson("data/hub/admin_status.json"))
+    ]).then(function (r) {
+      state.results = r[0];
+      state.admin = r[1];
+      render();
+      document.getElementById("stamp").textContent = "화면 조회 " + kst(new Date().toISOString(), true) + " KST · 수집처 상태 파일은 데이터 갱신 때마다, 그리고 매일 03:20에 다시 기록됩니다.";
+    }).catch(function (e) {
+      document.getElementById("stamp").textContent = "불러오지 못했어요: " + (e && e.message || e);
+    });
+  }
+
+  document.getElementById("btnReload").addEventListener("click", function () { load(true); });
+  document.getElementById("projTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".proj-tab"); if (!b) return;
+    state.active = Number(b.getAttribute("data-i")); render();
+  });
+  document.getElementById("projBody").addEventListener("click", function (e) {
+    var b = e.target.closest(".filter"); if (!b) return;
+    var R = state.results[state.active]; if (!R) return;
+    state.filter[R.p.id] = b.getAttribute("data-f"); render();
+  });
+
+  load(false);
+})();
+</script>
+</body>
+</html>
