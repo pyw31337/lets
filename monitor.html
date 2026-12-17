@@ -182,7 +182,7 @@
   }
 
     /* (i) 정보 마크 — index.html의 .info-icon과 같은 패턴. 클릭·터치로 고정한 상태(.tip-open)도 같은 말풍선을 보여준다. */
-    .info-icon { position: relative; display: inline-flex; width: 13px; height: 13px; color: var(--faint); cursor: help; vertical-align: -2px; }
+    .info-icon { position: relative; display: inline-flex; width: 13px; height: 13px; color: var(--faint); cursor: help; vertical-align: middle; top: -2px; }  /* LDS §21.4 — 옆 글자 잉크 중심 */
     .info-icon::before { content: ""; position: absolute; inset: -6px; }
     .info-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .info-icon::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; transform: translate(-50%, 2px); bottom: 100%; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: 7px 9px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 500; line-height: 1.45; border-radius: 6px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .14s ease .15s, transform .14s ease .15s, visibility 0s linear .15s; }
