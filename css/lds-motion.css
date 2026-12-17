@@ -104,7 +104,8 @@
 @keyframes lds-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* 갱신 지연·오프라인 배너: 페이지 상단에 한 줄. 배경을 채웠으므로 테두리는 없다. */
-.lds-banner {
+.lds-banner { /* §28 rounded box — 캡슐·전폭 띠 아님 */
+  margin: 8px; border-radius: var(--lds-radius-box, 16px);
   display: block;
   padding: 10px 16px; font-size: 13px; font-weight: 500; line-height: 1.5; text-align: center;
   background: var(--lds-state-warn-surface); color: #7c2d12; word-break: keep-all;
