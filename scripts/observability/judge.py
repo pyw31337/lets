@@ -1,7 +1,8 @@
 """Wave 0 관측·경보 판정 코어.
 
 네트워크를 사용하지 않는 순수 판정 로직이다. 나이 4종(data/run/publish/probe),
-known_issue 만료, 경보 상태 전이를 다룬다. alerts.enabled가 False인 dry-run에서는
+known_issue 만료, 경보 상태 전이, 소스 단위 판정, 원장 정체 감시를 다룬다.
+alerts.enabled가 켜진 live에서는 전이가 should_alert로 기록되고, 꺼진 dry-run에서는
 어떤 전이도 실제 발송으로 이어지지 않고 would_notify로만 기록된다.
 """
 from __future__ import annotations
@@ -109,6 +110,65 @@ def _worst(states: list[str]) -> str:
     return max(states, key=lambda state: SEVERITY.get(state, 1)) if states else "unknown"
 
 
+def _source_rows(sources):
+    if isinstance(sources, Mapping):
+        return [{"id": key, **(value or {})} if isinstance(value, Mapping) else {"id": key, "data_at": value} for key, value in sources.items()]
+    if isinstance(sources, (list, tuple)):
+        return [row for row in sources if isinstance(row, Mapping)]
+    return []
+
+
+def judge_sources(sources, now, warn_age_hours, critical_age_hours):
+    """소스 단위 판정: 집계가 신선해도 개별 소스가 낡았으면 드러낸다."""
+    results = []
+    for row in _source_rows(sources):
+        source_id = row.get("id") or row.get("source_id") or row.get("name")
+        stamp = next((row.get(f) for f in AGE_FIELDS["data"] + ("latest_at", "last_seen_at") if row.get(f)), None)
+        age = age_hours(now, stamp)
+        status = classify_age(age, warn_age_hours, critical_age_hours)
+        reasons = []
+        if age is None:
+            reasons.append("source_timestamp_missing")
+        elif status in ("warn", "critical"):
+            reasons.append(f"source_age_{status}")
+        if row.get("ok") is False or row.get("status") in ("failed", "error"):
+            status = _worst([status, "warn"])
+            reasons.append("source_failed")
+        results.append({"id": source_id, "name": row.get("name"), "status": status, "age_hours": age, "data_at": stamp, "reasons": reasons})
+    summary = {state: 0 for state in SEVERITY}
+    for result in results:
+        summary[result["status"]] = summary.get(result["status"], 0) + 1
+    summary["total"] = len(results)
+    return {"status": _worst([r["status"] for r in results]) if results else "unknown", "summary": summary, "sources": results}
+
+
+def ledger_stagnation(previous, now, source_generated_at=None, warn_age_hours=6, critical_age_hours=24, previous_state=None, alerts_enabled=False):
+    """원장 정체 감시: 이전 원장 나이와 소스 생성 시각 동결을 함께 본다."""
+    previous = previous or {}
+    previous_generated_at = previous.get("generated_at")
+    previous_age = age_hours(now, previous_generated_at)
+    source_age = age_hours(now, source_generated_at)
+    source_unchanged = bool(source_generated_at and previous.get("source_pulse_generated_at") == source_generated_at)
+    reasons = []
+    if previous_age is None:
+        status = "unknown"
+        reasons.append("ledger_previous_missing")
+    else:
+        status = classify_age(previous_age, warn_age_hours, critical_age_hours)
+        if status in ("warn", "critical"):
+            reasons.append(f"ledger_age_{status}")
+    if source_unchanged and source_age is not None:
+        source_status = classify_age(source_age, warn_age_hours, critical_age_hours)
+        if source_status in ("warn", "critical"):
+            reasons.append("ledger_source_unchanged")
+            status = _worst([status, source_status])
+    if source_generated_at is None:
+        reasons.append("ledger_source_timestamp_missing")
+        if status == "ok":
+            status = "unknown"
+    return {"status": status, "reasons": reasons, "previous_generated_at": previous_generated_at, "previous_age_hours": previous_age, "source_generated_at": source_generated_at, "source_age_hours": source_age, "source_unchanged": source_unchanged, "warn_age_hours": warn_age_hours, "critical_age_hours": critical_age_hours, "alert": alert_transition(previous_state, status, alerts_enabled)}
+
+
 def judge_entry(entry, observation=None, now=None, previous_state=None, alerts_enabled=False):
     observation = observation or {}
     now = parse_timestamp(now) or datetime.now(timezone.utc)
@@ -137,6 +197,13 @@ def judge_entry(entry, observation=None, now=None, previous_state=None, alerts_e
         elif not probe.get("ok"):
             reasons.append(f"probe_failed:{side}")
             underlying = _worst([underlying, "warn"])
+    source_judgment = judge_sources(observation.get("sources"), now, warn, critical)
+    if source_judgment["sources"]:
+        for source in source_judgment["sources"]:
+            for reason in source["reasons"]:
+                reasons.append(f"{reason}:{source['id']}")
+        if source_judgment["status"] != "ok":
+            underlying = _worst([underlying, source_judgment["status"]])
     issue = known_issue_state(entry, now)
     if issue["expired"]:
         reasons.append("known_issue_expired")
@@ -158,6 +225,9 @@ def judge_entry(entry, observation=None, now=None, previous_state=None, alerts_e
         "critical_age_hours": critical,
         "known_issue": issue,
         "probes": probes,
+        "sources": source_judgment["sources"],
+        "source_summary": source_judgment["summary"],
+        "source_status": source_judgment["status"] if source_judgment["sources"] else None,
         "alert": alert_transition(previous_state, status, alerts_enabled),
     }
 
@@ -176,4 +246,7 @@ def judge_all(registry, observations=None, now=None, previous_states=None):
         summary[result["status"]] = summary.get(result["status"], 0) + 1
     summary["total"] = len(results)
     summary["would_notify"] = sum(1 for r in results if r["alert"]["would_notify"])
+    summary["should_alert"] = sum(1 for r in results if r["alert"]["should_alert"])
+    summary["sources_total"] = sum(r["source_summary"]["total"] for r in results)
+    summary["sources_stale"] = sum(r["source_summary"].get("warn", 0) + r["source_summary"].get("critical", 0) for r in results)
     return {"alerts_enabled": alerts_enabled, "dry_run": not alerts_enabled, "summary": summary, "entries": results}
