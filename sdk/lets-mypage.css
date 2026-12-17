@@ -4,25 +4,30 @@
 :root{
   --mp-bg:#ffffff; --mp-bg2:#f5f6f8; --mp-ink:#0f1419; --mp-ink2:#39424e; --mp-mut:#6b7480;
   --mp-line:#e6e8ec; --mp-acc:#1d4ed8; --mp-danger:#b42318;
-  --mp-font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mp-font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; --mp-fs:1;
 }
 html[data-lets-theme="dark"]{
   --mp-bg:#121212; --mp-bg2:#1c1c1e; --mp-ink:#f4f4f5; --mp-ink2:#c4c4ca; --mp-mut:#94949c;
   --mp-line:#2e2e31; --mp-acc:#8fb2ff; --mp-danger:#ff8a80; color-scheme:dark;
 }
+/* 다크는 html[data-lets-theme="dark"], 글자 크기는 html[data-lets-fs] 로 통일한다.
+   옛 data-fs 도 함께 읽어 이미 저장된 설정이 끊기지 않게 한다. */
+html[data-lets-fs="sm"],html[data-fs="sm"]{--mp-fs:.94}
+html[data-lets-fs="md"],html[data-fs="md"]{--mp-fs:1}
+html[data-lets-fs="lg"],html[data-fs="lg"]{--mp-fs:1.1}
 .mp *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--mp-bg);color:var(--mp-ink);font-family:var(--mp-font)}
 .mp{margin:0;background:var(--mp-bg);color:var(--mp-ink);font-family:var(--mp-font);
-  -webkit-font-smoothing:antialiased;line-height:1.55;font-size:15px;word-break:keep-all}
+  -webkit-font-smoothing:antialiased;line-height:1.55;font-size:calc(15px*var(--mp-fs));word-break:keep-all}
 .mp a{color:inherit;text-decoration:none}
 .mp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 .mp img{max-width:100%}
-.mp-wrap{max-width:880px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 96px}
+.mp-wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 96px}
 
 /* ── 상단 ─────────────────────────────────────────────── */
 .mp-top{position:sticky;top:0;z-index:30;background:var(--mp-bg);border-bottom:1px solid var(--mp-line)}
-.mp-topin{max-width:880px;margin:0 auto;padding:0 clamp(16px,4vw,32px);height:60px;
+.mp-topin{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,32px);height:60px;
   display:flex;align-items:center;gap:14px}
 .mp-back{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
   min-height:40px;color:var(--mp-ink2)}
@@ -127,6 +132,20 @@ body{background:var(--mp-bg);color:var(--mp-ink);font-family:var(--mp-font)}
   background:var(--mp-ink);color:var(--mp-bg);font-size:13.5px;font-weight:750}
 .mp .mp-login:hover{opacity:.86}
 
+/* ── 설정 (다크 모드·글자 크기·알림 설정 직접 노출) ── */
+.mp-settings{margin-top:56px;padding-top:22px;border-top:2px solid var(--mp-ink)}
+.mp-settings h2{margin:0 0 6px;font-size:calc(17px*var(--mp-fs));font-weight:800;letter-spacing:-.03em}
+.mp-setrow{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--mp-line);flex-wrap:wrap}
+.mp-setrow .lb{flex:none;width:104px;font-size:calc(13px*var(--mp-fs));font-weight:700;color:var(--mp-mut)}
+.mp-seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--mp-line);border-radius:999px}
+.mp-seg button{padding:7px 14px;border-radius:999px;font-size:calc(13px*var(--mp-fs));font-weight:700;color:var(--mp-mut)}
+.mp-seg button:hover{color:var(--mp-ink)}
+.mp-seg button[aria-checked="true"]{background:var(--mp-ink);color:var(--mp-bg)}
+.mp-notify{display:inline-flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:calc(13.5px*var(--mp-fs));font-weight:650;color:var(--mp-ink2)}
+.mp-notify label{display:inline-flex;gap:7px;align-items:center;cursor:pointer;min-height:36px}
+.mp-notify input{width:17px;height:17px;accent-color:var(--mp-acc)}
+.mp-setfine{margin:18px 0 0;font-size:calc(12px*var(--mp-fs));color:var(--mp-mut)}
+
 @media (max-width:560px){
   .mp-head h1{font-size:28px}
   .mp-who{margin-top:18px}
@@ -138,6 +157,6 @@ body{background:var(--mp-bg);color:var(--mp-ink);font-family:var(--mp-font)}
   .mp-th{width:44px;height:44px}
   .mp-rt time{display:none}
   .mp-rt{gap:8px}
-  .mp-arow .lb{width:88px}
+  .mp-arow .lb{width:88px}  .mp-setrow .lb{width:88px}
   .mp-quick{gap:6px 18px}
 }

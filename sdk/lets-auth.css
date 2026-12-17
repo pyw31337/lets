@@ -404,10 +404,10 @@ html[data-lets-theme="dark"] .lauth-tneg em { color: #d9a58d; }
 .lauth-toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 /* ───────────────────────── 글자 크기 — 서비스 공통 */
-html[data-fs="lg"] body { zoom: 1.1; }
-html[data-fs="sm"] body { zoom: 0.94; }
+html[data-lets-fs="lg"] body, html[data-fs="lg"] body { zoom: 1.1; }
+html[data-lets-fs="sm"] body, html[data-fs="sm"] body { zoom: 0.94; }
 @supports not (zoom: 1) {
-  html[data-fs="lg"] { font-size: 112.5%; }
+  html[data-lets-fs="lg"], html[data-fs="lg"] { font-size: 112.5%; }
   html[data-fs="sm"] { font-size: 93.75%; }
 }
 /* LDS 계열은 토큰도 함께 키운다(px 로 고정된 서비스 보정) */
