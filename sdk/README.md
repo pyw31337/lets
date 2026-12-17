@@ -26,6 +26,21 @@
 
 폰트 파일은 토큰 파일이 불러오지 않는다. Pretendard Variable을 `<link>` 또는 자체 호스팅으로 서비스가 로드한다(CDN `@import` 금지 — 렌더 차단).
 
+## 되돌리기 토스트
+
+`LetsAuth.undoToast(message, onUndo, options?)`는 하단 토스트를 1개만 재사용한다. 기본 10초 동안 남은 초와 진행 바를 보이고, hover·포커스 중에는 카운트를 멈췄다가 벗어나면 남은 시간부터 재개한다. 새 토스트가 오면 이전 토스트를 교체한다.
+
+```js
+LetsAuth.undoToast('항목을 삭제했어요.', () => restoreItem(), {
+  onExpire: () => commitDelete(),
+});
+```
+
+- **되돌리기**를 누르면 `onUndo`가 한 번 호출된다.
+- 만료·닫기·교체 시에는 `onExpire`가 한 번 호출되므로 확정 작업은 여기에 둔다.
+- 반환 핸들의 `dismiss()`는 `onExpire` 없이 닫고, `pause()`·`resume()`·`remaining`·`paused`·`result`로 상태를 제어·확인할 수 있다.
+- `options.duration`(ms)·`options.actionLabel`로 바꿀 수 있으나 기본값은 10초·`되돌리기`다. 별칭은 `LetsAuth.toastUndo`다.
+
 ## 규칙 요약
 
 - **토큰만 쓴다.** font-size, margin/padding/gap, border-radius, 색상은 토큰 변수로만 선언한다. px 직접 기입은 1px 보더와 미디어쿼리 브레이크포인트만 허용.
