@@ -33,7 +33,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261217a';
+  const VERSION = '20261217b';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -793,15 +793,155 @@
   }
   A.fmtTime = fmtTime;
 
-  function toast(msg) {
-    let el = document.querySelector('.lauth-toast');
-    if (!el) { el = document.createElement('div'); el.className = 'lauth-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  /* 하단 토스트(1개) — undoToast는 기본 10초 카운트·진행 바를 보이고 hover·포커스 중 멈춘다. */
+const UNDO_TOAST_MS = 10000;
+let undoToastState = null;
+function isUndoToastPaused(state) { return !!(state.hover || state.focus || state.manualPause); }
+function callUndoToast(fn, outcome) {
+  if (typeof fn !== 'function') return;
+  try { fn(outcome); } catch (e) { console.error(e); }
+}
+function finishUndoToast(state, outcome) {
+  if (!state || state.settled) return false;
+  state.settled = true;
+  clearInterval(state.timer);
+  if (undoToastState === state) undoToastState = null;
+  state.el.classList.remove('on', 'is-paused');
+  state.el.removeAttribute('data-paused');
+  state.resolve(outcome);
+  if (outcome === 'undo') callUndoToast(state.onUndo, outcome);
+  else if (outcome !== 'dismiss') callUndoToast(state.onExpire, outcome);
+  callUndoToast(state.onDismiss, outcome);
+  return true;
+}
+function renderUndoToast(state) {
+  const sec = Math.max(0, Math.ceil(state.remaining / 1000));
+  const paused = isUndoToastPaused(state);
+  state.countEl.textContent = sec + '초';
+  state.barEl.style.width = (state.duration ? (state.remaining / state.duration) * 100 : 0) + '%';
+  state.progressEl.setAttribute('aria-valuenow', String(sec));
+  state.progressEl.setAttribute('aria-valuetext', sec + '초 남음');
+  state.el.classList.toggle('is-paused', paused);
+  if (paused) state.el.setAttribute('data-paused', 'true');
+  else state.el.removeAttribute('data-paused');
+}
+function tickUndoToast(state) {
+  if (state.settled || isUndoToastPaused(state)) return;
+  state.remaining = Math.max(0, state.deadline - Date.now());
+  renderUndoToast(state);
+  if (state.remaining <= 0) finishUndoToast(state, 'expire');
+}
+function startUndoToast(state) {
+  clearInterval(state.timer);
+  renderUndoToast(state);
+  if (state.settled || isUndoToastPaused(state)) return;
+  state.deadline = Date.now() + state.remaining;
+  state.timer = setInterval(function () { tickUndoToast(state); }, 100);
+}
+function setUndoToastPaused(state, key, on) {
+  if (!state || state.settled || state[key] === on) return;
+  if (on && !isUndoToastPaused(state)) state.remaining = Math.max(0, state.deadline - Date.now());
+  state[key] = on;
+  if (isUndoToastPaused(state)) { clearInterval(state.timer); renderUndoToast(state); }
+  else startUndoToast(state);
+}
+function toastEl() {
+  let el = document.querySelector('.lauth-toast');
+  if (!el) { el = document.createElement('div'); el.className = 'lauth-toast'; document.body.appendChild(el); }
+  if (!el.dataset.undoBound) {
+    el.dataset.undoBound = '1';
+    el.addEventListener('mouseenter', function () { setUndoToastPaused(undoToastState, 'hover', true); });
+    el.addEventListener('mouseleave', function () { setUndoToastPaused(undoToastState, 'hover', false); });
+    el.addEventListener('focusin', function () { setUndoToastPaused(undoToastState, 'focus', true); });
+    el.addEventListener('focusout', function (e) { if (!el.contains(e.relatedTarget)) setUndoToastPaused(undoToastState, 'focus', false); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && undoToastState) finishUndoToast(undoToastState, 'close'); });
+  }
+  return el;
+}
+function undoToast(msg, onUndo, opts) {
+  if (msg && typeof msg === 'object') { opts = msg; onUndo = opts.onUndo; msg = opts.message || opts.msg || ''; }
+  if (onUndo && typeof onUndo === 'object') { opts = onUndo; onUndo = opts.onUndo; }
+  opts = opts || {};
+  if (typeof onUndo !== 'function') onUndo = opts.onUndo;
+  const rawDuration = opts.duration != null ? opts.duration : (opts.durationMs != null ? opts.durationMs : UNDO_TOAST_MS);
+  const duration = Number(rawDuration);
+  const safeDuration = Number.isFinite(duration) && duration > 0 ? duration : UNDO_TOAST_MS;
+  if (undoToastState) finishUndoToast(undoToastState, 'replaced');
+  const el = toastEl();
+  clearTimeout(el._t);
+  el.className = 'lauth-toast lauth-undo-toast';
+  el.removeAttribute('role');
+  el.removeAttribute('data-paused');
+  el.textContent = '';
+  const msgEl = document.createElement('span');
+  msgEl.className = 'lauth-undo-msg';
+  msgEl.setAttribute('role', 'status');
+  msgEl.textContent = String(msg || '');
+  const countEl = document.createElement('span');
+  countEl.className = 'lauth-undo-count';
+  countEl.setAttribute('aria-hidden', 'true');
+  const undoBtn = document.createElement('button');
+  undoBtn.type = 'button';
+  undoBtn.className = 'lauth-undo-btn';
+  undoBtn.textContent = opts.actionLabel || opts.undoLabel || '되돌리기';
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'lauth-undo-close';
+  closeBtn.setAttribute('aria-label', opts.closeLabel || '닫기');
+  closeBtn.textContent = '×';
+  const progressEl = document.createElement('span');
+  progressEl.className = 'lauth-undo-progress';
+  progressEl.setAttribute('role', 'progressbar');
+  progressEl.setAttribute('aria-label', '되돌리기까지 남은 시간');
+  progressEl.setAttribute('aria-valuemin', '0');
+  progressEl.setAttribute('aria-valuemax', String(Math.ceil(safeDuration / 1000)));
+  const barEl = document.createElement('span');
+  barEl.className = 'lauth-undo-bar';
+  progressEl.appendChild(barEl);
+  el.append(msgEl, countEl, undoBtn, closeBtn, progressEl);
+  let resolveResult;
+  const result = new Promise(function (resolve) { resolveResult = resolve; });
+  const state = {
+    el: el, countEl: countEl, progressEl: progressEl, barEl: barEl,
+    duration: safeDuration, remaining: safeDuration, deadline: Date.now() + safeDuration,
+    timer: 0, hover: false, focus: false, manualPause: false, settled: false,
+    onUndo: onUndo, onExpire: opts.onExpire, onDismiss: opts.onDismiss, resolve: resolveResult,
+  };
+  undoToastState = state;
+  undoBtn.addEventListener('click', function () { finishUndoToast(state, 'undo'); });
+  closeBtn.addEventListener('click', function () { finishUndoToast(state, 'close'); });
+  state.hover = !!(el.matches && el.matches(':hover'));
+  state.focus = el.contains(document.activeElement);
+  void el.offsetWidth;
+  el.classList.add('on');
+  startUndoToast(state);
+  return {
+    element: el,
+    result: result,
+    dismiss: function () { return finishUndoToast(state, 'dismiss'); },
+    pause: function () { setUndoToastPaused(state, 'manualPause', true); },
+    resume: function () { setUndoToastPaused(state, 'manualPause', false); },
+    get remaining() { return state.settled ? 0 : (isUndoToastPaused(state) ? state.remaining : Math.max(0, state.deadline - Date.now())); },
+    get paused() { return !state.settled && isUndoToastPaused(state); },
+  };
+}
+function toast(msg) {
+    if (undoToastState) finishUndoToast(undoToastState, 'replaced');
+  const el = toastEl();
+    clearTimeout(el._t);
+  el.className = 'lauth-toast';
+  el.removeAttribute('data-paused');
+  el.setAttribute('role', 'status');
     el.textContent = msg;
-    el.classList.add('on');
+    void el.offsetWidth;
+  el.classList.add('on');
     clearTimeout(el._t);
     el._t = setTimeout(() => el.classList.remove('on'), 2600);
   }
   A.toast = toast;
+A.undoToast = undoToast;
+A.toastUndo = undoToast;
+A.undoToastMs = UNDO_TOAST_MS;
 
   /* ------------------------------------------------------------ 상단 바 */
   const BELL = `<button type="button" class="lauth-bell" data-lauth="bell" aria-label="알림" title="알림">${svg('bell')}<span class="lauth-dot" hidden></span></button>`;
