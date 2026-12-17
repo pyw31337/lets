@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-17T08:55:03+00:00",
+ "generated_at": "2026-12-17T15:48:57+00:00",
  "services": [
   {
    "id": "people",
@@ -11,16 +11,16 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-17T03:29:33+00:00",
-   "age_hours": 5.4,
+   "generated_at": "2026-12-17T15:23:09+00:00",
+   "age_hours": 0.4,
    "level": "attn",
-   "high": 0,
+   "high": 1,
    "medium": 2,
    "low": 0,
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 67008,
+     "value": 67012,
      "unit": null
     },
     {
@@ -30,12 +30,12 @@
     },
     {
      "label": "기록 타임라인",
-     "value": 16293,
+     "value": 17018,
      "unit": null
     },
     {
      "label": "직위·정당을 채운 인물",
-     "value": 35928,
+     "value": 35930,
      "unit": null
     },
     {
@@ -57,6 +57,12 @@
    },
    "issues": [
     {
+     "severity": "high",
+     "key": "collect-stage",
+     "title": "수집 단계가 정상이 아니에요",
+     "detail": "마지막 수집 상태: degraded"
+    },
+    {
      "severity": "medium",
      "key": "positions-coverage",
      "title": "상위 인물의 직위 이력 수집이 진행 중이에요",
@@ -72,13 +78,13 @@
    "pipeline": {
     "last_success_at": "2026-12-17T10:40:18.958914+09:00",
     "stages": {
-     "collect": "success",
+     "collect": "degraded",
      "analyze": "observed",
      "quality": "recorded",
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 280812358
+   "storage_bytes": 283798800
   },
   {
    "id": "asset",
@@ -89,8 +95,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-17T08:48:03+00:00",
-   "age_hours": 0.1,
+   "generated_at": "2026-12-17T13:18:52+00:00",
+   "age_hours": 2.5,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -103,12 +109,12 @@
     },
     {
      "label": "상장사 재무",
-     "value": 2591,
+     "value": 2598,
      "unit": "곳"
     },
     {
      "label": "임원·대량보유 보고",
-     "value": 946,
+     "value": 948,
      "unit": "건"
     },
     {
@@ -138,7 +144,7 @@
      "severity": "medium",
      "key": "stale-ethics",
      "title": "퇴직공직자 취업심사 갱신이 늦어요",
-     "detail": "마지막 커밋 197시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 201시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "low",
@@ -148,7 +154,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-17T03:01:21.734681+00:00",
+    "last_success_at": "2026-12-17T12:52:55.154949+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -157,7 +163,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 189680151
+   "storage_bytes": 190574978
   },
   {
    "id": "law",
@@ -168,8 +174,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-17T05:51:04+00:00",
-   "age_hours": 3.1,
+   "generated_at": "2026-12-17T13:01:57+00:00",
+   "age_hours": 2.8,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -217,7 +223,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 392489111
+   "storage_bytes": 392494452
   },
   {
    "id": "insu",
@@ -228,8 +234,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-17T05:49:02+00:00",
-   "age_hours": 3.1,
+   "generated_at": "2026-12-17T12:59:16+00:00",
+   "age_hours": 2.8,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -272,7 +278,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 235490410
+   "storage_bytes": 235544592
   },
   {
    "id": "art",
@@ -284,7 +290,7 @@
    "error": null,
    "schema": "lets_art_admin_status_v1",
    "generated_at": "2026-12-17T07:19:05+00:00",
-   "age_hours": 1.6,
+   "age_hours": 8.5,
    "level": "attention",
    "high": 1,
    "medium": 3,
@@ -363,8 +369,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-17T05:30:54+00:00",
-   "age_hours": 3.4,
+   "generated_at": "2026-12-17T14:00:34+00:00",
+   "age_hours": 1.8,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -407,11 +413,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 340시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 349시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-17T05:30:33.790274+00:00",
+    "last_success_at": "2026-12-17T14:00:14.887010+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -432,7 +438,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-13T04:51:19+00:00",
-   "age_hours": 100.1,
+   "age_hours": 107.0,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -499,8 +505,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-17T05:49:53+00:00",
-   "age_hours": 3.1,
+   "generated_at": "2026-12-17T12:59:51+00:00",
+   "age_hours": 2.8,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -543,7 +549,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 41098257
+   "storage_bytes": 41112014
   },
   {
    "id": "pick",
@@ -554,8 +560,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-17T05:57:20+00:00",
-   "age_hours": 3.0,
+   "generated_at": "2026-12-17T13:12:55+00:00",
+   "age_hours": 2.6,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -588,7 +594,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 341시간 전"
+     "detail": "마지막 관측 349시간 전"
     }
    ],
    "pipeline": {
@@ -600,7 +606,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 12995278
+   "storage_bytes": 12995411
   },
   {
    "id": "culture",
@@ -612,7 +618,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-17T00:05:20+00:00",
-   "age_hours": 8.8,
+   "age_hours": 15.7,
    "level": "attn",
    "high": 0,
    "medium": 4,
@@ -718,7 +724,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-17T07:24:45+00:00",
-   "age_hours": 1.5,
+   "age_hours": 8.4,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -809,7 +815,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-17T00:21:23+00:00",
-   "age_hours": 8.6,
+   "age_hours": 15.5,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -916,6 +922,6 @@
   "with_status": 12,
   "without_status": 3,
   "attention": 9,
-  "high": 5
+  "high": 6
  }
 }
