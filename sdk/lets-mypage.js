@@ -344,7 +344,7 @@
     const stats = host.querySelector('.mp-stats');
     if (stats) stats.outerHTML = statsBody();
     const tabs = host.querySelector('.mp-tabs');
-    if (tabs) { tabs.outerHTML = tabsBody(); bindTabs();      bindSettings(); }
+    if (tabs) { tabs.outerHTML = tabsBody(); bindTabs();      }
   }
 
   /* 서비스 고유 블록 — 그 서비스의 API 만 쓴다 */
