@@ -995,6 +995,25 @@ el.insertAdjacentHTML('beforeend', LetsDailyChart.spark(points, { width: 84, uni
 - 첫 화면(스크롤 전)에서 **본문이 아닌 안내 문장이 0줄**인지 센다. 남은 줄은 §20 수치·오류·빈 상태뿐이어야 한다.
 - 390px·1440px에서 ⓘ를 눌렀을 때 툴팁이 화면 밖으로 나가지 않고, 가로 스크롤이 생기지 않는지 확인한다.
 
+### 21.4 세로 정렬 — ⓘ는 늘 옆 글자와 가로로 나란히 (2026-12-18 · 절대 규칙)
+
+ⓘ가 제목·라벨의 글자보다 **아래로 처져 보이면 안 된다**. 아이콘 상자의 세로 중앙은 옆 글자의 **글자 잉크 세로 중앙**에 맞춘다.
+
+- 기준 구현은 한 줄이다(서비스별 클래스가 달라도 같은 값).
+
+```css
+.lds-i, .lds-info, .lds-info-icon, .la-info, .lm-info {
+  display: inline-flex; align-items: center; justify-content: center;
+  vertical-align: middle;   /* x-height 중앙 — 글자 크기와 무관하게 같은 자리 */
+  position: relative; top: -2px;  /* 한글·대문자 잉크 중심까지 2px 광학 보정 */
+}
+```
+
+- **`vertical-align: -4px` `-5px` 같은 고정 픽셀 보정 금지**: 글자 크기가 커질수록 어긋나 h1·h2에서만 5~13px 처진다(2026-12-18 렛츠인슈 `담보 보장표` ⓘ 실측 8.5px).
+- **`baseline`(기본값)도 불가**: 작은 글자에서 5px 위로 뜬다. `middle`은 12~32px 전 구간에서 편차 2px 안쪽으로 일정하다.
+- **`transform: translateY()` 대신 `top`**: 툴팁이 `position: fixed`인 부품에서 transform은 containing block을 만들어 위치를 깬다.
+- 검수: 제목·캡션 양쪽에서 아이콘 중심과 글자 중심의 차이를 재어 **0±1px**(12px 이하 캡션 2px 허용)인지 확인한다.
+
 ---
 
 ## 22. 콘텐츠는 덩어리로 묶고, 핵심만 먼저 — 상세는 접는다 (2026-12-11 · 절대 규칙)
