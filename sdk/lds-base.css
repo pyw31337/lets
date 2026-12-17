@@ -70,6 +70,17 @@
 .lds-badge--warn { background: var(--lds-warn-soft); color: var(--lds-warn); }
 .lds-badge--danger { background: var(--lds-danger-soft); color: var(--lds-danger); }
 .lds-badge--mute { background: var(--lds-surface-2); color: var(--lds-muted); }
+/* §28 캡슐 배경은 rounded box로 — 여러 줄 배지·토스트·배너. 한 줄 칩(.lds-chip)만 캡슐 유지. */
+.lds-badge--multiline, .lds-badge[data-multiline] {
+  border-radius: var(--lds-r-box-sm, 10px);
+  white-space: normal; overflow-wrap: break-word; word-break: keep-all;
+  line-height: 1.35; padding: 6px 10px;
+}
+.lds-toast, .lds-banner, .lds-notice, .lds-alert {
+  border-radius: var(--lds-r-box, 16px);
+  white-space: normal; overflow-wrap: break-word; word-break: keep-all;
+  line-height: 1.45;
+}
 
 /* ── 목록 행 ──────────────────────────────────────────────────── */
 .lds-row {

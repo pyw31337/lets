@@ -1198,3 +1198,19 @@ el.insertAdjacentHTML('beforeend', LetsDailyChart.spark(points, { width: 84, uni
 ### 27.2 검수
 화면에서 `\d{4}-\d{2}-\d{2}`, `월 .*일`, `오전|오후`, `toLocaleDateString`·`toLocaleString` 을 검색해 남은 곳이 없는지 센다. 요일이 실제 날짜와 맞는지 임의 3건 대조한다.
 
+---
+
+## 28. 캡슐 배경은 rounded box로 (2026-12-17 · 절대 규칙)
+여러 줄이 될 수 있는 배경에 캡슐(`border-radius: 999px`)을 쓰지 않는다. 줄바꿈된 글자가 양끝 곡선에 끼어 읽히지 않고, 한 줄로 욱여넣으면 말줄임으로 내용이 사라진다.
+
+| 쓰임 | 모양 | 반경 |
+|---|---|---|
+| 토스트·배너 | rounded box, 줄바꿈 허용, 말줄임 금지 | `--lds-radius-box` / `--lds-r-box` 16px |
+| 여러 줄 배지 | rounded box (`.lds-badge--multiline` 또는 `[data-multiline]`) | `--lds-radius-box-sm` / `--lds-r-box-sm` 10px |
+| 한 줄 칩 | 캡슐 유지 | `--lds-radius-pill` / `--lds-r-full` 999px |
+
+- 공통 구현: `css/lets-design-system.css` §28, `sdk/lds-tokens.css`·`sdk/lds-base.css`, 토스트 원본 `sdk/lets-auth.css`(`.lauth-toast`), 배너 `css/lds-motion.css`(`.lds-banner`).
+- 배너는 전폭 띠로 붙이지 않고 여백을 둔 rounded box로 둔다.
+- 검수: 토스트·배너·배지에 긴 문장을 넣어 두 줄 이상에서 양끝이 곡선에 닿지 않고, 한 줄 칩은 캡슐 그대로인지 확인한다.
+
+

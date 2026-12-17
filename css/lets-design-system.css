@@ -366,3 +366,38 @@ h1, h2, h3, h4, p, span, div, td, th, button, pre, code {
   box-sizing: border-box;
 }
 :where(.lds-chip, .lds-badge, .chip, .badge) { font-variant-numeric: tabular-nums; }
+
+/* ============================================================================
+   LDS §28 — 캡슐 배경은 rounded box로 (2026-12-17 · docs/DESIGN_SYSTEM.md §28)
+   여러 줄이 될 수 있는 배경(토스트·배너·여러 줄 배지)은 캡슐(999px)을 쓰지
+   않는다. 줄바꿈된 글자가 양끝 곡선에 끼어 읽히지 않기 때문이다.
+   · 토스트·배너: --lds-radius-box(16px), 줄바꿈 허용, 말줄임 금지
+   · 여러 줄 배지: .lds-badge--multiline / [data-multiline] → 10px
+   · 한 줄 칩만 캡슐 유지: --lds-radius-pill(999px)
+   ========================================================================== */
+:root {
+  --lds-radius-box: 16px;
+  --lds-radius-box-sm: 10px;
+  --lds-radius-pill: 999px;
+}
+.lds-toast, .lets-toast, .lauth-toast,
+.lds-banner, .lds-notice, .lds-alert {
+  border-radius: var(--lds-radius-box);
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  line-height: 1.45;
+}
+.lds-badge--multiline, .badge--multiline, .chip--multiline, .pill--multiline,
+.lds-badge[data-multiline], .badge[data-multiline] {
+  border-radius: var(--lds-radius-box-sm);
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  line-height: 1.35;
+  padding: 6px 10px;
+}
+.lds-chip, .chip, .lds-chipbar__toggle {
+  border-radius: var(--lds-radius-pill);
+}
+
