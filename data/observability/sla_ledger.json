@@ -1,14 +1,38 @@
 {
   "schema": "lets_sla_ledger_v1",
   "wave": 0,
-  "generated_at": "2026-12-16T22:13:27.914537+00:00",
+  "generated_at": "2026-12-17T01:41:57.520936+00:00",
   "alerts": {
-    "enabled": false,
-    "mode": "dry-run"
+    "enabled": true,
+    "mode": "live",
+    "channel": "github-issue"
   },
-  "alerts_enabled": false,
-  "dry_run": true,
-  "source_pulse_generated_at": "2026-12-17T07:13:24.954369+09:00",
+  "alerts_enabled": true,
+  "dry_run": false,
+  "source_pulse_generated_at": "2026-12-17T10:41:54.179384+09:00",
+  "ledger_watch": {
+    "status": "ok",
+    "reasons": [],
+    "previous_generated_at": "2026-12-16T22:13:27.914537+00:00",
+    "previous_age_hours": 3.475,
+    "source_generated_at": "2026-12-17T10:41:54.179384+09:00",
+    "source_age_hours": 0.001,
+    "source_unchanged": false,
+    "warn_age_hours": 6,
+    "critical_age_hours": 24,
+    "alert": {
+      "from": null,
+      "to": "ok",
+      "changed": false,
+      "escalated": false,
+      "recovered": false,
+      "alerts_enabled": true,
+      "dry_run": false,
+      "would_notify": false,
+      "should_alert": false,
+      "action": "none"
+    }
+  },
   "summary": {
     "ok": 20,
     "suppressed": 0,
@@ -16,7 +40,11 @@
     "warn": 0,
     "critical": 1,
     "total": 21,
-    "would_notify": 1
+    "would_notify": 0,
+    "should_alert": 0,
+    "sources_total": 0,
+    "sources_stale": 0,
+    "ledger_status": "ok"
   },
   "entries": [
     {
@@ -54,8 +82,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.118200+00:00",
-          "latency_ms": 203,
+          "checked_at": "2026-12-17T01:41:57.683280+00:00",
+          "latency_ms": 162,
           "error": null
         },
         "live": {
@@ -65,19 +93,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.263160+00:00",
-          "latency_ms": 145,
+          "checked_at": "2026-12-17T01:41:57.819292+00:00",
+          "latency_ms": 136,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -90,9 +128,9 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 0.281,
-        "run": 0.234,
-        "publish": 0.273,
+        "data": 0.108,
+        "run": 0.05,
+        "publish": 0.091,
         "probe": -0.0
       },
       "age_states": {
@@ -118,8 +156,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:27.983724+00:00",
-          "latency_ms": 68,
+          "checked_at": "2026-12-17T01:41:57.561704+00:00",
+          "latency_ms": 40,
           "error": null
         },
         "live": {
@@ -129,19 +167,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.124367+00:00",
-          "latency_ms": 141,
+          "checked_at": "2026-12-17T01:41:57.665261+00:00",
+          "latency_ms": 104,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -154,8 +202,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 0.038,
-        "run": 0.035,
+        "data": 1.61,
+        "run": 1.59,
         "publish": null,
         "probe": -0.0
       },
@@ -182,8 +230,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:27.992999+00:00",
-          "latency_ms": 77,
+          "checked_at": "2026-12-17T01:41:57.565470+00:00",
+          "latency_ms": 43,
           "error": null
         },
         "live": {
@@ -193,19 +241,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.144298+00:00",
-          "latency_ms": 151,
+          "checked_at": "2026-12-17T01:41:57.769619+00:00",
+          "latency_ms": 204,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -218,8 +276,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 1.09,
-        "run": 1.09,
+        "data": 4.565,
+        "run": 4.565,
         "publish": null,
         "probe": -0.0
       },
@@ -246,8 +304,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:27.987261+00:00",
-          "latency_ms": 71,
+          "checked_at": "2026-12-17T01:41:57.577274+00:00",
+          "latency_ms": 55,
           "error": null
         },
         "live": {
@@ -257,19 +315,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.198817+00:00",
-          "latency_ms": 211,
+          "checked_at": "2026-12-17T01:41:57.754363+00:00",
+          "latency_ms": 177,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -282,8 +350,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 333.188,
-        "run": 0.806,
+        "data": 336.663,
+        "run": 0.343,
         "publish": null,
         "probe": -0.0
       },
@@ -310,8 +378,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:27.991148+00:00",
-          "latency_ms": 75,
+          "checked_at": "2026-12-17T01:41:57.562725+00:00",
+          "latency_ms": 40,
           "error": null
         },
         "live": {
@@ -321,19 +389,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.199896+00:00",
-          "latency_ms": 209,
+          "checked_at": "2026-12-17T01:41:57.699311+00:00",
+          "latency_ms": 137,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -346,8 +424,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 2.08,
-        "run": 2.057,
+        "data": 5.555,
+        "run": 1.38,
         "publish": null,
         "probe": -0.0
       },
@@ -374,8 +452,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:27.986140+00:00",
-          "latency_ms": 70,
+          "checked_at": "2026-12-17T01:41:57.557662+00:00",
+          "latency_ms": 35,
           "error": null
         },
         "live": {
@@ -385,19 +463,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.136616+00:00",
-          "latency_ms": 150,
+          "checked_at": "2026-12-17T01:41:57.670857+00:00",
+          "latency_ms": 113,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -410,8 +498,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 13.433,
-        "run": 0.506,
+        "data": 1.121,
+        "run": 0.349,
         "publish": null,
         "probe": -0.0
       },
@@ -438,8 +526,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:27.985023+00:00",
-          "latency_ms": 69,
+          "checked_at": "2026-12-17T01:41:57.560744+00:00",
+          "latency_ms": 38,
           "error": null
         },
         "live": {
@@ -449,19 +537,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.112899+00:00",
-          "latency_ms": 128,
+          "checked_at": "2026-12-17T01:41:57.672206+00:00",
+          "latency_ms": 111,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -474,8 +572,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 12.87,
-        "run": 0.065,
+        "data": 16.345,
+        "run": 0.088,
         "publish": null,
         "probe": -0.0
       },
@@ -502,8 +600,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:27.990087+00:00",
-          "latency_ms": 73,
+          "checked_at": "2026-12-17T01:41:57.560261+00:00",
+          "latency_ms": 34,
           "error": null
         },
         "live": {
@@ -513,19 +611,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.132676+00:00",
-          "latency_ms": 143,
+          "checked_at": "2026-12-17T01:41:57.715571+00:00",
+          "latency_ms": 155,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -540,8 +648,8 @@
         "data_age_critical"
       ],
       "ages_hours": {
-        "data": 15.757,
-        "run": 0.212,
+        "data": 19.232,
+        "run": 0.055,
         "publish": null,
         "probe": -0.0
       },
@@ -568,8 +676,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.174009+00:00",
-          "latency_ms": 61,
+          "checked_at": "2026-12-17T01:41:57.697759+00:00",
+          "latency_ms": 32,
           "error": null
         },
         "live": {
@@ -579,22 +687,32 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.311468+00:00",
-          "latency_ms": 137,
+          "checked_at": "2026-12-17T01:41:57.842927+00:00",
+          "latency_ms": 145,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
-        "from": "warn",
+        "from": "critical",
         "to": "critical",
-        "changed": true,
-        "escalated": true,
+        "changed": false,
+        "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
-        "would_notify": true,
+        "alerts_enabled": true,
+        "dry_run": false,
+        "would_notify": false,
         "should_alert": false,
-        "action": "would_notify"
+        "action": "none"
       }
     },
     {
@@ -604,8 +722,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 13.483,
-        "run": 13.481,
+        "data": 1.279,
+        "run": 1.277,
         "publish": null,
         "probe": -0.0
       },
@@ -632,8 +750,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.184169+00:00",
-          "latency_ms": 60,
+          "checked_at": "2026-12-17T01:41:57.701094+00:00",
+          "latency_ms": 30,
           "error": null
         },
         "live": {
@@ -643,19 +761,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.324688+00:00",
-          "latency_ms": 140,
+          "checked_at": "2026-12-17T01:41:57.843974+00:00",
+          "latency_ms": 143,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -668,8 +796,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 13.506,
-        "run": 0.728,
+        "data": 1.343,
+        "run": 0.516,
         "publish": null,
         "probe": -0.0
       },
@@ -696,8 +824,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.195094+00:00",
-          "latency_ms": 62,
+          "checked_at": "2026-12-17T01:41:57.703887+00:00",
+          "latency_ms": 32,
           "error": null
         },
         "live": {
@@ -707,19 +835,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.336598+00:00",
-          "latency_ms": 141,
+          "checked_at": "2026-12-17T01:41:57.824971+00:00",
+          "latency_ms": 121,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -732,8 +870,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 12.068,
-        "run": 0.804,
+        "data": 15.543,
+        "run": 0.359,
         "publish": null,
         "probe": -0.0
       },
@@ -760,8 +898,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.196916+00:00",
-          "latency_ms": 60,
+          "checked_at": "2026-12-17T01:41:57.737177+00:00",
+          "latency_ms": 38,
           "error": null
         },
         "live": {
@@ -771,19 +909,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.312305+00:00",
-          "latency_ms": 115,
+          "checked_at": "2026-12-17T01:41:57.853568+00:00",
+          "latency_ms": 116,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -796,8 +944,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 0.041,
-        "run": 0.03,
+        "data": 1.95,
+        "run": 0.078,
         "publish": null,
         "probe": -0.0
       },
@@ -824,8 +972,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.206683+00:00",
-          "latency_ms": 62,
+          "checked_at": "2026-12-17T01:41:57.755246+00:00",
+          "latency_ms": 40,
           "error": null
         },
         "live": {
@@ -835,19 +983,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.354103+00:00",
-          "latency_ms": 147,
+          "checked_at": "2026-12-17T01:41:57.877344+00:00",
+          "latency_ms": 122,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -860,8 +1018,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 3.109,
-        "run": 0.112,
+        "data": 0.507,
+        "run": 0.018,
         "publish": null,
         "probe": -0.0
       },
@@ -888,8 +1046,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.266858+00:00",
-          "latency_ms": 68,
+          "checked_at": "2026-12-17T01:41:57.785833+00:00",
+          "latency_ms": 31,
           "error": null
         },
         "live": {
@@ -899,19 +1057,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.384768+00:00",
-          "latency_ms": 118,
+          "checked_at": "2026-12-17T01:41:57.908002+00:00",
+          "latency_ms": 122,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -924,8 +1092,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 1.238,
-        "run": 0.077,
+        "data": 4.713,
+        "run": 0.327,
         "publish": null,
         "probe": -0.0
       },
@@ -952,8 +1120,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.265727+00:00",
-          "latency_ms": 66,
+          "checked_at": "2026-12-17T01:41:57.801961+00:00",
+          "latency_ms": 32,
           "error": null
         },
         "live": {
@@ -963,19 +1131,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.385679+00:00",
-          "latency_ms": 120,
+          "checked_at": "2026-12-17T01:41:58.019951+00:00",
+          "latency_ms": 218,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -988,8 +1166,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 28.221,
-        "run": 0.03,
+        "data": 31.696,
+        "run": 0.029,
         "publish": null,
         "probe": -0.0
       },
@@ -1016,8 +1194,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.323896+00:00",
-          "latency_ms": 61,
+          "checked_at": "2026-12-17T01:41:57.848018+00:00",
+          "latency_ms": 29,
           "error": null
         },
         "live": {
@@ -1027,19 +1205,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.495700+00:00",
-          "latency_ms": 172,
+          "checked_at": "2026-12-17T01:41:57.979470+00:00",
+          "latency_ms": 131,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -1052,8 +1240,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 1.098,
-        "run": 0.679,
+        "data": 4.573,
+        "run": 4.153,
         "publish": null,
         "probe": -0.0
       },
@@ -1080,8 +1268,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.376197+00:00",
-          "latency_ms": 65,
+          "checked_at": "2026-12-17T01:41:57.855111+00:00",
+          "latency_ms": 30,
           "error": null
         },
         "live": {
@@ -1091,19 +1279,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.508900+00:00",
-          "latency_ms": 133,
+          "checked_at": "2026-12-17T01:41:58.011475+00:00",
+          "latency_ms": 156,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -1116,8 +1314,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 4.646,
-        "run": 4.646,
+        "data": 1.088,
+        "run": 1.088,
         "publish": null,
         "probe": -0.0
       },
@@ -1144,8 +1342,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.436361+00:00",
-          "latency_ms": 124,
+          "checked_at": "2026-12-17T01:41:57.961755+00:00",
+          "latency_ms": 119,
           "error": null
         },
         "live": {
@@ -1155,18 +1353,28 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-16T22:13:28.436379+00:00",
+          "checked_at": "2026-12-17T01:41:57.961770+00:00",
           "error": "not_configured"
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -1179,8 +1387,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 6.831,
-        "run": 6.831,
+        "data": 10.306,
+        "run": 10.306,
         "publish": null,
         "probe": -0.0
       },
@@ -1207,7 +1415,7 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-16T22:13:28.324726+00:00",
+          "checked_at": "2026-12-17T01:41:57.844042+00:00",
           "error": "not_configured"
         },
         "live": {
@@ -1217,19 +1425,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.485346+00:00",
-          "latency_ms": 161,
+          "checked_at": "2026-12-17T01:41:57.977001+00:00",
+          "latency_ms": 133,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -1242,8 +1460,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 181.873,
-        "run": 181.873,
+        "data": 185.348,
+        "run": 185.348,
         "publish": null,
         "probe": -0.0
       },
@@ -1270,7 +1488,7 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-16T22:13:28.336634+00:00",
+          "checked_at": "2026-12-17T01:41:57.853604+00:00",
           "error": "not_configured"
         },
         "live": {
@@ -1280,19 +1498,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.469825+00:00",
-          "latency_ms": 133,
+          "checked_at": "2026-12-17T01:41:57.992313+00:00",
+          "latency_ms": 139,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
@@ -1305,8 +1533,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 4.776,
-        "run": 4.776,
+        "data": 1.333,
+        "run": 1.333,
         "publish": null,
         "probe": -0.0
       },
@@ -1333,7 +1561,7 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-16T22:13:28.354147+00:00",
+          "checked_at": "2026-12-17T01:41:57.877380+00:00",
           "error": "not_configured"
         },
         "live": {
@@ -1343,19 +1571,29 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-16T22:13:28.550627+00:00",
-          "latency_ms": 196,
+          "checked_at": "2026-12-17T01:41:58.033409+00:00",
+          "latency_ms": 156,
           "error": null
         }
       },
+      "sources": [],
+      "source_summary": {
+        "ok": 0,
+        "suppressed": 0,
+        "unknown": 0,
+        "warn": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "source_status": null,
       "alert": {
         "from": "ok",
         "to": "ok",
         "changed": false,
         "escalated": false,
         "recovered": false,
-        "alerts_enabled": false,
-        "dry_run": true,
+        "alerts_enabled": true,
+        "dry_run": false,
         "would_notify": false,
         "should_alert": false,
         "action": "none"
