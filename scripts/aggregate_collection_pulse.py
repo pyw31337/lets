@@ -123,6 +123,9 @@ def main() -> int:
     ]
     today, yesterday = dates[-1], dates[-2]
     today_count, yesterday_count = volume_by_day.get(today), volume_by_day.get(yesterday)
+    # 부분 보고 합계를 전체처럼 보이지 않게 보고 서비스 목록을 함께 남긴다.
+    today_reporting = sorted(sid for sid, days in service_volume_by_day.items() if today in days)
+    yesterday_reporting = sorted(sid for sid, days in service_volume_by_day.items() if yesterday in days)
     weekly, prior_week, weekly_delta, comparable_services = completed_week_comparison(service_volume_by_day, dates[:-1])
 
     services = live.get("services", [])
@@ -186,6 +189,11 @@ def main() -> int:
             "volume_evidence": "observed" if today_count is not None else "not_connected",
             "today_collected": int(today_count) if today_count is not None else None,
             "yesterday_collected": int(yesterday_count) if yesterday_count is not None else None,
+            "volume_coverage": "not_connected" if today_count is None else ("full" if len(today_reporting) >= len(services) else "partial"),
+            "today_reporting_services": today_reporting,
+            "today_reporting_count": len(today_reporting),
+            "yesterday_reporting_services": yesterday_reporting,
+            "yesterday_reporting_count": len(yesterday_reporting),
             "delta_pct": None, "week_current": weekly, "week_previous": prior_week,
             "week_delta_pct": weekly_delta, "week_comparable_services": comparable_services,
             "collectors_healthy": sum(service.get("status") == "healthy" for service in services),

@@ -68,11 +68,40 @@ class JudgeTest(unittest.TestCase):
         self.assertTrue(recovery["recovered"])
         self.assertEqual(recovery["action"], "would_notify_recovery")
 
-    def test_registry_has_21_entries_and_alerts_disabled(self):
+    def test_registry_has_21_entries_and_alerts_enabled(self):
         registry = json.loads((ROOT / "config" / "sla_registry.json").read_text(encoding="utf-8"))
         self.assertEqual(len(registry["entries"]), 21)
         self.assertEqual(len({e["id"] for e in registry["entries"]}), 21)
-        self.assertIs(registry["alerts"]["enabled"], False)
+        self.assertIs(registry["alerts"]["enabled"], True)
+        self.assertEqual(registry["alerts"]["mode"], "live")
+
+
+class MonitoringTest(unittest.TestCase):
+    def test_stale_source_escalates_fresh_aggregate(self):
+        result = judge.judge_entry(ENTRY, {"data_at": iso(1), "sources": [{"id": "a", "data_at": iso(1)}, {"id": "b", "data_at": iso(50)}]}, NOW, "ok", True)
+        self.assertEqual(result["status"], "warn")
+        self.assertEqual(result["source_summary"]["total"], 2)
+        self.assertIn("source_age_warn:b", result["reasons"])
+        self.assertTrue(result["alert"]["should_alert"])
+
+    def test_missing_source_timestamp_is_unknown(self):
+        result = judge.judge_sources([{"id": "a"}], NOW, 36, 72)
+        self.assertEqual(result["status"], "unknown")
+        self.assertIn("source_timestamp_missing", result["sources"][0]["reasons"])
+
+    def test_ledger_stagnation_unchanged_source_alerts(self):
+        previous = {"generated_at": iso(30), "source_pulse_generated_at": iso(30)}
+        watch = judge.ledger_stagnation(previous, NOW, source_generated_at=iso(30), previous_state="ok", alerts_enabled=True)
+        self.assertEqual(watch["status"], "critical")
+        self.assertTrue(watch["source_unchanged"])
+        self.assertIn("ledger_source_unchanged", watch["reasons"])
+        self.assertTrue(watch["alert"]["should_alert"])
+
+    def test_ledger_stagnation_fresh_is_ok(self):
+        previous = {"generated_at": iso(1), "source_pulse_generated_at": iso(2)}
+        watch = judge.ledger_stagnation(previous, NOW, source_generated_at=iso(1))
+        self.assertEqual(watch["status"], "ok")
+        self.assertFalse(watch["source_unchanged"])
 
 
 class ProbeTest(unittest.TestCase):

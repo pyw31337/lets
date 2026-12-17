@@ -95,6 +95,32 @@ jobs:
           else
             gh issue create --title "Truth contract attention" --body "$body" || true
           fi
+      - name: Dispatch SLA alerts
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          alerts=$(python -c "import json; d=json.load(open('data/observability/sla_ledger.json')); print(d.get('summary', {}).get('should_alert', 0))" 2>/dev/null || echo 0)
+          if [ "$alerts" -eq 0 ]; then exit 0; fi
+          body=$(python - <<'PY'
+          import json
+          d = json.load(open('data/observability/sla_ledger.json'))
+          rows = ['## SLA 경보', '', f"생성 시각: {d.get('generated_at')}", f"원장 상태: {(d.get('ledger_watch') or {}).get('status')}", '']
+          for e in d.get('entries', []):
+              if (e.get('alert') or {}).get('should_alert'):
+                  rows.append(f"- **{e.get('id')}**: {(e.get('alert') or {}).get('from')} -> {e.get('status')} ({', '.join(e.get('reasons') or [])})")
+          watch = d.get('ledger_watch') or {}
+          if (watch.get('alert') or {}).get('should_alert'):
+              rows.append(f"- **ledger**: {watch.get('status')} ({', '.join(watch.get('reasons') or [])})")
+          print(chr(10).join(rows))
+          PY
+          )
+          issue=$(gh issue list --state open --search 'SLA alert attention in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body "$body"
+          else
+            gh issue create --title "SLA alert attention" --body "$body" || true
+          fi
       - name: Publish changed snapshot
         if: always()
         run: |
