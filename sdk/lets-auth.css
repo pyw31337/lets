@@ -402,6 +402,32 @@ html[data-lets-theme="dark"] .lauth-tneg em { color: #d9a58d; }
   transition: opacity .2s, transform .2s;
 }
 .lauth-toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* 되돌리기 토스트 — 같은 하단 토스트 1개를 재사용, 남은 초·진행 바 표시 */
+.lauth-undo-toast {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-sizing: border-box;
+  width: max-content; min-width: min(320px, calc(100vw - 32px)); max-width: min(560px, calc(100vw - 32px));
+  padding: 8px 8px 16px 16px; border-radius: 16px; white-space: normal; overflow: visible; text-overflow: clip;
+}
+.lauth-undo-toast.on { pointer-events: auto; }
+.lauth-undo-msg { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.lauth-undo-count { flex: 0 0 auto; min-width: 32px; text-align: right; font-size: 12.5px; font-variant-numeric: tabular-nums; opacity: .72; }
+.lauth-undo-btn, .lauth-undo-close {
+  flex: 0 0 auto; min-height: 44px; border: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--lauth-bg) 16%, transparent); color: inherit; font: inherit; cursor: pointer;
+}
+.lauth-undo-btn { padding: 0 12px; font-weight: 750; }
+.lauth-undo-close { width: 44px; padding: 0; font-size: 16px; line-height: 1; }
+.lauth-undo-btn:hover, .lauth-undo-close:hover { background: color-mix(in srgb, var(--lauth-bg) 24%, transparent); }
+.lauth-undo-btn:focus-visible, .lauth-undo-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lauth-undo-progress {
+  position: absolute; left: 16px; right: 16px; bottom: 8px; height: 4px; overflow: hidden; border-radius: 999px;
+  background: color-mix(in srgb, var(--lauth-bg) 24%, transparent);
+}
+.lauth-undo-bar { display: block; height: 100%; width: 100%; border-radius: inherit; background: currentColor; transition: width .1s linear, opacity .2s; }
+.lauth-undo-toast.is-paused .lauth-undo-bar { opacity: .45; }
+@media (prefers-reduced-motion: reduce) {
+  .lauth-toast, .lauth-undo-bar { transition: none; }
+}
 
 /* ───────────────────────── 글자 크기 — 서비스 공통 */
 html[data-lets-fs="lg"] body, html[data-fs="lg"] body { zoom: 1.1; }
