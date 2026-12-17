@@ -33,7 +33,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261213a';
+  const VERSION = '20261217a';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
@@ -148,7 +148,9 @@
        쓰더라도 부딪히지 않는다. 서비스 CSS는 html[data-lets-theme="dark"] 를 읽는다. */
     root.setAttribute('data-lets-theme', dark ? 'dark' : 'light');
     root.setAttribute('data-lets-theme-pref', pref);
-    root.setAttribute('data-fs', A.settings.font_scale || 'md');
+    /* 글자 크기도 같은 이름공간으로 통일한다. 옛 data-fs 는 이미 배포된 서비스 CSS를 위해 함께 쓴다. */
+      root.setAttribute('data-lets-fs', A.settings.font_scale || 'md');
+      root.setAttribute('data-fs', A.settings.font_scale || 'md');
     root.style.colorScheme = dark ? 'dark' : 'light';
     root.classList.toggle('dark', dark);   // .dark 클래스를 쓰는 서비스(컬처플로우 등)와도 맞춘다
     const m = document.querySelector('meta[name="theme-color"]');

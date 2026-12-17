@@ -15,7 +15,16 @@
 */(function () {
   'use strict';
   const A = window.LetsAuth;
-  if (!A) return;
+  if (!A) {
+      /* lets-auth.js 가 defer 로 늦게 오는 페이지에서도 빈 화면이 되지 않게 한 번 다시 불러온다 */
+      const self = document.currentScript && document.currentScript.src;
+      if (self && document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          const s = document.createElement('script'); s.src = self; document.body.appendChild(s);
+        }, { once: true });
+      }
+      return;
+    }
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK = SELF.replace(/\/[^/]*$/, '');
 
@@ -89,12 +98,20 @@
   let host = document.getElementById('lets-mypage');
   if (!host) { host = document.createElement('div'); document.body.appendChild(host); }
   host.className = 'mp';
+  /* 드로어 등 다른 곳에서 바꾼 설정도 본문 설정 섹션에 바로 맞춘다 */
+  document.addEventListener('lets:settings', (e) => {
+    const s = e.detail || {};
+    host.querySelectorAll('[data-mp-seg]').forEach((seg) => {
+      seg.querySelectorAll('[data-mp-v]').forEach((x) =>
+        x.setAttribute('aria-checked', String(s[seg.dataset.mpSeg] === x.dataset.mpV)));
+    });
+  });
 
   /* ---------------------------------------------------------------- 스타일 */
   if (!document.querySelector('link[data-lets-mypage]')) {
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.setAttribute('data-lets-mypage', '');
-    l.href = SDK + '/lets-mypage.css?v=20261211b';
+    l.href = SDK + '/lets-mypage.css?v=20261217a';
     document.head.appendChild(l);
   }
 
@@ -115,8 +132,9 @@
       <div class="mp-guest">
         <p>로그인하면 ${esc(NAME)}에서 누른 <b>좋아요</b>·최근 본·메모·취향과 이 서비스의 알림이 이 화면에 모입니다.</p>
         <button type="button" class="mp-login" data-lauth="login">로그인 · 회원가입</button>
-      </div>
-    </div>`;
+        </div>
+        ${settingsBody()}
+        </div>`;
   }
 
   function headBody() {
@@ -162,7 +180,26 @@
     return `<div class="mp-toolbar"><span data-count></span><span data-tools></span></div>`;
   }
 
-  function accountBody() {
+    /* 설정 — 드로어를 열지 않아도 마이페이지 본문에 직접 노출한다.
+       다크 모드·글자 크기는 LetsAuth 설정(html[data-lets-theme]/[data-lets-fs])을 그대로 쓰고,
+       알림 설정은 이 서비스(APP) 것만 보여 준다. */
+    function settingsBody() {
+      const s = A.settings || {};
+      const seg = (key, label, opts) => `<div class="mp-seg" data-mp-seg="${key}" role="radiogroup" aria-label="${label}">${opts.map(([v, t]) =>
+        `<button type="button" role="radio" data-mp-v="${v}" aria-checked="${s[key] === v}">${t}</button>`).join('')}</div>`;
+      return `<section class="mp-settings" aria-label="설정">
+        <h2>설정</h2>
+        <div class="mp-setrow"><span class="lb">다크 모드</span>
+          ${seg('theme', '다크 모드', [['light', '밝게'], ['dark', '어둡게'], ['system', '시스템']])}</div>
+        <div class="mp-setrow"><span class="lb">글자 크기</span>
+          ${seg('font_scale', '글자 크기', [['sm', '작게'], ['md', '보통'], ['lg', '크게']])}</div>
+        <div class="mp-setrow"><span class="lb">알림 설정</span>
+          <span class="mp-notify" data-mp-notify>${A.token ? '불러오는 중…' : '로그인하면 이 서비스의 알림 수신을 정할 수 있습니다.'}</span></div>
+        <p class="mp-setfine">로그인하면 렛츠의 모든 서비스에서 같은 화면 설정이 적용됩니다.</p>
+      </section>`;
+    }
+
+    function accountBody() {
     const u = A.user || {};
     return `<section class="mp-account">
       <h2>계정</h2>
@@ -177,7 +214,7 @@
   }
 
   function render() {
-    if (!A.token || !A.user) { host.innerHTML = topBar() + guestBody(); return; }
+    if (!A.token || !A.user) { host.innerHTML = topBar() + guestBody(); bindSettings(); return; }
     host.innerHTML = topBar() + `<div class="mp-wrap">
       ${headBody()}
       ${statsBody()}
@@ -186,7 +223,7 @@
       ${tabsBody()}
       ${toolbarBody()}
       <div data-list><div class="mp-load">불러오는 중…</div></div>
-      ${accountBody()}
+      ${settingsBody()}        ${accountBody()}
     </div>`;
     bind();
     loadCounts();
@@ -196,7 +233,7 @@
 
   /* ---------------------------------------------------------------- 이벤트 */
   function bind() {
-    bindTabs();
+    bindTabs();      bindSettings();
     host.querySelectorAll('[data-out]').forEach((b) => b.addEventListener('click', async () => {
       await A.logout(); S.cache = {}; S.counts = null; render();
     }));
@@ -209,7 +246,41 @@
     if (rn) rn.addEventListener('click', () => renameInline());
   }
 
-  function bindTabs() {
+      function bindSettings() {
+      host.querySelectorAll('[data-mp-seg]').forEach((seg) => {
+        seg.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mp-v]');
+          if (!b || !seg.contains(b)) return;
+          seg.querySelectorAll('[data-mp-v]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+          A.setSettings({ [seg.dataset.mpSeg]: b.dataset.mpV });
+          if (A.user) A.toast('설정을 저장했습니다');
+        });
+      });
+      loadNotify();
+    }
+
+    async function loadNotify() {
+      const box = host.querySelector('[data-mp-notify]');
+      if (!box || !A.token) return;
+      try {
+        const prefs = await A.notifyPrefs();
+        if (!host.contains(box)) return;
+        const p = (prefs.apps && prefs.apps[APP]) || prefs.defaults || {};
+        box.innerHTML = `<span>${esc(NAME)}</span>
+          <label><input type="checkbox" data-mp-k="inapp" ${p.inapp ? 'checked' : ''}>앱 안</label>
+          <label><input type="checkbox" data-mp-k="push" ${p.push ? 'checked' : ''}>푸시</label>`;
+        box.querySelectorAll('input[data-mp-k]').forEach((cb) => cb.addEventListener('change', async () => {
+          const patch = {};
+          box.querySelectorAll('input[data-mp-k]').forEach((x) => { patch[x.dataset.mpK] = x.checked; });
+          try { await A.setNotifyPref(APP, patch); A.toast('알림 설정을 저장했습니다'); }
+          catch (e) { cb.checked = !cb.checked; A.toast(e.message || '저장하지 못했습니다'); }
+        }));
+      } catch (e) {
+        if (host.contains(box)) box.textContent = '알림 설정을 불러오지 못했습니다.';
+      }
+    }
+
+    function bindTabs() {
     host.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
       if (S.tab === b.dataset.tab) return;
       S.tab = b.dataset.tab; S.shown = PAGE;
@@ -273,7 +344,7 @@
     const stats = host.querySelector('.mp-stats');
     if (stats) stats.outerHTML = statsBody();
     const tabs = host.querySelector('.mp-tabs');
-    if (tabs) { tabs.outerHTML = tabsBody(); bindTabs(); }
+    if (tabs) { tabs.outerHTML = tabsBody(); bindTabs();      bindSettings(); }
   }
 
   /* 서비스 고유 블록 — 그 서비스의 API 만 쓴다 */
