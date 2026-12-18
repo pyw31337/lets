@@ -3,7 +3,7 @@
 
 사용:
     python3 tools/lds-rail-audit.py https://pyw31337.github.io/insu/ [더 많은 URL…]
-    python3 tools/lds-rail-audit.py --widths 1440,390 --json out.json URL…
+    python3 tools/lds-rail-audit.py --widths 320,390,1440 --json out.json URL…
 
 재는 것:
   1. 머리말 레일(로고 왼쪽 끝, 머리말 내용 오른쪽 끝) vs 본문 텍스트/카드 좌우 끝
@@ -139,7 +139,7 @@ PROBE = r"""
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("urls", nargs="+")
-    ap.add_argument("--widths", default="1440,390")
+    ap.add_argument("--widths", default="320,390,1440")
     ap.add_argument("--height", type=int, default=900)
     ap.add_argument("--json", default=None)
     ap.add_argument("--wait", type=int, default=2400)

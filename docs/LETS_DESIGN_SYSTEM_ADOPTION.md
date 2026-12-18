@@ -28,7 +28,7 @@ tokens and primitives. Service-specific exceptions are documented locally before
 
 ## Release checklist
 
-Before a service merge, verify at 320, 375, 768, 1024, and 1440px: no page-level
+Mobile work is based on 320px (LDS §31): design and implement at 320px first. Before a service merge, verify at 320, 375, 768, 1024, and 1440px: no page-level
 horizontal overflow, 4→2→1 responsive stacking, keyboard focus, 44px minimum targets,
 WCAG AA contrast, reduced-motion behavior, safe-area padding, manifest/service-worker,
 notification settings, and OG/favicon/app icons. Run `git diff --check` and record the

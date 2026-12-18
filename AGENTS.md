@@ -96,3 +96,8 @@
    - 큐·동기화: `lets/packages/ingest-kit` (`ingest/localdb.py` 로컬 큐, `ingest/sync.py` R2→D1 예산 동기화). 명령 `ingest.py run|sync|import-d1|status`. 상세: `lets/docs/LOCAL_FIRST.md`.
    - 묶음 스풀 패턴: `news/scripts/archive/build.py` (먼저 `pending/` 파일로 저장 → 순서대로 업로드 → 성공분만 삭제, GitHub Actions에서는 `archive-spool` 브랜치에 보존).
 6. **새 수집기·워크플로우를 만들 때**: 위 5개 항목에 맞는지 먼저 점검한다. D1/R2/Supabase에 직접 쓰는 코드를 넣어야 하면 로컬 보존 단계와 예산·재시도 로직을 함께 넣는다. 인계 로그에 "외부 의존 지점"을 적는다.
+
+---
+
+## 모바일은 320px 기준 (LDS §31 — 절대 규칙)
+- 모든 서비스의 모바일 화면은 가로 320px(iPhone SE)을 기준으로 설계·구현·검수한다. 390px에서만 맞추고 320px를 나중에 손보지 않는다. 터치 40px 이상·글자 12px 이상·페이지 가로 넘침 0. 상세: `docs/DESIGN_SYSTEM.md` §31.
