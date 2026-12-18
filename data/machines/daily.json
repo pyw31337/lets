@@ -1,7 +1,7 @@
 {
  "schema": "lets_machine_daily_v1",
- "generated_at": "2026-12-18T07:27:18+09:00",
- "generated_at_kst": "2026-12-18 07:27 KST",
+ "generated_at": "2026-12-19T07:21:22+09:00",
+ "generated_at_kst": "2026-12-19 07:21 KST",
  "window_days": 14,
  "source": {
   "repo": "pyw31337/macmini-workflow-handoff",
@@ -23,15 +23,15 @@
    "os": "macOS 27.2.1 (26B131)",
    "hostname": "bag-yeong-uui-iMac.local",
    "online": true,
-   "status_checked_at": "2026-12-18T07:03:49+09:00",
-   "uptime_hours": 138.2,
+   "status_checked_at": "2026-12-19T07:17:08+09:00",
+   "uptime_hours": 162.4,
    "max_parallel": 2,
    "queue": {
     "pending_for_host": 7,
-    "pending_total": 7
+    "pending_total": 11
    },
    "agents": {
-    "total": 24,
+    "total": 25,
     "failing": 5,
     "items": [
      {
@@ -107,6 +107,10 @@
       "last_exit": 0
      },
      {
+      "label": "com.pyw31337.insu-llm-summary",
+      "last_exit": 0
+     },
+     {
       "label": "com.pyw31337.letsview.playback-addresses",
       "last_exit": 0
      },
@@ -133,8 +137,8 @@
     ]
    },
    "disk": {
-    "free_gb": 203.6,
-    "percent_free": 44.2
+    "free_gb": 190.5,
+    "percent_free": 41.4
    },
    "last_job": null,
    "series": {
@@ -198,8 +202,13 @@
       },
       {
        "date": "2026-12-18",
-       "count": 7,
-       "delta": -10
+       "count": 19,
+       "delta": 2
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": -19
       }
      ]
     },
@@ -263,8 +272,13 @@
       },
       {
        "date": "2026-12-18",
-       "count": 20,
-       "delta": 12.1
+       "count": 95.2,
+       "delta": 87.3
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": -95.2
       }
      ]
     },
@@ -330,36 +344,90 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": -1
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
    },
    "totals": {
-    "jobs": 237,
-    "ok": 218,
+    "jobs": 249,
+    "ok": 230,
     "failed": 15,
     "other": 4,
-    "duration_s": 27299.9,
+    "duration_s": 31816.3,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T07:20:18+09:00"
+    "last_at": "2026-12-18T11:31:06+09:00"
    },
    "days": [
     {
      "date": "2026-12-18",
-     "jobs": 7,
-     "ok": 6,
+     "jobs": 19,
+     "ok": 18,
      "failed": 0,
      "other": 1,
-     "duration_s": 1197.7,
+     "duration_s": 5714.1,
      "services": [
       {
        "id": "insu",
        "label": "렛츠인슈",
-       "jobs": 7,
-       "ok": 6,
+       "jobs": 14,
+       "ok": 13,
        "failed": 0,
-       "duration_s": 1197.7,
+       "duration_s": 5239.9,
        "items": [
+        {
+         "id": "20261218T000741Z-insu-llm-schedule-bff1",
+         "time": "09:08",
+         "note": "insu llm schedule check2",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261217T233659Z-insu-llm-verify-1b7c",
+         "time": "08:56",
+         "note": "insu llm verify schedule",
+         "status": "ok",
+         "duration_s": 1150.5
+        },
+        {
+         "id": "20261217T230835Z-insu-llm-test8-2286",
+         "time": "08:18",
+         "note": "insu llm test8 + schedule",
+         "status": "ok",
+         "duration_s": 538.5
+        },
+        {
+         "id": "20261217T225743Z-insu-llm-final-300d",
+         "time": "08:07",
+         "note": "insu llm final cleanup test7",
+         "status": "ok",
+         "duration_s": 589.2
+        },
+        {
+         "id": "20261217T224350Z-insu-llm-cleanup-1d97",
+         "time": "07:56",
+         "note": "insu llm cleanup+write test6",
+         "status": "ok",
+         "duration_s": 732.0
+        },
+        {
+         "id": "20261217T223042Z-insu-llm-write-0d25",
+         "time": "07:42",
+         "note": "insu llm write test5",
+         "status": "ok",
+         "duration_s": 601.3
+        },
+        {
+         "id": "20261217T222133Z-insu-llm-refresh-9041",
+         "time": "07:29",
+         "note": "insu llm refresh+write test4",
+         "status": "ok",
+         "duration_s": 430.4
+        },
         {
          "id": "20261217T221637Z-insu-llm-write-c1ba",
          "time": "07:20",
@@ -410,9 +478,162 @@
          "duration_s": 0
         }
        ]
+      },
+      {
+       "id": "cart",
+       "label": "렛츠카트",
+       "jobs": 5,
+       "ok": 5,
+       "failed": 0,
+       "duration_s": 474.2,
+       "items": [
+        {
+         "id": "20261218T022959Z-job-5162",
+         "time": "11:31",
+         "note": "렛츠카트 핫딜 썸네일 미러",
+         "status": "ok",
+         "duration_s": 42.2
+        },
+        {
+         "id": "20261218T022725Z-job-7824",
+         "time": "11:28",
+         "note": "핫딜 이미지 다운로드 점검",
+         "status": "ok",
+         "duration_s": 0.9
+        },
+        {
+         "id": "20261218T021159Z-job-bffc",
+         "time": "11:19",
+         "note": "렛츠카트 핫딜 썸네일 백필 2차",
+         "status": "ok",
+         "duration_s": 418.7
+        },
+        {
+         "id": "20261218T020959Z-job-f060",
+         "time": "11:10",
+         "note": "렛츠카트 핫딜 썸네일 백필",
+         "status": "ok",
+         "duration_s": 11.9
+        },
+        {
+         "id": "20261218T020717Z-job-8691",
+         "time": "11:07",
+         "note": "렛츠카트 핫딜 썸네일 소스 점검",
+         "status": "ok",
+         "duration_s": 0.5
+        }
+       ]
       }
      ],
      "items": [
+      {
+       "id": "20261218T022959Z-job-5162",
+       "time": "11:31",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "렛츠카트 핫딜 썸네일 미러",
+       "status": "ok",
+       "duration_s": 42.2
+      },
+      {
+       "id": "20261218T022725Z-job-7824",
+       "time": "11:28",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "핫딜 이미지 다운로드 점검",
+       "status": "ok",
+       "duration_s": 0.9
+      },
+      {
+       "id": "20261218T021159Z-job-bffc",
+       "time": "11:19",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "렛츠카트 핫딜 썸네일 백필 2차",
+       "status": "ok",
+       "duration_s": 418.7
+      },
+      {
+       "id": "20261218T020959Z-job-f060",
+       "time": "11:10",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "렛츠카트 핫딜 썸네일 백필",
+       "status": "ok",
+       "duration_s": 11.9
+      },
+      {
+       "id": "20261218T020717Z-job-8691",
+       "time": "11:07",
+       "service": "cart",
+       "service_label": "렛츠카트",
+       "note": "렛츠카트 핫딜 썸네일 소스 점검",
+       "status": "ok",
+       "duration_s": 0.5
+      },
+      {
+       "id": "20261218T000741Z-insu-llm-schedule-bff1",
+       "time": "09:08",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu llm schedule check2",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261217T233659Z-insu-llm-verify-1b7c",
+       "time": "08:56",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu llm verify schedule",
+       "status": "ok",
+       "duration_s": 1150.5
+      },
+      {
+       "id": "20261217T230835Z-insu-llm-test8-2286",
+       "time": "08:18",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu llm test8 + schedule",
+       "status": "ok",
+       "duration_s": 538.5
+      },
+      {
+       "id": "20261217T225743Z-insu-llm-final-300d",
+       "time": "08:07",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu llm final cleanup test7",
+       "status": "ok",
+       "duration_s": 589.2
+      },
+      {
+       "id": "20261217T224350Z-insu-llm-cleanup-1d97",
+       "time": "07:56",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu llm cleanup+write test6",
+       "status": "ok",
+       "duration_s": 732.0
+      },
+      {
+       "id": "20261217T223042Z-insu-llm-write-0d25",
+       "time": "07:42",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu llm write test5",
+       "status": "ok",
+       "duration_s": 601.3
+      },
+      {
+       "id": "20261217T222133Z-insu-llm-refresh-9041",
+       "time": "07:29",
+       "service": "insu",
+       "service_label": "렛츠인슈",
+       "note": "insu llm refresh+write test4",
+       "status": "ok",
+       "duration_s": 430.4
+      },
       {
        "id": "20261217T221637Z-insu-llm-write-c1ba",
        "time": "07:20",
@@ -4615,12 +4836,12 @@
    "os": "macOS 26.5.1 (25F80)",
    "hostname": "bag-yeong-uui-Macmini.local",
    "online": true,
-   "status_checked_at": "2026-12-18T07:20:03+09:00",
-   "uptime_hours": 358.9,
+   "status_checked_at": "2026-12-19T06:50:53+09:00",
+   "uptime_hours": 382.4,
    "max_parallel": 1,
    "queue": {
-    "pending_for_host": 1,
-    "pending_total": 10
+    "pending_for_host": 4,
+    "pending_total": 11
    },
    "agents": {
     "total": 13,
@@ -4681,8 +4902,8 @@
     ]
    },
    "disk": {
-    "free_gb": 31.9,
-    "percent_free": 6.9
+    "free_gb": 47.7,
+    "percent_free": 10.4
    },
    "last_job": null,
    "series": {
@@ -4746,8 +4967,13 @@
       },
       {
        "date": "2026-12-18",
-       "count": 1,
-       "delta": 1
+       "count": 5,
+       "delta": 5
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": -5
       }
      ]
     },
@@ -4811,8 +5037,13 @@
       },
       {
        "date": "2026-12-18",
+       "count": 18.5,
+       "delta": 18.5
+      },
+      {
+       "date": "2026-12-19",
        "count": 0,
-       "delta": 0
+       "delta": -18.5
       }
      ]
     },
@@ -4878,36 +5109,69 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
    },
    "totals": {
-    "jobs": 153,
-    "ok": 130,
+    "jobs": 157,
+    "ok": 134,
     "failed": 21,
     "other": 2,
-    "duration_s": 48753.7,
+    "duration_s": 49862.6,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T07:09:05+09:00"
+    "last_at": "2026-12-18T10:14:21+09:00"
    },
    "days": [
     {
      "date": "2026-12-18",
-     "jobs": 1,
-     "ok": 1,
+     "jobs": 5,
+     "ok": 5,
      "failed": 0,
      "other": 0,
-     "duration_s": 0.4,
+     "duration_s": 1109.3,
      "services": [
       {
        "id": "ops",
        "label": "운영·진단",
-       "jobs": 1,
-       "ok": 1,
+       "jobs": 5,
+       "ok": 5,
        "failed": 0,
-       "duration_s": 0.4,
+       "duration_s": 1109.3,
        "items": [
+        {
+         "id": "20261218T010700Z-macmini-disk-clean-35c5",
+         "time": "10:14",
+         "note": "맥미니 정리 — Library/Caches·.npm·.cache·Library/Logs 비움, .ollama/Desktop/Documents/Developer 보존",
+         "status": "ok",
+         "duration_s": 403.6
+        },
+        {
+         "id": "20261218T010329Z-macmini-disk-diag2-0efc",
+         "time": "10:06",
+         "note": "맥미니 디스크 증가 원인 진단2 (요약 출력, 읽기 전용)",
+         "status": "ok",
+         "duration_s": 99.2
+        },
+        {
+         "id": "20261218T005742Z-macmini-disk-diag-ea2d",
+         "time": "10:01",
+         "note": "맥미니 디스크 1.4GB/h 감소 원인 진단 — 읽기 전용(df/du/최근 변경 파일/lsof)",
+         "status": "ok",
+         "duration_s": 177.1
+        },
+        {
+         "id": "20261218T003213Z-31-5b3a",
+         "time": "09:40",
+         "note": "디스크 여유 31.2GB(6.8%) 원인 파악 — 읽기 전용 조회(df/du/스냅샷), 삭제 없음",
+         "status": "ok",
+         "duration_s": 429.0
+        },
         {
          "id": "20261217T220749Z-macmini-ollama-probe-5c8c",
          "time": "07:09",
@@ -4919,6 +5183,42 @@
       }
      ],
      "items": [
+      {
+       "id": "20261218T010700Z-macmini-disk-clean-35c5",
+       "time": "10:14",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "맥미니 정리 — Library/Caches·.npm·.cache·Library/Logs 비움, .ollama/Desktop/Documents/Developer 보존",
+       "status": "ok",
+       "duration_s": 403.6
+      },
+      {
+       "id": "20261218T010329Z-macmini-disk-diag2-0efc",
+       "time": "10:06",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "맥미니 디스크 증가 원인 진단2 (요약 출력, 읽기 전용)",
+       "status": "ok",
+       "duration_s": 99.2
+      },
+      {
+       "id": "20261218T005742Z-macmini-disk-diag-ea2d",
+       "time": "10:01",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "맥미니 디스크 1.4GB/h 감소 원인 진단 — 읽기 전용(df/du/최근 변경 파일/lsof)",
+       "status": "ok",
+       "duration_s": 177.1
+      },
+      {
+       "id": "20261218T003213Z-31-5b3a",
+       "time": "09:40",
+       "service": "ops",
+       "service_label": "운영·진단",
+       "note": "디스크 여유 31.2GB(6.8%) 원인 파악 — 읽기 전용 조회(df/du/스냅샷), 삭제 없음",
+       "status": "ok",
+       "duration_s": 429.0
+      },
       {
        "id": "20261217T220749Z-macmini-ollama-probe-5c8c",
        "time": "07:09",
@@ -7696,35 +7996,41 @@
  "days": [
   {
    "date": "2026-12-18",
-   "jobs": 8,
-   "ok": 7,
+   "jobs": 24,
+   "ok": 23,
    "failed": 0,
-   "duration_s": 1198.1,
+   "duration_s": 6823.4,
    "machines": {
     "imac": {
-     "jobs": 7,
-     "ok": 6,
+     "jobs": 19,
+     "ok": 18,
      "failed": 0,
-     "duration_s": 1197.7,
+     "duration_s": 5714.1,
      "services": [
       {
        "id": "insu",
        "label": "렛츠인슈",
-       "jobs": 7,
+       "jobs": 14,
+       "failed": 0
+      },
+      {
+       "id": "cart",
+       "label": "렛츠카트",
+       "jobs": 5,
        "failed": 0
       }
      ]
     },
     "macmini": {
-     "jobs": 1,
-     "ok": 1,
+     "jobs": 5,
+     "ok": 5,
      "failed": 0,
-     "duration_s": 0.4,
+     "duration_s": 1109.3,
      "services": [
       {
        "id": "ops",
        "label": "운영·진단",
-       "jobs": 1,
+       "jobs": 5,
        "failed": 0
       }
      ]
@@ -8306,17 +8612,17 @@
   "insu": {
    "id": "insu",
    "label": "렛츠인슈",
-   "jobs": 82,
-   "ok": 65,
+   "jobs": 89,
+   "ok": 72,
    "failed": 15,
-   "duration_s": 42277.6,
-   "last_at": "2026-12-18T07:20",
+   "duration_s": 46319.8,
+   "last_at": "2026-12-18T09:08",
    "machines": {
     "imac": {
-     "jobs": 15,
-     "ok": 13,
+     "jobs": 22,
+     "ok": 20,
      "failed": 1,
-     "duration_s": 2994.0,
+     "duration_s": 7036.2,
      "days": [
       {
        "date": "2026-12-08",
@@ -8332,12 +8638,75 @@
       },
       {
        "date": "2026-12-18",
-       "jobs": 7,
+       "jobs": 14,
        "failed": 0,
-       "duration_s": 1197.7
+       "duration_s": 5239.9
       }
      ],
      "recent": [
+      {
+       "at": "2026-12-18T09:08",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "insu llm schedule check2",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261218T000741Z-insu-llm-schedule-bff1"
+      },
+      {
+       "at": "2026-12-18T08:56",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "insu llm verify schedule",
+       "status": "ok",
+       "duration_s": 1150.5,
+       "id": "20261217T233659Z-insu-llm-verify-1b7c"
+      },
+      {
+       "at": "2026-12-18T08:18",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "insu llm test8 + schedule",
+       "status": "ok",
+       "duration_s": 538.5,
+       "id": "20261217T230835Z-insu-llm-test8-2286"
+      },
+      {
+       "at": "2026-12-18T08:07",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "insu llm final cleanup test7",
+       "status": "ok",
+       "duration_s": 589.2,
+       "id": "20261217T225743Z-insu-llm-final-300d"
+      },
+      {
+       "at": "2026-12-18T07:56",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "insu llm cleanup+write test6",
+       "status": "ok",
+       "duration_s": 732.0,
+       "id": "20261217T224350Z-insu-llm-cleanup-1d97"
+      },
+      {
+       "at": "2026-12-18T07:42",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "insu llm write test5",
+       "status": "ok",
+       "duration_s": 601.3,
+       "id": "20261217T223042Z-insu-llm-write-0d25"
+      },
+      {
+       "at": "2026-12-18T07:29",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "insu llm refresh+write test4",
+       "status": "ok",
+       "duration_s": 430.4,
+       "id": "20261217T222133Z-insu-llm-refresh-9041"
+      },
       {
        "at": "2026-12-18T07:20",
        "date": "2026-12-18",
@@ -8346,69 +8715,6 @@
        "status": "ok",
        "duration_s": 172.8,
        "id": "20261217T221637Z-insu-llm-write-c1ba"
-      },
-      {
-       "at": "2026-12-18T07:12",
-       "date": "2026-12-18",
-       "machine": "imac",
-       "note": "insu llm test2 timing",
-       "status": "ok",
-       "duration_s": 152.8,
-       "id": "20261217T220838Z-insu-llm-test2-db36"
-      },
-      {
-       "at": "2026-12-18T06:49",
-       "date": "2026-12-18",
-       "machine": "imac",
-       "note": "insu llm probe4 ps",
-       "status": "ok",
-       "duration_s": 0.8,
-       "id": "20261217T213816Z-insu-llm-probe4-09c4"
-      },
-      {
-       "at": "2026-12-18T06:48",
-       "date": "2026-12-18",
-       "machine": "imac",
-       "note": "insu llm model test",
-       "status": "ok",
-       "duration_s": 836.6,
-       "id": "20261217T213340Z-insu-llm-model-d3a6"
-      },
-      {
-       "at": "2026-12-18T06:32",
-       "date": "2026-12-18",
-       "machine": "imac",
-       "note": "insu llm setup probe3",
-       "status": "ok",
-       "duration_s": 22.7,
-       "id": "20261217T213208Z-insu-llm-setup-db31"
-      },
-      {
-       "at": "2026-12-18T06:29",
-       "date": "2026-12-18",
-       "machine": "imac",
-       "note": "insu llm summary probe2",
-       "status": "ok",
-       "duration_s": 12.0,
-       "id": "20261217T212830Z-insu-llm-summary-4840"
-      },
-      {
-       "at": "2026-12-18T06:27",
-       "date": "2026-12-18",
-       "machine": "imac",
-       "note": "(설명 없음)",
-       "status": "rejected",
-       "duration_s": 0,
-       "id": "20261217T212558Z-insu-llm-summary-214f"
-      },
-      {
-       "at": "2026-12-16T11:56",
-       "date": "2026-12-16",
-       "machine": "imac",
-       "note": "보험 카탈로그 주간 수집 등록",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261216T025556Z-job-3e2b"
       }
      ]
     },
@@ -8521,6 +8827,69 @@
    },
    "recent": [
     {
+     "at": "2026-12-18T09:08",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "insu llm schedule check2",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261218T000741Z-insu-llm-schedule-bff1"
+    },
+    {
+     "at": "2026-12-18T08:56",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "insu llm verify schedule",
+     "status": "ok",
+     "duration_s": 1150.5,
+     "id": "20261217T233659Z-insu-llm-verify-1b7c"
+    },
+    {
+     "at": "2026-12-18T08:18",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "insu llm test8 + schedule",
+     "status": "ok",
+     "duration_s": 538.5,
+     "id": "20261217T230835Z-insu-llm-test8-2286"
+    },
+    {
+     "at": "2026-12-18T08:07",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "insu llm final cleanup test7",
+     "status": "ok",
+     "duration_s": 589.2,
+     "id": "20261217T225743Z-insu-llm-final-300d"
+    },
+    {
+     "at": "2026-12-18T07:56",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "insu llm cleanup+write test6",
+     "status": "ok",
+     "duration_s": 732.0,
+     "id": "20261217T224350Z-insu-llm-cleanup-1d97"
+    },
+    {
+     "at": "2026-12-18T07:42",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "insu llm write test5",
+     "status": "ok",
+     "duration_s": 601.3,
+     "id": "20261217T223042Z-insu-llm-write-0d25"
+    },
+    {
+     "at": "2026-12-18T07:29",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "insu llm refresh+write test4",
+     "status": "ok",
+     "duration_s": 430.4,
+     "id": "20261217T222133Z-insu-llm-refresh-9041"
+    },
+    {
      "at": "2026-12-18T07:20",
      "date": "2026-12-18",
      "machine": "imac",
@@ -8591,69 +8960,6 @@
      "status": "ok",
      "duration_s": 0.2,
      "id": "20261216T025556Z-job-3e2b"
-    },
-    {
-     "at": "2026-12-16T11:54",
-     "date": "2026-12-16",
-     "machine": "imac",
-     "note": "보험 카탈로그 푸시 회귀가드 시험",
-     "status": "ok",
-     "duration_s": 1.1,
-     "id": "20261216T025246Z-job-c194"
-    },
-    {
-     "at": "2026-12-16T11:51",
-     "date": "2026-12-16",
-     "machine": "imac",
-     "note": "보험 카탈로그 수집 전후 건수 비교",
-     "status": "ok",
-     "duration_s": 1.1,
-     "id": "20261216T025016Z-job-ac89"
-    },
-    {
-     "at": "2026-12-16T11:34",
-     "date": "2026-12-16",
-     "machine": "macmini",
-     "note": "맥미니 디스크·휴지통·보험 수집기",
-     "status": "ok",
-     "duration_s": 1.8,
-     "id": "20261216T023333Z-job-9159"
-    },
-    {
-     "at": "2026-12-11T11:27",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "insu-hk-publish",
-     "status": "ok",
-     "duration_s": 134.6,
-     "id": "20261210T160100Z-insu-hk-publish-priority-f337"
-    },
-    {
-     "at": "2026-12-11T11:22",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "insu-hk-err-2",
-     "status": "ok",
-     "duration_s": 1237.7,
-     "id": "20261210T160000Z-insu-hk-err2-priority-1960"
-    },
-    {
-     "at": "2026-12-11T11:00",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "insu-hk-err-2",
-     "status": "ok",
-     "duration_s": 1127.0,
-     "id": "20261211T001907Z-insu-hk-err-2-4d77"
-    },
-    {
-     "at": "2026-12-11T10:39",
-     "date": "2026-12-11",
-     "machine": "macmini",
-     "note": "insu-hk-s3b",
-     "status": "ok",
-     "duration_s": 13.6,
-     "id": "20261210T232918Z-insu-hk-s3b-5b8f"
     }
    ],
    "series": {
@@ -8712,8 +9018,13 @@
       },
       {
        "date": "2026-12-18",
-       "count": 7,
-       "delta": 7
+       "count": 14,
+       "delta": 14
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": -14
       }
      ]
     },
@@ -8772,6 +9083,467 @@
       },
       {
        "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      }
+     ]
+    }
+   }
+  },
+  "cart": {
+   "id": "cart",
+   "label": "렛츠카트",
+   "jobs": 28,
+   "ok": 24,
+   "failed": 4,
+   "duration_s": 1430.3,
+   "last_at": "2026-12-18T11:31",
+   "machines": {
+    "imac": {
+     "jobs": 22,
+     "ok": 19,
+     "failed": 3,
+     "duration_s": 1267.2,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 13,
+       "failed": 2,
+       "duration_s": 191.4
+      },
+      {
+       "date": "2026-12-12",
+       "jobs": 4,
+       "failed": 1,
+       "duration_s": 601.6
+      },
+      {
+       "date": "2026-12-18",
+       "jobs": 5,
+       "failed": 0,
+       "duration_s": 474.2
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-18T11:31",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "렛츠카트 핫딜 썸네일 미러",
+       "status": "ok",
+       "duration_s": 42.2,
+       "id": "20261218T022959Z-job-5162"
+      },
+      {
+       "at": "2026-12-18T11:28",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "핫딜 이미지 다운로드 점검",
+       "status": "ok",
+       "duration_s": 0.9,
+       "id": "20261218T022725Z-job-7824"
+      },
+      {
+       "at": "2026-12-18T11:19",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "렛츠카트 핫딜 썸네일 백필 2차",
+       "status": "ok",
+       "duration_s": 418.7,
+       "id": "20261218T021159Z-job-bffc"
+      },
+      {
+       "at": "2026-12-18T11:10",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "렛츠카트 핫딜 썸네일 백필",
+       "status": "ok",
+       "duration_s": 11.9,
+       "id": "20261218T020959Z-job-f060"
+      },
+      {
+       "at": "2026-12-18T11:07",
+       "date": "2026-12-18",
+       "machine": "imac",
+       "note": "렛츠카트 핫딜 썸네일 소스 점검",
+       "status": "ok",
+       "duration_s": 0.5,
+       "id": "20261218T020717Z-job-8691"
+      },
+      {
+       "at": "2026-12-12T09:30",
+       "date": "2026-12-12",
+       "machine": "imac",
+       "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
+      },
+      {
+       "at": "2026-12-12T09:24",
+       "date": "2026-12-12",
+       "machine": "imac",
+       "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
+       "status": "ok",
+       "duration_s": 1.0,
+       "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
+      },
+      {
+       "at": "2026-12-12T09:19",
+       "date": "2026-12-12",
+       "machine": "imac",
+       "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 3차 (아이맥 후보 경로, 읽기+복사만)",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261212T001800Z-cart-sulwhasoo-probe3-c9e1"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 6,
+     "ok": 5,
+     "failed": 1,
+     "duration_s": 163.1,
+     "days": [
+      {
+       "date": "2026-12-08",
+       "jobs": 2,
+       "failed": 1,
+       "duration_s": 22.2
+      },
+      {
+       "date": "2026-12-12",
+       "jobs": 4,
+       "failed": 0,
+       "duration_s": 140.9
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-12T09:31",
+       "date": "2026-12-12",
+       "machine": "macmini",
+       "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
+      },
+      {
+       "at": "2026-12-12T09:26",
+       "date": "2026-12-12",
+       "machine": "macmini",
+       "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
+       "status": "ok",
+       "duration_s": 103.3,
+       "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
+      },
+      {
+       "at": "2026-12-12T09:07",
+       "date": "2026-12-12",
+       "machine": "macmini",
+       "note": "렛츠카트 설화수 재매칭 1단계 탐지 2차 (양쪽 맥, 읽기만)",
+       "status": "ok",
+       "duration_s": 33.1,
+       "id": "20261212T000700Z-cart-sulwhasoo-probe2-b7d3"
+      },
+      {
+       "at": "2026-12-12T09:02",
+       "date": "2026-12-12",
+       "machine": "macmini",
+       "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 (읽기+복사만)",
+       "status": "ok",
+       "duration_s": 4.3,
+       "id": "20261212T000500Z-cart-sulwhasoo-probe-c12a"
+      },
+      {
+       "at": "2026-12-08T15:55",
+       "date": "2026-12-08",
+       "machine": "macmini",
+       "note": "cart 인기상품 맥미니 전체 수집·검증",
+       "status": "failed",
+       "duration_s": 15.2,
+       "id": "20261208T065436Z-cart-9fc5"
+      },
+      {
+       "at": "2026-12-08T15:53",
+       "date": "2026-12-08",
+       "machine": "macmini",
+       "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
+       "status": "ok",
+       "duration_s": 7.0,
+       "id": "20261208T065222Z-cart-585b"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-18T11:31",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "렛츠카트 핫딜 썸네일 미러",
+     "status": "ok",
+     "duration_s": 42.2,
+     "id": "20261218T022959Z-job-5162"
+    },
+    {
+     "at": "2026-12-18T11:28",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "핫딜 이미지 다운로드 점검",
+     "status": "ok",
+     "duration_s": 0.9,
+     "id": "20261218T022725Z-job-7824"
+    },
+    {
+     "at": "2026-12-18T11:19",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "렛츠카트 핫딜 썸네일 백필 2차",
+     "status": "ok",
+     "duration_s": 418.7,
+     "id": "20261218T021159Z-job-bffc"
+    },
+    {
+     "at": "2026-12-18T11:10",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "렛츠카트 핫딜 썸네일 백필",
+     "status": "ok",
+     "duration_s": 11.9,
+     "id": "20261218T020959Z-job-f060"
+    },
+    {
+     "at": "2026-12-18T11:07",
+     "date": "2026-12-18",
+     "machine": "imac",
+     "note": "렛츠카트 핫딜 썸네일 소스 점검",
+     "status": "ok",
+     "duration_s": 0.5,
+     "id": "20261218T020717Z-job-8691"
+    },
+    {
+     "at": "2026-12-12T09:31",
+     "date": "2026-12-12",
+     "machine": "macmini",
+     "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
+    },
+    {
+     "at": "2026-12-12T09:30",
+     "date": "2026-12-12",
+     "machine": "imac",
+     "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
+    },
+    {
+     "at": "2026-12-12T09:26",
+     "date": "2026-12-12",
+     "machine": "macmini",
+     "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
+     "status": "ok",
+     "duration_s": 103.3,
+     "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
+    },
+    {
+     "at": "2026-12-12T09:24",
+     "date": "2026-12-12",
+     "machine": "imac",
+     "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
+     "status": "ok",
+     "duration_s": 1.0,
+     "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
+    },
+    {
+     "at": "2026-12-12T09:19",
+     "date": "2026-12-12",
+     "machine": "imac",
+     "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 3차 (아이맥 후보 경로, 읽기+복사만)",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261212T001800Z-cart-sulwhasoo-probe3-c9e1"
+    },
+    {
+     "at": "2026-12-12T09:16",
+     "date": "2026-12-12",
+     "machine": "imac",
+     "note": "렛츠카트 설화수 재매칭 1단계 탐지 2차 (양쪽 맥, 읽기만)",
+     "status": "timeout",
+     "duration_s": 600.3,
+     "id": "20261212T000700Z-cart-sulwhasoo-probe2-b7d3"
+    },
+    {
+     "at": "2026-12-12T09:07",
+     "date": "2026-12-12",
+     "machine": "macmini",
+     "note": "렛츠카트 설화수 재매칭 1단계 탐지 2차 (양쪽 맥, 읽기만)",
+     "status": "ok",
+     "duration_s": 33.1,
+     "id": "20261212T000700Z-cart-sulwhasoo-probe2-b7d3"
+    },
+    {
+     "at": "2026-12-12T09:02",
+     "date": "2026-12-12",
+     "machine": "macmini",
+     "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 (읽기+복사만)",
+     "status": "ok",
+     "duration_s": 4.3,
+     "id": "20261212T000500Z-cart-sulwhasoo-probe-c12a"
+    },
+    {
+     "at": "2026-12-08T15:55",
+     "date": "2026-12-08",
+     "machine": "macmini",
+     "note": "cart 인기상품 맥미니 전체 수집·검증",
+     "status": "failed",
+     "duration_s": 15.2,
+     "id": "20261208T065436Z-cart-9fc5"
+    },
+    {
+     "at": "2026-12-08T15:53",
+     "date": "2026-12-08",
+     "machine": "macmini",
+     "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
+     "status": "ok",
+     "duration_s": 7.0,
+     "id": "20261208T065222Z-cart-585b"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 13,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -13
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-12",
+       "count": 4,
+       "delta": 4
+      },
+      {
+       "date": "2026-12-13",
+       "count": 0,
+       "delta": -4
+      },
+      {
+       "date": "2026-12-14",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-16",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-17",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-18",
+       "count": 5,
+       "delta": 5
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": -5
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-08",
+       "count": 2,
+       "delta": null
+      },
+      {
+       "date": "2026-12-09",
+       "count": 0,
+       "delta": -2
+      },
+      {
+       "date": "2026-12-10",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-11",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-12",
+       "count": 4,
+       "delta": 4
+      },
+      {
+       "date": "2026-12-13",
+       "count": 0,
+       "delta": -4
+      },
+      {
+       "date": "2026-12-14",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-16",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-17",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
        "count": 0,
        "delta": 0
       }
@@ -9116,6 +9888,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": -11
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -9139,6 +9916,11 @@
       },
       {
        "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
        "count": 0,
        "delta": 0
       }
@@ -9470,6 +10252,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": -3
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -9493,6 +10280,11 @@
       },
       {
        "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
        "count": 0,
        "delta": 0
       }
@@ -9585,6 +10377,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": -2
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -9734,6 +10531,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": -1
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -9757,6 +10559,11 @@
       },
       {
        "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
        "count": 0,
        "delta": 0
       }
@@ -10187,6 +10994,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -10232,6 +11044,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
@@ -10240,11 +11057,11 @@
   "ops": {
    "id": "ops",
    "label": "운영·진단",
-   "jobs": 115,
-   "ok": 108,
+   "jobs": 119,
+   "ok": 112,
    "failed": 4,
-   "duration_s": 2101.8,
-   "last_at": "2026-12-18T07:09",
+   "duration_s": 3210.7,
+   "last_at": "2026-12-18T10:14",
    "machines": {
     "imac": {
      "jobs": 72,
@@ -10365,10 +11182,10 @@
      ]
     },
     "macmini": {
-     "jobs": 43,
-     "ok": 41,
+     "jobs": 47,
+     "ok": 45,
      "failed": 1,
-     "duration_s": 577.7,
+     "duration_s": 1686.6,
      "days": [
       {
        "date": "2026-12-07",
@@ -10402,12 +11219,48 @@
       },
       {
        "date": "2026-12-18",
-       "jobs": 1,
+       "jobs": 5,
        "failed": 0,
-       "duration_s": 0.4
+       "duration_s": 1109.3
       }
      ],
      "recent": [
+      {
+       "at": "2026-12-18T10:14",
+       "date": "2026-12-18",
+       "machine": "macmini",
+       "note": "맥미니 정리 — Library/Caches·.npm·.cache·Library/Logs 비움, .ollama/Desktop/Documents/Developer 보존",
+       "status": "ok",
+       "duration_s": 403.6,
+       "id": "20261218T010700Z-macmini-disk-clean-35c5"
+      },
+      {
+       "at": "2026-12-18T10:06",
+       "date": "2026-12-18",
+       "machine": "macmini",
+       "note": "맥미니 디스크 증가 원인 진단2 (요약 출력, 읽기 전용)",
+       "status": "ok",
+       "duration_s": 99.2,
+       "id": "20261218T010329Z-macmini-disk-diag2-0efc"
+      },
+      {
+       "at": "2026-12-18T10:01",
+       "date": "2026-12-18",
+       "machine": "macmini",
+       "note": "맥미니 디스크 1.4GB/h 감소 원인 진단 — 읽기 전용(df/du/최근 변경 파일/lsof)",
+       "status": "ok",
+       "duration_s": 177.1,
+       "id": "20261218T005742Z-macmini-disk-diag-ea2d"
+      },
+      {
+       "at": "2026-12-18T09:40",
+       "date": "2026-12-18",
+       "machine": "macmini",
+       "note": "디스크 여유 31.2GB(6.8%) 원인 파악 — 읽기 전용 조회(df/du/스냅샷), 삭제 없음",
+       "status": "ok",
+       "duration_s": 429.0,
+       "id": "20261218T003213Z-31-5b3a"
+      },
       {
        "at": "2026-12-18T07:09",
        "date": "2026-12-18",
@@ -10443,47 +11296,47 @@
        "status": "ok",
        "duration_s": 2.7,
        "id": "20261216T023149Z-job-bf7a"
-      },
-      {
-       "at": "2026-12-15T11:23",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "최종 라벨 확인 (양쪽)",
-       "status": "ok",
-       "duration_s": 0.1,
-       "id": "20261215T022328Z-job-6dc7"
-      },
-      {
-       "at": "2026-12-15T11:05",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "맥미니 pol 인증키 유무 확인(로그 기준)",
-       "status": "ok",
-       "duration_s": 0.1,
-       "id": "20261215T020444Z-pol-1038"
-      },
-      {
-       "at": "2026-12-15T10:38",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "맥미니 디스크 정리 1단계 — 21일 지난 로그·brew 캐시만",
-       "status": "ok",
-       "duration_s": 51.2,
-       "id": "20261215T013708Z-job-fcf7"
-      },
-      {
-       "at": "2026-12-15T09:48",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "맥미니 Application Support·launchd 라벨 (요약만)",
-       "status": "ok",
-       "duration_s": 0.1,
-       "id": "20261215T004713Z-application-support-2319"
       }
      ]
     }
    },
    "recent": [
+    {
+     "at": "2026-12-18T10:14",
+     "date": "2026-12-18",
+     "machine": "macmini",
+     "note": "맥미니 정리 — Library/Caches·.npm·.cache·Library/Logs 비움, .ollama/Desktop/Documents/Developer 보존",
+     "status": "ok",
+     "duration_s": 403.6,
+     "id": "20261218T010700Z-macmini-disk-clean-35c5"
+    },
+    {
+     "at": "2026-12-18T10:06",
+     "date": "2026-12-18",
+     "machine": "macmini",
+     "note": "맥미니 디스크 증가 원인 진단2 (요약 출력, 읽기 전용)",
+     "status": "ok",
+     "duration_s": 99.2,
+     "id": "20261218T010329Z-macmini-disk-diag2-0efc"
+    },
+    {
+     "at": "2026-12-18T10:01",
+     "date": "2026-12-18",
+     "machine": "macmini",
+     "note": "맥미니 디스크 1.4GB/h 감소 원인 진단 — 읽기 전용(df/du/최근 변경 파일/lsof)",
+     "status": "ok",
+     "duration_s": 177.1,
+     "id": "20261218T005742Z-macmini-disk-diag-ea2d"
+    },
+    {
+     "at": "2026-12-18T09:40",
+     "date": "2026-12-18",
+     "machine": "macmini",
+     "note": "디스크 여유 31.2GB(6.8%) 원인 파악 — 읽기 전용 조회(df/du/스냅샷), 삭제 없음",
+     "status": "ok",
+     "duration_s": 429.0,
+     "id": "20261218T003213Z-31-5b3a"
+    },
     {
      "at": "2026-12-18T07:09",
      "date": "2026-12-18",
@@ -10582,42 +11435,6 @@
      "status": "ok",
      "duration_s": 0.1,
      "id": "20261215T022328Z-job-6dc7"
-    },
-    {
-     "at": "2026-12-15T11:23",
-     "date": "2026-12-15",
-     "machine": "macmini",
-     "note": "최종 라벨 확인 (양쪽)",
-     "status": "ok",
-     "duration_s": 0.1,
-     "id": "20261215T022328Z-job-6dc7"
-    },
-    {
-     "at": "2026-12-15T11:05",
-     "date": "2026-12-15",
-     "machine": "macmini",
-     "note": "맥미니 pol 인증키 유무 확인(로그 기준)",
-     "status": "ok",
-     "duration_s": 0.1,
-     "id": "20261215T020444Z-pol-1038"
-    },
-    {
-     "at": "2026-12-15T10:38",
-     "date": "2026-12-15",
-     "machine": "macmini",
-     "note": "맥미니 디스크 정리 1단계 — 21일 지난 로그·brew 캐시만",
-     "status": "ok",
-     "duration_s": 51.2,
-     "id": "20261215T013708Z-job-fcf7"
-    },
-    {
-     "at": "2026-12-15T09:48",
-     "date": "2026-12-15",
-     "machine": "macmini",
-     "note": "맥미니 Application Support·launchd 라벨 (요약만)",
-     "status": "ok",
-     "duration_s": 0.1,
-     "id": "20261215T004713Z-application-support-2319"
     }
    ],
    "series": {
@@ -10683,6 +11500,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -10746,8 +11568,13 @@
       },
       {
        "date": "2026-12-18",
-       "count": 1,
-       "delta": 1
+       "count": 5,
+       "delta": 5
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": -5
       }
      ]
     }
@@ -11098,6 +11925,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -11126,6 +11958,11 @@
       },
       {
        "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
        "count": 0,
        "delta": 0
       }
@@ -11388,6 +12225,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -11411,6 +12253,11 @@
       },
       {
        "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
        "count": 0,
        "delta": 0
       }
@@ -11635,6 +12482,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -11726,452 +12578,17 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
     "macmini": {
      "unit": "건",
      "points": []
-    }
-   }
-  },
-  "cart": {
-   "id": "cart",
-   "label": "렛츠카트",
-   "jobs": 23,
-   "ok": 19,
-   "failed": 4,
-   "duration_s": 956.1,
-   "last_at": "2026-12-12T09:31",
-   "machines": {
-    "imac": {
-     "jobs": 17,
-     "ok": 14,
-     "failed": 3,
-     "duration_s": 793.0,
-     "days": [
-      {
-       "date": "2026-12-08",
-       "jobs": 13,
-       "failed": 2,
-       "duration_s": 191.4
-      },
-      {
-       "date": "2026-12-12",
-       "jobs": 4,
-       "failed": 1,
-       "duration_s": 601.6
-      }
-     ],
-     "recent": [
-      {
-       "at": "2026-12-12T09:30",
-       "date": "2026-12-12",
-       "machine": "imac",
-       "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
-      },
-      {
-       "at": "2026-12-12T09:24",
-       "date": "2026-12-12",
-       "machine": "imac",
-       "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
-       "status": "ok",
-       "duration_s": 1.0,
-       "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
-      },
-      {
-       "at": "2026-12-12T09:19",
-       "date": "2026-12-12",
-       "machine": "imac",
-       "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 3차 (아이맥 후보 경로, 읽기+복사만)",
-       "status": "ok",
-       "duration_s": 0.1,
-       "id": "20261212T001800Z-cart-sulwhasoo-probe3-c9e1"
-      },
-      {
-       "at": "2026-12-12T09:16",
-       "date": "2026-12-12",
-       "machine": "imac",
-       "note": "렛츠카트 설화수 재매칭 1단계 탐지 2차 (양쪽 맥, 읽기만)",
-       "status": "timeout",
-       "duration_s": 600.3,
-       "id": "20261212T000700Z-cart-sulwhasoo-probe2-b7d3"
-      },
-      {
-       "at": "2026-12-08T07:16",
-       "date": "2026-12-08",
-       "machine": "imac",
-       "note": "imac bunjang css fix cycle",
-       "status": "ok",
-       "duration_s": 38.3,
-       "id": "20261207T221527Z-imac-bunjang-css-fad8"
-      },
-      {
-       "at": "2026-12-08T07:14",
-       "date": "2026-12-08",
-       "machine": "imac",
-       "note": "bunjang render conditions",
-       "status": "ok",
-       "duration_s": 30.5,
-       "id": "20261207T221245Z-bunjang-render-condition-e665"
-      },
-      {
-       "at": "2026-12-08T07:06",
-       "date": "2026-12-08",
-       "machine": "imac",
-       "note": "bunjang url probe",
-       "status": "ok",
-       "duration_s": 35.2,
-       "id": "20261207T220456Z-bunjang-url-probe-e0a8"
-      },
-      {
-       "at": "2026-12-08T07:00",
-       "date": "2026-12-08",
-       "machine": "imac",
-       "note": "imac playwright install + quasarzone robots",
-       "status": "ok",
-       "duration_s": 25.6,
-       "id": "20261207T215826Z-imac-playwright-install-6461"
-      }
-     ]
-    },
-    "macmini": {
-     "jobs": 6,
-     "ok": 5,
-     "failed": 1,
-     "duration_s": 163.1,
-     "days": [
-      {
-       "date": "2026-12-08",
-       "jobs": 2,
-       "failed": 1,
-       "duration_s": 22.2
-      },
-      {
-       "date": "2026-12-12",
-       "jobs": 4,
-       "failed": 0,
-       "duration_s": 140.9
-      }
-     ],
-     "recent": [
-      {
-       "at": "2026-12-12T09:31",
-       "date": "2026-12-12",
-       "machine": "macmini",
-       "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
-      },
-      {
-       "at": "2026-12-12T09:26",
-       "date": "2026-12-12",
-       "machine": "macmini",
-       "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
-       "status": "ok",
-       "duration_s": 103.3,
-       "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
-      },
-      {
-       "at": "2026-12-12T09:07",
-       "date": "2026-12-12",
-       "machine": "macmini",
-       "note": "렛츠카트 설화수 재매칭 1단계 탐지 2차 (양쪽 맥, 읽기만)",
-       "status": "ok",
-       "duration_s": 33.1,
-       "id": "20261212T000700Z-cart-sulwhasoo-probe2-b7d3"
-      },
-      {
-       "at": "2026-12-12T09:02",
-       "date": "2026-12-12",
-       "machine": "macmini",
-       "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 (읽기+복사만)",
-       "status": "ok",
-       "duration_s": 4.3,
-       "id": "20261212T000500Z-cart-sulwhasoo-probe-c12a"
-      },
-      {
-       "at": "2026-12-08T15:55",
-       "date": "2026-12-08",
-       "machine": "macmini",
-       "note": "cart 인기상품 맥미니 전체 수집·검증",
-       "status": "failed",
-       "duration_s": 15.2,
-       "id": "20261208T065436Z-cart-9fc5"
-      },
-      {
-       "at": "2026-12-08T15:53",
-       "date": "2026-12-08",
-       "machine": "macmini",
-       "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
-       "status": "ok",
-       "duration_s": 7.0,
-       "id": "20261208T065222Z-cart-585b"
-      }
-     ]
-    }
-   },
-   "recent": [
-    {
-     "at": "2026-12-12T09:31",
-     "date": "2026-12-12",
-     "machine": "macmini",
-     "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
-    },
-    {
-     "at": "2026-12-12T09:30",
-     "date": "2026-12-12",
-     "machine": "imac",
-     "note": "렛츠카트 설화수 재매칭 탐지 5차 (Developer 하위 db 파일, 양쪽 맥, 읽기만)",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261212T003000Z-cart-sulwhasoo-probe5-e8a4"
-    },
-    {
-     "at": "2026-12-12T09:26",
-     "date": "2026-12-12",
-     "machine": "macmini",
-     "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
-     "status": "ok",
-     "duration_s": 103.3,
-     "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
-    },
-    {
-     "at": "2026-12-12T09:24",
-     "date": "2026-12-12",
-     "machine": "imac",
-     "note": "렛츠카트 설화수 재매칭 탐지 4차 (Spotlight 검색, 양쪽 맥, 읽기만)",
-     "status": "ok",
-     "duration_s": 1.0,
-     "id": "20261212T002200Z-cart-sulwhasoo-probe4-d5f2"
-    },
-    {
-     "at": "2026-12-12T09:19",
-     "date": "2026-12-12",
-     "machine": "imac",
-     "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 3차 (아이맥 후보 경로, 읽기+복사만)",
-     "status": "ok",
-     "duration_s": 0.1,
-     "id": "20261212T001800Z-cart-sulwhasoo-probe3-c9e1"
-    },
-    {
-     "at": "2026-12-12T09:16",
-     "date": "2026-12-12",
-     "machine": "imac",
-     "note": "렛츠카트 설화수 재매칭 1단계 탐지 2차 (양쪽 맥, 읽기만)",
-     "status": "timeout",
-     "duration_s": 600.3,
-     "id": "20261212T000700Z-cart-sulwhasoo-probe2-b7d3"
-    },
-    {
-     "at": "2026-12-12T09:07",
-     "date": "2026-12-12",
-     "machine": "macmini",
-     "note": "렛츠카트 설화수 재매칭 1단계 탐지 2차 (양쪽 맥, 읽기만)",
-     "status": "ok",
-     "duration_s": 33.1,
-     "id": "20261212T000700Z-cart-sulwhasoo-probe2-b7d3"
-    },
-    {
-     "at": "2026-12-12T09:02",
-     "date": "2026-12-12",
-     "machine": "macmini",
-     "note": "렛츠카트 설화수 재매칭 1단계 탐지·백업 (읽기+복사만)",
-     "status": "ok",
-     "duration_s": 4.3,
-     "id": "20261212T000500Z-cart-sulwhasoo-probe-c12a"
-    },
-    {
-     "at": "2026-12-08T15:55",
-     "date": "2026-12-08",
-     "machine": "macmini",
-     "note": "cart 인기상품 맥미니 전체 수집·검증",
-     "status": "failed",
-     "duration_s": 15.2,
-     "id": "20261208T065436Z-cart-9fc5"
-    },
-    {
-     "at": "2026-12-08T15:53",
-     "date": "2026-12-08",
-     "machine": "macmini",
-     "note": "cart 인기상품 수집기 맥 실행 가능성 시험",
-     "status": "ok",
-     "duration_s": 7.0,
-     "id": "20261208T065222Z-cart-585b"
-    },
-    {
-     "at": "2026-12-08T07:16",
-     "date": "2026-12-08",
-     "machine": "imac",
-     "note": "imac bunjang css fix cycle",
-     "status": "ok",
-     "duration_s": 38.3,
-     "id": "20261207T221527Z-imac-bunjang-css-fad8"
-    },
-    {
-     "at": "2026-12-08T07:14",
-     "date": "2026-12-08",
-     "machine": "imac",
-     "note": "bunjang render conditions",
-     "status": "ok",
-     "duration_s": 30.5,
-     "id": "20261207T221245Z-bunjang-render-condition-e665"
-    },
-    {
-     "at": "2026-12-08T07:06",
-     "date": "2026-12-08",
-     "machine": "imac",
-     "note": "bunjang url probe",
-     "status": "ok",
-     "duration_s": 35.2,
-     "id": "20261207T220456Z-bunjang-url-probe-e0a8"
-    },
-    {
-     "at": "2026-12-08T07:00",
-     "date": "2026-12-08",
-     "machine": "imac",
-     "note": "imac playwright install + quasarzone robots",
-     "status": "ok",
-     "duration_s": 25.6,
-     "id": "20261207T215826Z-imac-playwright-install-6461"
-    },
-    {
-     "at": "2026-12-08T06:30",
-     "date": "2026-12-08",
-     "machine": "imac",
-     "note": "한국 IP 핫딜 수집 4차 + launchd 설치(30분)",
-     "status": "ok",
-     "duration_s": 23.4,
-     "id": "20261207T212829Z-ip-ce19"
-    }
-   ],
-   "series": {
-    "imac": {
-     "unit": "건",
-     "points": [
-      {
-       "date": "2026-12-08",
-       "count": 13,
-       "delta": null
-      },
-      {
-       "date": "2026-12-09",
-       "count": 0,
-       "delta": -13
-      },
-      {
-       "date": "2026-12-10",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-11",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-12",
-       "count": 4,
-       "delta": 4
-      },
-      {
-       "date": "2026-12-13",
-       "count": 0,
-       "delta": -4
-      },
-      {
-       "date": "2026-12-14",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-15",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-16",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-17",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-18",
-       "count": 0,
-       "delta": 0
-      }
-     ]
-    },
-    "macmini": {
-     "unit": "건",
-     "points": [
-      {
-       "date": "2026-12-08",
-       "count": 2,
-       "delta": null
-      },
-      {
-       "date": "2026-12-09",
-       "count": 0,
-       "delta": -2
-      },
-      {
-       "date": "2026-12-10",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-11",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-12",
-       "count": 4,
-       "delta": 4
-      },
-      {
-       "date": "2026-12-13",
-       "count": 0,
-       "delta": -4
-      },
-      {
-       "date": "2026-12-14",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-15",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-16",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-17",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-18",
-       "count": 0,
-       "delta": 0
-      }
-     ]
     }
    }
   },
@@ -12308,6 +12725,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -12363,6 +12785,11 @@
        "date": "2026-12-18",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
@@ -12371,72 +12798,72 @@
  },
  "summary": {
   "today": {
+   "date": "2026-12-19",
+   "jobs": 0,
+   "failed": 0,
+   "machines": {}
+  },
+  "yesterday": {
    "date": "2026-12-18",
-   "jobs": 8,
+   "jobs": 24,
    "failed": 0,
    "machines": {
     "imac": {
-     "jobs": 7,
+     "jobs": 19,
      "failed": 0
     },
     "macmini": {
-     "jobs": 1,
+     "jobs": 5,
      "failed": 0
-    }
-   }
-  },
-  "yesterday": {
-   "date": "2026-12-17",
-   "jobs": 17,
-   "failed": 1,
-   "machines": {
-    "imac": {
-     "jobs": 17,
-     "failed": 1
     }
    }
   },
   "week": {
-   "jobs": 190,
-   "failed": 9,
-   "from": "2026-12-12",
-   "to": "2026-12-18"
+   "jobs": 195,
+   "failed": 8,
+   "from": "2026-12-14",
+   "to": "2026-12-19"
   },
   "by_machine": {
    "imac": {
-    "jobs": 237,
-    "ok": 218,
+    "jobs": 249,
+    "ok": 230,
     "failed": 15,
     "other": 4,
-    "duration_s": 27299.9,
+    "duration_s": 31816.3,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T07:20:18+09:00"
+    "last_at": "2026-12-18T11:31:06+09:00"
    },
    "macmini": {
-    "jobs": 153,
-    "ok": 130,
+    "jobs": 157,
+    "ok": 134,
     "failed": 21,
     "other": 2,
-    "duration_s": 48753.7,
+    "duration_s": 49862.6,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T07:09:05+09:00"
+    "last_at": "2026-12-18T10:14:21+09:00"
    }
   },
   "by_service": {
    "ops": {
     "label": "운영·진단",
-    "jobs": 115,
+    "jobs": 119,
     "failed": 4
    },
    "insu": {
     "label": "렛츠인슈",
-    "jobs": 82,
+    "jobs": 89,
     "failed": 15
    },
    "art": {
     "label": "렛츠아트",
     "jobs": 78,
     "failed": 6
+   },
+   "cart": {
+    "label": "렛츠카트",
+    "jobs": 28,
+    "failed": 4
    },
    "culture": {
     "label": "컬처플로우",
@@ -12447,11 +12874,6 @@
     "label": "렛츠뉴스",
     "jobs": 25,
     "failed": 2
-   },
-   "cart": {
-    "label": "렛츠카트",
-    "jobs": 23,
-    "failed": 4
    },
    "other": {
     "label": "기타",
@@ -12489,12 +12911,9 @@
     "failed": 0
    }
   },
-  "by_service_today": {
-   "insu": 7,
-   "ops": 1
-  },
+  "by_service_today": {},
   "dates_observed": 11
  },
- "reference_date": "2026-12-18",
- "last_observed_at": "2026-12-18T07:20:18+09:00"
+ "reference_date": "2026-12-19",
+ "last_observed_at": "2026-12-18T11:31:06+09:00"
 }
