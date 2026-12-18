@@ -430,6 +430,14 @@ html, body { overflow-x: clip; max-width: 100%; }
   overflow-wrap: break-word; word-break: keep-all;
 }
 :where(a, code, .lds-url, .lds-mono) { overflow-wrap: anywhere; }
+/* 3-1) 박스 안 모든 글자 이탈 금지(전 요소): 카드 클래스가 아니어도 <p>·<li>·<span> 안의 긴 토큰(URL·영문)이
+        박스를 밀거나 뚫지 않는다. 줄바꿈 보존 텍스트(pre-line/pre-wrap/pre)는 anywhere. 검수: tools/lds-text-overflow-audit.py */
+body { overflow-wrap: break-word; }
+:where(p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, span, label, blockquote, figcaption) { min-width: 0; }
+:where(.whitespace-pre-line, .whitespace-pre-wrap, .lds-text-safe, [style*="pre-wrap"], [style*="pre-line"]) {
+  overflow-wrap: anywhere; min-width: 0; max-width: 100%;
+}
+:where(pre) { max-width: 100%; overflow-x: auto; }
 /* 4) 마이페이지 우측 끝: 머리말 flex 행에서 항상 맨 오른쪽에 붙는다. */
 .lauth-slot, [data-lets-mypage] { margin-left: auto; order: 999; flex: none; }
 /* 5) 실행취소 토스트: 둥근 박스 + 메시지 줄바꿈 + 실행취소 버튼 세로 중심.

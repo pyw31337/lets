@@ -1255,6 +1255,7 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 | 1 | 가로스크롤 제거 | `html, body { overflow-x: clip }`, 미디어 `max-width: 100%`. 가로 줄은 §26 끌기 줄만 허용 |
 | 2 | vertical-middle | 버튼·칩·아이콘·표 셀 `align-items: center` + `vertical-align: middle`. baseline 보정 금지 |
 | 3 | 텍스트 박스 이탈 금지 | 카드·패널·토스트 `min-width: 0; max-width: 100%; overflow-wrap: break-word; word-break: keep-all`, 긴 URL·코드는 `overflow-wrap: anywhere` |
+| 3-1 | **모든 글자 박스 이탈 금지 (절대 규칙)** | 카드 클래스가 아닌 `<p>`·`<li>`·`<span>`도 포함. `body { overflow-wrap: break-word }`, `pre-line`/`pre-wrap` 텍스트는 `overflow-wrap: anywhere; min-width: 0`(`.lds-text-safe`). `keep-all`은 URL·영문 토큰을 못 끊으므로 단독으로 믿지 않는다. 검수: `python3 tools/lds-text-overflow-audit.py <URL…> --widths 1440,390 --follow 6 --open-first 3` (위반 0건 필수, 모달·상세 화면 포함) |
 | 4 | 마이페이지 우측 끝 | `.lauth-slot`·`[data-lets-mypage]`에 `margin-left: auto; order: 999` — 머리말 flex 행 맨 오른쪽 |
 | 5 | 실행취소 토스트 | 삭제·해제는 확인창 대신 `LetsAuth.undoToast`(진입점 `LdsUndoToast`). 둥근 박스, 메시지 줄바꿈, 실행취소 버튼 세로 중심 |
 | 6 | 차트 툴팁 | `.lds-chart-tooltip` 둥근 박스 + `LdsChartTooltip.place/show`가 좌표를 컨테이너 안으로 clamp — 화면 밖 이탈·가로스크롤 금지 |
