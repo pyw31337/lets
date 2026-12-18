@@ -12,6 +12,16 @@ on:
       - '**/*.ts'
       - '**/*.tsx'
       - '**/*.vue'
+      - 'data/service_lifecycle.json'
+      - 'config/hub_registry.json'
+      - 'config/lds_common_rules.json'
+      - 'sdk/check-design.mjs'
+      - 'sdk/lds-base.css'
+      - 'sdk/lds-common.css'
+      - 'sdk/lets-auth.js'
+      - 'scripts/check_lds_common_contract.py'
+      - 'tests/test_design_guard.py'
+      - 'tests/test_lds_common_contract.py'
 
 permissions:
   contents: read
@@ -25,6 +35,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: 디자인 가드 검사 (warning)
-        continue-on-error: true
-        run: node sdk/check-design.mjs --self
+      - name: Validate shared LDS adoption contract
+        run: python scripts/check_lds_common_contract.py
+      - name: Test shared LDS and guard contracts
+        run: python -m unittest tests.test_lets_common tests.test_lds_common_contract tests.test_design_guard -v
+      - name: 디자인 가드 검사 (enforced)
+        run: node sdk/check-design.mjs --self --strict

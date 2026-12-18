@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 디자인시스템 회귀 방지 검사 (2026-12-12, G19 · 2026-12-14 보완 · 2026-12-15 제외 선언)
-// 사용법: node check-design.mjs [루트] [--strict] [--self]
-// 기본은 경고 모드(항상 exit 0, ::warning:: 출력), --strict면 위반 시 exit 1.
+// 사용법: node check-design.mjs [루트] [--self] [--strict|--warn]
+// 기본은 위반 시 exit 1. --warn은 로컬 진단 전용이다.
 // --self는 lets 자체 검사다. 허브 링크는 면제하되 공유 배포 디렉터리(sdk/css/js)
 // 안에서는 금지 규칙을 유지하고, 토큰 링크 대신 sdk/lds-tokens.css 실재를 검사한다.
 // 검사: 1 허브 링크 2 12px 미만 글자 3 토큰 링크 존재 4 컨테이너 상한 5 미정의 변수(폴백 없는 var)
@@ -18,12 +18,14 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join, relative, resolve, sep } from 'node:path';
 
 const root = process.argv.slice(2).find((arg) => !arg.startsWith('--')) ?? '.';
-const strict = process.argv.includes('--strict');
+const strict = !process.argv.includes('--warn');
 const self = process.argv.includes('--self');
 const rootName = basename(resolve(root));
 const SKIP = new Set(['node_modules', '.git', '.github', 'dist', 'build', '.next', 'data', 'assets/data']);
 const EXTS = new Set(['.html', '.css', '.js', '.jsx', '.ts', '.tsx', '.vue']);
 const SHARED_DIRS = new Set(['sdk', 'css', 'js']);
+// Shared SDK asset-base constants are not navigation links; ordinary hub links remain guarded.
+const SDK_BASE_FILES = new Set(['sdk/lets-auth.js', 'sdk/legacy-lds-controls-stub.js']);
 // sdk/css/js/assets는 세그먼트 경계에서만 제외한다. sdk-foo 같은 이름은 위반으로 남는다.
 const HUB_LINK = /pyw31337\.github\.io\/lets\/(?!(?:sdk|css|js|assets)(?![\w-])|me\.html(?![\w-]))[^\s"'<)]*/g;
 const issues = [];
@@ -119,6 +121,14 @@ const exclusions = loadExclusions();
 const isExcluded = (rel) =>
   exclusions.some((p) => rel === p || rel.startsWith(`${p}/`));
 
+function isSharedSdkBase(rel, source, match) {
+  if (!SDK_BASE_FILES.has(rel) || match[0] !== 'pyw31337.github.io/lets/') return false;
+  const start = source.lastIndexOf('\n', match.index) + 1;
+  const end = source.indexOf('\n', match.index);
+  const line = source.slice(start, end < 0 ? undefined : end);
+  return /\bvar\s+B\s*=\s*['"]https:\/\/pyw31337\.github\.io\/lets\/['"]/.test(line);
+}
+
 function walk(dir) {
   for (const name of readdirSync(dir)) {
     if (SKIP.has(name)) continue;
@@ -150,6 +160,16 @@ function geometryAllowances(s) {
   return allowances;
 }
 
+function hubLinkAllowances(s) {
+  const allowances = [];
+  s.split('\n').forEach((line, lineIndex) => {
+    for (const m of line.matchAll(/design-guard:\s*allow\s+hub-link:([^\n]*)/g)) {
+      if (/[\p{L}\p{N}]/u.test(m[1])) allowances.push({ line: lineIndex, used: false });
+    }
+  });
+  return allowances;
+}
+
 const definedVars = new Set();
 const usedVars = []; // {file, name}
 let hasTokenLink = false;
@@ -163,8 +183,14 @@ function check(file) {
   const topSegment = rel.split('/')[0];
   const hubLinkApplies = !self || SHARED_DIRS.has(topSegment) || SHARED_DIRS.has(rootName);
   if (hubLinkApplies) {
-    for (const m of s.matchAll(HUB_LINK))
-      add(rel, 'hub-link', `허브 링크 금지: ${m[0]}`);
+    const allowances = hubLinkAllowances(s);
+    for (const m of s.matchAll(HUB_LINK)) {
+      if (isSharedSdkBase(rel, s, m)) continue;
+      const line = s.slice(0, m.index).split('\n').length - 1;
+      const allowance = allowances.find((a) => !a.used && (a.line === line || a.line === line - 1));
+      if (allowance) allowance.used = true;
+      else add(rel, 'hub-link', `허브 링크 금지: ${m[0]}`);
+    }
   }
 
   // 3. 토큰 링크 존재 (진입 HTML에서 발견하면 기록)

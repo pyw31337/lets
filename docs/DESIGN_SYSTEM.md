@@ -1246,8 +1246,11 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 ## 29. 전 서비스 공통 규칙 — 공통 SDK 적용 (2026-12-18 · 절대 규칙)
 
 아래 여덟 규칙은 서비스마다 따로 구현하지 않고 공통 SDK가 보장한다.
-공통 구현: `css/lets-design-system.css` §29, `sdk/lds-base.css` §29,
+공통 구현: `css/lets-design-system.css` §29, `sdk/lds-common.css`,
 `js/lets-design-system.js` §29, 실행취소 원본 `sdk/lets-auth.js` `LetsAuth.undoToast`.
+`sdk/lds-base.css`는 공통 CSS를 가져오며, `lets-auth.js`는 공통 CSS·JS를 자동 로드한다.
+서비스별 적용·추적 상태는 `config/lds_common_rules.json`에서 관리하고,
+`scripts/check_lds_common_contract.py`와 `tests/test_lds_common_contract.py`가 전 서비스 등록을 검증한다.
 검수: `tests/test_lets_common.py`.
 
 | # | 규칙 | 공통 구현 |

@@ -1,3 +1,5 @@
+@import url("./lds-common.css");
+
 /* 렛츠 디자인시스템 컴포넌트 기본형 — 단일 원본 (lets 저장소 sdk/lds-base.css)
    버전: 1.0.0 (2026-12-12). lds-tokens.css를 먼저 링크한 뒤 이 파일을 링크한다.
    여기 있는 것은 뼈대 기본형뿐이다. 서비스는 액센트·카드 반경 단계·세리프
@@ -127,70 +129,3 @@
   letter-spacing: -.02em; word-break: keep-all;
 }
 .lds-num { font-variant-numeric: tabular-nums; }
-
-/* ── §29 전 서비스 공통 규칙 (2026-12-18 · docs/DESIGN_SYSTEM.md §29) ──
-   가로스크롤 제거 · vertical-middle · 텍스트 박스 이탈 금지 · 마이페이지
-   우측 끝 · 실행취소 토스트 · 차트 툴팁 · 커스텀 컨트롤 · 둥근 박스.
-   css/lets-design-system.css §29와 같은 규칙을 SDK만 링크하는 서비스에도 적용. */
-html, body { overflow-x: clip; max-width: 100%; }
-:where(img, video, canvas, svg, iframe) { max-width: 100%; }
-:where(button, .btn, .lds-btn, [role="button"]) {
-  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
-}
-:where(img, svg, .icon, .lds-icon, td, th) { vertical-align: middle; }
-:where(.lds-card, .lds-row, .lds-toast, .lauth-toast, .lds-chart-tooltip,
-       [class*="card"], [class*="panel"]) {
-  min-width: 0; max-width: 100%; box-sizing: border-box;
-  overflow-wrap: break-word; word-break: keep-all;
-}
-:where(a, code, .lds-url, .lds-mono) { overflow-wrap: anywhere; }
-/* 3-1) 박스 안 모든 글자 이탈 금지(전 요소): 카드 클래스가 아니어도 <p>·<li>·<span> 안의 긴 토큰(URL·영문)이
-        박스를 밀거나 뚫지 않는다. 줄바꿈 보존 텍스트(pre-line/pre-wrap/pre)는 anywhere. 검수: tools/lds-text-overflow-audit.py */
-body { overflow-wrap: break-word; }
-:where(p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, span, label, blockquote, figcaption) { min-width: 0; }
-:where(.whitespace-pre-line, .whitespace-pre-wrap, .lds-text-safe, [style*="pre-wrap"], [style*="pre-line"]) {
-  overflow-wrap: anywhere; min-width: 0; max-width: 100%;
-}
-:where(pre) { max-width: 100%; overflow-x: auto; }
-.lauth-slot, [data-lets-mypage] { margin-left: auto; order: 999; flex: none; }
-:where(.lds-toast--undo, .lauth-toast--undo) {
-  display: flex; align-items: center; gap: 12px;
-  border-radius: var(--lds-r-box, 16px);
-  max-width: min(560px, calc(100vw - 24px)); box-sizing: border-box;
-}
-:where(.lds-toast__msg, .lauth-toast__msg) { flex: 1; min-width: 0; overflow-wrap: break-word; word-break: keep-all; }
-:where(.lds-toast__undo, .lauth-toast__undo, .lauth-toast__action) {
-  flex: none; display: inline-flex; align-items: center; vertical-align: middle;
-  min-height: 36px; padding: 0 12px; border-radius: var(--lds-r-box-sm, 10px);
-  font-weight: 700; cursor: pointer;
-}
-:where(.lds-chart-tooltip, [data-lds-chart-tooltip]) {
-  position: absolute; z-index: 60; pointer-events: none;
-  max-width: min(320px, calc(100vw - 24px)); box-sizing: border-box;
-  padding: 8px 10px; border-radius: var(--lds-r-box-sm, 10px);
-  overflow-wrap: break-word; word-break: keep-all; line-height: 1.45;
-  font-variant-numeric: tabular-nums; vertical-align: middle;
-}
-:where(select.lds-input, .lds-select) {
-  appearance: none; -webkit-appearance: none; vertical-align: middle;
-  padding-right: 36px; border-radius: var(--lds-r-box-sm, 10px);
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
-                    linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%;
-  background-size: 6px 6px; background-repeat: no-repeat;
-}
-:where(.lds-checkbox, .lds-radio,
-       input[type="checkbox"].lds-control, input[type="radio"].lds-control) {
-  appearance: none; -webkit-appearance: none; vertical-align: middle;
-  width: 20px; height: 20px; flex: none; margin: 0; cursor: pointer;
-  border: 1.5px solid var(--lds-line-strong, #cbd5e1); background: var(--lds-surface, #fff);
-}
-:where(.lds-checkbox, input[type="checkbox"].lds-control) { border-radius: 6px; }
-:where(.lds-radio, input[type="radio"].lds-control) { border-radius: 50%; }
-:where(.lds-checkbox:checked, .lds-radio:checked,
-       input[type="checkbox"].lds-control:checked,
-       input[type="radio"].lds-control:checked) {
-  background-color: var(--lds-accent, #2563eb); border-color: var(--lds-accent, #2563eb);
-  box-shadow: inset 0 0 0 3px var(--lds-surface, #fff);
-}
-:where(.lds-card, .card, .lds-panel, .panel) { border-radius: var(--lds-r-box, 16px); }
