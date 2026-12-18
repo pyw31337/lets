@@ -404,3 +404,81 @@ h1, h2, h3, h4, p, span, div, td, th, button, pre, code {
   border-radius: var(--lds-radius-pill);
 }
 
+
+/* ============================================================================
+   LDS §29 — 전 서비스 공통 규칙 (2026-12-18 · docs/DESIGN_SYSTEM.md §29)
+   가로스크롤 제거 · vertical-middle · 텍스트 박스 이탈 금지 · 마이페이지
+   우측 끝 · 실행취소 토스트 · 차트 툴팁 · 커스텀 컨트롤 · 둥근 박스.
+   :where() 기본값은 특이성 0이라 서비스 고유 규칙이 있으면 그것이 이긴다.
+   단, 가로스크롤과 마이페이지 위치는 절대 규칙이라 직접 선언한다.
+   ========================================================================== */
+/* 1) 가로스크롤 제거: clip은 sticky를 깨지 않는다. 미디어는 컨테이너를 넘지 않는다. */
+html, body { overflow-x: clip; max-width: 100%; }
+:where(img, video, canvas, svg, iframe) { max-width: 100%; }
+:where(img, video) { height: auto; }
+/* 2) vertical-middle: 버튼·칩·아이콘·표 셀의 세로 중심을 맞춘다. */
+:where(button, .btn, .lds-btn, [role="button"]) {
+  display: inline-flex; align-items: center; justify-content: center;
+  vertical-align: middle;
+}
+:where(img, svg, .icon, .lds-icon) { vertical-align: middle; }
+:where(td, th) { vertical-align: middle; }
+/* 3) 텍스트 박스 이탈 금지: flex/grid 자식이 내용 때문에 박스를 밀지 않는다. */
+:where(.card, .lds-card, .lds-row, .lds-banner, .lds-toast, .lauth-toast,
+       .lds-chart-tooltip, [class*="card"], [class*="panel"]) {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+  overflow-wrap: break-word; word-break: keep-all;
+}
+:where(a, code, .lds-url, .lds-mono) { overflow-wrap: anywhere; }
+/* 4) 마이페이지 우측 끝: 머리말 flex 행에서 항상 맨 오른쪽에 붙는다. */
+.lauth-slot, [data-lets-mypage] { margin-left: auto; order: 999; flex: none; }
+/* 5) 실행취소 토스트: 둥근 박스 + 메시지 줄바꿈 + 실행취소 버튼 세로 중심.
+      동작 원본은 sdk/lets-auth.js LetsAuth.undoToast (삭제는 실행취소로 되돌린다). */
+:where(.lds-toast--undo, .lauth-toast--undo, .lets-toast--undo) {
+  display: flex; align-items: center; gap: 12px;
+  border-radius: var(--lds-radius-box, 16px);
+  max-width: min(560px, calc(100vw - 24px)); box-sizing: border-box;
+}
+:where(.lds-toast__msg, .lauth-toast__msg) { flex: 1; min-width: 0; overflow-wrap: break-word; word-break: keep-all; }
+:where(.lds-toast__undo, .lauth-toast__undo, .lauth-toast__action) {
+  flex: none; display: inline-flex; align-items: center; vertical-align: middle;
+  min-height: 36px; padding: 0 12px; border-radius: var(--lds-radius-box-sm, 10px);
+  font-weight: 700; cursor: pointer;
+}
+/* 6) 차트 툴팁: 화면 밖으로 나가지 않는 둥근 박스. 위치 보정은
+      js/lets-design-system.js LdsChartTooltip.clamp 가 맡는다. */
+:where(.lds-chart-tooltip, [data-lds-chart-tooltip]) {
+  position: absolute; z-index: 60; pointer-events: none;
+  max-width: min(320px, calc(100vw - 24px)); box-sizing: border-box;
+  padding: 8px 10px; border-radius: var(--lds-radius-box-sm, 10px);
+  overflow-wrap: break-word; word-break: keep-all; line-height: 1.45;
+  font-variant-numeric: tabular-nums; vertical-align: middle;
+}
+/* 7) 커스텀 컨트롤: 네이티브 모양 대신 LDS 모양. 포커스 링은 유지한다. */
+:where(select.lds-input, .lds-select, .lds-control select) {
+  appearance: none; -webkit-appearance: none; vertical-align: middle;
+  padding-right: 36px; border-radius: var(--lds-radius-box-sm, 10px);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%;
+  background-size: 6px 6px; background-repeat: no-repeat;
+}
+:where(input[type="checkbox"].lds-control, input[type="radio"].lds-control,
+       .lds-checkbox, .lds-radio) {
+  appearance: none; -webkit-appearance: none; vertical-align: middle;
+  width: 20px; height: 20px; flex: none; margin: 0; cursor: pointer;
+  border: 1.5px solid var(--lds-divider-line, #cbd5e1); background: var(--lds-canvas-bg, #fff);
+}
+:where(.lds-checkbox, input[type="checkbox"].lds-control) { border-radius: 6px; }
+:where(.lds-radio, input[type="radio"].lds-control) { border-radius: 50%; }
+:where(.lds-checkbox:checked, .lds-radio:checked,
+       input[type="checkbox"].lds-control:checked,
+       input[type="radio"].lds-control:checked) {
+  background-color: var(--lds-brand-600, #2563eb); border-color: var(--lds-brand-600, #2563eb);
+  box-shadow: inset 0 0 0 3px var(--lds-canvas-bg, #fff);
+}
+:where(.lds-select, .lds-checkbox, .lds-radio, select.lds-input):focus-visible {
+  outline: 2px solid var(--lds-brand-600, #2563eb); outline-offset: 2px;
+}
+/* 8) 둥근 박스 (§28 재확인): 여러 줄 배경은 캡슐이 아닌 rounded box. */
+:where(.lds-card, .card, .lds-panel, .panel) { border-radius: var(--lds-radius-box, 16px); }

@@ -140,3 +140,47 @@
     init();
   }
 })();
+
+/* ============================================================================
+   LDS §29 — 차트 툴팁 위치 보정 + 실행취소 토스트 진입점 (2026-12-18)
+   docs/DESIGN_SYSTEM.md §29. 툴팁이 뷰포트·차트 박스 밖으로 나가 가로스크롤을
+   만들거나 텍스트가 박스를 이탈하지 않게 좌표를 clamp 한다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  function clamp(value, min, max) {
+    if (max < min) return min;
+    return Math.min(Math.max(value, min), max);
+  }
+  window.LdsChartTooltip = {
+    clamp: clamp,
+    /* el: .lds-chart-tooltip 요소, x/y: 컨테이너 기준 원하는 좌표(px),
+       bounds: {width, height} 컨테이너 크기. 반환: 보정된 {left, top}. */
+    place: function (el, x, y, bounds) {
+      var w = el.offsetWidth || 0;
+      var h = el.offsetHeight || 0;
+      var bw = (bounds && bounds.width) || window.innerWidth;
+      var bh = (bounds && bounds.height) || window.innerHeight;
+      var left = clamp(x, 8, bw - w - 8);
+      var top = clamp(y, 8, bh - h - 8);
+      el.style.left = left + 'px';
+      el.style.top = top + 'px';
+      return { left: left, top: top };
+    },
+    show: function (el, text, x, y, bounds) {
+      el.textContent = text == null ? '' : String(text);
+      el.classList.add('lds-chart-tooltip');
+      el.hidden = false;
+      return this.place(el, x, y, bounds);
+    },
+    hide: function (el) { el.hidden = true; }
+  };
+  /* 실행취소 토스트: 원본은 sdk/lets-auth.js LetsAuth.undoToast.
+     삭제·해제 같은 되돌릴 수 있는 동작은 확인창 대신 이 토스트를 쓴다. */
+  window.LdsUndoToast = function (message, onUndo, options) {
+    if (window.LetsAuth && typeof window.LetsAuth.undoToast === 'function') {
+      return window.LetsAuth.undoToast(message, onUndo, options);
+    }
+    return null;
+  };
+})();

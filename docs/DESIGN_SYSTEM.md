@@ -1240,3 +1240,31 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 - 검수: 토스트·배너·배지에 긴 문장을 넣어 두 줄 이상에서 양끝이 곡선에 닿지 않고, 한 줄 칩은 캡슐 그대로인지 확인한다.
 
 
+
+---
+
+## 29. 전 서비스 공통 규칙 — 공통 SDK 적용 (2026-12-18 · 절대 규칙)
+
+아래 여덟 규칙은 서비스마다 따로 구현하지 않고 공통 SDK가 보장한다.
+공통 구현: `css/lets-design-system.css` §29, `sdk/lds-base.css` §29,
+`js/lets-design-system.js` §29, 실행취소 원본 `sdk/lets-auth.js` `LetsAuth.undoToast`.
+검수: `tests/test_lets_common.py`.
+
+| # | 규칙 | 공통 구현 |
+|---|---|---|
+| 1 | 가로스크롤 제거 | `html, body { overflow-x: clip }`, 미디어 `max-width: 100%`. 가로 줄은 §26 끌기 줄만 허용 |
+| 2 | vertical-middle | 버튼·칩·아이콘·표 셀 `align-items: center` + `vertical-align: middle`. baseline 보정 금지 |
+| 3 | 텍스트 박스 이탈 금지 | 카드·패널·토스트 `min-width: 0; max-width: 100%; overflow-wrap: break-word; word-break: keep-all`, 긴 URL·코드는 `overflow-wrap: anywhere` |
+| 4 | 마이페이지 우측 끝 | `.lauth-slot`·`[data-lets-mypage]`에 `margin-left: auto; order: 999` — 머리말 flex 행 맨 오른쪽 |
+| 5 | 실행취소 토스트 | 삭제·해제는 확인창 대신 `LetsAuth.undoToast`(진입점 `LdsUndoToast`). 둥근 박스, 메시지 줄바꿈, 실행취소 버튼 세로 중심 |
+| 6 | 차트 툴팁 | `.lds-chart-tooltip` 둥근 박스 + `LdsChartTooltip.place/show`가 좌표를 컨테이너 안으로 clamp — 화면 밖 이탈·가로스크롤 금지 |
+| 7 | 커스텀 컨트롤 | `.lds-select`·`select.lds-input`·`.lds-checkbox`·`.lds-radio`는 `appearance: none` LDS 모양, `:focus-visible` 링 유지. 네이티브 모양 그대로 노출 금지 |
+| 8 | 둥근 박스 | §28 그대로 — 여러 줄 배경(토스트·배너·배지·카드)은 rounded box(16px/10px), 한 줄 칩만 캡슐 |
+
+### 29.1 검수
+1. 모바일 폭에서 가로 스크롤바가 없고, 긴 제목·URL이 박스를 밀지 않는다.
+2. 버튼·칩·아이콘이 한 줄에서 세로 중심이 맞는다.
+3. 마이페이지가 머리말 우측 끝에 붙는다.
+4. 삭제 시 실행취소 토스트가 뜨고, 누르면 되돌아간다.
+5. 차트 툴팁이 가장자리에서도 화면 안에 머문다.
+6. 셀렉트·체크박스·라디오가 커스텀 모양이고 키보드 포커스가 보인다.
