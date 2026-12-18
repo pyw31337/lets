@@ -47,7 +47,7 @@ SOURCES = {
     "cart_deals": f"{PAGES}/cart/data/hotdeals/latest.json",
     "cart_catalog": f"{PAGES}/cart/data/catalog.json",
     "meat": f"{RAW}/meat/main/data/integrated_meat_analytics.json",
-    "music": f"{PAGES}/music/search-index.json",
+    "music": f"{PAGES}/music/data/playable_catalog.json.gz",
     "music_curation": f"{PAGES}/music/data/curation.json",
     "metro": f"{PAGES}/metro/data/master-subway.json",
     "news_home": f"{PAGES}/news/data/v4_home.json",
@@ -67,7 +67,7 @@ def fetch(key: str, url: str, timeout: int = 120) -> dict:
             try:
                 with urlopen(Request(url, headers=headers), timeout=timeout) as r:
                     raw = r.read()
-                    if r.headers.get("Content-Encoding") == "gzip":
+                    if r.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
                         raw = gzip.decompress(raw)
                     lm = r.headers.get("Last-Modified", "")
                 break
@@ -220,10 +220,12 @@ def m_meat(f):
 
 
 def m_music(f):
+    # 공용 검색 색인(상한·갱신 지연) 대신 본서비스 재생 카탈로그의 실제 곡 수를 센다.
     d = f["music"]["data"]
-    items = d.get("items", [])
-    return {"label": "렛츠뮤직 곡", "count": d.get("count"), "source_time": d.get("updated"),
-            "ids": [x.get("u") for x in items]}
+    meta = d.get("meta") or {}
+    tracks = d.get("tracks") or []
+    return {"label": "렛츠뮤직 곡", "count": meta.get("total") or len(tracks), "source_time": meta.get("updated"),
+            "ids": ["player.html?id=" + str(t.get("id")) for t in tracks if t.get("id")]}
 
 
 def m_metro(f):
