@@ -1,0 +1,130 @@
+/* LDS §30 — 시스템(OS·브라우저) UI 금지: 선택 상자·보기 전환·다이얼로그를 직접 그린다 (2026-12-18 · 절대 규칙)
+ *
+ * 원본: docs/DESIGN_SYSTEM.md §30. 동작은 js/lds-controls.js(LdsControls)가 맡는다.
+ * 토큰이 있으면 토큰을, 없으면 폴백 값을 쓴다(서비스가 lds-tokens.css 를 안 불러도 깨지지 않는다).
+ * 글자 12px 이상 · 터치 44px 이상 · 모바일 320px 무오버플로우를 지킨다. */
+
+/* ── 원본 <select> : 값·이벤트·폼 전송의 원천으로만 남기고 화면에서는 치운다 ───────── */
+select.lds-sel-native {
+  position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important;
+  border: 0 !important; opacity: 0 !important; pointer-events: none !important; white-space: nowrap !important;
+}
+
+/* ── 선택 버튼(닫힌 상태) ───────────────────────────────────────────────── */
+.lds-pick {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--lds-sp-2, 8px);
+  min-height: var(--lds-hit, 44px); max-width: 100%; padding: 0 var(--lds-sp-3, 12px) 0 var(--lds-sp-4, 16px);
+  border: 1px solid var(--lds-line-strong, #cbd5e1); border-radius: var(--lds-r-md, 10px);
+  background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a);
+  font: var(--lds-fw-semibold, 600) var(--lds-fs-body, 15px)/1.3 var(--lds-font-sans, inherit);
+  cursor: pointer; vertical-align: middle; -webkit-tap-highlight-color: transparent; text-align: left;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.lds-pick:hover { border-color: var(--lds-ink-2, #475569); }
+.lds-pick:focus-visible { outline: 2px solid var(--lds-focus, #2563eb); outline-offset: 2px; }
+.lds-pick[aria-expanded="true"] { border-color: var(--lds-accent, #2563eb); }
+.lds-pick[disabled] { opacity: .45; pointer-events: none; }
+.lds-pick[hidden] { display: none !important; }
+.lds-pick__v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lds-pick__chev { flex: none; width: 16px; height: 16px; color: var(--lds-muted, #64748b); transition: transform .15s ease; }
+.lds-pick[aria-expanded="true"] .lds-pick__chev { transform: rotate(180deg); }
+/* 보기 전환 버튼 — 아이콘 하나만 */
+.lds-pick--icon { width: var(--lds-hit, 44px); min-width: var(--lds-hit, 44px); padding: 0; justify-content: center; border-radius: var(--lds-r-md, 10px); }
+.lds-pick--icon .lds-pick__ic { display: inline-flex; width: 22px; height: 22px; }
+.lds-pick--icon .lds-pick__ic svg { width: 22px; height: 22px; display: block; fill: currentColor; }
+.lds-collapsed > :not(.lds-pick) { display: none !important; }
+
+/* ── 시트·팝오버 공통 ─────────────────────────────────────────────────── */
+html.lds-sheet-open, html.lds-sheet-open body { overflow: hidden; }
+.lds-bd { position: fixed; inset: 0; z-index: 2147482000; background: rgba(15, 23, 42, .45); opacity: 0; transition: opacity .18s ease; }
+.lds-bd.is-in { opacity: 1; }
+.lds-sheet {
+  position: fixed; z-index: 2147482001; box-sizing: border-box; display: flex; flex-direction: column;
+  background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a);
+  font-family: var(--lds-font-sans, inherit); overscroll-behavior: contain;
+}
+.lds-sheet__h { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--lds-sp-3, 12px); padding: var(--lds-sp-4, 16px) var(--lds-sp-5, 20px) var(--lds-sp-2, 8px); }
+.lds-sheet__t { font: var(--lds-fw-bold, 700) var(--lds-fs-lg, 17px)/1.3 var(--lds-font-sans, inherit); letter-spacing: -.01em; }
+.lds-sheet__x { flex: none; width: var(--lds-hit, 44px); height: var(--lds-hit, 44px); margin-right: calc(var(--lds-sp-2, 8px) * -1); display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--lds-r-md, 10px); background: transparent; color: var(--lds-muted, #64748b); cursor: pointer; }
+.lds-sheet__x:hover { background: var(--lds-surface-2, #f1f5f9); }
+.lds-sheet__x svg { width: 20px; height: 20px; }
+.lds-sheet__l { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--lds-sp-1, 4px) var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); -webkit-overflow-scrolling: touch; }
+.lds-sheet__g { padding: var(--lds-sp-3, 12px) var(--lds-sp-3, 12px) var(--lds-sp-1, 4px); font: var(--lds-fw-bold, 700) var(--lds-fs-caption, 12px)/1.3 var(--lds-font-sans, inherit); color: var(--lds-muted, #64748b); }
+.lds-opt {
+  display: flex; align-items: center; gap: var(--lds-sp-3, 12px); width: 100%; box-sizing: border-box;
+  min-height: var(--lds-hit, 44px); padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
+  border: 0; border-radius: var(--lds-r-md, 10px); background: transparent; color: inherit; text-align: left; cursor: pointer;
+  font: var(--lds-fw-medium, 500) var(--lds-fs-body, 15px)/1.35 var(--lds-font-sans, inherit); -webkit-tap-highlight-color: transparent;
+}
+.lds-opt:hover, .lds-opt:focus-visible { background: var(--lds-surface-2, #f1f5f9); outline: none; }
+.lds-opt:focus-visible { box-shadow: inset 0 0 0 2px var(--lds-focus, #2563eb); }
+.lds-opt[aria-selected="true"] { color: var(--lds-accent, #2563eb); font-weight: var(--lds-fw-bold, 700); }
+.lds-opt[disabled] { opacity: .4; pointer-events: none; }
+.lds-opt__ic { flex: none; display: inline-flex; width: 24px; height: 24px; color: var(--lds-muted, #64748b); }
+.lds-opt__ic svg { width: 24px; height: 24px; fill: currentColor; }
+.lds-opt[aria-selected="true"] .lds-opt__ic { color: var(--lds-accent, #2563eb); }
+.lds-opt__t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lds-opt__n { word-break: keep-all; overflow-wrap: anywhere; }
+.lds-opt__d { font: var(--lds-fw-regular, 400) var(--lds-fs-sm, 13px)/1.35 var(--lds-font-sans, inherit); color: var(--lds-muted, #64748b); word-break: keep-all; }
+.lds-opt__ck { flex: none; width: 20px; height: 20px; color: var(--lds-accent, #2563eb); visibility: hidden; }
+.lds-opt[aria-selected="true"] .lds-opt__ck { visibility: visible; }
+
+/* 데스크톱: 버튼 바로 아래 팝오버 */
+.lds-sheet--pop { border: 1px solid var(--lds-line, #e2e8f0); border-radius: var(--lds-r-lg, 16px); box-shadow: var(--lds-shadow-md, 0 12px 32px -4px rgba(15, 23, 42, .18)); opacity: 0; transform: translateY(-4px); transition: opacity .12s ease, transform .12s ease; }
+.lds-sheet--pop.is-in { opacity: 1; transform: none; }
+.lds-sheet--pop .lds-sheet__h { display: none; }
+.lds-sheet--pop .lds-sheet__l { padding-top: var(--lds-sp-2, 8px); }
+
+/* 모바일: 바닥에서 올라오는 시트 + 어둡게(백드롭) */
+@media (max-width: 720px) {
+  .lds-sheet:not(.lds-sheet--dlg) { left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100% !important; max-height: 78vh !important; border: 0; border-radius: var(--lds-r-xl, 24px) var(--lds-r-xl, 24px) 0 0; box-shadow: 0 -12px 32px -8px rgba(15, 23, 42, .25); transform: translateY(100%); opacity: 1; transition: transform .22s cubic-bezier(.2, .8, .2, 1); padding-bottom: env(safe-area-inset-bottom, 0); }
+  .lds-sheet:not(.lds-sheet--dlg).is-in { transform: none; }
+  .lds-sheet--pop .lds-sheet__h { display: flex; }
+  .lds-sheet:not(.lds-sheet--dlg)::before { content: ""; display: block; flex: none; width: 40px; height: 4px; margin: var(--lds-sp-2, 8px) auto 0; border-radius: var(--lds-r-full, 999px); background: var(--lds-line-strong, #cbd5e1); }
+  .lds-opt { min-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .lds-bd, .lds-sheet, .lds-pick__chev { transition: none !important; } }
+
+/* ── 다이얼로그(alert·confirm·prompt 대체) ─────────────────────────────── */
+.lds-sheet--dlg { left: 50%; top: 50%; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); transform: translate(-50%, -48%); opacity: 0; transition: opacity .15s ease, transform .15s ease; border-radius: var(--lds-r-xl, 24px); box-shadow: var(--lds-shadow-md, 0 12px 32px -4px rgba(15, 23, 42, .25)); }
+.lds-sheet--dlg.is-in { opacity: 1; transform: translate(-50%, -50%); }
+.lds-dlg__b { padding: var(--lds-sp-6, 24px) var(--lds-sp-6, 24px) var(--lds-sp-4, 16px); overflow-y: auto; }
+.lds-dlg__t { font: var(--lds-fw-bold, 700) var(--lds-fs-lg, 17px)/1.35 var(--lds-font-sans, inherit); margin: 0 0 var(--lds-sp-2, 8px); word-break: keep-all; }
+.lds-dlg__m { font: var(--lds-fw-regular, 400) var(--lds-fs-body, 15px)/1.6 var(--lds-font-sans, inherit); color: var(--lds-ink-2, #334155); margin: 0; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+.lds-dlg__i { width: 100%; box-sizing: border-box; margin-top: var(--lds-sp-4, 16px); min-height: var(--lds-hit, 44px); padding: 0 var(--lds-sp-4, 16px); border: 1px solid var(--lds-line-strong, #cbd5e1); border-radius: var(--lds-r-md, 10px); background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a); font: var(--lds-fw-regular, 400) 16px/1.3 var(--lds-font-sans, inherit); }
+.lds-dlg__i:focus { outline: 2px solid var(--lds-focus, #2563eb); outline-offset: 1px; }
+.lds-dlg__f { display: flex; gap: var(--lds-sp-2, 8px); justify-content: flex-end; padding: var(--lds-sp-2, 8px) var(--lds-sp-6, 24px) var(--lds-sp-6, 24px); }
+.lds-dlg__btn { flex: 1 1 0; min-height: var(--lds-hit, 44px); padding: 0 var(--lds-sp-4, 16px); border: 1px solid var(--lds-line-strong, #cbd5e1); border-radius: var(--lds-r-md, 10px); background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a); font: var(--lds-fw-bold, 700) var(--lds-fs-body, 15px)/1 var(--lds-font-sans, inherit); cursor: pointer; }
+.lds-dlg__btn:focus-visible { outline: 2px solid var(--lds-focus, #2563eb); outline-offset: 2px; }
+.lds-dlg__btn--ok { border-color: var(--lds-accent, #2563eb); background: var(--lds-accent, #2563eb); color: var(--lds-accent-ink, #fff); }
+.lds-dlg__btn--danger { border-color: var(--lds-danger, #dc2626); background: var(--lds-danger, #dc2626); color: #fff; }
+
+/* ── 남은 네이티브 입력의 모양(§29 규칙 7 보강) ─────────────────────────── */
+:where(input[type="checkbox"], input[type="radio"]):not([data-lds-native]) {
+  appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 0; vertical-align: middle; cursor: pointer;
+  border: 1.5px solid var(--lds-line-strong, #cbd5e1); background: var(--lds-surface, #fff) center / 14px no-repeat;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+:where(input[type="checkbox"]):not([data-lds-native]) { border-radius: 6px; }
+:where(input[type="radio"]):not([data-lds-native]) { border-radius: 50%; }
+:where(input[type="checkbox"]:checked):not([data-lds-native]) {
+  background-color: var(--lds-accent, #2563eb); border-color: var(--lds-accent, #2563eb);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+:where(input[type="radio"]:checked):not([data-lds-native]) { border-color: var(--lds-accent, #2563eb); background-image: radial-gradient(circle, var(--lds-accent, #2563eb) 0 5px, transparent 6px); }
+:where(input[type="checkbox"], input[type="radio"]):not([data-lds-native]):focus-visible { outline: 2px solid var(--lds-focus, #2563eb); outline-offset: 2px; }
+:where(input[type="checkbox"], input[type="radio"]):not([data-lds-native]):disabled { opacity: .45; cursor: default; }
+:where(input[type="range"]):not([data-lds-native]) { appearance: none; -webkit-appearance: none; width: 100%; height: var(--lds-hit, 44px); margin: 0; background: transparent; cursor: pointer; --lds-rg: var(--lds-line-strong, #cbd5e1); }
+:where(input[type="range"]):not([data-lds-native])::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--lds-rg); }
+:where(input[type="range"]):not([data-lds-native])::-moz-range-track { height: 4px; border-radius: 999px; background: var(--lds-rg); }
+:where(input[type="range"]):not([data-lds-native])::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 0; border-radius: 50%; background: var(--lds-accent, #2563eb); box-shadow: 0 0 0 4px var(--lds-surface, #fff), 0 1px 4px rgba(15, 23, 42, .35); }
+:where(input[type="range"]):not([data-lds-native])::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--lds-accent, #2563eb); box-shadow: 0 0 0 4px var(--lds-surface, #fff), 0 1px 4px rgba(15, 23, 42, .35); }
+:where(input[type="range"]):not([data-lds-native]):focus-visible { outline: 2px solid var(--lds-focus, #2563eb); outline-offset: 2px; border-radius: var(--lds-r-md, 10px); }
+:where(input[type="file"]):not([data-lds-native])::file-selector-button {
+  min-height: var(--lds-hit, 44px); margin-right: var(--lds-sp-3, 12px); padding: 0 var(--lds-sp-4, 16px); border: 1px solid var(--lds-line-strong, #cbd5e1);
+  border-radius: var(--lds-r-md, 10px); background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a); font: var(--lds-fw-bold, 700) var(--lds-fs-body, 15px)/1 var(--lds-font-sans, inherit); cursor: pointer;
+}
+:where(input[type="search"])::-webkit-search-cancel-button, :where(input[type="search"])::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+:where(input[type="number"]):not([data-lds-native])::-webkit-outer-spin-button, :where(input[type="number"]):not([data-lds-native])::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+:where(input[type="number"]):not([data-lds-native]) { -moz-appearance: textfield; appearance: textfield; }
