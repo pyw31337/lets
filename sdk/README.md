@@ -8,6 +8,7 @@
 |---|---|
 | `lds-tokens.css` | 디자인 토큰 단일 원본. 타이포·간격·반경·색상·터치 |
 | `lds-base.css` | 컴포넌트 기본형. 버튼·칩·카드·배지·목록 행·(i) 히트 영역·입력·섹션 뼈대 |
+| `lds-common.css` | LDS §29 전 서비스 공통 CSS. `lds-base.css`와 `lets-auth.js`가 로드 |
 | `lets-auth.js` / `lets-auth.css` | 통합 계정 SDK. 다크 스위치(`html[data-lets-theme="dark"]`)도 여기서 온다 |
 | `lets-mypage.js` / `lets-mypage.css` | 마이페이지 SDK |
 
@@ -74,6 +75,7 @@ LetsAuth.undoToast('항목을 삭제했어요.', () => restoreItem(), {
 ## 공통 UI 자동 적용 (2026-12-16)
 `lets-auth.js` 가 `css/lds-hscroll.css`·`js/lds-hscroll.js`(LDS §26 가로 스크롤 줄)와 `js/lds-date.js`(§27 날짜 표기 `LdsDate`)를 자동으로 싣는다. 서비스 HTML 에 따로 태그를 넣을 필요가 없다(넣어도 중복 로드되지 않는다). 날짜는 화면 코드에서 `LdsDate.format()`·`dateOnly()`·`short()` 를 쓴다.
 
+LDS §29도 `sdk/lds-common.css`·`js/lets-design-system.js`를 공통 자산으로 제공한다. `lds-base.css`는 §29 CSS를 import하며, `lets-auth.js`는 아직 로드되지 않은 자산을 자동으로 싣는다. 서비스별 적용 여부와 추적 중인 공백은 `config/lds_common_rules.json`에 빠짐없이 기록한다. Metro와 Yasu만 적용 대상에서 제외한다.
 
 ## 시스템 UI 금지 (LDS §30)
 `lets-auth.js` 가 `lds-controls` 를 자동 로드합니다. `<select>`는 시트/팝오버로, 아이콘 토글 4개 이상은 버튼 하나로, `alert/confirm/prompt` 대신 `LdsControls.*` 를 쓰세요. 상세: docs/DESIGN_SYSTEM.md §30.

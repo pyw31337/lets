@@ -17,7 +17,7 @@
 (function (global) {
   'use strict';
 
-  var BASE = 'https://pyw31337.github.io/lets/';
+  var BASE = 'https://pyw31337.github.io/lets/'; // design-guard: allow hub-link: shared data asset base
   var DATA_URL = (global.LETS_MACHINE_DATA_URL) || (BASE + 'data/machines/daily.json');
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   var STATUS = {

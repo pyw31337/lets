@@ -18,14 +18,18 @@
   'use strict';
   if (window.LetsAuth) return;
 
-  /* 공통 UI 규칙(LDS §26 가로 스크롤 줄·§27 날짜 표기)을 이 SDK 를 쓰는 모든 서비스에 한 번에 싣는다.
-     서비스 HTML 이 이미 따로 불러왔으면(window.LdsHScroll·LdsDate, 같은 주소의 link/script) 다시 싣지 않는다. */
+  /* 공통 UI 규칙을 인증 SDK 소비 서비스에 적용한다. 이미 로드된 공통 자산은 다시 싣지 않는다. */
   (function ldsCommon() {
-    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261218c', d = document, h = d.head || d.documentElement;
+    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261218d', d = document, h = d.head || d.documentElement;
     function has(sel) { return !!d.querySelector(sel); }
+    if (!has('link[href*="/lets/sdk/lds-common.css"]') && !has('link[href*="/lets/sdk/lds-base.css"]')) {
+      var common = d.createElement('link'); common.rel = 'stylesheet'; common.href = B + 'sdk/lds-common.css' + V; h.appendChild(common);
+    }
     if (!has('link[href*="lds-hscroll.css"]')) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = B + 'css/lds-hscroll.css' + V; h.appendChild(l); }
     if (!has('link[href*="/lets/css/lds-controls.css"]')) { var l2 = d.createElement('link'); l2.rel = 'stylesheet'; l2.href = B + 'css/lds-controls.css' + V; h.appendChild(l2); }
-    [['lds-hscroll.js', 'LdsHScroll'], ['lds-date.js', 'LdsDate'], ['lds-controls.js', 'LdsControls', '/lets/js/lds-controls.js']].forEach(function (x) {
+    [['lets-design-system.js', 'LdsChartTooltip', '/lets/js/lets-design-system.js'],
+      ['lds-hscroll.js', 'LdsHScroll'], ['lds-date.js', 'LdsDate'],
+      ['lds-controls.js', 'LdsControls', '/lets/js/lds-controls.js']].forEach(function (x) {
       if (window[x[1]] || has('script[src*="' + (x[2] || x[0]) + '"]')) return;
       var sc = d.createElement('script'); sc.src = B + 'js/' + x[0] + V; sc.defer = true; h.appendChild(sc);
     });
@@ -34,7 +38,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261218c';
+  const VERSION = '20261218d';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
