@@ -39,6 +39,7 @@ PROBE = r"""
     if (!box || seen.has(box)) continue;
     const cs = getComputedStyle(box);
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    if (/(^|\s)(sr-only|visually-hidden|skip-link)(\s|$)/.test(typeof box.className === 'string' ? box.className : '') || (box.getBoundingClientRect().width <= 2 && box.getBoundingClientRect().height <= 2)) continue;
     if (/(hidden|auto|scroll|clip)/.test(cs.overflowX)) continue;
     // 위쪽 어느 조상이 가로로 잘라 주면(스크롤 줄·캐러셀) 그 안에서는 이탈이 아니다.
     let clipped = false;
