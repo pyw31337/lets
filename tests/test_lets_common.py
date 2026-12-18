@@ -22,6 +22,7 @@ MARKERS = {
     "vertical-middle": "vertical-align: middle",
     "텍스트 박스 이탈 금지": "overflow-wrap: break-word",
     "긴 텍스트 이탈 금지": "overflow-wrap: anywhere",
+    "모든 글자 이탈 금지": "body { overflow-wrap: break-word; }",
     "마이페이지 우측 끝": "margin-left: auto",
     "실행취소 토스트": "toast--undo",
     "차트 툴팁": "lds-chart-tooltip",
