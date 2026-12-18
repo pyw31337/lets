@@ -10,6 +10,7 @@
  *     '추천순 (해설 있는 작품 먼저)' → 버튼 '추천순'. data-short 가 있으면 그 값이 우선한다.
  * 수동
  *  LdsControls.confirm(message, {title, ok, cancel, danger}) → Promise<boolean>
+ *  LdsControls.toast(message)                               — 돌려받을 값이 없는 안내(alert 대체, 기본)
  *  LdsControls.alert(message, {title, ok})                  → Promise<void>
  *  LdsControls.prompt(message, {title, value, placeholder, ok, cancel}) → Promise<string|null>
  *  LdsControls.enhance(root?) · LdsControls.collapse(el)    — 동적으로 만든 요소를 직접 적용할 때
@@ -220,8 +221,15 @@
     });
   }
 
+  var toastWrap = null;
+  function toast(msg) {
+    if (!toastWrap || !toastWrap.isConnected) { toastWrap = el('div', 'lds-toast-wrap'); toastWrap.setAttribute('role', 'status'); toastWrap.setAttribute('aria-live', 'polite'); d.body.appendChild(toastWrap); }
+    var t = el('div', 'lds-toast'); t.textContent = String(msg == null ? '' : msg); toastWrap.appendChild(t);
+    setTimeout(function () { t.classList.add('is-out'); setTimeout(function () { t.remove(); }, 240); }, 3200);
+  }
+
   window.LdsControls = {
-    version: '1.0.0', enhance: enhance, collapse: collapse, close: closeActive,
+    version: '1.1.0', toast: toast, enhance: enhance, collapse: collapse, close: closeActive,
     confirm: function (m, o) { return dialog('confirm', m, o); },
     alert: function (m, o) { return dialog('alert', m, o); },
     prompt: function (m, o) { return dialog('prompt', m, o); }
