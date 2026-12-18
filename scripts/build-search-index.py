@@ -14,11 +14,24 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 
 REPOS = os.environ.get('LETS_REPOS', '/workspace/repos')
 LIVE = os.environ.get('LETS_LIVE', 'https://pyw31337.github.io')
-CAP = 12000  # 서비스당 최대 항목
+KST = timezone(timedelta(hours=9))
+CAP = 50000  # 서비스당 최대 항목 (2026-12-18 12,000 상한 해제 — 전량 수록)
+ART_CAP = 50000  # 렛츠아트는 전체 94,259점 중 명화→현대→조각 순으로 상위만(파일 약 8MB, 10MB 안전선 이하)
+
+# 저장소 루트 기준 배포 위치. 여기 없는 서비스는 저장소 루트의 search-index.json.
+DEST = {
+    'camp': 'camping-atlas/public/search-index.json',
+    'culture': 'public/search-index.json',
+    'meat': 'public/search-index.json',
+    'calendar': 'public/search-index.json',
+    'metro': 'public/search-index.json',
+}
 
 
 def load(path):
@@ -35,7 +48,8 @@ def remote(path):
         return json.loads(r.read().decode('utf-8'))
 
 
-def write(app, label, items, count=None, note=None):
+def write(app, label, items, count=None, note=None, cap=None):
+    limit = CAP if cap is None else cap
     seen = set()
     out = []
     for it in items:
@@ -49,22 +63,21 @@ def write(app, label, items, count=None, note=None):
         if it.get('k'):
             row['k'] = str(it['k'])[:160]
         out.append(row)
-        if len(out) >= CAP:
+        if len(out) >= limit:
             break
-    doc = {'app': app, 'label': label, 'updated': '2026-12-08', 'count': count or len(out), 'items': out}
+    today = datetime.now(KST).strftime('%Y-%m-%d')
+    doc = {'app': app, 'label': label, 'updated': today, 'count': count if count is not None else len(out), 'items': out}
     if note:
         doc['note'] = note
-    dest = os.path.join(REPOS, app, 'search-index.json')
-    if app in ('culture', 'meat'):      # Next/Vite 빌드가 public → 배포 루트로 복사
-        dest = os.path.join(REPOS, 'culture4' if app == 'culture' else app, 'public', 'search-index.json')
-    if app == 'calendar':
-        dest = os.path.join(REPOS, 'calendar-migrate', 'public', 'search-index.json')
-    if app == 'metro':
-        dest = os.path.join(REPOS, 'metro', 'public', 'search-index.json')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    with open(dest, 'w', encoding='utf-8') as f:
-        json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'{app}: {len(out)} items, {os.path.getsize(dest)/1024:.0f}KB -> {dest}')
+    dests = [os.path.join(REPOS, app, DEST.get(app, 'search-index.json'))]
+    if app == 'calendar':               # Vite 원본(public-vite)과 배포용 public 둘 다 갱신
+        dests.append(os.path.join(REPOS, app, 'public-vite', 'search-index.json'))
+    text = json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
+    for dest in dests:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, 'w', encoding='utf-8') as f:
+            f.write(text)
+        print(f'{app}: {len(out)} items (count {doc["count"]}), {os.path.getsize(dest)/1024:.0f}KB -> {dest}')
 
 
 # ────────────────────────────────────────────────────────── 서비스별
@@ -97,7 +110,7 @@ def music():
         meta = ' · '.join(x for x in [who, str(t.get('year') or ''), t.get('genreKo') or ''] if x)
         kk = ' '.join(x for x in [t.get('composer') or '', c.get('composerKo') or ko_of(t.get('composer')), c.get('titleKo') or '', c.get('instr') or ''] if x)
         items.append({'t': c.get('titleKo') or t.get('title'), 'd': meta, 'u': 'player.html?id=' + t['id'], 'k': kk})
-    write('music', '곡', items, count=len(tracks))
+    write('music', '곡', items, count=(d.get('meta') or {}).get('total') or len(tracks))
 
 
 def cart():
@@ -119,7 +132,8 @@ def hair():
 
 
 def cctv():
-    d = load(f'{REPOS}/cctv/data/cctv_core.json')
+    # 저장소의 cctv_core.json 보다 매일 배포되는 라이브 본이 최신(월드투어·노선 갱신)
+    d = remote(f'{LIVE}/cctv/data/cctv_core.json')
     items = []
     for c in d:
         items.append({'t': c.get('name'), 'd': c.get('source', '') + ' CCTV', 'u': '?q=' + urllib.parse.quote(c.get('name') or ''), 'k': ''})
@@ -168,7 +182,8 @@ def law():
 
 
 def asset():
-    uni = load(f'{REPOS}/asset/data/market/universe.json')
+    # data/market/ 은 배포 산출물(gitignore) — 라이브 공개본을 읽는다
+    uni = remote(f'{LIVE}/asset/data/market/universe.json')
     items = []
     for r in uni.get('items', []):
         key, name, market, typ, price, chg = r[0], r[1], r[2], r[3], r[4], r[5]
@@ -187,18 +202,28 @@ def camp():
 
 
 def art():
-    d = remote(f'{LIVE}/art/data/v2/search/paintings.json')
-    rows = d.get('rows', [])
-    artists = d.get('artists', [])
-    museums = d.get('museums', [])
+    # 렛츠아트 검색 색인은 14,000행 조각(vocab.parts)으로 나뉜다 — 사진(photos)을 뺀 작품 조각을 모두 합쳐
+    # 전체 작품 수를 세고, 공용 헤더 검색에는 ART_CAP 까지(명화 → 현대 → 조각 순) 싣는다.
+    vocab = remote(f'{LIVE}/art/data/v2/search/vocab.json')
+    parts = [p for p in vocab.get('parts', []) if not p.startswith('photos')]
     items = []
-    for r in rows:
-        a = artists[r[3]][0] if isinstance(r[3], int) and r[3] < len(artists) else ''
-        m = museums[r[4]] if isinstance(r[4], int) and r[4] < len(museums) else ''
-        y = r[11] if len(r) > 11 and r[11] else ''
-        items.append({'t': r[1], 'd': ' · '.join(x for x in [a, m, str(y)] if x), 'u': 'w/' + urllib.parse.quote(r[0]) + '.html',
-                      'k': ' '.join(x for x in [a, r[2] or ''] if x)})
-    write('art', '작품', items, count=len(rows))
+    total = 0
+    for part in parts:
+        d = remote(f'{LIVE}/art/data/v2/search/{part}.json')
+        rows = d.get('rows', [])
+        total += len(rows)
+        if len(items) >= ART_CAP:
+            continue
+        artists = d.get('artists', [])
+        museums = d.get('museums', [])
+        for r in rows:
+            a = artists[r[3]][0] if isinstance(r[3], int) and r[3] < len(artists) else ''
+            m = museums[r[4]] if isinstance(r[4], int) and r[4] < len(museums) else ''
+            y = r[11] if len(r) > 11 and r[11] else ''
+            items.append({'t': r[1], 'd': ' · '.join(x for x in [a, m, str(y)] if x), 'u': 'w/' + urllib.parse.quote(r[0]) + '.html',
+                          'k': ' '.join(x for x in [a, r[2] or ''] if x)})
+    write('art', '작품', items, count=total, cap=ART_CAP,
+          note=f'전체 {total:,}점 중 상위 {ART_CAP:,}점 수록(헤더 검색 성능 안전선) · 전체는 렛츠아트 자체 검색에서')
 
 
 def people():
@@ -223,7 +248,7 @@ def people():
 
 
 def culture():
-    d = load(f'{REPOS}/culture4/public/data/performances.json')
+    d = load(f'{REPOS}/culture/public/data/performances.json')
     items = []
     for p in d:
         items.append({'t': p.get('title'), 'd': ' · '.join(x for x in [p.get('venue'), p.get('date'), p.get('category')] if x),
@@ -259,11 +284,25 @@ def lets():
     write('lets', '서비스', items)
 
 
+CALENDAR_ITEMS = [
+    ('통합검색', '일정·채팅·메모·사진을 한 번에 (로그인한 달력 안)', 'index.html', '검색'),
+    ('달력', '월간 일정과 가능 날짜', 'index.html', '일정'),
+    ('채팅', '모임 대화', 'index.html', '대화'),
+    ('메모', '달력에 남긴 메모', 'index.html', '메모'),
+    ('정산', '비용 나누기', 'index.html', '정산'),
+    ('사진', '모임 사진 보관함', 'index.html', '사진'),
+]
+
+
+def calendar():
+    items = [{'t': t, 'd': d, 'u': u, 'k': k} for t, d, u, k in CALENDAR_ITEMS]
+    write('calendar', '화면', items, note='일정 내용은 로그인한 달력의 통합검색에서 찾습니다.')
+
+
 APPS = {'insu': insu, 'music': music, 'cart': cart, 'hair': hair, 'cctv': cctv, 'meat': meat,
         'law': law, 'asset': asset, 'camp': camp, 'art': art, 'people': people, 'culture': culture,
-        'news': news, 'lets': lets}
+        'news': news, 'calendar': calendar, 'lets': lets}
 
 if __name__ == '__main__':
-    import urllib.parse  # noqa: E402  (cart 등에서 사용)
     for app in sys.argv[1:] or list(APPS):
         APPS[app]()
