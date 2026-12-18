@@ -365,7 +365,7 @@
     .ev-note { margin-top: 10px; font-size: 12px; color: var(--faint); line-height: 1.55; }
 
     /* ---------- services ---------- */
-    .services { padding-top: 30px; }
+    .shortcuts{padding-top:30px}.shortcut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}.shortcut-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none}.shortcut-btn:hover{border-color:var(--blue);background:var(--blue-soft)}.shortcut-no{flex:0 0 auto;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--blue-soft);color:var(--blue-ink);font-size:12px;font-weight:800}.shortcut-main{min-width:0}.shortcut-name{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shortcut-repo{display:block;font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shortcut-arrow{margin-left:auto;color:var(--faint);font-weight:800} .services { padding-top: 30px; }
     .svc-headline { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
     .svc-title { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -.03em; }
     .svc-title .n { color: var(--faint); font-weight: 700; font-size: 15px; margin-left: 6px; letter-spacing: 0; }
@@ -909,7 +909,7 @@
           <div class="ev-note" id="masterPulseNote"></div>
         </section>
 
-        <!-- ================= SERVICES ================= -->
+        <!-- ================= GITHUB SERVICE SHORTCUTS ================= --><section class="shortcuts" aria-label="GitHub 모든 서비스 바로가기"><div class="svc-headline"><div><div class="svc-title">GitHub 모든 서비스 바로가기 <span class="n" id="shortcutCount">—</span></div><div class="svc-sub">번호 순서대로 나열했습니다. 버튼을 누르면 서비스 사이트(없으면 GitHub 저장소)로 이동합니다.</div></div></div><div class="shortcut-grid" id="serviceShortcuts"><div style="padding:20px 0;color:var(--faint);">서비스 목록을 불러오는 중입니다…</div></div></section><!-- ================= SERVICES ================= -->
         <section class="services" aria-label="서비스 관제">
           <div class="svc-headline">
             <div>
@@ -1058,7 +1058,7 @@
         var res = await fetch('data/hub/hub_view.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) res = await fetch('data/hub_view.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        HUB = await res.json();
+        HUB = await res.json(); try{var regRes=await fetch('config/hub_registry.json?t='+Date.now(),{cache:'no-store'});if(regRes.ok){var reg=await regRes.json();if(reg&&Array.isArray(reg.services)){var byId={};reg.services.forEach(function(s){byId[s.id]=s;});HUB.services.forEach(function(s){var r=byId[s.id];if(r){s.name=r.name;s.site=r.site;s.repo=r.repo;}});renderShortcuts(reg.services);}}}catch(e){renderShortcuts(null);}
         RESTORED = false;
         // 제어 주소는 config/hub-control.json에서 런타임에 읽는다. 주소를 바꿀 때
         // hub_view.json을 다시 만들지 않아도 다음 새로고침에 반영된다.
@@ -1093,7 +1093,7 @@
     }
 
     /* ---------------- render ---------------- */
-    function renderAll() {
+    function renderShortcuts(services){var el=$('serviceShortcuts');if(!el)return;var list=(services&&services.length)?services:(HUB?HUB.services:[]);$('shortcutCount').textContent=list.length+'개';el.innerHTML=list.map(function(s,i){var href=s.site||('https://github.com/'+s.repo);var no=('0'+(i+1)).slice(-2);return '<a class="shortcut-btn" href="'+esc(href)+'" target="_blank" rel="noopener" aria-label="'+no+'. '+esc(s.name)+' 바로가기"><span class="shortcut-no">'+no+'</span><span class="shortcut-main"><span class="shortcut-name">'+esc(s.name)+'</span><span class="shortcut-repo">'+esc(s.repo)+'</span></span><span class="shortcut-arrow" aria-hidden="true">↗</span></a>';}).join('');} function renderAll() {
       if (!HUB) return;
       renderClock();
       renderSidebar();
