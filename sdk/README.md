@@ -74,3 +74,6 @@ LetsAuth.undoToast('항목을 삭제했어요.', () => restoreItem(), {
 ## 공통 UI 자동 적용 (2026-12-16)
 `lets-auth.js` 가 `css/lds-hscroll.css`·`js/lds-hscroll.js`(LDS §26 가로 스크롤 줄)와 `js/lds-date.js`(§27 날짜 표기 `LdsDate`)를 자동으로 싣는다. 서비스 HTML 에 따로 태그를 넣을 필요가 없다(넣어도 중복 로드되지 않는다). 날짜는 화면 코드에서 `LdsDate.format()`·`dateOnly()`·`short()` 를 쓴다.
 
+
+## 시스템 UI 금지 (LDS §30)
+`lets-auth.js` 가 `lds-controls` 를 자동 로드합니다. `<select>`는 시트/팝오버로, 아이콘 토글 4개 이상은 버튼 하나로, `alert/confirm/prompt` 대신 `LdsControls.*` 를 쓰세요. 상세: docs/DESIGN_SYSTEM.md §30.
