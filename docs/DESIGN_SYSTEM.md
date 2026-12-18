@@ -327,7 +327,7 @@ LetsMedia.personPhoto("Q…");         // → 인물 초상화 URL (없으면 nu
 
 ## 11. 검수 체크리스트
 
-배포 전 1440px · 390px · 320px 세 폭에서 확인한다.
+배포 전 **320px(기준)** · 390px · 1440px 세 폭에서 확인한다(§31).
 
 1. 스크롤 상태에서 헤더 `top === 0`, 그 아래 바의 `top === header.bottom` (빈 틈 0)
 2. `document.documentElement.scrollWidth - innerWidth === 0`
@@ -1255,7 +1255,7 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 | 1 | 가로스크롤 제거 | `html, body { overflow-x: clip }`, 미디어 `max-width: 100%`. 가로 줄은 §26 끌기 줄만 허용 |
 | 2 | vertical-middle | 버튼·칩·아이콘·표 셀 `align-items: center` + `vertical-align: middle`. baseline 보정 금지 |
 | 3 | 텍스트 박스 이탈 금지 | 카드·패널·토스트 `min-width: 0; max-width: 100%; overflow-wrap: break-word; word-break: keep-all`, 긴 URL·코드는 `overflow-wrap: anywhere` |
-| 3-1 | **모든 글자 박스 이탈 금지 (절대 규칙)** | 카드 클래스가 아닌 `<p>`·`<li>`·`<span>`도 포함. `body { overflow-wrap: break-word }`, `pre-line`/`pre-wrap` 텍스트는 `overflow-wrap: anywhere; min-width: 0`(`.lds-text-safe`). `keep-all`은 URL·영문 토큰을 못 끊으므로 단독으로 믿지 않는다. 검수: `python3 tools/lds-text-overflow-audit.py <URL…> --widths 1440,390 --follow 6 --open-first 3` (위반 0건 필수, 모달·상세 화면 포함) |
+| 3-1 | **모든 글자 박스 이탈 금지 (절대 규칙)** | 카드 클래스가 아닌 `<p>`·`<li>`·`<span>`도 포함. `body { overflow-wrap: break-word }`, `pre-line`/`pre-wrap` 텍스트는 `overflow-wrap: anywhere; min-width: 0`(`.lds-text-safe`). `keep-all`은 URL·영문 토큰을 못 끊으므로 단독으로 믿지 않는다. 검수: `python3 tools/lds-text-overflow-audit.py <URL…> --widths 320,390,1440 --follow 6 --open-first 3` (위반 0건 필수, 모달·상세 화면 포함) |
 | 4 | 마이페이지 우측 끝 | `.lauth-slot`·`[data-lets-mypage]`에 `margin-left: auto; order: 999` — 머리말 flex 행 맨 오른쪽 |
 | 5 | 실행취소 토스트 | 삭제·해제는 확인창 대신 `LetsAuth.undoToast`(진입점 `LdsUndoToast`). 둥근 박스, 메시지 줄바꿈, 실행취소 버튼 세로 중심 |
 | 6 | 차트 툴팁 | `.lds-chart-tooltip` 둥근 박스 + `LdsChartTooltip.place/show`가 좌표를 컨테이너 안으로 clamp — 화면 밖 이탈·가로스크롤 금지 |
@@ -1286,3 +1286,24 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 6. 터치 44px·글자 12px 이상, 키보드(↑↓ Home End Esc Tab 가두기)·`aria-selected`·포커스 복귀를 지킨다.
 
 검증: 390px·1440px 에서 모든 `<select>` 가 시트/팝오버로 열리고 글자가 모두 보이는지 확인한다.
+
+
+---
+
+## 31. 모바일 작업 기준폭은 320px (2026-12-18 · 절대 규칙)
+
+모바일 화면은 **가로 320px(iPhone SE)을 기준으로 설계·구현·검수**한다. 390px는 "여유 있는 경우"일 뿐 기준이 아니다. 320px에서 되면 그보다 넓은 폭은 대개 따라온다.
+
+1. **작업 순서**: 모바일 CSS를 먼저 320px 기준으로 쓰고, `min-width` 미디어쿼리로 넓힌다. 390px에서만 맞춰 두고 320px를 나중에 "깨지지 않게" 손보지 않는다.
+2. **폭 숫자**: 화면 폭에 맞춰 줄 때는 `100%`·`minmax(0,1fr)`을 쓰고 320px을 가정한 고정 폭(px)을 쓰지 않는다. 좌우 여백(`--gutter`)을 뺀 약 280px 안에 들어가야 한다.
+3. **무오버플로우**: `scrollWidth === clientWidth === 320` (§LETS_DESIGN_SYSTEM 4). 가로로 넘어가는 줄은 §26 끌기 줄만 허용한다.
+4. **터치·글자**: 버튼·칩·링크의 터치 높이 40px 이상(작은 칩은 `::after { inset: -9px }`로 터치 영역만 키운다), 글자 12px 이상. 한 줄 칩 묶음이 넘치면 줄바꿈하거나 끌기 줄로 둔다.
+5. **레이아웃**: 3단 이상 격자는 320px에서 1단, 숫자 요약은 2×2, 좌우 2단 카드 머리(제목+건수)는 제목이 길면 줄바꿈되도록 `min-width:0`을 준다. 하단 탭바 5개 이하(§7).
+6. **검수 폭**: 배포 전 **320 → 390 → 768 → 1440px** 순으로 본다(§11 참고). 도구 기본값이 `1440,390,320`이다.
+
+```bash
+python3 tools/lds-text-overflow-audit.py --widths 320,390,1440 --follow 6 URL…
+```
+
+각 서비스의 AGENTS.md·CLAUDE.md 에는 "모바일은 320px 기준(LDS §31)" 한 줄을 둔다.
+

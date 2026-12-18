@@ -75,6 +75,7 @@
 
 > [!IMPORTANT]
 > **LDS 모바일 절대 원칙**:  
+> **모바일 작업 기준폭은 320px(iPhone SE)** 이다(DESIGN_SYSTEM §31). 390px 기준으로 만든 뒤 320px를 맞추지 않는다.  
 > iPhone SE 기준 가로폭 **320px에서 어떤 컨텐츠나 UI도 브라우저 밖으로 1px조차 벗어나지 않아야 합니다.**  
 > 항상 `scrollWidth === clientWidth === 320px` (`DIFF: 0`)을 만족해야 합니다.
 

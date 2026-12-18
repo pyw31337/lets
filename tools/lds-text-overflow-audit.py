@@ -100,7 +100,7 @@ def audit_page(page, url, width, open_first):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("urls", nargs="+")
-    ap.add_argument("--widths", default="1440,390")
+    ap.add_argument("--widths", default="320,390,1440")
     ap.add_argument("--follow", type=int, default=0, help="같은 도메인 링크를 N개까지 따라가 잰다")
     ap.add_argument("--open-first", type=int, default=0, help="목록 항목을 N개 열어 모달도 잰다")
     ap.add_argument("--json")
