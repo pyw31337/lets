@@ -165,7 +165,7 @@
     if (!box || box.__ldsCol || box.getAttribute('data-lds-collapse') === 'off') return;
     var btns = [].filter.call(box.children, isToggleBtn); if (btns.length < 2) return;
     var forced = box.hasAttribute('data-lds-collapse') && box.getAttribute('data-lds-collapse') !== 'off';
-    if (!forced && (btns.length < 4 || btns.length !== box.children.length || btns.some(hasVisibleText) || !btns.every(function (b) { return b.querySelector('svg, img'); }))) return;
+    if (!forced && (btns.length < 4 || [].some.call(box.children, function (c) { return !isToggleBtn(c) && (c.tagName === 'BUTTON' || c.tagName === 'A' || c.tagName === 'INPUT' || (c.textContent || '').trim()); }) || btns.some(hasVisibleText) || !btns.every(function (b) { return b.querySelector('svg, img'); }))) return;
     box.__ldsCol = 1; box.classList.add('lds-collapsed');
     var title = box.getAttribute('aria-label') || '보기 방식';
     var trig = el('button', 'lds-pick lds-pick--icon'); trig.type = 'button'; trig.setAttribute('aria-haspopup', 'listbox'); trig.setAttribute('aria-expanded', 'false');

@@ -21,7 +21,7 @@
   /* 공통 UI 규칙(LDS §26 가로 스크롤 줄·§27 날짜 표기)을 이 SDK 를 쓰는 모든 서비스에 한 번에 싣는다.
      서비스 HTML 이 이미 따로 불러왔으면(window.LdsHScroll·LdsDate, 같은 주소의 link/script) 다시 싣지 않는다. */
   (function ldsCommon() {
-    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261218a', d = document, h = d.head || d.documentElement;
+    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261218b', d = document, h = d.head || d.documentElement;
     function has(sel) { return !!d.querySelector(sel); }
     if (!has('link[href*="lds-hscroll.css"]')) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = B + 'css/lds-hscroll.css' + V; h.appendChild(l); }
     if (!has('link[href*="lds-controls.css"]')) { var l2 = d.createElement('link'); l2.rel = 'stylesheet'; l2.href = B + 'css/lds-controls.css' + V; h.appendChild(l2); }
@@ -34,7 +34,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261218a';
+  const VERSION = '20261218b';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',
