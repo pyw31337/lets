@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-19T12:03:03+00:00",
+ "generated_at": "2026-12-19T17:03:05+00:00",
  "services": [
   {
    "id": "people",
@@ -11,16 +11,16 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-19T09:33:42+00:00",
-   "age_hours": 2.5,
+   "generated_at": "2026-12-19T15:04:41+00:00",
+   "age_hours": 2.0,
    "level": "attn",
-   "high": 0,
+   "high": 1,
    "medium": 2,
    "low": 0,
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 67007,
+     "value": 67001,
      "unit": null
     },
     {
@@ -30,12 +30,12 @@
     },
     {
      "label": "기록 타임라인",
-     "value": 17855,
+     "value": 18467,
      "unit": null
     },
     {
      "label": "직위·정당을 채운 인물",
-     "value": 35932,
+     "value": 35933,
      "unit": null
     },
     {
@@ -57,6 +57,12 @@
    },
    "issues": [
     {
+     "severity": "high",
+     "key": "collect-stage",
+     "title": "수집 단계가 정상이 아니에요",
+     "detail": "마지막 수집 상태: degraded"
+    },
+    {
      "severity": "medium",
      "key": "positions-coverage",
      "title": "상위 인물의 직위 이력 수집이 진행 중이에요",
@@ -72,13 +78,13 @@
    "pipeline": {
     "last_success_at": "2026-12-19T08:45:03.976596+09:00",
     "stages": {
-     "collect": "success",
+     "collect": "degraded",
      "analyze": "observed",
      "quality": "recorded",
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 296485002
+   "storage_bytes": 297743321
   },
   {
    "id": "asset",
@@ -89,8 +95,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T07:25:46+00:00",
-   "age_hours": 4.6,
+   "generated_at": "2026-12-19T16:12:43+00:00",
+   "age_hours": 0.8,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -108,7 +114,7 @@
     },
     {
      "label": "임원·대량보유 보고",
-     "value": 910,
+     "value": 896,
      "unit": "건"
     },
     {
@@ -138,13 +144,13 @@
      "severity": "medium",
      "key": "stale-lawyers",
      "title": "전관 변호사 원장 갱신이 늦어요",
-     "detail": "마지막 커밋 119시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 128시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "medium",
      "key": "stale-ethics",
      "title": "퇴직공직자 취업심사 갱신이 늦어요",
-     "detail": "마지막 커밋 244시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 252시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "low",
@@ -154,7 +160,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-19T07:25:16.878135+00:00",
+    "last_success_at": "2026-12-19T16:12:11.734113+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -163,7 +169,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 194216294
+   "storage_bytes": 194665247
   },
   {
    "id": "law",
@@ -174,8 +180,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T05:10:36+00:00",
-   "age_hours": 6.9,
+   "generated_at": "2026-12-19T12:03:41+00:00",
+   "age_hours": 5.0,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -223,7 +229,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 397991851
+   "storage_bytes": 397996328
   },
   {
    "id": "insu",
@@ -234,7 +240,7 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T12:00:25+00:00",
+   "generated_at": "2026-12-19T17:01:41+00:00",
    "age_hours": 0.0,
    "level": "ok",
    "high": 0,
@@ -278,7 +284,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 269605195
+   "storage_bytes": 269605204
   },
   {
    "id": "art",
@@ -289,11 +295,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-19T11:40:02+00:00",
-   "age_hours": 0.4,
-   "level": "notice",
-   "high": 0,
-   "medium": 4,
+   "generated_at": "2026-12-19T15:34:33+00:00",
+   "age_hours": 1.5,
+   "level": "attention",
+   "high": 1,
+   "medium": 3,
    "low": 2,
    "kpis": [],
    "datasets": {
@@ -304,10 +310,10 @@
    },
    "issues": [
     {
-     "severity": "medium",
+     "severity": "high",
      "key": "source-met",
-     "title": "MET 수집 차단(403) — 자동 재시도 대기",
-     "detail": "메트로폴리탄 API 가 GitHub Actions 러너의 요청을 403 으로 막고 있습니다(같은 주소가 한국 IP·이 세션에서는 200). 수집은 묶음별 커서를 남겨 이어지지만, 밀린 대기열(DLQ)은 러너에서 계속 막히므로 맥 노드(한국 IP)에서 재수집해야 비워집니다. 수집기 간격·재시도는 그대로 두었습니다."
+     "title": "MET 수집 실패",
+     "detail": "요청 실패 9회"
     },
     {
      "severity": "medium",
@@ -349,7 +355,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 1060156150
+   "storage_bytes": 1060471034
   },
   {
    "id": "news",
@@ -369,8 +375,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T08:45:26+00:00",
-   "age_hours": 3.3,
+   "generated_at": "2026-12-19T15:41:25+00:00",
+   "age_hours": 1.4,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -378,7 +384,7 @@
    "kpis": [
     {
      "label": "가격 기록",
-     "value": 923,
+     "value": 936,
      "unit": "건"
     },
     {
@@ -398,7 +404,7 @@
     },
     {
      "label": "오늘 늘어난 기록",
-     "value": 11,
+     "value": 12,
      "unit": "건"
     }
    ],
@@ -413,11 +419,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 392시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 399시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-19T08:45:00.466195+00:00",
+    "last_success_at": "2026-12-19T15:40:58.660184+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -426,7 +432,7 @@
      "kamis": "stale"
     }
    },
-   "storage_bytes": 3722883
+   "storage_bytes": 3724235
   },
   {
    "id": "metro",
@@ -438,7 +444,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T01:10:01+00:00",
-   "age_hours": 10.9,
+   "age_hours": 15.9,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -505,11 +511,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T12:01:40+00:00",
+   "generated_at": "2026-12-19T17:01:49+00:00",
    "age_hours": 0.0,
-   "level": "ok",
+   "level": "attn",
    "high": 0,
-   "medium": 0,
+   "medium": 1,
    "low": 0,
    "kpis": [
     {
@@ -536,10 +542,17 @@
    "datasets": {
     "total": 5,
     "empty": 0,
-    "stale": 0,
+    "stale": 1,
     "missing": 0
    },
-   "issues": [],
+   "issues": [
+    {
+     "severity": "medium",
+     "key": "stale-rivals",
+     "title": "라이벌 가격 비교(다나와) 갱신이 늦어요",
+     "detail": "마지막 커밋 254시간 전 (기대 주기 168시간)"
+    }
+   ],
    "pipeline": {
     "last_success_at": "2026-12-18T22:23:38.936071+00:00",
     "stages": {
@@ -549,7 +562,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 62345690
+   "storage_bytes": 62345695
   },
   {
    "id": "pick",
@@ -560,8 +573,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T05:18:51+00:00",
-   "age_hours": 6.7,
+   "generated_at": "2026-12-19T12:17:22+00:00",
+   "age_hours": 4.8,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -594,7 +607,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 389시간 전"
+     "detail": "마지막 관측 396시간 전"
     }
    ],
    "pipeline": {
@@ -606,7 +619,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 12997904
+   "storage_bytes": 12998230
   },
   {
    "id": "culture",
@@ -618,7 +631,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-18T21:59:19+00:00",
-   "age_hours": 14.1,
+   "age_hours": 19.1,
    "level": "attn",
    "high": 0,
    "medium": 4,
@@ -724,7 +737,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T05:15:41+00:00",
-   "age_hours": 6.8,
+   "age_hours": 11.8,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -815,7 +828,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-18T22:12:22+00:00",
-   "age_hours": 13.8,
+   "age_hours": 18.8,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -921,7 +934,7 @@
   "services": 15,
   "with_status": 12,
   "without_status": 3,
-  "attention": 9,
-  "high": 4
+  "attention": 10,
+  "high": 6
  }
 }
