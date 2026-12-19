@@ -67,15 +67,16 @@
     music:   { quick: [['플레이리스트', 'playlists.html'], ['내 취향', 'taste.html'], ['수집 현황', 'stats.html']], extra: 'music' },
     news:    { quick: [['내 취향', 'taste/'], ['아카이브', './']] },
     people:  { quick: [['인물·관계', 'relations.html'], ['내 취향', 'taste.html']] },
-    insu:    { quick: [['보험 비교', 'compare.html'], ['청구 판단', 'claim.html'], ['약관 찾기', 'terms.html']] },
-    law:     { quick: [['판례', 'cases.html'], ['법령', 'statutes.html'], ['분쟁', 'disputes.html']] },
+    insu:    { quick: [['보험 비교', 'compare.html'], ['청구 판단', 'claim.html'], ['약관 찾기', 'terms.html']], extra: 'insu', guest: '로그인하면 렛츠인슈의 비교 담은 상품·최근 본 약관과 계정 설정이 이 화면에 모입니다.' },
+    law:     { quick: [['판례', 'cases.html'], ['법령', 'statutes.html'], ['분쟁', 'disputes.html']], extra: 'law', guest: '로그인하면 렛츠로의 하트한 판례·법령과 최근 본 기록, 계정 설정이 이 화면에 모입니다.' },
     culture: { quick: [['공연 찾기', './']] },
     camp:    { quick: [['캠핑장 찾기', './']] },
     cctv:    { quick: [['지도 열기', './']] },
     hair:    { quick: [['홈', './'], ['헤어 카탈로그', 'catalog/'], ['360° 스튜디오', 'studio.html']], extra: 'hair', guest: '로그인하면 제이헤어의 예약 안내와 저장한 헤어스타일·선호 시술 메모가 계정에 함께 저장됩니다.' },
     pick:    { quick: [['홈', './'], ['영상 저장', 'downloader.html'], ['설치 방법', './#install']], extra: 'pick', guest: '로그인하면 렛츠픽의 최근 저장 기록과 계정 설정이 이 화면에 모입니다.' },
     meat:    { quick: [['홈', './']] },
-    metro:   { quick: [['홈', './']] },
+    metro:   { quick: [['홈', './']], extra: 'metro', guest: '로그인하면 렛츠메트로의 즐겨찾는 역·자주 가는 경로와 계정 설정이 이 화면에 모입니다.' },
+    calendar:{ quick: [['달력 열기', './']], extra: 'calendar', guest: '로그인하면 렛츠캘린더의 알림 설정과 내 달력 바로가기가 이 화면에 모입니다.' },
     all:     { quick: [['작업 보기', './']] },
   };
   const CONF_APP = CONF[APP] || { quick: [['홈', './']] };
@@ -411,6 +412,96 @@
       if (btn && ta) btn.addEventListener('click', () => {
         try { localStorage.setItem('lets_hair_memo', ta.value.slice(0, 300)); if (A.toast) A.toast('시술 메모를 이 기기에 저장했습니다'); } catch (e) { if (A.toast) A.toast('메모를 저장하지 못했습니다'); }
       });
+    },
+    /* 렛츠메트로 — 지하철·노선 서비스: 이 브라우저에 저장된 즐겨찾는 역·자주 가는 경로·최근 검색 */
+    metro: async function (box) {
+      const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+      const clean = (v) => typeof v === 'string' ? v.replace(/\s*\((내 위치|출발|도착|경유)\)/g, '').replace(/^내 위치\s*:\s*/, '').trim() : '';
+      const favRaw = read('metro-favorites', []);
+      const histRaw = read('metro-search-history', []);
+      const patRaw = read('metro-commute-patterns', []);
+      const favs = (Array.isArray(favRaw) ? favRaw : []).filter((x) => x && clean(x.name)).slice(0, 5);
+      const hist = (Array.isArray(histRaw) ? histRaw : []).filter((x) => x && clean(x.name)).slice(0, 5);
+      const pats = (Array.isArray(patRaw) ? patRaw : []).filter((x) => x && clean(x.start) && clean(x.destination));
+      const cnt = {};
+      pats.forEach((p) => { const k = clean(p.start) + '→' + clean(p.destination); cnt[k] = (cnt[k] || 0) + 1; });
+      const routes = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 4).map((k) => { const p = k.split('→'); return { a: p[0], b: p[1], n: cnt[k] }; });
+      const stHref = (name) => href('?station=' + encodeURIComponent(name));
+      const item = (target, main, sub) => `<li><a href="${esc(target)}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px"><span class="n">${esc(main)}</span><span class="c">${esc(sub)}</span></a></li>`;
+      box.innerHTML = `<h2>렛츠메트로 내 이동 기록</h2>
+        <div class="mp-extline"><b>${favs.length ? favs.length + '곳' : '—'}</b><span>${favs.length ? '이 브라우저에 즐겨찾기한 역·정류장' : '아직 즐겨찾는 역이 없습니다 — 지도에서 역을 골라 즐겨찾기에 추가해 보세요.'}</span></div>
+        ${favs.length ? `<ul class="mp-extlist">${favs.map((f) => { const n = clean(f.name); const c = f.type === 'bus' ? '버스 정류장' : (Array.isArray(f.lines) && f.lines.length ? f.lines.join(' · ') : '지하철역'); return item(f.type === 'bus' ? href('?to=' + encodeURIComponent(n)) : stHref(n), n, c); }).join('')}</ul>` : ''}
+        ${routes.length ? `<span class="mp-extlabel">자주 가는 경로</span><ul class="mp-extlist">${routes.map((r) => item(href('?from=' + encodeURIComponent(r.a) + '&to=' + encodeURIComponent(r.b)), r.a + ' → ' + r.b, r.n + '회')).join('')}</ul>` : ''}
+        ${hist.length ? `<span class="mp-extlabel">최근 검색</span><ul class="mp-extlist">${hist.map((h) => { const n = clean(h.name); return item(h.type === 'bus' ? href('?to=' + encodeURIComponent(n)) : stHref(n), n, h.type === 'bus' ? '버스' : '역'); }).join('')}</ul>` : ''}
+        <p class="mp-extnote">즐겨찾기·최근 검색·자주 가는 경로는 이 브라우저에만 저장됩니다. 출퇴근 시간대 알림은 아래 알림 설정에서 렛츠메트로의 앱 안 알림·푸시를 켜서 받습니다.</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('./'))}">지도 홈 열기${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠로 — 법률 서비스: 하트한 판례·최근 본 판례·분쟁 사례 요약 */
+    law: async function (box) {
+      let likes = [], views = [];
+      try { likes = await A.myLikes({ app: 'law', limit: 100 }); } catch (e) { likes = []; }
+      try { views = await A.myViews({ app: 'law', limit: 100 }); } catch (e) { views = []; }
+      const L = (likes || []).filter((x) => x && (x.title || x.item_title));
+      const V = (views || []).filter((x) => x && (x.title || x.item));
+      const row = (x, kind) => {
+        const t = x.title || x.item_title || x.item || '제목 없음';
+        const u = x.target_url || '';
+        const inner = `<span class="n">${esc(t)}</span><span class="c">${esc(kind)}</span>`;
+        return `<li>${u ? `<a href="${esc(u)}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">${inner}</a>` : `<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">${inner}</div>`}</li>`;
+      };
+      box.innerHTML = `<h2>렛츠로 내 법률 기록</h2>
+        <div class="mp-extline"><b>${L.length + V.length ? (L.length + V.length) + '건' : '—'}</b><span>하트한 ${L.length}건 · 최근 본 ${V.length}건</span></div>
+        ${L.length ? `<span class="mp-extlabel">관심 판례·법령</span><ul class="mp-extlist">${L.slice(0, 4).map((x) => row(x, '관심')).join('')}</ul>` : ''}
+        ${V.length ? `<span class="mp-extlabel">최근 본 판례·법령</span><ul class="mp-extlist">${V.slice(0, 4).map((x) => row(x, '최근 본')).join('')}</ul>` : ''}
+        ${!L.length && !V.length ? `<div class="mp-extline" style="margin-top:10px"><span>아직 기록이 없습니다 — 판례·법령을 보거나 하트를 누르면 여기에 쌓입니다.</span></div>` : ''}
+        <p class="mp-extnote">진단비·지급거절 같은 분쟁 사례는 분쟁 화면에서 바로 찾아볼 수 있습니다.</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('disputes.html'))}">분쟁 사례 보기${svg('arrow')}</a><a href="${esc(href('cases.html'))}">판례 찾기${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠인슈 — 보험 서비스: 비교에 담아 둔 상품·최근 본 약관·청구 판단 안내 */
+    insu: async function (box) {
+      const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+      const picked = read('insu.picked', []);
+      const pickedArr = Array.isArray(picked) ? picked.filter(Boolean) : [];
+      let pickedCat = '';
+      try { pickedCat = localStorage.getItem('insu.pickedCat') || ''; } catch (e) { pickedCat = ''; }
+      let likes = [], views = [];
+      try { likes = await A.myLikes({ app: 'insu', limit: 100 }); } catch (e) { likes = []; }
+      try { views = await A.myViews({ app: 'insu', limit: 100 }); } catch (e) { views = []; }
+      const L = (likes || []).filter((x) => x && (x.title || x.item_title));
+      const V = (views || []).filter((x) => x && (x.title || x.item));
+      const row = (x, kind) => {
+        const t = x.title || x.item_title || x.item || '제목 없음';
+        const u = x.target_url || '';
+        const inner = `<span class="n">${esc(t)}</span><span class="c">${esc(kind)}</span>`;
+        return `<li>${u ? `<a href="${esc(u)}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">${inner}</a>` : `<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">${inner}</div>`}</li>`;
+      };
+      box.innerHTML = `<h2>렛츠인슈 내 보험 기록</h2>
+        <div class="mp-extline"><b>${pickedArr.length ? pickedArr.length + '개' : '—'}</b><span>${pickedArr.length ? '비교 바구니에 담아 둔 상품' : '아직 비교에 담아 둔 상품이 없습니다 — 상품에서 비교 담기를 눌러 보세요.'}</span></div>
+        ${pickedArr.length ? `<p class="mp-extnote">보종: ${esc(pickedCat || '—')} · 담은 상품은 compare.html 의 비교 표에서 나란히 볼 수 있습니다.</p>` : ''}
+        ${L.length ? `<span class="mp-extlabel">관심 상품·약관</span><ul class="mp-extlist">${L.slice(0, 4).map((x) => row(x, '관심')).join('')}</ul>` : ''}
+        ${V.length ? `<span class="mp-extlabel">최근 본 약관·상품</span><ul class="mp-extlist">${V.slice(0, 4).map((x) => row(x, '최근 본')).join('')}</ul>` : ''}
+        <p class="mp-extnote">청구는 청구 판단 화면에서 진단·수술·입원 내역을 넣으면 받을 수 있는 금액을 계산합니다.</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('compare.html'))}">비교 표 열기${svg('arrow')}</a><a href="${esc(href('claim.html'))}">청구 판단 열기${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠캘린더 — 모임 달력 서비스: 이 브라우저에서 최근에 연 달력과 알림 채널 설정 */
+    calendar: async function (box) {
+      const CH = { chat: '모임 대화', comment: '댓글', memo: '메모', poll: '날짜 투표', schedule: '일정' };
+      const TITLES = { cw: '모아엘가', kkot: '꽃잎반', jhair: '제이헤어' };
+      let lastId = '';
+      try { lastId = localStorage.getItem('gather_last_active_cal_id') || ''; } catch (e) { lastId = ''; }
+      let chRaw = {};
+      try { chRaw = JSON.parse(localStorage.getItem('gather_notify_channels_v1') || '{}') || {}; } catch (e) { chRaw = {}; }
+      const ch = Object.assign({ chat: true, comment: true, memo: true, poll: true, schedule: true }, typeof chRaw === 'object' ? chRaw : {});
+      const keys = Object.keys(CH);
+      const onN = keys.filter((k) => ch[k] !== false).length;
+      const offList = keys.filter((k) => ch[k] === false).map((k) => CH[k]);
+      const ids = ['cw', 'kkot', 'jhair'];
+      box.innerHTML = `<h2>렛츠캘린더 내 달력</h2>
+        <div class="mp-extline"><b>${lastId ? esc(TITLES[lastId] || lastId) : '—'}</b><span>${lastId ? '이 브라우저에서 최근에 연 달력' : '아직 연 달력이 없습니다 — 아래에서 달력을 열어 보세요.'}</span></div>
+        <span class="mp-extlabel">알림 항목 (${onN}/${keys.length} 켜짐)</span>
+        <ul class="mp-extlist">${keys.map((k) => `<li><span class="n">${esc(CH[k])}</span><span class="c">${ch[k] !== false ? '켜짐' : '꺼짐'}</span></li>`).join('')}</ul>
+        <p class="mp-extnote">알림 설정은 이 브라우저에 저장된 값입니다.${offList.length ? ' 꺼 둔 항목: ' + esc(offList.join(' · ')) + '.' : ''} 관심 일정·모임별 알림은 달력 안의 알림 설정에서 바꿀 수 있습니다.</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0">${ids.map((id) => `<a href="${esc(href('./?id=' + id))}">${esc(TITLES[id])}${svg('arrow')}</a>`).join('')}</div>`;
     },
     /* 렛츠뮤직 — 내 플레이리스트 */
     music: async function (box) {
