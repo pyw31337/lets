@@ -397,7 +397,7 @@
       const rows = saved.slice(0, 6).map((x) => {
         const at = typeof x.at === 'number' ? new Date(x.at).toISOString() : x.at;
         const go = x.kind === 'catalog' ? 'catalog/' : 'studio.html';
-        return `<li><a href="${esc(href(go))}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1"><span class="n">${esc(x.label || '헤어스타일')}</span><span class="c">${esc(x.meta || '')}${at ? ' · ' + esc(fmt(at)) : ''}</span></a></li>`;
+        return `<li style="display:block"><a href="${esc(href(go))}" style="display:block;min-width:0"><span class="n" style="display:block;white-space:normal;overflow:visible;text-overflow:clip">${esc(x.label || '헤어스타일')}</span><span class="c" style="display:block;margin-top:2px;white-space:normal;line-height:1.45">${esc(x.meta || '')}${at ? ' · ' + esc(fmt(at)) : ''}</span></a></li>`;
       }).join('');
       box.innerHTML = `<h2>제이헤어 스타일 노트</h2>
         <div class="mp-extline"><b>${saved.length}개</b><span>저장한 헤어스타일</span></div>
