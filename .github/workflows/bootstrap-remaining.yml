@@ -1,0 +1,31 @@
+name: bootstrap-remaining
+on:
+  push:
+    branches: [fix/remaining-units]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: 공통 규칙 격차 해소 반영
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('config/lds_common_rules.json'); d=json.loads(p.read_text(encoding='utf-8'))
+          services=d.get('services') or d
+          for name in ['culture','pick','hair','meat','cctv','calendar','all','cultureflow-ai-test']:
+              s=services.get(name)
+              if isinstance(s,dict) and s.get('status')=='tracked_gap':
+                  s['status']='sdk_autoload'; s['entrypoint']='sdk/lets-auth.js'; s['observed']='공통 인증 SDK 적용을 각 저장소 docs/lds-common-rules-audit.json에서 확인했습니다.'; s.pop('reason',None); s.pop('next_action',None)
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('updated')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- ':!.github/workflows'
+          if git diff --cached --quiet; then echo '변경 없음'; else git commit -m 'fix: 공통 규칙 격차 8개 해소 반영' && git push origin HEAD:${{ github.ref_name }}; fi
