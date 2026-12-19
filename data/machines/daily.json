@@ -1,7 +1,7 @@
 {
  "schema": "lets_machine_daily_v1",
- "generated_at": "2026-12-19T07:21:22+09:00",
- "generated_at_kst": "2026-12-19 07:21 KST",
+ "generated_at": "2026-12-20T07:11:44+09:00",
+ "generated_at_kst": "2026-12-20 07:11 KST",
  "window_days": 14,
  "source": {
   "repo": "pyw31337/macmini-workflow-handoff",
@@ -23,12 +23,12 @@
    "os": "macOS 27.2.1 (26B131)",
    "hostname": "bag-yeong-uui-iMac.local",
    "online": true,
-   "status_checked_at": "2026-12-19T07:17:08+09:00",
-   "uptime_hours": 162.4,
+   "status_checked_at": "2026-12-20T07:09:26+09:00",
+   "uptime_hours": 186.3,
    "max_parallel": 2,
    "queue": {
-    "pending_for_host": 7,
-    "pending_total": 11
+    "pending_for_host": 20,
+    "pending_total": 25
    },
    "agents": {
     "total": 25,
@@ -137,8 +137,8 @@
     ]
    },
    "disk": {
-    "free_gb": 190.5,
-    "percent_free": 41.4
+    "free_gb": 164.5,
+    "percent_free": 35.7
    },
    "last_job": null,
    "series": {
@@ -207,8 +207,13 @@
       },
       {
        "date": "2026-12-19",
+       "count": 13,
+       "delta": -6
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
-       "delta": -19
+       "delta": -13
       }
      ]
     },
@@ -277,8 +282,13 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0.1,
+       "delta": -95.1
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
-       "delta": -95.2
+       "delta": -0.1
       }
      ]
     },
@@ -347,22 +357,267 @@
       },
       {
        "date": "2026-12-19",
+       "count": 1,
+       "delta": 1
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
-       "delta": 0
+       "delta": -1
       }
      ]
     }
    },
    "totals": {
-    "jobs": 249,
-    "ok": 230,
-    "failed": 15,
-    "other": 4,
-    "duration_s": 31816.3,
+    "jobs": 262,
+    "ok": 241,
+    "failed": 16,
+    "other": 5,
+    "duration_s": 31824.5,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T11:31:06+09:00"
+    "last_at": "2026-12-19T10:34:33+09:00"
    },
    "days": [
+    {
+     "date": "2026-12-19",
+     "jobs": 13,
+     "ok": 11,
+     "failed": 1,
+     "other": 1,
+     "duration_s": 8.2,
+     "services": [
+      {
+       "id": "news",
+       "label": "렛츠뉴스",
+       "jobs": 8,
+       "ok": 7,
+       "failed": 1,
+       "duration_s": 5.8,
+       "items": [
+        {
+         "id": "20261219T013321Z-news-local-run-f78c",
+         "time": "10:34",
+         "note": "news local run check 2",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261219T011747Z-news-local-run-58fd",
+         "time": "10:18",
+         "note": "news local run activity",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261219T011225Z-news-run-sh-542b",
+         "time": "10:12",
+         "note": "news run.sh deploy self-update fix",
+         "status": "ok",
+         "duration_s": 2.6
+        },
+        {
+         "id": "20261219T011010Z-news-run-sh-2b01",
+         "time": "10:10",
+         "note": "news run.sh copy compare",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261219T010816Z-news-log-09-42f0",
+         "time": "10:09",
+         "note": "news log 09:45 block",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261219T010649Z-news-data-refs-a430",
+         "time": "10:07",
+         "note": "news data refs check",
+         "status": "failed",
+         "duration_s": 0.4
+        },
+        {
+         "id": "20261219T010449Z-news-board-sync-38ee",
+         "time": "10:06",
+         "note": "news board sync_data log around 09:51",
+         "status": "ok",
+         "duration_s": 1.9
+        },
+        {
+         "id": "20261219T010354Z-news-board-local-09d7",
+         "time": "10:04",
+         "note": "news board local state check",
+         "status": "ok",
+         "duration_s": 0.3
+        }
+       ]
+      },
+      {
+       "id": "music",
+       "label": "렛츠뮤직",
+       "jobs": 5,
+       "ok": 4,
+       "failed": 0,
+       "duration_s": 2.4,
+       "items": [
+        {
+         "id": "20261219T011448Z-music-repo-fast-7ee8",
+         "time": "10:15",
+         "note": "music repo fast-forward to auto_collect fix",
+         "status": "ok",
+         "duration_s": 1.9
+        },
+        {
+         "id": "20261219T010253Z-music-auto-collect-5f8d",
+         "time": "10:02",
+         "note": "music auto_collect script state",
+         "status": "ok",
+         "duration_s": 0.3
+        },
+        {
+         "id": "20261219T005918Z-music-collect-tail-7e0a",
+         "time": "09:59",
+         "note": "music collect tail latest",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261219T005811Z-music-collector-log-eddf",
+         "time": "09:58",
+         "note": "music collector log tail (search-index fail)",
+         "status": "ok",
+         "duration_s": 0.1
+        },
+        {
+         "id": "20261219T005348Z-music-collector-log-428f",
+         "time": "09:55",
+         "note": "(설명 없음)",
+         "status": "rejected",
+         "duration_s": 0
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261219T013321Z-news-local-run-f78c",
+       "time": "10:34",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news local run check 2",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261219T011747Z-news-local-run-58fd",
+       "time": "10:18",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news local run activity",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261219T011448Z-music-repo-fast-7ee8",
+       "time": "10:15",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music repo fast-forward to auto_collect fix",
+       "status": "ok",
+       "duration_s": 1.9
+      },
+      {
+       "id": "20261219T011225Z-news-run-sh-542b",
+       "time": "10:12",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news run.sh deploy self-update fix",
+       "status": "ok",
+       "duration_s": 2.6
+      },
+      {
+       "id": "20261219T011010Z-news-run-sh-2b01",
+       "time": "10:10",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news run.sh copy compare",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261219T010816Z-news-log-09-42f0",
+       "time": "10:09",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news log 09:45 block",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261219T010649Z-news-data-refs-a430",
+       "time": "10:07",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news data refs check",
+       "status": "failed",
+       "duration_s": 0.4
+      },
+      {
+       "id": "20261219T010449Z-news-board-sync-38ee",
+       "time": "10:06",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news board sync_data log around 09:51",
+       "status": "ok",
+       "duration_s": 1.9
+      },
+      {
+       "id": "20261219T010354Z-news-board-local-09d7",
+       "time": "10:04",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news board local state check",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261219T010253Z-music-auto-collect-5f8d",
+       "time": "10:02",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music auto_collect script state",
+       "status": "ok",
+       "duration_s": 0.3
+      },
+      {
+       "id": "20261219T005918Z-music-collect-tail-7e0a",
+       "time": "09:59",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music collect tail latest",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261219T005811Z-music-collector-log-eddf",
+       "time": "09:58",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "music collector log tail (search-index fail)",
+       "status": "ok",
+       "duration_s": 0.1
+      },
+      {
+       "id": "20261219T005348Z-music-collector-log-428f",
+       "time": "09:55",
+       "service": "music",
+       "service_label": "렛츠뮤직",
+       "note": "(설명 없음)",
+       "status": "rejected",
+       "duration_s": 0
+      }
+     ]
+    },
     {
      "date": "2026-12-18",
      "jobs": 19,
@@ -4836,12 +5091,12 @@
    "os": "macOS 26.5.1 (25F80)",
    "hostname": "bag-yeong-uui-Macmini.local",
    "online": true,
-   "status_checked_at": "2026-12-19T06:50:53+09:00",
-   "uptime_hours": 382.4,
+   "status_checked_at": "2026-12-20T06:53:33+09:00",
+   "uptime_hours": 406.5,
    "max_parallel": 1,
    "queue": {
-    "pending_for_host": 4,
-    "pending_total": 11
+    "pending_for_host": 5,
+    "pending_total": 25
    },
    "agents": {
     "total": 13,
@@ -4902,8 +5157,8 @@
     ]
    },
    "disk": {
-    "free_gb": 47.7,
-    "percent_free": 10.4
+    "free_gb": 53.3,
+    "percent_free": 11.6
    },
    "last_job": null,
    "series": {
@@ -4972,8 +5227,13 @@
       },
       {
        "date": "2026-12-19",
+       "count": 1,
+       "delta": -4
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
-       "delta": -5
+       "delta": -1
       }
      ]
     },
@@ -5044,6 +5304,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": -18.5
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -5114,20 +5379,63 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
    },
    "totals": {
-    "jobs": 157,
-    "ok": 134,
+    "jobs": 158,
+    "ok": 135,
     "failed": 21,
     "other": 2,
-    "duration_s": 49862.6,
+    "duration_s": 49862.8,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T10:14:21+09:00"
+    "last_at": "2026-12-19T10:03:20+09:00"
    },
    "days": [
+    {
+     "date": "2026-12-19",
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "other": 0,
+     "duration_s": 0.2,
+     "services": [
+      {
+       "id": "news",
+       "label": "렛츠뉴스",
+       "jobs": 1,
+       "ok": 1,
+       "failed": 0,
+       "duration_s": 0.2,
+       "items": [
+        {
+         "id": "20261219T010235Z-news-board-local-6e61",
+         "time": "10:03",
+         "note": "news board local state check",
+         "status": "ok",
+         "duration_s": 0.2
+        }
+       ]
+      }
+     ],
+     "items": [
+      {
+       "id": "20261219T010235Z-news-board-local-6e61",
+       "time": "10:03",
+       "service": "news",
+       "service_label": "렛츠뉴스",
+       "note": "news board local state check",
+       "status": "ok",
+       "duration_s": 0.2
+      }
+     ]
+    },
     {
      "date": "2026-12-18",
      "jobs": 5,
@@ -7995,6 +8303,49 @@
  },
  "days": [
   {
+   "date": "2026-12-19",
+   "jobs": 14,
+   "ok": 12,
+   "failed": 1,
+   "duration_s": 8.4,
+   "machines": {
+    "imac": {
+     "jobs": 13,
+     "ok": 11,
+     "failed": 1,
+     "duration_s": 8.2,
+     "services": [
+      {
+       "id": "news",
+       "label": "렛츠뉴스",
+       "jobs": 8,
+       "failed": 1
+      },
+      {
+       "id": "music",
+       "label": "렛츠뮤직",
+       "jobs": 5,
+       "failed": 0
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 1,
+     "ok": 1,
+     "failed": 0,
+     "duration_s": 0.2,
+     "services": [
+      {
+       "id": "news",
+       "label": "렛츠뉴스",
+       "jobs": 1,
+       "failed": 0
+      }
+     ]
+    }
+   }
+  },
+  {
    "date": "2026-12-18",
    "jobs": 24,
    "ok": 23,
@@ -8609,6 +8960,701 @@
   }
  ],
  "services": {
+  "news": {
+   "id": "news",
+   "label": "렛츠뉴스",
+   "jobs": 34,
+   "ok": 31,
+   "failed": 3,
+   "duration_s": 3352.0,
+   "last_at": "2026-12-19T10:34",
+   "machines": {
+    "imac": {
+     "jobs": 28,
+     "ok": 26,
+     "failed": 2,
+     "duration_s": 3042.7,
+     "days": [
+      {
+       "date": "2026-12-15",
+       "jobs": 8,
+       "failed": 0,
+       "duration_s": 2620.3
+      },
+      {
+       "date": "2026-12-16",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.2
+      },
+      {
+       "date": "2026-12-17",
+       "jobs": 11,
+       "failed": 1,
+       "duration_s": 416.4
+      },
+      {
+       "date": "2026-12-19",
+       "jobs": 8,
+       "failed": 1,
+       "duration_s": 5.8
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-19T10:34",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news local run check 2",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261219T013321Z-news-local-run-f78c"
+      },
+      {
+       "at": "2026-12-19T10:18",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news local run activity",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261219T011747Z-news-local-run-58fd"
+      },
+      {
+       "at": "2026-12-19T10:12",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news run.sh deploy self-update fix",
+       "status": "ok",
+       "duration_s": 2.6,
+       "id": "20261219T011225Z-news-run-sh-542b"
+      },
+      {
+       "at": "2026-12-19T10:10",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news run.sh copy compare",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261219T011010Z-news-run-sh-2b01"
+      },
+      {
+       "at": "2026-12-19T10:09",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news log 09:45 block",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261219T010816Z-news-log-09-42f0"
+      },
+      {
+       "at": "2026-12-19T10:07",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news data refs check",
+       "status": "failed",
+       "duration_s": 0.4,
+       "id": "20261219T010649Z-news-data-refs-a430"
+      },
+      {
+       "at": "2026-12-19T10:06",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news board sync_data log around 09:51",
+       "status": "ok",
+       "duration_s": 1.9,
+       "id": "20261219T010449Z-news-board-sync-38ee"
+      },
+      {
+       "at": "2026-12-19T10:04",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "news board local state check",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261219T010354Z-news-board-local-09d7"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 6,
+     "ok": 5,
+     "failed": 1,
+     "duration_s": 309.3,
+     "days": [
+      {
+       "date": "2026-12-15",
+       "jobs": 4,
+       "failed": 1,
+       "duration_s": 308.9
+      },
+      {
+       "date": "2026-12-16",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.2
+      },
+      {
+       "date": "2026-12-19",
+       "jobs": 1,
+       "failed": 0,
+       "duration_s": 0.2
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-19T10:03",
+       "date": "2026-12-19",
+       "machine": "macmini",
+       "note": "news board local state check",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261219T010235Z-news-board-local-6e61"
+      },
+      {
+       "at": "2026-12-16T12:01",
+       "date": "2026-12-16",
+       "machine": "macmini",
+       "note": "맥미니 뉴스보드 중복 가동 점검",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261216T030032Z-job-7246"
+      },
+      {
+       "at": "2026-12-15T10:51",
+       "date": "2026-12-15",
+       "machine": "macmini",
+       "note": "뉴스보드 AI — 아이맥 발행 검증 완료, 맥미니 정지",
+       "status": "ok",
+       "duration_s": 1.2,
+       "id": "20261215T015101Z-ai-7cde"
+      },
+      {
+       "at": "2026-12-15T10:01",
+       "date": "2026-12-15",
+       "machine": "macmini",
+       "note": "뉴스보드 analyze plist + dispatch.sh 확인",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261215T005927Z-analyze-plist-a0c7"
+      },
+      {
+       "at": "2026-12-15T09:35",
+       "date": "2026-12-15",
+       "machine": "macmini",
+       "note": "맥미니 newsboard 6종 라벨 실측 + launchd 목록",
+       "status": "ok",
+       "duration_s": 7.3,
+       "id": "20261215T003450Z-newsboard-6-d879"
+      },
+      {
+       "at": "2026-12-15T09:34",
+       "date": "2026-12-15",
+       "machine": "macmini",
+       "note": "맥미니 복구 확인 + 디스크·launchd·뉴스보드 로컬 실측",
+       "status": "timeout",
+       "duration_s": 300.1,
+       "id": "20261215T002757Z-job-a8e9"
+      }
+     ]
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-19T10:34",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news local run check 2",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261219T013321Z-news-local-run-f78c"
+    },
+    {
+     "at": "2026-12-19T10:18",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news local run activity",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261219T011747Z-news-local-run-58fd"
+    },
+    {
+     "at": "2026-12-19T10:12",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news run.sh deploy self-update fix",
+     "status": "ok",
+     "duration_s": 2.6,
+     "id": "20261219T011225Z-news-run-sh-542b"
+    },
+    {
+     "at": "2026-12-19T10:10",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news run.sh copy compare",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261219T011010Z-news-run-sh-2b01"
+    },
+    {
+     "at": "2026-12-19T10:09",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news log 09:45 block",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261219T010816Z-news-log-09-42f0"
+    },
+    {
+     "at": "2026-12-19T10:07",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news data refs check",
+     "status": "failed",
+     "duration_s": 0.4,
+     "id": "20261219T010649Z-news-data-refs-a430"
+    },
+    {
+     "at": "2026-12-19T10:06",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news board sync_data log around 09:51",
+     "status": "ok",
+     "duration_s": 1.9,
+     "id": "20261219T010449Z-news-board-sync-38ee"
+    },
+    {
+     "at": "2026-12-19T10:04",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "news board local state check",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261219T010354Z-news-board-local-09d7"
+    },
+    {
+     "at": "2026-12-19T10:03",
+     "date": "2026-12-19",
+     "machine": "macmini",
+     "note": "news board local state check",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261219T010235Z-news-board-local-6e61"
+    },
+    {
+     "at": "2026-12-17T09:45",
+     "date": "2026-12-17",
+     "machine": "imac",
+     "note": "news 런 진행 확인",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261217T004404Z-news-7857"
+    },
+    {
+     "at": "2026-12-17T09:38",
+     "date": "2026-12-17",
+     "machine": "imac",
+     "note": "news 런 푸시 2차 확인",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261217T003732Z-news-05c7"
+    },
+    {
+     "at": "2026-12-17T09:34",
+     "date": "2026-12-17",
+     "machine": "imac",
+     "note": "news 로컬 런 푸시 확인",
+     "status": "ok",
+     "duration_s": 0.4,
+     "id": "20261217T003341Z-news-d005"
+    },
+    {
+     "at": "2026-12-17T09:31",
+     "date": "2026-12-17",
+     "machine": "imac",
+     "note": "news data 복원",
+     "status": "ok",
+     "duration_s": 10.2,
+     "id": "20261217T002955Z-news-data-e02a"
+    },
+    {
+     "at": "2026-12-17T09:27",
+     "date": "2026-12-17",
+     "machine": "imac",
+     "note": "news data 푸시 2차",
+     "status": "ok",
+     "duration_s": 50.9,
+     "id": "20261217T002612Z-news-data-cb6f"
+    },
+    {
+     "at": "2026-12-17T09:25",
+     "date": "2026-12-17",
+     "machine": "imac",
+     "note": "news data 푸시 복구",
+     "status": "ok",
+     "duration_s": 349.6,
+     "id": "20261217T001819Z-news-data-6834"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-15",
+       "count": 8,
+       "delta": null
+      },
+      {
+       "date": "2026-12-16",
+       "count": 1,
+       "delta": -7
+      },
+      {
+       "date": "2026-12-17",
+       "count": 11,
+       "delta": 10
+      },
+      {
+       "date": "2026-12-18",
+       "count": 0,
+       "delta": -11
+      },
+      {
+       "date": "2026-12-19",
+       "count": 8,
+       "delta": 8
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": -8
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-15",
+       "count": 4,
+       "delta": null
+      },
+      {
+       "date": "2026-12-16",
+       "count": 1,
+       "delta": -3
+      },
+      {
+       "date": "2026-12-17",
+       "count": 0,
+       "delta": -1
+      },
+      {
+       "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 1,
+       "delta": 1
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": -1
+      }
+     ]
+    }
+   }
+  },
+  "music": {
+   "id": "music",
+   "label": "렛츠뮤직",
+   "jobs": 14,
+   "ok": 12,
+   "failed": 1,
+   "duration_s": 12.0,
+   "last_at": "2026-12-19T10:15",
+   "machines": {
+    "imac": {
+     "jobs": 14,
+     "ok": 12,
+     "failed": 1,
+     "duration_s": 12.0,
+     "days": [
+      {
+       "date": "2026-12-14",
+       "jobs": 9,
+       "failed": 1,
+       "duration_s": 9.6
+      },
+      {
+       "date": "2026-12-19",
+       "jobs": 5,
+       "failed": 0,
+       "duration_s": 2.4
+      }
+     ],
+     "recent": [
+      {
+       "at": "2026-12-19T10:15",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "music repo fast-forward to auto_collect fix",
+       "status": "ok",
+       "duration_s": 1.9,
+       "id": "20261219T011448Z-music-repo-fast-7ee8"
+      },
+      {
+       "at": "2026-12-19T10:02",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "music auto_collect script state",
+       "status": "ok",
+       "duration_s": 0.3,
+       "id": "20261219T010253Z-music-auto-collect-5f8d"
+      },
+      {
+       "at": "2026-12-19T09:59",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "music collect tail latest",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261219T005918Z-music-collect-tail-7e0a"
+      },
+      {
+       "at": "2026-12-19T09:58",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "music collector log tail (search-index fail)",
+       "status": "ok",
+       "duration_s": 0.1,
+       "id": "20261219T005811Z-music-collector-log-eddf"
+      },
+      {
+       "at": "2026-12-19T09:55",
+       "date": "2026-12-19",
+       "machine": "imac",
+       "note": "(설명 없음)",
+       "status": "rejected",
+       "duration_s": 0,
+       "id": "20261219T005348Z-music-collector-log-428f"
+      },
+      {
+       "at": "2026-12-14T09:35",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music push rebase retry",
+       "status": "ok",
+       "duration_s": 5.0,
+       "id": "20261214T000956Z-music-push-rebase-654b"
+      },
+      {
+       "at": "2026-12-14T09:05",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music collect progress4",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261214T000456Z-music-collect-progress4-cc7e"
+      },
+      {
+       "at": "2026-12-14T08:53",
+       "date": "2026-12-14",
+       "machine": "imac",
+       "note": "music manual collect progress3",
+       "status": "ok",
+       "duration_s": 0.2,
+       "id": "20261213T235204Z-music-manual-collect-e9e2"
+      }
+     ]
+    },
+    "macmini": {
+     "jobs": 0,
+     "ok": 0,
+     "failed": 0,
+     "duration_s": 0.0,
+     "days": [],
+     "recent": []
+    }
+   },
+   "recent": [
+    {
+     "at": "2026-12-19T10:15",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "music repo fast-forward to auto_collect fix",
+     "status": "ok",
+     "duration_s": 1.9,
+     "id": "20261219T011448Z-music-repo-fast-7ee8"
+    },
+    {
+     "at": "2026-12-19T10:02",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "music auto_collect script state",
+     "status": "ok",
+     "duration_s": 0.3,
+     "id": "20261219T010253Z-music-auto-collect-5f8d"
+    },
+    {
+     "at": "2026-12-19T09:59",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "music collect tail latest",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261219T005918Z-music-collect-tail-7e0a"
+    },
+    {
+     "at": "2026-12-19T09:58",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "music collector log tail (search-index fail)",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261219T005811Z-music-collector-log-eddf"
+    },
+    {
+     "at": "2026-12-19T09:55",
+     "date": "2026-12-19",
+     "machine": "imac",
+     "note": "(설명 없음)",
+     "status": "rejected",
+     "duration_s": 0,
+     "id": "20261219T005348Z-music-collector-log-428f"
+    },
+    {
+     "at": "2026-12-14T09:35",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music push rebase retry",
+     "status": "ok",
+     "duration_s": 5.0,
+     "id": "20261214T000956Z-music-push-rebase-654b"
+    },
+    {
+     "at": "2026-12-14T09:05",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collect progress4",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261214T000456Z-music-collect-progress4-cc7e"
+    },
+    {
+     "at": "2026-12-14T08:53",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music manual collect progress3",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T235204Z-music-manual-collect-e9e2"
+    },
+    {
+     "at": "2026-12-14T08:43",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music manual collect progress2",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T234212Z-music-manual-collect-a03a"
+    },
+    {
+     "at": "2026-12-14T08:31",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music manual collect progress",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T233059Z-music-manual-collect-6567"
+    },
+    {
+     "at": "2026-12-14T08:28",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collect bg after fix",
+     "status": "ok",
+     "duration_s": 3.2,
+     "id": "20261213T232358Z-music-collect-bg-5c93"
+    },
+    {
+     "at": "2026-12-14T08:19",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collector log tail",
+     "status": "ok",
+     "duration_s": 0.1,
+     "id": "20261213T231803Z-music-collector-log-1692"
+    },
+    {
+     "at": "2026-12-14T08:17",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music collect launchd log read",
+     "status": "ok",
+     "duration_s": 0.2,
+     "id": "20261213T231651Z-music-collect-launchd-c8ca"
+    },
+    {
+     "at": "2026-12-14T08:16",
+     "date": "2026-12-14",
+     "machine": "imac",
+     "note": "music ledger diag volume launchd git",
+     "status": "failed",
+     "duration_s": 0.3,
+     "id": "20261213T231446Z-music-ledger-diag-7829"
+    }
+   ],
+   "series": {
+    "imac": {
+     "unit": "건",
+     "points": [
+      {
+       "date": "2026-12-14",
+       "count": 9,
+       "delta": null
+      },
+      {
+       "date": "2026-12-15",
+       "count": 0,
+       "delta": -9
+      },
+      {
+       "date": "2026-12-16",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-17",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-18",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-19",
+       "count": 5,
+       "delta": 5
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": -5
+      }
+     ]
+    },
+    "macmini": {
+     "unit": "건",
+     "points": []
+    }
+   }
+  },
   "insu": {
    "id": "insu",
    "label": "렛츠인슈",
@@ -9025,6 +10071,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": -14
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -9088,6 +10139,11 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -9481,6 +10537,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": -5
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -9546,381 +10607,9 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
-      }
-     ]
-    }
-   }
-  },
-  "news": {
-   "id": "news",
-   "label": "렛츠뉴스",
-   "jobs": 25,
-   "ok": 23,
-   "failed": 2,
-   "duration_s": 3346.0,
-   "last_at": "2026-12-17T09:45",
-   "machines": {
-    "imac": {
-     "jobs": 20,
-     "ok": 19,
-     "failed": 1,
-     "duration_s": 3036.9,
-     "days": [
-      {
-       "date": "2026-12-15",
-       "jobs": 8,
-       "failed": 0,
-       "duration_s": 2620.3
       },
       {
-       "date": "2026-12-16",
-       "jobs": 1,
-       "failed": 0,
-       "duration_s": 0.2
-      },
-      {
-       "date": "2026-12-17",
-       "jobs": 11,
-       "failed": 1,
-       "duration_s": 416.4
-      }
-     ],
-     "recent": [
-      {
-       "at": "2026-12-17T09:45",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news 런 진행 확인",
-       "status": "ok",
-       "duration_s": 0.3,
-       "id": "20261217T004404Z-news-7857"
-      },
-      {
-       "at": "2026-12-17T09:38",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news 런 푸시 2차 확인",
-       "status": "ok",
-       "duration_s": 0.1,
-       "id": "20261217T003732Z-news-05c7"
-      },
-      {
-       "at": "2026-12-17T09:34",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news 로컬 런 푸시 확인",
-       "status": "ok",
-       "duration_s": 0.4,
-       "id": "20261217T003341Z-news-d005"
-      },
-      {
-       "at": "2026-12-17T09:31",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news data 복원",
-       "status": "ok",
-       "duration_s": 10.2,
-       "id": "20261217T002955Z-news-data-e02a"
-      },
-      {
-       "at": "2026-12-17T09:27",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news data 푸시 2차",
-       "status": "ok",
-       "duration_s": 50.9,
-       "id": "20261217T002612Z-news-data-cb6f"
-      },
-      {
-       "at": "2026-12-17T09:25",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news data 푸시 복구",
-       "status": "ok",
-       "duration_s": 349.6,
-       "id": "20261217T001819Z-news-data-6834"
-      },
-      {
-       "at": "2026-12-17T09:14",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news data 워크트리 진단",
-       "status": "ok",
-       "duration_s": 3.9,
-       "id": "20261217T001428Z-news-data-2ff9"
-      },
-      {
-       "at": "2026-12-17T09:10",
-       "date": "2026-12-17",
-       "machine": "imac",
-       "note": "news run.sh 전문",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261217T000950Z-news-run-sh-5f67"
-      }
-     ]
-    },
-    "macmini": {
-     "jobs": 5,
-     "ok": 4,
-     "failed": 1,
-     "duration_s": 309.1,
-     "days": [
-      {
-       "date": "2026-12-15",
-       "jobs": 4,
-       "failed": 1,
-       "duration_s": 308.9
-      },
-      {
-       "date": "2026-12-16",
-       "jobs": 1,
-       "failed": 0,
-       "duration_s": 0.2
-      }
-     ],
-     "recent": [
-      {
-       "at": "2026-12-16T12:01",
-       "date": "2026-12-16",
-       "machine": "macmini",
-       "note": "맥미니 뉴스보드 중복 가동 점검",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261216T030032Z-job-7246"
-      },
-      {
-       "at": "2026-12-15T10:51",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "뉴스보드 AI — 아이맥 발행 검증 완료, 맥미니 정지",
-       "status": "ok",
-       "duration_s": 1.2,
-       "id": "20261215T015101Z-ai-7cde"
-      },
-      {
-       "at": "2026-12-15T10:01",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "뉴스보드 analyze plist + dispatch.sh 확인",
-       "status": "ok",
-       "duration_s": 0.3,
-       "id": "20261215T005927Z-analyze-plist-a0c7"
-      },
-      {
-       "at": "2026-12-15T09:35",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "맥미니 newsboard 6종 라벨 실측 + launchd 목록",
-       "status": "ok",
-       "duration_s": 7.3,
-       "id": "20261215T003450Z-newsboard-6-d879"
-      },
-      {
-       "at": "2026-12-15T09:34",
-       "date": "2026-12-15",
-       "machine": "macmini",
-       "note": "맥미니 복구 확인 + 디스크·launchd·뉴스보드 로컬 실측",
-       "status": "timeout",
-       "duration_s": 300.1,
-       "id": "20261215T002757Z-job-a8e9"
-      }
-     ]
-    }
-   },
-   "recent": [
-    {
-     "at": "2026-12-17T09:45",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news 런 진행 확인",
-     "status": "ok",
-     "duration_s": 0.3,
-     "id": "20261217T004404Z-news-7857"
-    },
-    {
-     "at": "2026-12-17T09:38",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news 런 푸시 2차 확인",
-     "status": "ok",
-     "duration_s": 0.1,
-     "id": "20261217T003732Z-news-05c7"
-    },
-    {
-     "at": "2026-12-17T09:34",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news 로컬 런 푸시 확인",
-     "status": "ok",
-     "duration_s": 0.4,
-     "id": "20261217T003341Z-news-d005"
-    },
-    {
-     "at": "2026-12-17T09:31",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news data 복원",
-     "status": "ok",
-     "duration_s": 10.2,
-     "id": "20261217T002955Z-news-data-e02a"
-    },
-    {
-     "at": "2026-12-17T09:27",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news data 푸시 2차",
-     "status": "ok",
-     "duration_s": 50.9,
-     "id": "20261217T002612Z-news-data-cb6f"
-    },
-    {
-     "at": "2026-12-17T09:25",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news data 푸시 복구",
-     "status": "ok",
-     "duration_s": 349.6,
-     "id": "20261217T001819Z-news-data-6834"
-    },
-    {
-     "at": "2026-12-17T09:14",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news data 워크트리 진단",
-     "status": "ok",
-     "duration_s": 3.9,
-     "id": "20261217T001428Z-news-data-2ff9"
-    },
-    {
-     "at": "2026-12-17T09:10",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news run.sh 전문",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261217T000950Z-news-run-sh-5f67"
-    },
-    {
-     "at": "2026-12-17T09:08",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news run log 열람",
-     "status": "ok",
-     "duration_s": 0.1,
-     "id": "20261217T000730Z-news-run-log-1bd2"
-    },
-    {
-     "at": "2026-12-17T09:07",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news local 로그 확인",
-     "status": "failed",
-     "duration_s": 0.5,
-     "id": "20261217T000608Z-news-local-5ff7"
-    },
-    {
-     "at": "2026-12-17T09:05",
-     "date": "2026-12-17",
-     "machine": "imac",
-     "note": "news overlay 진단",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261217T000531Z-news-overlay-72da"
-    },
-    {
-     "at": "2026-12-16T12:01",
-     "date": "2026-12-16",
-     "machine": "macmini",
-     "note": "맥미니 뉴스보드 중복 가동 점검",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261216T030032Z-job-7246"
-    },
-    {
-     "at": "2026-12-16T12:00",
-     "date": "2026-12-16",
-     "machine": "imac",
-     "note": "아이맥 뉴스보드 가동 점검",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261216T030032Z-job-fb19"
-    },
-    {
-     "at": "2026-12-15T11:05",
-     "date": "2026-12-15",
-     "machine": "imac",
-     "note": "뉴스보드 pol 자산 PDF 파서 설치(pdfplumber)",
-     "status": "ok",
-     "duration_s": 14.4,
-     "id": "20261215T020437Z-pol-07d3"
-    },
-    {
-     "at": "2026-12-15T11:00",
-     "date": "2026-12-15",
-     "machine": "imac",
-     "note": "뉴스보드 pol — 아이맥 plist 설치 + 1회 실행 검증",
-     "status": "ok",
-     "duration_s": 532.7,
-     "id": "20261215T015101Z-pol-3f7a"
-    }
-   ],
-   "series": {
-    "imac": {
-     "unit": "건",
-     "points": [
-      {
-       "date": "2026-12-15",
-       "count": 8,
-       "delta": null
-      },
-      {
-       "date": "2026-12-16",
-       "count": 1,
-       "delta": -7
-      },
-      {
-       "date": "2026-12-17",
-       "count": 11,
-       "delta": 10
-      },
-      {
-       "date": "2026-12-18",
-       "count": 0,
-       "delta": -11
-      },
-      {
-       "date": "2026-12-19",
-       "count": 0,
-       "delta": 0
-      }
-     ]
-    },
-    "macmini": {
-     "unit": "건",
-     "points": [
-      {
-       "date": "2026-12-15",
-       "count": 4,
-       "delta": null
-      },
-      {
-       "date": "2026-12-16",
-       "count": 1,
-       "delta": -3
-      },
-      {
-       "date": "2026-12-17",
-       "count": 0,
-       "delta": -1
-      },
-      {
-       "date": "2026-12-18",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-19",
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -10257,6 +10946,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -10285,6 +10979,11 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -10380,6 +11079,11 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -10536,6 +11240,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -10564,6 +11273,11 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -10999,6 +11713,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -11047,6 +11766,11 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -11505,6 +12229,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -11575,6 +12304,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": -5
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
@@ -11930,6 +12664,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -11963,6 +12702,11 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -12230,6 +12974,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -12260,239 +13009,13 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
-      }
-     ]
-    }
-   }
-  },
-  "music": {
-   "id": "music",
-   "label": "렛츠뮤직",
-   "jobs": 9,
-   "ok": 8,
-   "failed": 1,
-   "duration_s": 9.6,
-   "last_at": "2026-12-14T09:35",
-   "machines": {
-    "imac": {
-     "jobs": 9,
-     "ok": 8,
-     "failed": 1,
-     "duration_s": 9.6,
-     "days": [
-      {
-       "date": "2026-12-14",
-       "jobs": 9,
-       "failed": 1,
-       "duration_s": 9.6
-      }
-     ],
-     "recent": [
-      {
-       "at": "2026-12-14T09:35",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music push rebase retry",
-       "status": "ok",
-       "duration_s": 5.0,
-       "id": "20261214T000956Z-music-push-rebase-654b"
       },
       {
-       "at": "2026-12-14T09:05",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music collect progress4",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261214T000456Z-music-collect-progress4-cc7e"
-      },
-      {
-       "at": "2026-12-14T08:53",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music manual collect progress3",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261213T235204Z-music-manual-collect-e9e2"
-      },
-      {
-       "at": "2026-12-14T08:43",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music manual collect progress2",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261213T234212Z-music-manual-collect-a03a"
-      },
-      {
-       "at": "2026-12-14T08:31",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music manual collect progress",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261213T233059Z-music-manual-collect-6567"
-      },
-      {
-       "at": "2026-12-14T08:28",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music collect bg after fix",
-       "status": "ok",
-       "duration_s": 3.2,
-       "id": "20261213T232358Z-music-collect-bg-5c93"
-      },
-      {
-       "at": "2026-12-14T08:19",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music collector log tail",
-       "status": "ok",
-       "duration_s": 0.1,
-       "id": "20261213T231803Z-music-collector-log-1692"
-      },
-      {
-       "at": "2026-12-14T08:17",
-       "date": "2026-12-14",
-       "machine": "imac",
-       "note": "music collect launchd log read",
-       "status": "ok",
-       "duration_s": 0.2,
-       "id": "20261213T231651Z-music-collect-launchd-c8ca"
-      }
-     ]
-    },
-    "macmini": {
-     "jobs": 0,
-     "ok": 0,
-     "failed": 0,
-     "duration_s": 0.0,
-     "days": [],
-     "recent": []
-    }
-   },
-   "recent": [
-    {
-     "at": "2026-12-14T09:35",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music push rebase retry",
-     "status": "ok",
-     "duration_s": 5.0,
-     "id": "20261214T000956Z-music-push-rebase-654b"
-    },
-    {
-     "at": "2026-12-14T09:05",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music collect progress4",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261214T000456Z-music-collect-progress4-cc7e"
-    },
-    {
-     "at": "2026-12-14T08:53",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music manual collect progress3",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261213T235204Z-music-manual-collect-e9e2"
-    },
-    {
-     "at": "2026-12-14T08:43",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music manual collect progress2",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261213T234212Z-music-manual-collect-a03a"
-    },
-    {
-     "at": "2026-12-14T08:31",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music manual collect progress",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261213T233059Z-music-manual-collect-6567"
-    },
-    {
-     "at": "2026-12-14T08:28",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music collect bg after fix",
-     "status": "ok",
-     "duration_s": 3.2,
-     "id": "20261213T232358Z-music-collect-bg-5c93"
-    },
-    {
-     "at": "2026-12-14T08:19",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music collector log tail",
-     "status": "ok",
-     "duration_s": 0.1,
-     "id": "20261213T231803Z-music-collector-log-1692"
-    },
-    {
-     "at": "2026-12-14T08:17",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music collect launchd log read",
-     "status": "ok",
-     "duration_s": 0.2,
-     "id": "20261213T231651Z-music-collect-launchd-c8ca"
-    },
-    {
-     "at": "2026-12-14T08:16",
-     "date": "2026-12-14",
-     "machine": "imac",
-     "note": "music ledger diag volume launchd git",
-     "status": "failed",
-     "duration_s": 0.3,
-     "id": "20261213T231446Z-music-ledger-diag-7829"
-    }
-   ],
-   "series": {
-    "imac": {
-     "unit": "건",
-     "points": [
-      {
-       "date": "2026-12-14",
-       "count": 9,
-       "delta": null
-      },
-      {
-       "date": "2026-12-15",
-       "count": 0,
-       "delta": -9
-      },
-      {
-       "date": "2026-12-16",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-17",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-18",
-       "count": 0,
-       "delta": 0
-      },
-      {
-       "date": "2026-12-19",
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
      ]
-    },
-    "macmini": {
-     "unit": "건",
-     "points": []
     }
    }
   },
@@ -12581,6 +13104,11 @@
       },
       {
        "date": "2026-12-19",
+       "count": 0,
+       "delta": 0
+      },
+      {
+       "date": "2026-12-20",
        "count": 0,
        "delta": 0
       }
@@ -12730,6 +13258,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     },
@@ -12790,6 +13323,11 @@
        "date": "2026-12-19",
        "count": 0,
        "delta": 0
+      },
+      {
+       "date": "2026-12-20",
+       "count": 0,
+       "delta": 0
       }
      ]
     }
@@ -12798,50 +13336,50 @@
  },
  "summary": {
   "today": {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "jobs": 0,
    "failed": 0,
    "machines": {}
   },
   "yesterday": {
-   "date": "2026-12-18",
-   "jobs": 24,
-   "failed": 0,
+   "date": "2026-12-19",
+   "jobs": 14,
+   "failed": 1,
    "machines": {
     "imac": {
-     "jobs": 19,
-     "failed": 0
+     "jobs": 13,
+     "failed": 1
     },
     "macmini": {
-     "jobs": 5,
+     "jobs": 1,
      "failed": 0
     }
    }
   },
   "week": {
-   "jobs": 195,
-   "failed": 8,
+   "jobs": 209,
+   "failed": 9,
    "from": "2026-12-14",
-   "to": "2026-12-19"
+   "to": "2026-12-20"
   },
   "by_machine": {
    "imac": {
-    "jobs": 249,
-    "ok": 230,
-    "failed": 15,
-    "other": 4,
-    "duration_s": 31816.3,
+    "jobs": 262,
+    "ok": 241,
+    "failed": 16,
+    "other": 5,
+    "duration_s": 31824.5,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T11:31:06+09:00"
+    "last_at": "2026-12-19T10:34:33+09:00"
    },
    "macmini": {
-    "jobs": 157,
-    "ok": 134,
+    "jobs": 158,
+    "ok": 135,
     "failed": 21,
     "other": 2,
-    "duration_s": 49862.6,
+    "duration_s": 49862.8,
     "since": "2026-12-07",
-    "last_at": "2026-12-18T10:14:21+09:00"
+    "last_at": "2026-12-19T10:03:20+09:00"
    }
   },
   "by_service": {
@@ -12860,6 +13398,11 @@
     "jobs": 78,
     "failed": 6
    },
+   "news": {
+    "label": "렛츠뉴스",
+    "jobs": 34,
+    "failed": 3
+   },
    "cart": {
     "label": "렛츠카트",
     "jobs": 28,
@@ -12870,10 +13413,10 @@
     "jobs": 28,
     "failed": 3
    },
-   "news": {
-    "label": "렛츠뉴스",
-    "jobs": 25,
-    "failed": 2
+   "music": {
+    "label": "렛츠뮤직",
+    "jobs": 14,
+    "failed": 1
    },
    "other": {
     "label": "기타",
@@ -12882,11 +13425,6 @@
    },
    "cctv": {
     "label": "렛츠뷰",
-    "jobs": 9,
-    "failed": 1
-   },
-   "music": {
-    "label": "렛츠뮤직",
     "jobs": 9,
     "failed": 1
    },
@@ -12912,8 +13450,8 @@
    }
   },
   "by_service_today": {},
-  "dates_observed": 11
+  "dates_observed": 12
  },
- "reference_date": "2026-12-19",
- "last_observed_at": "2026-12-18T11:31:06+09:00"
+ "reference_date": "2026-12-20",
+ "last_observed_at": "2026-12-19T10:34:33+09:00"
 }
