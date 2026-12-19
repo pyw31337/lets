@@ -514,8 +514,11 @@
       let alerts = null;
       try { alerts = JSON.parse(localStorage.getItem('meat-price-alerts') || 'null'); } catch (e) { alerts = null; }
       let likes = [], views = [];
-      try { likes = await A.myLikes({ app: 'meat', limit: 100 }); } catch (e) { likes = []; }
-      try { views = await A.myViews({ app: 'meat', limit: 100 }); } catch (e) { views = []; }
+      /* 게스트에게는 /me API 를 부르지 않는다(401 콘솔 오류 방지) */
+      if (A.token) {
+        try { likes = await A.myLikes({ app: 'meat', limit: 100 }); } catch (e) { likes = []; }
+        try { views = await A.myViews({ app: 'meat', limit: 100 }); } catch (e) { views = []; }
+      }
       const L = (likes || []).filter((x) => x && (x.title || x.item_title));
       const V = (views || []).filter((x) => x && (x.title || x.item));
       const row = (x, kind) => {
@@ -543,7 +546,7 @@
       const saved = Array.isArray(savedRaw) ? savedRaw.map(String).filter(Boolean) : [];
       const taste = read('camp_my_taste', {}) || {};
       let likes = [];
-      try { likes = await A.myLikes({ app: 'camp', limit: 100 }); } catch (e) { likes = []; }
+      if (A.token) { try { likes = await A.myLikes({ app: 'camp', limit: 100 }); } catch (e) { likes = []; } }
       const L = (likes || []).filter((x) => x && (x.title || x.item_title));
       const T = { types: '숙박 유형', minSize: '사이트 크기', minWatts: '최소 전기 용량', fire: '장작·화로', tarp: '타프', privateFridge: '개별 냉장고', sharedFridge: '공용 냉장고', heaterRental: '난로 대여', sidePark: '텐트 옆 주차', crushedStone: '파쇄석', deckFloor: '데크', grassFloor: '잔디', rental: '장비 대여', pet: '반려견 동반', warmPool: '온수 풀', kidsPool: '키즈 풀', pool: '수영장', valley: '계곡', river: '강·호수', beach: '바다', horse: '승마', animal: '동물 체험', craft: '공예 체험', leisure: '수상 레저', sled: '썰매', tidal: '갯벌', fishing: '낚시', forestTrail: '숲 체험', harvest: '수확 체험', grow: '스마트팜', power: '전기' };
       const on = [];
@@ -578,7 +581,7 @@
       try { sortKey = localStorage.getItem('cctv_quality_sort_mode') || ''; } catch (e) { sortKey = ''; }
       const SORT = { nearest: '가까운순', urban: '시내우선', traffic: '교통우선', stability: '안정우선' };
       let likes = [];
-      try { likes = await A.myLikes({ app: 'cctv', limit: 100 }); } catch (e) { likes = []; }
+      if (A.token) { try { likes = await A.myLikes({ app: 'cctv', limit: 100 }); } catch (e) { likes = []; } }
       const L = (likes || []).filter((x) => x && (x.title || x.item_title)).slice(0, 5);
       const li = (name, sub, u) => `<li>${u ? `<a href="${esc(u)}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">` : `<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">`}<span class="n">${esc(name)}</span><span class="c">${esc(sub)}</span>${u ? '</a>' : '</div>'}</li>`;
       box.innerHTML = `<h2>렛츠 뷰 내 시청 기록</h2>
