@@ -91,6 +91,12 @@
     return (v > 0 ? '+' : '') + v.toLocaleString('ko-KR');
   }
 
+  function ldsDay(day) {
+    var iso = String(day || '').slice(0, 10);
+    var d = new Date(iso + 'T00:00:00+09:00');
+    if (isNaN(d)) return String(day || '');
+    return iso.slice(0, 4) + '.' + iso.slice(5, 7) + '.' + iso.slice(8, 10) + ' (' + ['일','월','화','수','목','금','토'][d.getDay()] + ')';
+  }
   function shortDate(day) {
     return String(day || '').slice(5).replace('-', '.');
   }
@@ -121,7 +127,7 @@
       var bh = d == null ? 0 : Math.max(d === 0 ? 0 : 1.4, Math.abs(d) / maxAbs * 4);
       var y = d != null && d < 0 ? lineBottom : lineBottom - bh;
       var fill = d == null || d === 0 ? COLOR.zero : d > 0 ? '#9dbcf8' : '#e3a3a3';
-      var tip = p.date + ' · ' + num(p.count) + (opts.unit || '건') + (d == null ? '' : ' (' + signed(d) + ')');
+      var tip = ldsDay(p.date) + ' · ' + num(p.count) + (opts.unit || '건') + (d == null ? '' : ' (' + signed(d) + ')');
       return bh <= 0 ? '<rect x="' + (xAt(i) - slot / 2).toFixed(1) + '" y="' + (lineBottom - 1) + '" width="' + Math.max(1.2, slot).toFixed(1)
         + '" height="1" fill="' + fill + '"><title>' + esc(tip) + '</title></rect>'
         : '<rect x="' + (xAt(i) - slot / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1.2, slot).toFixed(1)
@@ -229,7 +235,7 @@
       + '<text x="' + padL + '" y="' + (barTop + 8) + '" font-size="10.5" fill="' + COLOR.text + '">' + esc(barLabel) + '</text>'
       + '</svg>'
       + '<div class="ldc-tip" role="status" hidden></div>'
-      + '<div class="ldc-read mono" aria-live="polite">' + esc(last.date + ' · ' + num(last.count) + unit
+      + '<div class="ldc-read mono" aria-live="polite">' + esc(ldsDay(last.date) + ' · ' + num(last.count) + unit
         + (lastDelta == null ? '' : ' · ' + signed(lastDelta) + unit)) + '</div>'
       + '</div>';
   }
@@ -291,7 +297,7 @@
     }
     var unit = box.getAttribute('data-unit') || '건';
     var delta = target.getAttribute('data-delta');
-    tip.innerHTML = '<strong>' + esc(target.getAttribute('data-date')) + ' · '
+    tip.innerHTML = '<strong>' + esc(ldsDay(target.getAttribute('data-date'))) + ' · '
       + num(Number(target.getAttribute('data-count'))) + esc(unit) + '</strong>'
       + '<span>' + (delta === '' || delta == null
         ? '비교 없음' : '전일 대비 ' + signed(Number(delta)) + esc(unit)) + '</span>';
@@ -365,7 +371,7 @@
       var delta = target.getAttribute('data-delta');
       var read = box.querySelector('.ldc-read');
       if (read) {
-        read.textContent = target.getAttribute('data-date') + ' · ' + num(Number(target.getAttribute('data-count'))) + unit
+        read.textContent = ldsDay(target.getAttribute('data-date')) + ' · ' + num(Number(target.getAttribute('data-count'))) + unit
           + (delta === '' || delta == null ? '' : ' · ' + signed(Number(delta)) + unit);
       }
       if (box._ldcPinned === target) {

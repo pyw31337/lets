@@ -57,7 +57,14 @@
     if (!date) return '';
     var d = new Date(date + 'T00:00:00+09:00');
     if (isNaN(d)) return date;
-    return date.slice(5).replace('-', '.') + ' (' + DOW[d.getDay()] + ')';
+    return date.slice(0, 4) + '.' + date.slice(5, 7) + '.' + date.slice(8, 10) + ' (' + DOW[d.getDay()] + ')';
+  }
+  function fmtDay(date) {
+    if (!date) return '';
+    var d = new Date(String(date).slice(0, 10) + 'T00:00:00+09:00');
+    if (isNaN(d)) return String(date);
+    var iso = String(date).slice(0, 10);
+    return iso.slice(0, 4) + '.' + iso.slice(5, 7) + '.' + iso.slice(8, 10) + ' (' + DOW[d.getDay()] + ')';
   }
   function statusOf(s) {
     return STATUS[s] || { word: s || '기록', cls: 'skip' };
@@ -89,7 +96,7 @@
     needCss(BASE + 'css/lds-info.css', 'lmw-lds-info-css');
     var left = 2;
     var done = function () { if (--left === 0) cb(); };
-    needScript(BASE + 'js/lets-daily-chart.js', 'LetsDailyChart', done);
+    needScript(BASE + 'js/lets-daily-chart.js?v=20261219a', 'LetsDailyChart', done);
     needScript(BASE + 'js/lds-info.js', 'LdsInfo', done);
   }
 
@@ -263,7 +270,7 @@
       + '<div><b>' + (typeof queue === 'number' ? num(queue) : '—') + '</b><span>대기 작업</span></div>'
       + '</div>'
       + (total.jobs ? '<div class="lmw-msg" style="padding:2px 0 0">누적 ' + num(total.jobs) + '건 · 성공 '
-        + num(total.ok) + ' · 실패 ' + num(total.failed) + (total.since ? ' · ' + esc(total.since.slice(5).replace('-', '.')) + '부터' : '') + '</div>' : '')
+        + num(total.ok) + ' · 실패 ' + num(total.failed) + (total.since ? ' · ' + esc(fmtDay(total.since)) + '부터' : '') + '</div>' : '')
       + '<div class="lmw-chart">' + chart + '</div>'
       + '<div class="lmw-sect">' + esc(opts.listTitle || ('오늘 한 일' + (opts.service ? ' · ' + opts.serviceLabel : ''))) + '</div>'
       + todayList
@@ -298,7 +305,7 @@
         listTitle: '최근 작업 · ' + svc.label,
         items: recent.slice(0, 6).map(function (it) {
           var t = (it.at || '').slice(11, 16);
-          if (it.date && it.date !== todayKey) t = it.date.slice(5).replace('-', '.') + ' ' + t;
+          if (it.date && it.date !== todayKey) t = fmtDay(it.date) + ' ' + t;
           return { time: t, note: it.note, status: it.status, duration_s: it.duration_s };
         })
       });

@@ -25,10 +25,10 @@
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
   .top { border-bottom: 1px solid var(--line-2); }
   .top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
-  .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: -.02em; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: -.02em; }
   .brand img { width: 22px; height: 22px; border-radius: 6px; }
   .top nav { margin-left: auto; display: flex; gap: 18px; font-size: 13px; font-weight: 600; }
-  .top nav a { color: var(--mute); text-decoration: none; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--mute); text-decoration: none; }
   .top nav a:hover { color: var(--ink); }
   main { padding: 36px 0 72px; }
   .eyebrow { font-size: 12.5px; font-weight: 700; color: var(--blue); letter-spacing: .01em; }
@@ -38,13 +38,16 @@
   .svc-index { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 18px; }
   .svc-index h2 { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; display: flex; align-items: center; gap: 7px; }
   .svc-index .rows { margin-top: 8px; }
-  .svc-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .svc-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 12px 0; min-height: 44px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
   .svc-row:hover .svc-name { color: var(--blue); }
   .svc-name { font-size: 15px; font-weight: 700; color: var(--ink); }
   .svc-num { font-size: 13px; color: var(--mute); font-weight: 600; }
   .svc-num b { color: var(--ink); font-weight: 800; }
   .svc-go { font-size: 12.5px; color: var(--faint); font-weight: 600; }
   .foot { margin-top: 40px; font-size: 12.5px; color: var(--faint); }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 999px; color: var(--body); font-weight: 600; text-decoration: none; }
+  .foot a:hover { background: #f4f6f9; color: var(--ink); }
+  .foot .fam { display: flex; flex-wrap: wrap; gap: 2px 2px; margin-top: 6px; }
   @media (max-width: 640px) {
     :root { --pad: 18px; }
     h1 { font-size: 27px; }
@@ -75,9 +78,15 @@
     <div class="rows" id="svcIndex"><div class="svc-num">불러오는 중…</div></div>
   </section>
 
-  <p class="foot" id="foot"></p>
+  <footer class="foot">
+    <div id="foot"></div>
+    <nav class="fam" aria-label="렛츠 서비스">
+      <a href="https://pyw31337.github.io/news/">렛츠뉴스</a><a href="https://pyw31337.github.io/asset/">렛츠에셋</a><a href="https://pyw31337.github.io/art/">렛츠아트</a><a href="https://pyw31337.github.io/music/">렛츠뮤직</a><a href="https://pyw31337.github.io/people/">렛츠피플</a><a href="https://pyw31337.github.io/cart/">렛츠카트</a><a href="https://pyw31337.github.io/insu/">렛츠인슈</a><a href="https://pyw31337.github.io/law/">렛츠로</a>
+    </nav>
+  </footer>
 </main>
 
+<script src="js/lds-date.js?v=20261219a"></script>
 <script>
   window.LETS_MACHINE_DATA_URL = 'data/machines/daily.json';
   (function () {
@@ -89,7 +98,7 @@
       document.getElementById('pageTitle').textContent = '기기 작업';
     }
     var s = document.createElement('script');
-    s.src = 'js/lets-machine-widget.js';
+    s.src = 'js/lets-machine-widget.js?v=20261219a';
     s.defer = true;
     document.head.appendChild(s);
   })();
@@ -120,7 +129,8 @@
             + '<span class="svc-num svc-go">아이맥 ' + num(imac) + ' · 맥미니 ' + num(mini) + ' →</span>'
             + '</a>';
         }).join('');
-        document.getElementById('foot').textContent = doc.generated_at_kst ? ('기록 ' + doc.generated_at_kst) : '';
+        var ft = doc.generated_at ? (window.LdsDate ? window.LdsDate.format(doc.generated_at) : doc.generated_at_kst) : doc.generated_at_kst;
+        document.getElementById('foot').textContent = ft ? ('기록 ' + ft) : '';
         // 섹션 제목에 ⓘ 하나 (기준·출처는 툴팁으로만, LDS §21)
         var host = document.getElementById('svcInfoHost');
         if (host) {
