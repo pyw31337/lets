@@ -134,3 +134,7 @@ html.lds-sheet-open, html.lds-sheet-open body { overflow: hidden; }
 .lds-toast { max-width: min(440px, calc(100vw - 32px)); padding: 12px 16px; border-radius: var(--lds-r-md, 10px); background: var(--lds-surface-inverse, #111827); color: var(--lds-ink-inverse, #fff); font-size: var(--lds-fs-sm, 14px); line-height: 1.45; box-shadow: 0 10px 30px rgba(17, 24, 39, .28); animation: lds-toast-in .18s ease-out; white-space: pre-line; }
 @keyframes lds-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .lds-toast.is-out { opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+
+/* §29-9 (2026-12-19) — hidden 속성은 서비스의 display 규칙보다 항상 우선한다.
+   (예: <label id="qualityRow" hidden> 에 display:flex 를 준 CSS가 숨김을 덮던 문제) */
+[hidden] { display: none !important; }

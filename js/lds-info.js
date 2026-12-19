@@ -12,7 +12,7 @@
   'use strict';
   if (window.LdsInfo) return;
 
-  var pop = null, anchor = null, hoverAt = 0, touchAt = 0;
+  var pop = null, anchor = null, openedAt = 0, openedByHover = false, touchAt = 0;
 
   function ensure() {
     if (pop) return pop;
@@ -43,13 +43,15 @@
     p.style.visibility = '';
   }
 
-  function open(el) {
+  function open(el, byHover) {
     var text = el.getAttribute('data-info') || el.getAttribute('title') || '';
     if (!text) return;
     if (el.hasAttribute('title')) { el.setAttribute('data-info', text); el.removeAttribute('title'); }
     var p = ensure();
     p.innerHTML = text;
     anchor = el;
+    openedAt = Date.now();
+    openedByHover = !!byHover;
     el.setAttribute('aria-expanded', 'true');
     place(el);
     if (!p.classList.contains('on')) p.classList.add('on');
@@ -71,9 +73,9 @@
     var el = ev.target && ev.target.closest ? ev.target.closest('[data-info]') : null;
     if (el) {
       ev.preventDefault();
-      /* 마우스 올림으로 방금 열린 툴팁을 같은 제스처의 click(터치 탭은 mouseover→click 으로 온다)이
-         곧바로 닫아 버리던 문제 — 열린 지 0.8초 안의 click 은 열린 채로 둔다. */
-      if (anchor === el && Date.now() - hoverAt < 800) return;
+      /* 마우스 올림(또는 터치 탭의 mouseover→click 제스처)으로 방금 열린 툴팁을 같은 제스처의 click이
+         곧바로 닫아 버리지 않게 — 열림(0.8초) 안의 클릭은 열린 채로 둔다. 클릭으로 연 툴팁은 다음 클릭에 닫힌다. */
+      if (anchor === el && openedByHover && Date.now() - openedAt < 800) return;
       toggle(el);
       return;
     }
@@ -90,7 +92,7 @@
 
   document.addEventListener('mouseover', function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('[data-info]') : null;
-    if (el && ev.pointerType !== 'touch') { if (anchor !== el) { close(); open(el); } hoverAt = Date.now(); }
+    if (el && ev.pointerType !== 'touch') { if (anchor !== el) { close(); open(el, true); } }
   });
 
   /* 터치 탭 뒤 브라우저가 만들어 내는 mouseout 이 곧바로 닫지 않게, 탭 직후 1.2초는 무시한다. */

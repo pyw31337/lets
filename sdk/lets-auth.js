@@ -20,7 +20,7 @@
 
   /* 공통 UI 규칙을 인증 SDK 소비 서비스에 적용한다. 이미 로드된 공통 자산은 다시 싣지 않는다. */
   (function ldsCommon() {
-    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261218d', d = document, h = d.head || d.documentElement;
+    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261219a', d = document, h = d.head || d.documentElement;
     function has(sel) { return !!d.querySelector(sel); }
     if (!has('link[href*="/lets/sdk/lds-common.css"]') && !has('link[href*="/lets/sdk/lds-base.css"]')) {
       var common = d.createElement('link'); common.rel = 'stylesheet'; common.href = B + 'sdk/lds-common.css' + V; h.appendChild(common);
@@ -38,7 +38,7 @@
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261218d';
+  const VERSION = '20261219a';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',

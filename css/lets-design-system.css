@@ -490,3 +490,29 @@ body { overflow-wrap: break-word; }
 }
 /* 8) 둥근 박스 (§28 재확인): 여러 줄 배경은 캡슐이 아닌 rounded box. */
 :where(.lds-card, .card, .lds-panel, .panel) { border-radius: var(--lds-radius-box, 16px); }
+
+/* ============================================================================
+   LDS §29-9~13 · §30-8 (2026-12-19 · docs/DESIGN_SYSTEM.md §29·§30·§31)
+   9 hidden 우선 · 10 다크 헤더 대비 · 11 44px 터치 · 12 줄바꿈 유틸 · 13 placeholder
+   ========================================================================== */
+/* 9) [hidden] 우선: 서비스의 display:flex/grid 가 hidden 속성을 덮지 않는다. */
+[hidden] { display: none !important; }
+/* 10) 다크모드 머리말: 서비스가 다크 헤더 색을 따로 주지 않아도 흰 배경+흰 글자가 되지 않는다.
+      서비스 자체 다크 규칙(html[data-lets-theme="dark"] .site-header)이 있으면 그 규칙이 이긴다. */
+html[data-lets-theme="dark"] :where(.site-header) {
+  background-color: var(--lds-header-bg, #1c1c1e);
+  color: var(--lds-header-ink, #f4f4f5);
+  border-color: var(--lds-header-line, #2e2e31);
+}
+/* 11) 작은 아이콘·버튼 44px 터치: 16px ⓘ는 ::after -14px, 소형 버튼은 .lds-tap44 */
+:where(.lds-info) { position: relative; }
+:where(.lds-info)::after { content: ""; position: absolute; inset: -14px; }
+.lds-tap44 { position: relative; }
+.lds-tap44::after { content: ""; position: absolute; inset: -12px; }
+/* 12) 줄바꿈 유틸: 주소·일정·헤더 버튼 라벨에 keep-all, 한 줄 고정 라벨에는 nowrap */
+.lds-keep { word-break: keep-all; overflow-wrap: break-word; }
+.lds-nowrap { white-space: nowrap; }
+.lds-keepnowrap { white-space: nowrap; word-break: keep-all; }
+/* 헤더 로고·브랜드 글자는 한 줄 고정 (§14.2) */
+:where(header .brand, header .logo, .site-header .brand, .site-header .logo, header [class*="brand"], header [class*="logo"]) { white-space: nowrap; }
+/* 13) placeholder: 입력 칸 안에서 잘리지 않게 하는 것은 서비스 문구·패딩 몫 — 검수기가 실측한다. */

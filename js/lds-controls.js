@@ -104,6 +104,8 @@
   /* ── <select> 대체 ─────────────────────────────────────────────────────── */
   function enhanceSelect(sel) {
     if (sel.__lds || sel.hasAttribute('data-lds-native') || sel.multiple || sel.size > 1) return;
+    /* 이미 다른 스크립트·서비스 마크업이 커스텀 버튼을 붙인 select는 두 번 장식하지 않는다(§30-8) */
+    if (sel.classList.contains('lds-sel-native') || (sel.nextElementSibling && sel.nextElementSibling.classList && sel.nextElementSibling.classList.contains('lds-pick'))) return;
     sel.__lds = 1;
     var btn = el('button', 'lds-pick ' + (sel.className || '').replace(/\blds-sel-native\b/g, '').trim());
     btn.type = 'button'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
@@ -111,11 +113,17 @@
     var lab = sel.getAttribute('aria-label') || (sel.id && d.querySelector('label[for="' + sel.id + '"]') ? d.querySelector('label[for="' + sel.id + '"]').textContent.trim() : '') || '선택';
     function current() { var o = sel.options[sel.selectedIndex]; return o || null; }
     function label(o) { if (!o) return ''; return o.getAttribute('data-short') || split(o.textContent)[0]; }
+    function optionCount() {
+      var n = 0; for (var i = 0; i < sel.options.length; i++) if (!sel.options[i].hidden) n++; return n;
+    }
     function sync() {
-      var o = current(); btn.querySelector('.lds-pick__v').textContent = label(o);
-      btn.setAttribute('aria-label', lab + ': ' + (o ? split(o.textContent)[0] : ''));
-      btn.disabled = sel.disabled;
-      btn.hidden = sel.hidden || sel.style.display === 'none';
+      var o = current(), n = optionCount();
+      /* 옵션이 0개면 글자 없는 빈 버튼이 되므로 숨긴다. 옵션이 뒤에 채워지면 MutationObserver 가 다시 보인다(§30-8). */
+      var fallback = o ? label(o) : (sel.getAttribute('data-placeholder') || sel.getAttribute('aria-label') || lab);
+      btn.querySelector('.lds-pick__v').textContent = fallback || '';
+      btn.setAttribute('aria-label', n ? (lab + ': ' + (o ? split(o.textContent)[0] : '')) : (fallback || lab));
+      btn.disabled = sel.disabled || !n;
+      btn.hidden = sel.hidden || sel.style.display === 'none' || !n;
     }
     sel.classList.add('lds-sel-native'); sel.setAttribute('tabindex', '-1'); sel.setAttribute('aria-hidden', 'true');
     sel.parentNode.insertBefore(btn, sel.nextSibling); sync();
@@ -136,7 +144,7 @@
       sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true }));
     }
     function open() {
-      if (btn.disabled) return;
+      if (btn.disabled || !optionCount()) return;
       var r = openSheet({ title: lab, trigger: btn, build: function (list) {
         var cur = sel.selectedIndex, focusEl = null;
         [].forEach.call(sel.children, function (ch) {
@@ -229,7 +237,7 @@
   }
 
   window.LdsControls = {
-    version: '1.1.0', toast: toast, enhance: enhance, collapse: collapse, close: closeActive,
+    version: '1.2.0', toast: toast, enhance: enhance, collapse: collapse, close: closeActive,
     confirm: function (m, o) { return dialog('confirm', m, o); },
     alert: function (m, o) { return dialog('alert', m, o); },
     prompt: function (m, o) { return dialog('prompt', m, o); }

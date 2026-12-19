@@ -59,3 +59,22 @@ body { overflow-wrap: break-word; }
   box-shadow: inset 0 0 0 3px var(--lds-surface, #fff);
 }
 :where(.lds-card, .card, .lds-panel, .panel) { border-radius: var(--lds-r-box, 16px); }
+
+/* ── §29-9~13 (2026-12-19) ──────────────────────────────────────────────
+   9 hidden 우선 · 10 다크 헤더 대비 · 11 44px 터치 · 12 줄바꿈 유틸 · 13 placeholder */
+[hidden] { display: none !important; }
+:where(header .brand, header .logo, .site-header .brand, .site-header .logo, header [class*="brand"], header [class*="logo"]) { white-space: nowrap; }
+.lds-keep { word-break: keep-all; overflow-wrap: break-word; }
+.lds-nowrap { white-space: nowrap; }
+.lds-keepnowrap { white-space: nowrap; word-break: keep-all; }
+.lds-tap44 { position: relative; }
+.lds-tap44::after { content: ""; position: absolute; inset: -12px; }
+:where(.lds-info) { position: relative; }
+:where(.lds-info)::after { content: ""; position: absolute; inset: -14px; }
+/* 다크모드 머리말: 서비스가 다크 헤더 색을 따로 주지 않아도 흰 배경+흰 글자가 되지 않는다.
+   서비스 자체 다크 규칙(html[data-lets-theme="dark"] .site-header, 0,2,1)이 있으면 그 규칙이 이긴다. */
+html[data-lets-theme="dark"] :where(.site-header) {
+  background-color: var(--lds-header-bg, #1c1c1e);
+  color: var(--lds-header-ink, #f4f4f5);
+  border-color: var(--lds-header-line, #2e2e31);
+}

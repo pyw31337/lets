@@ -278,10 +278,15 @@ def news():
 
 def lets():
     reg = load(f'{REPOS}/lets/config/hub_registry.json')
-    items = [{'t': s['name'], 'd': (s.get('subtitle') or ''), 'u': s['site'], 'k': s['id'] + ' ' + s.get('category', '')} for s in reg['services']]
+    items = []
+    for s in reg['services']:
+        # hub_registry.json 23개 서비스를 그대로 싣는다. 사이트 주소가 없는 서비스(비공개·레거시)는
+        # 저장소 주소로 연결해 색인에서 빠지지 않게 한다.
+        u = s.get('site') or (('https://github.com/' + s['repo']) if s.get('repo') else '')
+        items.append({'t': s['name'], 'd': (s.get('subtitle') or ''), 'u': u, 'k': s['id'] + ' ' + s.get('category', '')})
     for t, d, u in [('통합 활동·내 기록', '최근 본·좋아요·메모를 한곳에서', 'me.html'), ('운영 관제', '수집·배포 상태와 이상 징후', 'monitor.html'), ('펄스', '서비스 상태 요약', 'pulse.html'), ('디자인 시스템', 'LDS — 전 서비스 공통 규격', 'showcase/'), ('인수인계', '작업 인계 문서', 'handoff.html')]:
         items.append({'t': t, 'd': d, 'u': u})
-    write('lets', '서비스', items)
+    write('lets', '서비스', items, count=len(items))
 
 
 CALENDAR_ITEMS = [

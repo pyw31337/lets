@@ -666,3 +666,21 @@
   outline: 1px dashed rgba(37, 99, 235, .35);
   outline-offset: calc(-1 * var(--lds-rail-gutter));
 }
+
+/* ============================================================================
+   LDS v5.8 (§14.2·§29-9~13 · 2026-12-19) — 헤더 반응형·hidden·다크 헤더·44px 터치·줄바꿈 유틸
+   ========================================================================== */
+[hidden] { display: none !important; }
+.lds-keep { word-break: keep-all; overflow-wrap: break-word; }
+.lds-nowrap { white-space: nowrap; }
+.lds-keepnowrap { white-space: nowrap; word-break: keep-all; }
+.lds-tap44 { position: relative; }
+.lds-tap44::after { content: ""; position: absolute; inset: -12px; }
+:where(.lds-info) { position: relative; }
+:where(.lds-info)::after { content: ""; position: absolute; inset: -14px; }
+:where(header .brand, header .logo, .site-header .brand, .site-header .logo, header [class*="brand"], header [class*="logo"]) { white-space: nowrap; }
+html[data-lets-theme="dark"] :where(.site-header) {
+  background-color: var(--lds-header-bg, #1c1c1e);
+  color: var(--lds-header-ink, #f4f4f5);
+  border-color: var(--lds-header-line, #2e2e31);
+}
