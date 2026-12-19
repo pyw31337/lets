@@ -70,11 +70,11 @@
     insu:    { quick: [['보험 비교', 'compare.html'], ['청구 판단', 'claim.html'], ['약관 찾기', 'terms.html']], extra: 'insu', guest: '로그인하면 렛츠인슈의 비교 담은 상품·최근 본 약관과 계정 설정이 이 화면에 모입니다.' },
     law:     { quick: [['판례', 'cases.html'], ['법령', 'statutes.html'], ['분쟁', 'disputes.html']], extra: 'law', guest: '로그인하면 렛츠로의 하트한 판례·법령과 최근 본 기록, 계정 설정이 이 화면에 모입니다.' },
     culture: { quick: [['공연 찾기', './']] },
-    camp:    { quick: [['캠핑장 찾기', './']] },
-    cctv:    { quick: [['지도 열기', './']] },
+    camp:    { quick: [['캠핑장 찾기', './'], ['내 취향', '#/taste'], ['비교', '#/compare'], ['예약 오픈 알림', '#/alerts']], extra: 'camp', guest: '로그인하면 렛츠캠핑에서 찜한 캠핑장·관심 지역과 내 캠핑 취향 조건이 이 화면에 모입니다.' },
+    cctv:    { quick: [['렛츠 뷰 열기', './'], ['저장한 장소와 영상', './?mode=saved']], extra: 'cctv', guest: '로그인하면 렛츠뷰에서 즐겨찾는 CCTV·최근 본 CCTV와 검색 기록이 이 화면에 모입니다.' },
     hair:    { quick: [['홈', './'], ['헤어 카탈로그', 'catalog/'], ['360° 스튜디오', 'studio.html']], extra: 'hair', guest: '로그인하면 제이헤어의 예약 안내와 저장한 헤어스타일·선호 시술 메모가 계정에 함께 저장됩니다.' },
     pick:    { quick: [['홈', './'], ['영상 저장', 'downloader.html'], ['설치 방법', './#install']], extra: 'pick', guest: '로그인하면 렛츠픽의 최근 저장 기록과 계정 설정이 이 화면에 모입니다.' },
-    meat:    { quick: [['홈', './']] },
+    meat:    { quick: [['홈', './']], extra: 'meat', guest: '로그인하면 렛츠미트의 하트한 품목·가격 알림 기준과 최근 본 한우·삼겹살 기록이 이 화면에 모입니다.' },
     metro:   { quick: [['홈', './']], extra: 'metro', guest: '로그인하면 렛츠메트로의 즐겨찾는 역·자주 가는 경로와 계정 설정이 이 화면에 모입니다.' },
     calendar:{ quick: [['달력 열기', './']], extra: 'calendar', guest: '로그인하면 렛츠캘린더의 알림 설정과 내 달력 바로가기가 이 화면에 모입니다.' },
     all:     { quick: [['작업 보기', './']] },
@@ -502,6 +502,89 @@
         <ul class="mp-extlist">${keys.map((k) => `<li><span class="n">${esc(CH[k])}</span><span class="c">${ch[k] !== false ? '켜짐' : '꺼짐'}</span></li>`).join('')}</ul>
         <p class="mp-extnote">알림 설정은 이 브라우저에 저장된 값입니다.${offList.length ? ' 꺼 둔 항목: ' + esc(offList.join(' · ')) + '.' : ''} 관심 일정·모임별 알림은 달력 안의 알림 설정에서 바꿀 수 있습니다.</p>
         <div class="mp-quick" style="border:0;padding:12px 0 0">${ids.map((id) => `<a href="${esc(href('./?id=' + id))}">${esc(TITLES[id])}${svg('arrow')}</a>`).join('')}</div>`;
+    },
+    /* 렛츠미트 — 한우·삼겹살 100g 단가: 관심 품목·가격 알림 기준·최근 본 요약 */
+    meat: async function (box) {
+      const TH = { pork: 1700, beef: 7000 };
+      let alerts = null;
+      try { alerts = JSON.parse(localStorage.getItem('meat-price-alerts') || 'null'); } catch (e) { alerts = null; }
+      let likes = [], views = [];
+      try { likes = await A.myLikes({ app: 'meat', limit: 100 }); } catch (e) { likes = []; }
+      try { views = await A.myViews({ app: 'meat', limit: 100 }); } catch (e) { views = []; }
+      const L = (likes || []).filter((x) => x && (x.title || x.item_title));
+      const V = (views || []).filter((x) => x && (x.title || x.item));
+      const row = (x, kind) => {
+        const t = x.title || x.item_title || x.item || '제목 없음';
+        const u = x.target_url || '';
+        const inner = `<span class="n">${esc(t)}</span><span class="c">${esc(kind)}</span>`;
+        return `<li>${u ? `<a href="${esc(u)}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">${inner}</a>` : `<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">${inner}</div>`}</li>`;
+      };
+      const won = (n) => Number(n).toLocaleString('ko-KR');
+      const pork = Number(alerts && alerts.pork) || TH.pork;
+      const beef = Number(alerts && alerts.beef) || TH.beef;
+      box.innerHTML = `<h2>렛츠미트 가격 기록 노트</h2>
+        <div class="mp-extline"><b>${alerts ? '이 기기 알림 켜짐' : '알림 꺼짐'}</b><span>가격 알림 기준 · 삼겹살 ${won(pork)}원 이하 · 한우 ${won(beef)}원 이하 (100g당)</span></div>
+        <div class="mp-extline"><b>${L.length + V.length ? (L.length + V.length) + '건' : '—'}</b><span>관심 품목 ${L.length}건 · 최근 본 ${V.length}건</span></div>
+        ${L.length ? `<span class="mp-extlabel">관심 품목</span><ul class="mp-extlist">${L.slice(0, 4).map((x) => row(x, '관심')).join('')}</ul>` : ''}
+        ${V.length ? `<span class="mp-extlabel">최근 본 한우·삼겹살</span><ul class="mp-extlist">${V.slice(0, 4).map((x) => row(x, '최근 본')).join('')}</ul>` : ''}
+        ${!L.length && !V.length ? `<div class="mp-extline" style="margin-top:10px"><span>아직 기록이 없습니다 — 가격 카드나 그래프를 보거나 하트를 누르면 여기에 쌓입니다.</span></div>` : ''}
+        <p class="mp-extnote">가격 알림은 홈 상단 ‘알림 설정’에서 켭니다. 삼겹살 ${won(TH.pork)}원·한우 ${won(TH.beef)}원 이하로 내려오면 브라우저 알림으로 알려 드립니다.</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('./'))}">가격 추이 홈${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠캠핑 — 찜한 캠핑장·내 캠핑 취향 조건·예약 오픈 알림 요약 */
+    camp: async function (box) {
+      const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+      const savedRaw = read('mc-saved', []);
+      const saved = Array.isArray(savedRaw) ? savedRaw.map(String).filter(Boolean) : [];
+      const taste = read('camp_my_taste', {}) || {};
+      let likes = [];
+      try { likes = await A.myLikes({ app: 'camp', limit: 100 }); } catch (e) { likes = []; }
+      const L = (likes || []).filter((x) => x && (x.title || x.item_title));
+      const T = { types: '숙박 유형', minSize: '사이트 크기', minWatts: '최소 전기 용량', fire: '장작·화로', tarp: '타프', privateFridge: '개별 냉장고', sharedFridge: '공용 냉장고', heaterRental: '난로 대여', sidePark: '텐트 옆 주차', crushedStone: '파쇄석', deckFloor: '데크', grassFloor: '잔디', rental: '장비 대여', pet: '반려견 동반', warmPool: '온수 풀', kidsPool: '키즈 풀', pool: '수영장', valley: '계곡', river: '강·호수', beach: '바다', horse: '승마', animal: '동물 체험', craft: '공예 체험', leisure: '수상 레저', sled: '썰매', tidal: '갯벌', fishing: '낚시', forestTrail: '숲 체험', harvest: '수확 체험', grow: '스마트팜', power: '전기' };
+      const on = [];
+      Object.keys(T).forEach((k) => {
+        const v = taste[k];
+        if (Array.isArray(v)) { if (v.length) on.push(T[k]); }
+        else if (typeof v === 'number') { if (v > 0) on.push(T[k] + ' ' + v); }
+        else if (v === true) on.push(T[k]);
+      });
+      const row = (x) => `<li><a href="${esc(x.target_url || href('./'))}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px"><span class="n">${esc(x.title || x.item_title || '캠핑장')}</span><span class="c">${esc(x.subtitle || (x.at ? fmt(x.at) : '찜한 캠핑장'))}</span></a></li>`;
+      const names = L.slice(0, 5);
+      box.innerHTML = `<h2>렛츠캠핑 내 캠핑 노트</h2>
+        <div class="mp-extline"><b>${saved.length ? saved.length + '곳' : '—'}</b><span>${saved.length ? '이 기기에서 찜한 캠핑장' : '아직 찜한 캠핑장이 없습니다 — 캠핑장 카드의 하트를 눌러 보세요.'}</span></div>
+        ${names.length ? `<ul class="mp-extlist">${names.map(row).join('')}</ul>` : ''}
+        <div class="mp-extline"><b>${on.length ? on.length + '개' : '—'}</b><span>${on.length ? '내 캠핑 취향 조건' : '아직 정한 캠핑 취향 조건이 없습니다 — 내 취향 화면에서 골라 보세요.'}</span></div>
+        ${on.length ? `<ul class="mp-extlist">${on.slice(0, 6).map((t) => `<li><span class="n">${esc(t)}</span><span class="c">관심 조건</span></li>`).join('')}</ul>` : ''}
+        <p class="mp-extnote">찜과 취향은 이 브라우저에 저장되고 로그인하면 렛츠 계정 좋아요와 합쳐집니다. 찜한 캠핑장의 예약 오픈 일정은 ‘예약 오픈 알림’에서 캘린더(.ics)로 받을 수 있습니다.</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('./'))}">캠핑장 찾기${svg('arrow')}</a><a href="${esc(href('#/taste'))}">내 취향${svg('arrow')}</a><a href="${esc(href('#/alerts'))}">예약 오픈 알림${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠뷰 — CCTV 지도: 즐겨찾기·최근 본 CCTV·최근 검색한 장소·4분할 추천 기준 */
+    cctv: async function (box) {
+      const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+      const favRaw = read('cctv_favorites_unified_v1', []);
+      const favs = Array.isArray(favRaw) ? favRaw.map(String).filter(Boolean) : [];
+      const recentRaw = read('cctv_recently_viewed_v1', []);
+      const recent = (Array.isArray(recentRaw) ? recentRaw : []).filter((x) => x && x.name).slice(0, 5);
+      const histRaw = read('cctv_search_history', []);
+      const hist = (Array.isArray(histRaw) ? histRaw : []).filter((x) => x && x.name && x.name !== 'undefined').slice(0, 5);
+      const bookRaw = read('cctv_bookmarks', []);
+      const books = (Array.isArray(bookRaw) ? bookRaw : []).filter((x) => x && x.name && x.name !== 'undefined').slice(0, 5);
+      let sortKey = '';
+      try { sortKey = localStorage.getItem('cctv_quality_sort_mode') || ''; } catch (e) { sortKey = ''; }
+      const SORT = { nearest: '가까운순', urban: '시내우선', traffic: '교통우선', stability: '안정우선' };
+      let likes = [];
+      try { likes = await A.myLikes({ app: 'cctv', limit: 100 }); } catch (e) { likes = []; }
+      const L = (likes || []).filter((x) => x && (x.title || x.item_title)).slice(0, 5);
+      const li = (name, sub, u) => `<li>${u ? `<a href="${esc(u)}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">` : `<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:36px">`}<span class="n">${esc(name)}</span><span class="c">${esc(sub)}</span>${u ? '</a>' : '</div>'}</li>`;
+      box.innerHTML = `<h2>렛츠 뷰 내 시청 기록</h2>
+        <div class="mp-extline"><b>${favs.length ? favs.length + '개' : '—'}</b><span>${favs.length ? '즐겨찾기한 CCTV·세계 라이브' : '아직 즐겨찾기가 없습니다 — 영상의 별표를 눌러 모아 보세요.'}</span></div>
+        ${L.length ? `<span class="mp-extlabel">계정 좋아요</span><ul class="mp-extlist">${L.map((x) => li(x.title || x.item_title, x.subtitle || (x.at ? fmt(x.at) : '좋아요'), x.target_url)).join('')}</ul>` : ''}
+        ${recent.length ? `<span class="mp-extlabel">최근 본 CCTV</span><ul class="mp-extlist">${recent.map((x) => li(x.name, x.source || '최근 본', '')).join('')}</ul>` : ''}
+        ${books.length ? `<span class="mp-extlabel">즐겨찾는 장소</span><ul class="mp-extlist">${books.map((x) => li(x.name, x.type || '장소', '')).join('')}</ul>` : ''}
+        ${hist.length ? `<span class="mp-extlabel">최근 검색</span><ul class="mp-extlist">${hist.map((x) => li(x.name, x.type || '검색', '')).join('')}</ul>` : ''}
+        ${!favs.length && !L.length && !recent.length && !books.length && !hist.length ? `<div class="mp-extline" style="margin-top:10px"><span>아직 기록이 없습니다 — CCTV를 보거나 장소를 검색하면 여기에 쌓입니다.</span></div>` : ''}
+        <p class="mp-extnote">즐겨찾기·최근 검색은 이 브라우저(기기)에 저장된 값입니다.${sortKey ? ' 4분할 추천 기준: ' + esc(SORT[sortKey] || sortKey) + '.' : ''}</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('./'))}">렛츠 뷰 열기${svg('arrow')}</a><a href="${esc(href('./?mode=saved'))}">저장한 장소와 영상${svg('arrow')}</a></div>`;
     },
     /* 렛츠뮤직 — 내 플레이리스트 */
     music: async function (box) {
