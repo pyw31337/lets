@@ -439,8 +439,11 @@
     /* 렛츠로 — 법률 서비스: 하트한 판례·최근 본 판례·분쟁 사례 요약 */
     law: async function (box) {
       let likes = [], views = [];
-      try { likes = await A.myLikes({ app: 'law', limit: 100 }); } catch (e) { likes = []; }
-      try { views = await A.myViews({ app: 'law', limit: 100 }); } catch (e) { views = []; }
+      /* 게스트에게는 /me API 를 부르지 않는다(401 콘솔 오류 방지) — 로그인했을 때만 기록을 읽는다 */
+      if (A.token) {
+        try { likes = await A.myLikes({ app: 'law', limit: 100 }); } catch (e) { likes = []; }
+        try { views = await A.myViews({ app: 'law', limit: 100 }); } catch (e) { views = []; }
+      }
       const L = (likes || []).filter((x) => x && (x.title || x.item_title));
       const V = (views || []).filter((x) => x && (x.title || x.item));
       const row = (x, kind) => {
@@ -465,8 +468,10 @@
       let pickedCat = '';
       try { pickedCat = localStorage.getItem('insu.pickedCat') || ''; } catch (e) { pickedCat = ''; }
       let likes = [], views = [];
-      try { likes = await A.myLikes({ app: 'insu', limit: 100 }); } catch (e) { likes = []; }
-      try { views = await A.myViews({ app: 'insu', limit: 100 }); } catch (e) { views = []; }
+      if (A.token) {
+        try { likes = await A.myLikes({ app: 'insu', limit: 100 }); } catch (e) { likes = []; }
+        try { views = await A.myViews({ app: 'insu', limit: 100 }); } catch (e) { views = []; }
+      }
       const L = (likes || []).filter((x) => x && (x.title || x.item_title));
       const V = (views || []).filter((x) => x && (x.title || x.item));
       const row = (x, kind) => {
