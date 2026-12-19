@@ -56,7 +56,9 @@
 
   /* ---------------------------------------------------------------- 서비스별 설정
      quick : 그 서비스 안에서만 여는 바로가기(다른 서비스 주소는 넣지 않는다)
-     extra : 그 서비스 고유의 블록(있을 때만). 아래 EXT 에 함수로 둔다. */
+     extra : 그 서비스 고유의 블록(필수 — §24-1-4). 아래 EXT 에 함수로 둔다.
+             공통 템플릿 복붙 금지: 서비스에 맞는 활동·통계·설정을 최소 1개 넣는다.
+             계정·로그인이 없는 서비스는 예외 사유를 config/lds_common_rules.json 에 남긴다. */
   const CONF = {
     lets:    { quick: [] },
     asset:   { quick: [['내 자산관리', '#/me'], ['관심 종목', '#/watch'], ['종목 비교', 'compare.html']], extra: 'asset' },
@@ -70,8 +72,8 @@
     culture: { quick: [['공연 찾기', './']] },
     camp:    { quick: [['캠핑장 찾기', './']] },
     cctv:    { quick: [['지도 열기', './']] },
-    hair:    { quick: [['홈', './']] },
-    pick:    { quick: [['홈', './']] },
+    hair:    { quick: [['홈', './'], ['헤어 카탈로그', 'catalog/'], ['360° 스튜디오', 'studio.html']], extra: 'hair', guest: '로그인하면 제이헤어의 예약 안내와 저장한 헤어스타일·선호 시술 메모가 계정에 함께 저장됩니다.' },
+    pick:    { quick: [['홈', './'], ['영상 저장', 'downloader.html'], ['설치 방법', './#install']], extra: 'pick', guest: '로그인하면 렛츠픽의 최근 저장 기록과 계정 설정이 이 화면에 모입니다.' },
     meat:    { quick: [['홈', './']] },
     metro:   { quick: [['홈', './']] },
     all:     { quick: [['작업 보기', './']] },
@@ -111,7 +113,7 @@
   if (!document.querySelector('link[data-lets-mypage]')) {
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.setAttribute('data-lets-mypage', '');
-    l.href = SDK + '/lets-mypage.css?v=20261217a';
+    l.href = SDK + '/lets-mypage.css?v=20261219a';
     document.head.appendChild(l);
   }
 
@@ -130,9 +132,10 @@
         <h1>마이페이지</h1>
       </div>
       <div class="mp-guest">
-        <p>로그인하면 ${esc(NAME)}에서 누른 <b>좋아요</b>·최근 본·메모·취향과 이 서비스의 알림이 이 화면에 모입니다.</p>
+        <p>${CONF_APP.guest ? esc(CONF_APP.guest) : `로그인하면 ${esc(NAME)}에서 누른 <b>좋아요</b>·최근 본·메모·취향과 이 서비스의 알림이 이 화면에 모입니다.`}</p>
         <button type="button" class="mp-login" data-lauth="login">로그인 · 회원가입</button>
         </div>
+        ${extBody()}
         ${settingsBody()}
         </div>`;
   }
@@ -214,7 +217,7 @@
   }
 
   function render() {
-    if (!A.token || !A.user) { host.innerHTML = topBar() + guestBody(); bindSettings(); return; }
+    if (!A.token || !A.user) { host.innerHTML = topBar() + guestBody(); bindSettings(); loadExt(); return; }
     host.innerHTML = topBar() + `<div class="mp-wrap">
       ${headBody()}
       ${statsBody()}
@@ -361,6 +364,53 @@
           <span class="n">${esc(x.name || x.symbol_or_code || '이름 없음')}</span>
           <span class="c">${esc(catName(x.category))}</span></li>`).join('')}</ul>` : ''}
         <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('#/me'))}">내 자산관리에서 전체 보기${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠픽 — 브라우저 리소스 분석·영상 저장 도구: 최근 저장한 파일(이 브라우저)과 확장 버전 */
+    pick: async function (box) {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('pick:saved') || '[]'); } catch (e) { saved = []; }
+      if (!Array.isArray(saved)) saved = [];
+      let ver = '';
+      try {
+        const r = await fetch(href('manifest.json'), { cache: 'no-store' });
+        if (r.ok) ver = (await r.json()).version || '';
+      } catch (e) { /* 버전을 못 읽어도 아래 안내는 보여 준다 */ }
+      const fmtSize = (n) => n == null ? '' : n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+      const rows = saved.slice(0, 5).map((x) => {
+        const at = typeof x.at === 'number' ? new Date(x.at).toISOString() : x.at;
+        return `<li><span class="n">${esc(x.name || '이름 없음')}</span><span class="c">${esc(fmtSize(x.size))}${at ? ' · ' + esc(fmt(at)) : ''}</span></li>`;
+      }).join('');
+      box.innerHTML = `<h2>렛츠픽 브라우저 도구</h2>
+        <div class="mp-extline"><b>${ver ? 'v' + esc(ver) : '—'}</b><span>${ver ? '현재 공개된 Chromium 확장 버전' : '확장 버전을 불러오지 못했습니다'}</span></div>
+        ${rows ? `<ul class="mp-extlist">${rows}</ul>` : `<div class="mp-extline" style="margin-top:10px"><span>이 브라우저에서 영상 저장 도구로 저장한 파일 기록이 없습니다.</span></div>`}
+        <p class="mp-extnote">확장(Alt+클릭)으로 찾은 파일은 원본 페이지에서 확인·저장하고, 영상 저장 기록은 이 기기에만 남습니다.</p>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('downloader.html'))}">영상 저장 도구 열기${svg('arrow')}</a><a href="${esc(href('./#install'))}">확장 설치 방법${svg('arrow')}</a></div>`;
+    },
+    /* 렛츠헤어 — 제이헤어 예약·스타일 서비스: 저장한 헤어스타일, 예약 안내, 선호 시술 메모 */
+    hair: async function (box) {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('lets_hair_saved_styles') || '[]'); } catch (e) { saved = []; }
+      if (!Array.isArray(saved)) saved = [];
+      let memo = '';
+      try { memo = localStorage.getItem('lets_hair_memo') || ''; } catch (e) { memo = ''; }
+      const rows = saved.slice(0, 6).map((x) => {
+        const at = typeof x.at === 'number' ? new Date(x.at).toISOString() : x.at;
+        const go = x.kind === 'catalog' ? 'catalog/' : 'studio.html';
+        return `<li><a href="${esc(href(go))}" style="display:flex;align-items:center;gap:12px;min-width:0;flex:1"><span class="n">${esc(x.label || '헤어스타일')}</span><span class="c">${esc(x.meta || '')}${at ? ' · ' + esc(fmt(at)) : ''}</span></a></li>`;
+      }).join('');
+      box.innerHTML = `<h2>제이헤어 스타일 노트</h2>
+        <div class="mp-extline"><b>${saved.length}개</b><span>저장한 헤어스타일</span></div>
+        ${rows ? `<ul class="mp-extlist">${rows}</ul>` : `<div class="mp-extline" style="margin-top:10px"><span>아직 저장한 헤어스타일이 없습니다 — 스튜디오나 카탈로그에서 ‘이 스타일 저장’을 눌러 보세요.</span></div>`}
+        <p class="mp-extnote">예약은 아래 예약 달력에서 날짜와 시간을 고르면 됩니다. 스타일을 저장해 두면 상담할 때 그대로 보여 줄 수 있습니다.</p>
+        <label class="mp-extlabel" for="mpHairMemo">선호 시술 메모</label>
+        <textarea id="mpHairMemo" class="mp-extmemo" rows="3" maxlength="300" placeholder="예: 옆머리는 자연스럽게, 앞머리는 시스루로">${esc(memo)}</textarea>
+        <button type="button" class="mp-extbtn" data-hair-memo>메모 저장</button>
+        <div class="mp-quick" style="border:0;padding:12px 0 0"><a href="${esc(href('./'))}">예약 달력 열기${svg('arrow')}</a><a href="${esc(href('studio.html'))}">360° 스타일 스튜디오${svg('arrow')}</a></div>`;
+      const btn = box.querySelector('[data-hair-memo]');
+      const ta = box.querySelector('#mpHairMemo');
+      if (btn && ta) btn.addEventListener('click', () => {
+        try { localStorage.setItem('lets_hair_memo', ta.value.slice(0, 300)); if (A.toast) A.toast('시술 메모를 이 기기에 저장했습니다'); } catch (e) { if (A.toast) A.toast('메모를 저장하지 못했습니다'); }
+      });
     },
     /* 렛츠뮤직 — 내 플레이리스트 */
     music: async function (box) {

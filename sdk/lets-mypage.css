@@ -5,6 +5,7 @@
   --mp-bg:#ffffff; --mp-bg2:#f5f6f8; --mp-ink:#0f1419; --mp-ink2:#39424e; --mp-mut:#6b7480;
   --mp-line:#e6e8ec; --mp-acc:#1d4ed8; --mp-danger:#b42318;
   --mp-font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; --mp-fs:1;
+  --mp-rail:760px; /* LDS §24-1-7 — 본문·구분선 읽기 폭. 머리말(.mp-topin)과 같은 레일을 쓴다. */
 }
 html[data-lets-theme="dark"]{
   --mp-bg:#121212; --mp-bg2:#1c1c1e; --mp-ink:#f4f4f5; --mp-ink2:#c4c4ca; --mp-mut:#94949c;
@@ -23,11 +24,11 @@ body{background:var(--mp-bg);color:var(--mp-ink);font-family:var(--mp-font)}
 .mp a{color:inherit;text-decoration:none}
 .mp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 .mp img{max-width:100%}
-.mp-wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 96px}
+.mp-wrap{max-width:var(--mp-rail,760px);margin:0 auto;padding:0 clamp(16px,4vw,32px) 96px}
 
 /* ── 상단 ─────────────────────────────────────────────── */
 .mp-top{position:sticky;top:0;z-index:30;background:var(--mp-bg);border-bottom:1px solid var(--mp-line)}
-.mp-topin{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,32px);height:60px;
+.mp-topin{max-width:var(--mp-rail,760px);margin:0 auto;padding:0 clamp(16px,4vw,32px);height:60px;
   display:flex;align-items:center;gap:14px}
 .mp-back{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
   min-height:40px;color:var(--mp-ink2)}
@@ -75,6 +76,12 @@ body{background:var(--mp-bg);color:var(--mp-ink);font-family:var(--mp-font)}
 .mp-extlist li:first-child{border-top:0}
 .mp-extlist .n{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
 .mp-extlist .c{color:var(--mp-mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+.mp-extnote{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--mp-mut)}
+.mp-extlabel{display:block;margin:14px 0 6px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mp-mut)}
+.mp-extmemo{display:block;width:100%;min-height:76px;padding:10px 12px;border:1px solid var(--mp-line);border-radius:10px;background:var(--mp-bg);color:var(--mp-ink);font:inherit;font-size:14px;line-height:1.5;resize:vertical;word-break:keep-all}
+.mp-extmemo:focus{outline:2px solid var(--mp-acc);outline-offset:1px;border-color:var(--mp-acc)}
+.mp-extbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:8px;padding:0 16px;border:1px solid var(--mp-line);border-radius:999px;background:var(--mp-bg);color:var(--mp-ink);font-size:13px;font-weight:700;cursor:pointer}
+.mp-extbtn:hover{background:var(--mp-bg2)}
 
 /* ── 탭 ───────────────────────────────────────────────── */
 .mp-tabs{display:flex;gap:24px;border-bottom:1px solid var(--mp-line);overflow-x:auto;scrollbar-width:none}
