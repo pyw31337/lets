@@ -45,7 +45,9 @@ class TestLdsCommonContract(unittest.TestCase):
 
     def test_tracked_gap_requires_reason_and_next_action(self):
         contract = copy.deepcopy(self.contract)
-        del contract["services"]["culture"]["next_action"]
+        record = contract["services"]["culture"]
+        record.update(status="tracked_gap", observed="test", reason="test")
+        record.pop("next_action", None)
         self.assertIn(
             "culture: tracked_gap requires next_action",
             validate(self.hub, contract, self.lifecycle),
