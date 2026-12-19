@@ -40,4 +40,4 @@ jobs:
       - name: Test shared LDS and guard contracts
         run: python -m unittest tests.test_lets_common tests.test_lds_common_contract tests.test_design_guard -v
       - name: 디자인 가드 검사 (enforced)
-        run: node sdk/check-design.mjs --self --strict
+        run: node sdk/check-design.mjs . --self --strict
