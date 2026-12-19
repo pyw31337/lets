@@ -114,7 +114,7 @@
   if (!document.querySelector('link[data-lets-mypage]')) {
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.setAttribute('data-lets-mypage', '');
-    l.href = SDK + '/lets-mypage.css?v=20261219a';
+    l.href = SDK + '/lets-mypage.css?v=20261220a';
     document.head.appendChild(l);
   }
 
@@ -355,12 +355,15 @@
   const EXT = {
     /* 렛츠에셋 — 내 자산 기록(비공개 표 /me/assets)의 요약과 최근 항목 */
     asset: async function (box) {
-      const j = await A.api('/me/assets');
-      const items = (j.items || []);
+      /* 게스트에게는 /me API 를 부르지 않는다(401 콘솔 오류 방지) — 로그인했을 때만 기록을 읽는다 */
+      let items = [];
+      if (A.token) {
+        try { const j = await A.api('/me/assets'); items = (j.items || []); } catch (e) { items = []; }
+      }
       const shown = items.slice(0, 4);
       const total = items.reduce((s, x) => s + (x.manual_value_krw || 0), 0);
       box.innerHTML = `<h2>내 자산 기록</h2>
-        <div class="mp-extline"><b>${items.length ? won(total) : '—'}</b><span>${items.length ? `직접 입력한 평가액 · ${items.length}건` : '아직 기록한 자산이 없습니다'}</span></div>
+        <div class="mp-extline"><b>${items.length ? won(total) : '—'}</b><span>${items.length ? `직접 입력한 평가액 · ${items.length}건` : (A.token ? '아직 기록한 자산이 없습니다' : '로그인하면 렛츠에셋의 내 자산 기록이 이 화면에 모입니다')}</span></div>
         ${shown.length ? `<ul class="mp-extlist">${shown.map((x) => `<li>
           <span class="n">${esc(x.name || x.symbol_or_code || '이름 없음')}</span>
           <span class="c">${esc(catName(x.category))}</span></li>`).join('')}</ul>` : ''}

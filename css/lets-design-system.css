@@ -1,6 +1,8 @@
 /**
- * Let's Design System (LDS v3.5.0)
- * 렛츠 패밀리 통합 디자인 시스템 코어 사양서
+ * Let's Design System (LDS v5.9.0)
+ * 렛츠 패밀리 통합 디자인 시스템 코어 사양서 (표면·브랜드 실행 코드)
+ * 정본: docs/DESIGN_SYSTEM.md · 표면: docs/LETS_DESIGN_SYSTEM.md (둘 다 LDS v5.9.0)
+ * 마이크로인터랙션 10원칙(§32): sdk/lds-common.css §32 + sdk/lds-motion.js
  * 
  * [핵심 디자인 규율]
  * 1. 단일 브랜드 블루 (Unified Brand Blue #2563eb) & 제한적 시맨틱 컬러(정상 #059669, 주의 #d97706, 경고 #dc2626)
@@ -13,7 +15,7 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 
 :root {
-  --lds-version: "3.5.0";
+  --lds-version: "5.9.0";
 
   /* 1. Unified Blue Brand Palette */
   --lds-brand-900: #1e3a8a;
@@ -62,6 +64,15 @@
   --lds-space-8: 32px;
   --lds-space-10: 40px;
   --lds-space-12: 48px;
+
+  /* 마이크로인터랙션 10원칙(§32) 토큰 — sdk/lds-tokens.css 와 같은 값 */
+  --lds-scrim: rgba(0, 0, 0, .5);
+  --lds-scrim-blur: 2px;
+  --lds-ease-spring: cubic-bezier(.2, .9, .25, 1.25);
+  --lds-dur-micro: 180ms;
+  --lds-dur-roll: 420ms;
+  --lds-dur-reward: 620ms;
+  --lds-heart: #e0245e;
 }
 
 /* Base Reset & 320px Zero-Overflow Foundation */

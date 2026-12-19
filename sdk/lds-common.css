@@ -78,3 +78,161 @@ html[data-lets-theme="dark"] :where(.site-header) {
   color: var(--lds-header-ink, #f4f4f5);
   border-color: var(--lds-header-line, #2e2e31);
 }
+
+/* ── §32 마이크로인터랙션 10원칙 (2026-12-20 · LDS v5.9.0) ──────────────
+   docs/DESIGN_SYSTEM.md §32. 자동 동작은 sdk/lds-motion.js(LDSMotion)가 맡는다.
+   lets-auth.js 가 이 파일과 lds-motion.js 를 모든 서비스에 자동으로 싣는다.
+   모든 모션은 prefers-reduced-motion: reduce 에서 끈다(정보는 모션 없이도 전달). */
+
+/* 32-3 뒤를 어둡게 — 모달·시트·다이얼로그 백드롭 딤 */
+:where(.lds-scrim, .lds-backdrop, .lds-modal-backdrop, .lds-bd) {
+  background-color: var(--lds-scrim, rgba(0, 0, 0, .5));
+  -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px));
+  backdrop-filter: blur(var(--lds-scrim-blur, 2px));
+  transition: opacity var(--lds-dur-micro, 180ms) ease;
+}
+.lds-scrim { position: fixed; inset: 0; z-index: 2147482000; opacity: 0; }
+.lds-scrim.is-in, .lds-scrim[data-open="true"] { opacity: 1; }
+
+/* 32-4 흔들어 알리기 — 입력 오류 셰이크 */
+@keyframes lds-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(5px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+.lds-shake { animation: lds-shake 360ms cubic-bezier(.36, .07, .19, .97) both; }
+:where(.lds-shake[aria-invalid="true"], .lds-shake--invalid) {
+  border-color: var(--lds-danger, #d33a3a);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lds-danger, #d33a3a) 22%, transparent);
+}
+
+/* 32-1 하트 터뜨리기 — 누른 자리에서 큰 하트가 터지고 퍼진다 */
+.lds-heart-burst {
+  position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none;
+  width: var(--lds-hb-size, 96px); height: var(--lds-hb-size, 96px);
+  transform: translate(-50%, -50%);
+  color: var(--lds-heart, #e0245e); will-change: transform, opacity;
+}
+.lds-heart-burst__main { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lds-heart-burst__main svg { width: 100%; height: 100%; display: block; }
+.lds-heart-burst.is-bursting .lds-heart-burst__main {
+  animation: lds-heart-burst var(--lds-dur-reward, 620ms) cubic-bezier(.2, .9, .25, 1.25) forwards;
+}
+@keyframes lds-heart-burst {
+  0% { opacity: 0; transform: scale(.2) rotate(-8deg); }
+  18% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  42% { transform: scale(.94) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-46px) scale(1.5); }
+}
+.lds-heart-burst__p {
+  position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  opacity: 0; will-change: transform, opacity;
+}
+.lds-heart-burst__p svg { width: 100%; height: 100%; display: block; }
+.lds-heart-burst.is-bursting .lds-heart-burst__p {
+  animation: lds-heart-p 560ms var(--lds-ease-spring, cubic-bezier(.2, .9, .25, 1.25)) 50ms forwards;
+}
+@keyframes lds-heart-p {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--lds-hb-x, 0px), var(--lds-hb-y, -42px)) scale(1) rotate(var(--lds-hb-r, 0deg)); }
+}
+
+/* 32-5 숫자 굴리기 — 자리마다 숫자가 굴러 목표 값에 멈춘다 */
+.lds-roll { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.lds-roll__d { display: inline-block; position: relative; overflow: hidden; width: 1ch; height: 1em; line-height: 1; vertical-align: baseline; }
+.lds-roll__c { display: inline-block; line-height: 1; }
+.lds-roll__col { display: flex; flex-direction: column; transition: transform var(--lds-dur-roll, 420ms) cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.lds-roll__col > span { display: block; height: 1em; line-height: 1; text-align: center; }
+
+/* 32-6 뼈대 먼저 보이기 — 스켈레톤 (실제 레이아웃과 닮은 뼈대) */
+.lds-skeleton {
+  display: block; position: relative; overflow: hidden; min-height: 1em;
+  border-radius: var(--lds-r-sm, 6px);
+  background: linear-gradient(90deg, var(--lds-surface-2, #eef1f5) 25%, var(--lds-surface, #f6f8fa) 37%, var(--lds-surface-2, #eef1f5) 63%);
+  background-size: 400% 100%;
+  animation: lds-skeleton-shimmer 1.3s ease-in-out infinite;
+  color: transparent; user-select: none; pointer-events: none;
+}
+@keyframes lds-skeleton-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.lds-skeleton + .lds-skeleton { margin-top: var(--lds-sp-2, 8px); }
+.lds-skeleton--title { height: 22px; width: 46%; }
+.lds-skeleton--text { height: 14px; width: 100%; }
+.lds-skeleton--text:last-child { width: 62%; }
+.lds-skeleton--line { height: 14px; width: 100%; }
+.lds-skeleton--avatar { width: 40px; height: 40px; border-radius: 50%; }
+.lds-skeleton--block { height: 96px; }
+.lds-skeleton--img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--lds-r-md, 10px); }
+.lds-skeleton-group > .lds-skeleton + .lds-skeleton { margin-top: var(--lds-sp-2, 8px); }
+
+/* 32-7 당기면 늘어나기 — 세로 스크롤 끝·당김 탄성 */
+:where(.lds-pull, .lds-scroll-y) { overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+.lds-pull { position: relative; }
+.lds-pull__content { will-change: transform; }
+.lds-pull.is-pulling .lds-pull__content { transition: none; }
+.lds-pull.is-returning .lds-pull__content { transition: transform 280ms cubic-bezier(.2, .8, .2, 1); }
+
+/* 32-8 버튼 안 로딩 — 버튼 크기를 유지한 채 안에서 스피너가 돈다 */
+:where(.lds-btn, button, [role="button"]).lds-btn-loading { position: relative; pointer-events: none; cursor: progress; }
+.lds-btn-loading { color: transparent !important; }
+.lds-btn-loading > :not(.lds-spinner) { opacity: 0 !important; }
+.lds-spinner {
+  display: inline-block; box-sizing: border-box; width: 18px; height: 18px; flex: none;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: lds-spin 720ms linear infinite; vertical-align: middle;
+}
+.lds-btn-loading > .lds-spinner {
+  position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -9px; opacity: 1 !important;
+  color: var(--lds-loading-fg, currentColor);
+}
+@keyframes lds-spin { to { transform: rotate(360deg); } }
+
+/* 32-9 체크로 끝내기 — 완료 시 원형 체크가 그려진다 */
+.lds-btn-done__ic { display: inline-flex; align-items: center; width: 18px; height: 18px; flex: none; }
+.lds-btn-done__ic svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.lds-btn-done__ic circle, .lds-btn-done__ic path {
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.lds-btn-done__ic circle { stroke-dasharray: 63; stroke-dashoffset: 63; animation: lds-check-draw 360ms ease forwards; }
+.lds-btn-done__ic path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: lds-check-draw 260ms ease 180ms forwards; }
+@keyframes lds-check-draw { to { stroke-dashoffset: 0; } }
+.lds-btn-done { animation: lds-btn-done-pop 320ms cubic-bezier(.2, .9, .25, 1.25); }
+@keyframes lds-btn-done-pop { 0% { transform: scale(.96); } 55% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+/* 32-10 흐림에서 선명하게 — Blur-up 이미지 로딩 (loading="lazy" 호환) */
+img.lds-img-blur, img[data-lds-blur] {
+  filter: blur(10px); opacity: .55; transform: scale(1.02);
+  transition: filter 420ms ease, opacity 420ms ease, transform 420ms ease;
+  background: var(--lds-surface-2, #eef1f5);
+}
+img.lds-img-blur.is-loaded, img[data-lds-blur].is-loaded,
+img.lds-img-blur[data-lds-loaded="true"], img[data-lds-blur][data-lds-loaded="true"] {
+  filter: blur(0); opacity: 1; transform: none;
+}
+
+/* 32-2 그 자리에서 펼치기 — View Transitions / FLIP 보조 */
+:where(.lds-expand-layer) { view-transition-name: lds-expand; }
+::view-transition-group(lds-expand),
+::view-transition-old(lds-expand),
+::view-transition-new(lds-expand) {
+  animation-duration: var(--lds-dur, 260ms);
+  animation-timing-function: cubic-bezier(.2, .7, .3, 1);
+}
+.lds-flip-anim { will-change: transform, opacity; }
+
+/* §32 감소된 동작 — 움직임은 끄고 상태·정보는 그대로 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .lds-shake, .lds-heart-burst.is-bursting .lds-heart-burst__main,
+  .lds-heart-burst.is-bursting .lds-heart-burst__p,
+  .lds-btn-done, .lds-btn-done__ic circle, .lds-btn-done__ic path { animation: none !important; }
+  .lds-skeleton { animation: none !important; background: var(--lds-surface-2, #eef1f5); }
+  .lds-roll__col { transition: none !important; }
+  .lds-spinner { animation: none !important; border-right-color: currentColor; opacity: .7; }
+  .lds-pull.is-returning .lds-pull__content { transition: none !important; }
+  img.lds-img-blur, img[data-lds-blur] { filter: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .lds-btn-done__ic circle, .lds-btn-done__ic path { stroke-dashoffset: 0 !important; }
+  .lds-bd, .lds-scrim, .lds-sheet { transition-duration: 0ms !important; }
+}

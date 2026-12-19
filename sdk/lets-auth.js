@@ -18,27 +18,30 @@
   'use strict';
   if (window.LetsAuth) return;
 
-  /* 공통 UI 규칙을 인증 SDK 소비 서비스에 적용한다. 이미 로드된 공통 자산은 다시 싣지 않는다. */
+  /* 공통 UI 규칙을 인증 SDK 소비 서비스에 적용한다. 이미 로드된 공통 자산은 다시 싣지 않는다.
+     2026-12-20 LDS v5.9.0 — §32 마이크로인터랙션(sdk/lds-common.css + sdk/lds-motion.js)을 함께 싣는다. */
   (function ldsCommon() {
-    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261219a', d = document, h = d.head || d.documentElement;
+    var B = 'https://pyw31337.github.io/lets/', V = '?v=20261220a', d = document, h = d.head || d.documentElement;
     function has(sel) { return !!d.querySelector(sel); }
-    if (!has('link[href*="/lets/sdk/lds-common.css"]') && !has('link[href*="/lets/sdk/lds-base.css"]')) {
+    /* 버전 쿼리까지 맞을 때만 이미 실린 것으로 본다 — SDK 가 갱신되면 새 ?v= 로 한 번 더 실어 캐시된 옛 CSS 를 피한다. */
+    if (!has('link[href*="/lets/sdk/lds-common.css' + V + '"]')) {
       var common = d.createElement('link'); common.rel = 'stylesheet'; common.href = B + 'sdk/lds-common.css' + V; h.appendChild(common);
     }
     if (!has('link[href*="lds-hscroll.css"]')) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = B + 'css/lds-hscroll.css' + V; h.appendChild(l); }
     if (!has('link[href*="/lets/css/lds-controls.css"]')) { var l2 = d.createElement('link'); l2.rel = 'stylesheet'; l2.href = B + 'css/lds-controls.css' + V; h.appendChild(l2); }
-    [['lets-design-system.js', 'LdsChartTooltip', '/lets/js/lets-design-system.js'],
-      ['lds-hscroll.js', 'LdsHScroll'], ['lds-date.js', 'LdsDate'],
-      ['lds-controls.js', 'LdsControls', '/lets/js/lds-controls.js']].forEach(function (x) {
-      if (window[x[1]] || has('script[src*="' + (x[2] || x[0]) + '"]')) return;
-      var sc = d.createElement('script'); sc.src = B + 'js/' + x[0] + V; sc.defer = true; h.appendChild(sc);
+    [['js/lets-design-system.js', 'LdsChartTooltip', '/lets/js/lets-design-system.js'],
+      ['js/lds-hscroll.js', 'LdsHScroll', 'js/lds-hscroll.js'], ['js/lds-date.js', 'LdsDate', 'js/lds-date.js'],
+      ['js/lds-controls.js', 'LdsControls', '/lets/js/lds-controls.js'],
+      ['sdk/lds-motion.js', 'LDSMotion', '/lets/sdk/lds-motion.js']].forEach(function (x) {
+      if (window[x[1]] || has('script[src*="' + x[2] + '"]')) return;
+      var sc = d.createElement('script'); sc.src = B + x[0] + V; sc.defer = true; h.appendChild(sc);
     });
   })();
 
   const SELF = (document.currentScript && document.currentScript.src) || '';
   const SDK_BASE = SELF.replace(/\/[^/]*$/, '');
   const API = (window.LETS_ACCOUNT_BASE || 'https://lets-account.pages.dev').replace(/\/$/, '');
-  const VERSION = '20261219a';
+  const VERSION = '20261220a';
 
   const APPS = {
     lets: '렛츠허브', news: '렛츠뉴스', people: '렛츠피플', insu: '렛츠인슈', law: '렛츠로',

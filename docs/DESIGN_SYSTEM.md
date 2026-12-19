@@ -1,10 +1,10 @@
-# 렛츠 패밀리 디자인 시스템 — LDS v5.8.0 (정본)
+# 렛츠 패밀리 디자인 시스템 — LDS v5.9.0 (정본)
 
-> **이 문서가 정본이다.** 색·버튼·탭의 표면 정의는 `docs/LETS_DESIGN_SYSTEM.md`(v3.5)에 있고,
-> 이 문서는 그 위에 얹히는 **위계(여백·글자) + 상호작용(스티키·선택·가로스크롤·탭바)** 규칙을 다룬다.
-> 값의 단일 출처는 `tokens/lets-design-tokens.json`, 실행 코드는 `css/lds-hierarchy.css`(v5.2.0).
+> **이 문서가 정본이다.** 모든 렛츠 서비스의 위계·상호작용·공통 SDK·마이크로인터랙션 규칙은 이 문서와 연결된 실행 코드가 기준이다.
+> 색·표면·안티박스·드릴다운의 표면 규칙은 `docs/LETS_DESIGN_SYSTEM.md`(같은 **LDS v5.9.0**)에 정리했으며, 두 문서는 역할만 나눌 뿐 서로 모순되지 않는다.
+> 버전 표기는 문서·토큰·CSS 전부 **v5.9.0** 하나로 통일한다. 값의 단일 출처는 `tokens/lets-design-tokens.json`·`sdk/lds-tokens.css`, 실행 코드는 `sdk/`(토큰·기본형·공통·마이크로인터랙션)와 `css/lds-hierarchy.css` 이다.
 
-최종 개정: 2026-12-19 · 근거: 사용자 지시 · UI 실측 감사 4조(2026-12-19) 공통 개선 제안
+최종 개정: 2026-12-20 · **LDS v5.9.0** · 근거: 사용자 지시(마이크로인터랙션 10종 LDS 반영·규칙 정비) · UI 실측 감사 4조(2026-12-19) 공통 개선 제안
 [#31851] "섹션 간격 > 그룹 간격" · [#31760] "로고=홈 · 메뉴 축약 · 포맷 정제" ·
 [#32448] "스티키가 상단에 안 붙음 · 가로 스크롤 금지 · 선택은 배경색 · 굵기 300~900 · 패딩" ·
 [#32537] "모바일 하단 탭바 최대 5개" · [#32551] "외부 플랫폼은 심볼 동반" ·
@@ -18,6 +18,7 @@
 2026-12-11 "상시 문구 제거→ⓘ · 핵심+접기 · 칩 계층/메뉴 분리 · 좌측 배지 · 메뉴 회색 배경/플로팅 FAB 금지 · 서비스별 마이페이지 격리"(§18.7, §21~§23)
 2026-12-13 "하단 메뉴에 마이페이지가 있는 서비스는 상단 헤더에 마이페이지 버튼을 두지 않는다"(§14.1, v5.7)
 2026-12-19 "320·768 헤더 반응형 절대 규칙(§14.1) · 마이페이지 홈 진입점·서비스 전용 `[data-ext]` 필수(§24) · 시스템 UI 금지 확장: `input[type=date]`·`[hidden]`·옵션 0개 select·placeholder 잘림·다크 헤더·44px 터치(§27·§29·§30·§31)"(v5.8)
+2026-12-20 "**마이크로인터랙션 10원칙(§32)** — 하트 터뜨리기·그 자리에서 펼치기·뒤를 어둡게·흔들어 알리기·숫자 굴리기·뼈대 먼저 보이기·당기면 늘어나기·버튼 안 로딩·체크로 끝내기·흐림에서 선명하게 / 공용 SDK `sdk/lds-common.css`·`sdk/lds-motion.js` / 버전 v5.9.0 일원화·문서 정비"(v5.9)
 
 ---
 
@@ -28,6 +29,8 @@
 | **위계** | 페이지 > 섹션 > 그룹 > 항목의 간격·글자 | 이 문서 §1~2 |
 | **상호작용** | 스티키·선택·가로스크롤·굵기·패딩·탭바·플랫폼 심볼 | 이 문서 §3~8 |
 | **공용 풀** | 여러 서비스가 재사용하는 에셋(브랜드 심볼/로고·인물 초상화 인덱스) | 이 문서 §9 |
+| **마이크로인터랙션** | 클릭·로딩·전환·완료의 10가지 피드백(§32) | 이 문서 §32 · `sdk/lds-common.css` · `sdk/lds-motion.js` |
+| **표면** | 색·표면·안티박스·드릴다운 | `docs/LETS_DESIGN_SYSTEM.md` (같은 LDS v5.9.0) |
 
 ### 에이전트 필독 — 한눈에 보는 10대 절대 규칙
 
@@ -42,7 +45,7 @@
 7. **인물·기업·플랫폼은 좌측 배지 동반**: 이름·기관·브랜드만 텍스트로 두지 않고 왼쪽에 사진/이니셜/로고/심볼 배지를 나란히 둔다. (§18, §18.7)
 8. **상시 문구 제거 → `ⓘ` 툴팁**: 기준일·출처·수집일자·사용법 안내는 본문에서 빼고 꼭 필요한 것만 `ⓘ` 툴팁(`z-index: 2147483000`, 화면 하단 자동 위로 열림)으로 넣는다. (§21)
 9. **핵심만 먼저 · 상세 접기 · 데일리 차트**: 항목은 덩어리로 묶어 핵심 1~2줄만 먼저 보이고 상세는 접는다. 누적·수집 데이터는 KST 일별 추이 차트를 제공한다. (§20, §22)
-10. **배포 전 실화면 검수**: 수정 후 `390px`·`1440px` 라이브 스크린샷, `ⓘ` 클릭 가림 없음, 콘솔 오류 0건을 직접 확인한다. (§11)
+10. **배포 전 실화면 검수**: 수정 후 `320px`·`390px`·`768px`·`1440px` 라이브 스크린샷/실측, `ⓘ` 클릭 가림 없음, 콘솔 오류 0건, `prefers-reduced-motion` 동작을 직접 확인한다. (§11, §31, §32)
 
 ---
 
@@ -328,7 +331,7 @@ LetsMedia.personPhoto("Q…");         // → 인물 초상화 URL (없으면 nu
 
 ## 11. 검수 체크리스트
 
-배포 전 **320px(기준)** · 390px · 1440px 세 폭에서 확인한다(§31).
+배포 전 **320px(기준)** · 390px · 768px · 1440px 네 폭에서 확인한다(§31).
 
 1. 스크롤 상태에서 헤더 `top === 0`, 그 아래 바의 `top === header.bottom` (빈 틈 0)
 2. `document.documentElement.scrollWidth - innerWidth === 0`
@@ -347,9 +350,11 @@ LetsMedia.personPhoto("Q…");         // → 인물 초상화 URL (없으면 nu
    실제로 열리는가(있는데 안 보이면 없는 것과 같다)
 13. **헤더 공용 메뉴**: 상단 내비게이션에 개인화 메뉴(좋아요·내 자산·내 취향·마이페이지) **0개**,
    공용 메뉴 **5개 이하** (§14)
-15. **로고 오브제**: 헤더 로고 왼쪽에 배경 없는 파비콘 오브제 22px, 워드마크와 8px 간격 (§16)
 14. **모바일 우측 4버튼**: `검색 → 알림 → 마이페이지 → ☰` 순서(☰ 가 맨 끝), 세 아이콘 같은 크기,
    버튼 테두리 **0개** (§15)
+15. **로고 오브제**: 헤더 로고 왼쪽에 배경 없는 파비콘 오브제 22px, 워드마크와 8px 간격 (§16)
+16. **마이크로인터랙션 10원칙**: 좋아요·로딩·오류·완료·이미지 로딩에 §32 규칙이 적용되고,
+   `prefers-reduced-motion: reduce` 에서 움직임 0건·정보 유지, 콘솔 오류 0건 (§32)
 
 ---
 
@@ -1138,24 +1143,24 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 | `--lds-ease-enter` | `cubic-bezier(0,0,0,1)` | 들어옴 |
 | `--lds-ease-exit` | `cubic-bezier(.3,0,1,1)` | 나감 |
 
-* 400ms 를 넘기는 모션, 반복·무한 모션(스켈레톤 제외), 시선을 빼앗는 바운스·회전은 쓰지 않는다.
-* **`prefers-reduced-motion: reduce` 에서는 전부 끈다.** 숫자 카운트업은 최종값을 바로 쓴다. 정보는 모션 없이도 전달돼야 한다.
+* 400ms 를 넘기는 모션은 쓰지 않는다. 예외는 **§32 의 피드백 모션**(하트 버스트·숫자 굴리기·체크 드로잉 — 620ms 이내, 한 번만 재생)과 **로딩 중 반복 모션**(스켈레톤 shimmer·버튼 스피너 — 로딩이 끝나면 정지)뿐이다. 시선을 빼앗는 반복 바운스·회전은 쓰지 않는다.
+* **`prefers-reduced-motion: reduce` 에서는 전부 끈다.** 숫자 카운트업·굴리기는 최종값을 바로 쓰고, 하트 버스트·셰이크·FLIP·스피너 회전도 끈다. 정보는 모션 없이도 전달돼야 한다.
 * 진입 모션(`data-reveal`)은 JS 가 살아 있을 때만 요소를 숨긴다. 5초 안전장치로 영영 숨겨지지 않는다.
   첫 화면에 보이는 요소에는 모션을 주지 않는다(로딩 직후 깜빡임 금지).
-* 쓰는 법: `<section data-reveal>`, 순서가 있는 카드는 `style="--lds-i:2"`(요소당 40ms 지연), 숫자는 `<b data-countup="1532">`.
+* 쓰는 법: `<section data-reveal>`, 순서가 있는 카드는 `style="--lds-i:2"`(요소당 40ms 지연), 숫자는 `<b data-countup="1532">`. 클릭·로딩·전환·완료의 10가지 마이크로인터랙션은 §32 의 `LDSMotion`·`sdk/lds-common.css` 를 쓴다.
 
 ### 25.2 상태 컴포넌트 — 모든 데이터 영역은 다섯 상태를 가진다
 
 | 상태 | 표시 | 문구 규칙 |
 |---|---|---|
-| 로딩 | 스켈레톤(`LdsStates.skeleton`). 레이아웃 높이를 미리 잡는다 | 문구 없음(스크린리더에만 "불러오는 중") |
+| 로딩 | 스켈레톤(`LdsStates.skeleton` 또는 `.lds-skeleton`, §32-6). 레이아웃 높이를 미리 잡는다 | 문구 없음(스크린리더에만 "불러오는 중") |
 | 빈 | `LdsStates.empty` | **무엇이** 없는지 + **다음 행동**(필터 초기화·다른 검색어) 1개 |
 | 오류 | `LdsStates.error` (`role="alert"`) | **무엇이 안 됐는지 / 왜 / 다시 시도 버튼**. 서버 오류 코드·영문 예외 문구 노출 금지 |
 | 오프라인 | 상단 한 줄 배너(`LdsStates.offline`), 복구되면 자동 사라짐 | "저장된 내용만 보이며 연결되면 자동으로 이어집니다" |
 | 갱신 지연 | `LdsStates.stale` — 갱신 주기 × 1.5 를 넘으면 상단 배너 | "○○ 갱신이 N일 전에서 멈춰 있습니다" |
 
 * **부분 실패**(여러 JSON 중 일부만 실패)는 성공한 영역을 그대로 보여주고 실패한 영역만 오류 블록으로 대체한다. 전체 새로고침 유도 금지.
-* 상태 블록은 박스·테두리·그림자를 겹치지 않는다(§v3.5 2.1). 위아래 헤어라인만 쓴다. 상태 색은 점(dot)에만 쓴다.
+* 상태 블록은 박스·테두리·그림자를 겹치지 않는다(`LETS_DESIGN_SYSTEM.md §2.1`). 위아래 헤어라인만 쓴다. 상태 색은 점(dot)에만 쓴다.
 * 갱신 주기는 서비스 `admin/service.json` 의 `cadence_hours` 를 그대로 쓴다(관제와 사용자 화면의 기준을 하나로).
 * 경고색 글자는 `#b45309` 이상으로 어둡게 쓴다(`#d97706` 은 흰 배경 3.2:1 이라 글자로는 AA 미달).
 
@@ -1168,7 +1173,7 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 | 2 | `0 6px 16px -6px` | 드롭다운·시트 |
 | 3 | `0 14px 34px -14px` | 모달·툴팁 |
 
-고정 카드에 그림자를 깔지 않는 §v3.5 2.1 은 그대로 유효하다. 호버로 올라오는 카드는 `translateY(-1px)` + 1단계만.
+고정 카드에 그림자를 깔지 않는 `LETS_DESIGN_SYSTEM.md §2.1` 은 그대로 유효하다. 호버로 올라오는 카드는 `translateY(-1px)` + 1단계만.
 
 ### 25.4 검수 (실측으로 확인한다)
 
@@ -1275,6 +1280,8 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 `scripts/check_lds_common_contract.py`와 `tests/test_lds_common_contract.py`가 전 서비스 등록을 검증한다.
 검수: `tests/test_lets_common.py`.
 
+> **2026-12-20 (v5.9.0)**: 같은 자동 로드 경로(`sdk/lets-auth.js`)가 **§32 마이크로인터랙션 SDK**(`sdk/lds-common.css` §32 블록 + `sdk/lds-motion.js`)도 모든 서비스에 싣는다. 서비스는 `lds-tokens`/`lds-base` 를 쓰든 `lets-auth.js` 만 쓰든 추가 태그 없이 §32 를 쓸 수 있다.
+
 | # | 규칙 | 공통 구현 |
 |---|---|---|
 | 1 | 가로스크롤 제거 | `html, body { overflow-x: clip }`, 미디어 `max-width: 100%`. 가로 줄은 §26 끌기 줄만 허용 |
@@ -1330,7 +1337,7 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 
 1. **작업 순서**: 모바일 CSS를 먼저 320px 기준으로 쓰고, `min-width` 미디어쿼리로 넓힌다. 390px에서만 맞춰 두고 320px를 나중에 "깨지지 않게" 손보지 않는다.
 2. **폭 숫자**: 화면 폭에 맞춰 줄 때는 `100%`·`minmax(0,1fr)`을 쓰고 320px을 가정한 고정 폭(px)을 쓰지 않는다. 좌우 여백(`--gutter`)을 뺀 약 280px 안에 들어가야 한다.
-3. **무오버플로우**: `scrollWidth === clientWidth === 320` (§LETS_DESIGN_SYSTEM 4). 가로로 넘어가는 줄은 §26 끌기 줄만 허용한다.
+3. **무오버플로우**: `scrollWidth === clientWidth === 320` (`LETS_DESIGN_SYSTEM.md §4`). 가로로 넘어가는 줄은 §26 끌기 줄만 허용한다.
 4. **터치·글자**: 버튼·칩·링크의 터치 높이 40px 이상(작은 칩은 `::after { inset: -9px }`로 터치 영역만 키운다), 글자 12px 이상. 한 줄 칩 묶음이 넘치면 줄바꿈하거나 끌기 줄로 둔다.
 5. **레이아웃**: 3단 이상 격자는 320px에서 1단, 숫자 요약은 2×2, 좌우 2단 카드 머리(제목+건수)는 제목이 길면 줄바꿈되도록 `min-width:0`을 준다. 하단 탭바 5개 이하(§7).
 6. **검수 폭**: 배포 전 **320 → 390 → 768 → 1440px** 순으로 본다(§11 참고). 도구 기본값이 `320,390,768,1440`이다.
@@ -1342,3 +1349,235 @@ python3 tools/lds-text-overflow-audit.py --widths 320,390,768,1440 --follow 6 UR
 
 각 서비스의 AGENTS.md·CLAUDE.md 에는 "모바일은 320px 기준(LDS §31)" 한 줄을 둔다.
 
+
+---
+
+## 32. 마이크로인터랙션 10원칙 (v5.9 · 2026-12-20 · 절대 규칙)
+
+사용자 지시(2026-12-20, @uxwoodytips "잘 만든 서비스는 디테일에서 티가 나요 — 작은 디테일 10가지"):
+**"이 규칙을 모두 LDS 디자인시스템에 업데이트 하고, 모든 서비스에 적용해서 서비스 UX 품질을 향상시켜줘."**
+아래 10가지는 서비스마다 다시 만들지 않고 **공용 SDK(`sdk/lds-common.css` §32 블록 + `sdk/lds-motion.js`)** 로 구현한다.
+`sdk/lets-auth.js`가 이미 모든 서비스에 이 두 자산을 자동으로 싣는다(추가 `<link>`·`<script>` 불필요).
+
+### 32.0 공통 원칙 — 모든 서비스에 같이 적용
+
+1. **공용 SDK만 쓴다**: 서비스 저장소에 같은 애니메이션 CSS/JS 복사본을 만들지 않는다(§29 계약). 데이터 속성(`data-lds-*`)이나 `window.LDSMotion.*` 만 호출한다.
+2. **접근성 우선 — `prefers-reduced-motion: reduce`**: 움직임은 전부 끄고 최종 상태·정보만 보여 준다. 하트 버스트는 생략, 숫자는 최종값 즉시, 셰이크·FLIP·스피너 회전·셰이머 정지.
+3. **한 번만, 짧게**: 피드백 모션은 **620ms 이내 1회 재생**. 반복 모션은 로딩(스켈레톤·스피너)에만 허용하고 로딩이 끝나면 반드시 멈춘다.
+4. **정보는 모션 없이도 전달**: 모션은 이미 일어난 상태 변화(좋아요·로딩·오류·완료)를 **설명**할 뿐, 그 자체가 유일한 정보가 되면 안 된다(`aria-busy`, `aria-invalid`, `aria-pressed`, 에러 문구, 체크 아이콘의 최종 상태 유지).
+5. **첫 화면 깜빡임 금지**: 로딩 직후 이미 보이는 요소에는 등장 모션을 넣지 않는다(§25.1).
+6. **상호작용을 막지 않는다**: 오버레이(하트 버스트 등)는 `pointer-events: none`, 레이아웃 폭·높이를 밀지 않는다. 320px~1440px 가로 넘침 0.
+7. **값·색은 토큰**: `--lds-scrim`, `--lds-heart`, `--lds-dur-*`, `--lds-ease-spring`(`sdk/lds-tokens.css`). 서비스 정체성 색은 `--lds-accent` 로만 바꾼다.
+
+### 32.0.1 불러오는 법 (서비스 적용 예시)
+
+`lets-auth.js` 를 쓰는 서비스는 **추가 작업 없이 자동 적용**된다(로더가 `sdk/lds-common.css?v=…` 와 `sdk/lds-motion.js?v=…` 를 싣는다). SDK 없이 정적으로 쓰는 화면만 아래처럼 직접 링크한다.
+
+```html
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+<!-- lds-base.css 가 lds-common.css(§29 + §32 CSS) 를 @import 로 싣는다 -->
+<script src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0" defer></script>
+```
+
+```js
+// 어디서든 window.LDSMotion (별칭 LdsMotion) 사용 — 로드 전이면 잠시 후 확인
+LDSMotion.shake(input);
+LDSMotion.rollNumber(el, 12345, { suffix: '건' });
+LDSMotion.setButtonLoading(btn, true);
+```
+
+### 32.0.2 10가지 한눈에 보기
+
+| # | 원칙 | 공용 클래스 · 함수 | 자동 훅(데이터 속성) | 주로 쓰는 자리 |
+|---|---|---|---|---|
+| 01 | 하트 터뜨리기 | `.lds-heart-burst` · `LDSMotion.heartBurst(el, opts)` | `[data-lds-heart]` · `data-lds-burst="선택자"` | 좋아요(♥) 버튼, 카드·사진 |
+| 02 | 그 자리에서 펼치기 | `LDSMotion.expandInPlace(src, fn, {target})` · `LDSMotion.flip` | (호출) | 카드→상세, 모달·드로어 열림 |
+| 03 | 뒤를 어둡게 | `.lds-scrim` · `.lds-bd` · `--lds-scrim` · `LDSMotion.scrim(on)` | LdsControls 시트·다이얼로그 자동 | 모달·바텀시트·다이얼로그 |
+| 04 | 흔들어 알리기 | `@keyframes lds-shake` · `.lds-shake` · `LDSMotion.shake(el)` | `invalid` 이벤트 자동 | 폼·입력 검증 실패 |
+| 05 | 숫자 굴리기 | `.lds-roll` · `LDSMotion.rollNumber(el, to, opts)` | `[data-lds-roll]`(텍스트 변경 감지) | 좋아요 수·가격·시세·통계 |
+| 06 | 뼈대 먼저 보이기 | `.lds-skeleton`(+`--title/--text/--avatar/--block/--img`) · `LDSMotion.skeleton(el, opts)` · `LdsStates.skeleton` | `[data-lds-skeleton="행수"]` | 모든 데이터 로딩 |
+| 07 | 당기면 늘어나기 | `.lds-pull` · `LDSMotion.bindPull(el, {onRefresh})` | `[data-lds-pull="임계값"]` | 세로 스크롤 목록 끝·당겨서 새로고침 |
+| 08 | 버튼 안 로딩 | `.lds-btn-loading` · `.lds-spinner` · `LDSMotion.setButtonLoading(btn, on)` | (호출) | 저장·결제·전송 요청 중 |
+| 09 | 체크로 끝내기 | `.lds-btn-done` · `.lds-btn-done__ic` · `LDSMotion.setButtonDone(btn)` / `.reset` | (호출) | 저장·담기·복사·완료 |
+| 10 | 흐림에서 선명하게 | `img[data-lds-blur]` · `.lds-img-blur`(+`.is-loaded`) · `LDSMotion.blurImages(root)` | `data-lds-blur` 이미지 자동 | 사진·썸네일·앨범아트 |
+
+### 32.1 01 하트 터뜨리기 — 좋아요는 아이콘만 바뀌지 않는다
+
+좋아요(♥)를 누르면 아이콘 색만 바뀌지 않고, **누른 자리(또는 카드·사진 위)에서 큰 하트가 터지고 작은 하트들이 퍼진다**.
+
+```html
+<button type="button" class="like-btn" aria-pressed="false" data-lds-heart="#photo-1" data-lds-burst-size="112">
+  <svg>…하트 아이콘…</svg><span>좋아요</span>
+</button>
+<img id="photo-1" src="…" alt="…">
+```
+
+* 자동: 클릭한 요소가 `[data-lds-heart]` 이면 `heartBurst` 가 실행된다. 값이 `true`·빈 값이면 **버튼 위에서**, `#photo-1` 같은 선택자면 **그 요소(카드·사진) 중심에서** 터진다. `data-lds-burst="선택자"`·`data-lds-burst-size` 도 쓸 수 있다.
+* 이미 켜진 좋아요(`aria-pressed="true"`)를 **끄는 클릭**에서는 터뜨리지 않는다. 끌 때도 터뜨리려면 `data-lds-burst-always`.
+* 직접 호출: `LDSMotion.heartBurst(anchor, { target: '#photo', size: 110, color: 'var(--lds-heart)' })`.
+* `.lds-heart-burst` 는 `pointer-events: none`, 760ms 뒤 스스로 제거된다. `prefers-reduced-motion: reduce` 에서는 만들지 않는다.
+
+### 32.2 02 그 자리에서 펼치기 — 화면이 툭 바뀌지 않는다
+
+카드·항목을 눌러 상세·모달·드로어를 열 때 **누른 자리에서 그대로 펼쳐지는** 전환(FLIP·View Transitions)을 쓴다.
+
+```js
+card.addEventListener('click', (e) => {
+  LDSMotion.expandInPlace(card, () => openDetail(item), { target: '#detail-sheet' });
+  // 또는 LDSMotion.flip(card, () => renderSheet(item), { target: sheetEl })
+});
+```
+
+* `expandInPlace(source, updateFn, opts)` 는 `source` 의 현재 사각형을 잰 뒤 `updateFn()`(DOM 변경·동기/비동기 모두)을 실행하고, `opts.target`(요소·선택자·updateFn 반환값)의 새 위치까지 **translate·scale 로 이어서** 펼침을 보여 준다.
+* FLIP 은 Web Animations API 로 그리며 레이아웃에 흔적을 남기지 않는다. View Transitions 를 쓰는 화면은 `.lds-expand-layer`(`view-transition-name: lds-expand`)와 `::view-transition-*` 규칙을 그대로 쓴다.
+* `prefers-reduced-motion: reduce` 에서는 `updateFn()` 만 즉시 실행하고 전환하지 않는다.
+* 모달·시트를 열 때는 반드시 32-3 백드롭을 함께 띄운다.
+
+### 32.3 03 뒤를 어둡게 — 모달 뒤 배경을 딤 처리한다
+
+모달·바텀시트·다이얼로그가 뜨면 뒤 배경을 `rgba(0, 0, 0, 0.45~0.55)` 로 어둡게 덮는다(토큰 `--lds-scrim`, 기본 `.5`/다크 `.55`).
+
+```css
+/* 권장: 공용 클래스만 쓴다 — 토큰·transition·backdrop-filter 가 함께 적용된다 */
+.lds-scrim { position: fixed; inset: 0; z-index: 2147482000; }
+/* open: .is-in 또는 data-open="true" */
+```
+
+* 공용 구현: `.lds-scrim` · `.lds-backdrop` · `.lds-modal-backdrop` · `.lds-bd`, `LDSMotion.scrim(true|false)`.
+* `LdsControls`(셀렉트 시트·다이얼로그)의 `.lds-bd` 는 이미 `--lds-scrim` 과 `backdrop-filter: blur(--lds-scrim-blur)` 를 쓴다. 서비스가 자체 모달을 만들면 **같은 토큰/클래스**를 쓴다.
+* `backdrop-filter` 로 배경을 살짝 흐리게(기본 2px) 해도 된다. 바깥이 밝은 사진이어도 글자가 읽혀야 한다.
+* `transition: opacity 180ms ease` — 열고 닫을 때 페이드만 한다. `prefers-reduced-motion` 에서는 전환 시간 0.
+* 비모달 팝오버(앵커 붙은 작은 메뉴)는 딤을 덮지 않는다. 딤은 **화면의 다른 곳을 막는** 오버레이에만 쓴다.
+
+### 32.4 04 흔들어 알리기 — 입력 오류는 흔들어 알린다
+
+유효성 실패 시 빨간 테두리·에러 문구만 띄우지 않고 **입력칸(또는 `.lds-field` 래퍼)을 짧게 좌우로 흔든다**(360ms, 1회).
+
+```html
+<div class="lds-field">
+  <input class="lds-input" name="email" type="email" required>
+  <p class="lds-error" role="alert">이메일 형식을 확인해 주세요</p>
+</div>
+```
+
+```js
+if (!ok) LDSMotion.shake(fieldEl);        // 입력칸이면 aria-invalid="true" 도 붙는다
+```
+
+* 자동: 폼 제출에서 네이티브 `invalid` 이벤트가 나면 그 입력칸(또는 `.lds-field`·`.field`·`.form-field`)을 흔든다. `novalidate` 폼에서 직접 검증할 때는 `LDSMotion.shake(el)` 을 부른다.
+* `.lds-shake[aria-invalid="true"]`·`.lds-shake--invalid` 는 빨간 테두리를 함께 표시하고, 에러 문구는 계속 남긴다(색·모션만으로 알리지 않는다).
+* `prefers-reduced-motion: reduce` 에서는 흔들지 않고 테두리·문구만 보여 준다.
+
+### 32.5 05 숫자 굴리기 — 숫자가 툭 바뀌지 않는다
+
+좋아요 수·가격·시세·통계처럼 **같은 자리의 핵심 숫자가 바뀔 때** 숫자가 자리마다 굴러 목표 값에 멈춘다(420ms).
+
+```html
+<b class="num" data-lds-roll>1,234</b>
+```
+
+```js
+// 값이 바뀌면 1) 자동: 텍스트만 바꾸면 [data-lds-roll] 이 감지해 굴린다
+el.textContent = '1,890';
+// 2) 직접: LDSMotion.rollNumber(el, 1890, { suffix: '건' })
+LDSMotion.rollNumber(priceEl, 31900, { prefix: '₩', decimals: 0 });
+```
+
+* 자동: `[data-lds-roll]` 요소는 텍스트 변경을 감지해 이전 값에서 새 값으로 굴린다(외부 코드는 `el.textContent = '1,890'` 만 하면 된다).
+* 옵션: `{ decimals, prefix, suffix, group, format(value), duration }`. 접두·접미사(`원`·`건`·`%`)와 쉼표·소수점은 기존 표기에서 이어받는다.
+* 숫자 자리는 `tabular-nums` + `1ch` 고정 폭이라 굴러가는 동안 폭이 흔들리지 않는다.
+* 첫 로딩 카운트업은 §25 `<b data-countup="1532">` 를 쓴다(둘을 같은 요소에 겹쳐 쓰지 않는다 — `data-lds-roll` 은 **변경 시점**용).
+* `prefers-reduced-motion: reduce` 에서는 애니메이션 없이 최종값을 바로 쓴다.
+
+### 32.6 06 뼈대 먼저 보이기 — 빈 화면 뒤 툭 뜨지 않는다
+
+데이터 로딩 중에는 빈 화면 대신 **실제 레이아웃과 닮은 스켈레톤 뼈대**를 먼저 보여 준다.
+
+```html
+<div class="lds-skeleton lds-skeleton--img" aria-hidden="true"></div>
+<h3 class="lds-skeleton lds-skeleton--title"></h3>
+<span class="lds-skeleton lds-skeleton--text"></span>
+<span class="lds-skeleton lds-skeleton--text"></span>
+```
+
+```js
+LDSMotion.skeleton(el, { rows: 3, title: true, avatar: false, block: false });
+// 기존 §25: LdsStates.skeleton(el, { rows: 3 }) (LdsStates.js 가 로드된 화면)
+```
+
+* 클래스: `.lds-skeleton` + `--title`(제목 22px) `--text`/`--line`(14px 문장 줄) `--avatar`(원형 40px) `--block`(96px 블록) `--img`(16:9). 그룹은 `.lds-skeleton-group`.
+* 자동: 빈 `[data-lds-skeleton="행수"]` 요소는 초기화 시 `LDSMotion.skeleton` 으로 채워진다. 로딩이 끝나면 실제 내용으로 교체하고 `aria-busy` 를 지운다.
+* 스크린리더에는 `불러오는 중` 을 숨김 텍스트로 읽어 준다. 뼈대가 최종 레이아웃과 크기가 다르면 로딩 뒤 레이아웃이 튄다(CLS).
+* shimmer 는 1.3s 반복이지만 **로딩 중에만** 돈다. `prefers-reduced-motion` 에서는 정지한 회색 면.
+
+### 32.7 07 당기면 늘어나기 — 끝에서 뚝 멈추지 않는다
+
+리스트/스크롤 끝에서 당기면 **탄성 있게 늘어났다가 돌아온다**. 가로 줄은 §26(`.lds-hs`)이 이미 같은 규칙을 구현한다.
+
+```html
+<div class="feed" data-lds-pull="64"><!-- 자식은 목록 첫 요소 하나를 감싼다 -->…</div>
+```
+
+```js
+LDSMotion.bindPull(listEl, { threshold: 64, onRefresh: () => reload() });
+```
+
+* `bindPull(el, opts)` — 맨 위(`scrollTop === 0`)에서 아래로 당기면 저항(`damp`)이 커지며 내용이 따라 내려오고, 놓으면 280ms 스프링으로 제자리로 돌아온다. `threshold×0.55` 를 넘겨 놓으면 `onRefresh()` 를 1회 호출한다.
+* `overscroll-behavior-y: contain` 으로 브라우저 기본 바운스와 싸우지 않는다. 세로 스크롤은 그대로 유지, 가로 끌기 줄은 §26 에 맡긴다.
+* `prefers-reduced-motion: reduce` 에서는 늘어나는 이동을 하지 않고 새로고침 조건만 판정한다.
+* 스크립트가 없으면 일반 스크롤로 그대로 동작한다(점진 향상).
+
+### 32.8 08 버튼 안 로딩 — 버튼 글자만 "처리 중…"으로 바꾸지 않는다
+
+요청 대기 중에는 **버튼 크기를 그대로 유지한 채 버튼 안에서 스피너가 돈다**. 버튼 글자를 `"처리 중..."` 으로 바꿔 폭이 흔들리게 하지 않는다.
+
+```js
+LDSMotion.setButtonLoading(btn, true);     // 요청 시작
+try { await save(); } finally { LDSMotion.setButtonLoading(btn, false); }
+```
+
+* `.lds-btn-loading` 은 버튼에 `position: relative`·`pointer-events: none`·`aria-busy="true"`(옵션 `aria-disabled="true"`)를 적용하고, 자식 글자는 투명 처리·스피너 `.lds-spinner` 만 절대 위치로 가운데 둔다. 원래 글자·아이콘은 그대로 남아 폭이 변하지 않는다.
+* 두 번 눌러 중복 요청이 가지 않게 막는다. 로딩이 끝나면 반드시 `false` 로 되돌린다(`finally`).
+* `prefers-reduced-motion: reduce` 에서는 회전을 멈춘 정지 링으로 두고 `aria-busy` 로 상태를 알린다.
+
+### 32.9 09 체크로 끝내기 — 저장·담기·완료는 글자만 바꾸지 않는다
+
+저장·담기·복사·완료가 끝나면 **원형 SVG 체크가 그려지는** 피드백을 보여 준다.
+
+```js
+LDSMotion.setButtonDone(copyBtn, { resetAfter: 1600 });  // 1.6초 뒤 원래 버튼으로 복귀
+LDSMotion.setButtonDone.reset(btn);                       // 직접 되돌리기
+```
+
+* 버튼 앞에 `.lds-btn-done__ic`(원형 `circle` 360ms + 체크 `path` 260ms 드로잉)를 끼우고 버튼에 살짝 팝(320ms)을 준다. 버튼 글자는 그대로 두어 "담았어요" 같은 별도 문구로 폭을 바꾸지 않는다.
+* 완료 상태는 `.lds-btn-done`+체크 아이콘(최종 상태)으로 남고, `resetAfter` 가 없으면 서비스가 `.reset(btn)` 로 되돌린다. 되돌릴 때는 원래 글자·아이콘이 그대로 있어야 한다.
+* `data-lds-done="true"` 로 현재 완료 상태를 표시한다. `prefers-reduced-motion` 에서는 그리지 않고 최종 체크만 정적으로 보인다.
+
+### 32.10 10 흐림에서 선명하게 — 이미지가 툭 뜨지 않는다
+
+사진·썸네일이 로드되면 **흐린 상태에서 선명하게** 페이드인된다(Blur-up).
+
+```html
+<img src="photo.webp" alt="설명" width="640" height="400" loading="lazy" data-lds-blur>
+<!-- 또는 class="lds-img-blur" — JS 는 둘 다 처리 -->
+```
+
+* 자동: `img[data-lds-blur]`·`img.lds-img-blur` 는 처음에 `filter: blur(10px); opacity: .55` 상태이고, `load`(또는 이미 완료된 이미지) 시 `.is-loaded`·`data-lds-loaded="true"` 가 붙어 420ms 안에 선명해진다. `loading="lazy"` 와 호환된다.
+* 로드 실패(`error`)에도 잡색 빈 상태를 남기지 않으려고 `.is-loaded`·`data-lds-loaded="error"` 로 전환한다.
+* `width/height` 또는 CSS `aspect-ratio` 로 자리를 미리 잡아 레이아웃이 밀리지 않게 한다(§32-6 스켈레톤과 함께 쓰면 CLS 0).
+* `prefers-reduced-motion: reduce` 에서는 흐림·페이드 없이 즉시 표시.
+* 아이콘·로고·작은 인라인 SVG 에는 쓰지 않는다(리소스 낭비·깜빡임).
+
+### 32.11 검수 체크리스트 (실측)
+
+1. 좋아요를 누르면 하트 버스트가 누른 자리/카드 위에서 **1회** 터지고 760ms 안에 사라지며, 끄기 클릭에서는 터지지 않는다. `prefers-reduced-motion: reduce` 에서는 터지지 않는다.
+2. 카드→상세(모달·시트)를 열면 FLIP 전환이 이어지고, 뒤 배경에 딤이 깔리며 `getComputedStyle(scrim).backgroundColor` 가 `rgba(0, 0, 0, 0.5)` 계열이다.
+3. 잘못된 입력으로 제출하면 입력칸/폼이 360ms 흔들리고 `aria-invalid="true"`·에러 문구가 남는다. reduce 에서는 흔들지 않는다.
+4. 숫자 요소(`[data-lds-roll]`)의 텍스트를 바꾸면 굴러 올라가고 최종 `textContent` 가 새 값과 정확히 같다(접두·접미·쉼표 유지). reduce 는 즉시 최종값.
+5. 로딩 영역에 `.lds-skeleton`(또는 `LdsStates.skeleton`)이 먼저 보이고 로드 뒤 실제 내용으로 바뀐다. aria-busy·스크린리더 문구가 있다.
+6. `[data-lds-pull]` 목록을 맨 위에서 당기면 내용이 따라 내려오고 놓으면 돌아온다. reduce 는 이동 없음.
+7. 버튼에 `setButtonLoading(btn, true)` 를 하면 크기 변화 0px, 스피너 표시, `aria-busy="true"`, 연타 차단. `false` 로 원복.
+8. `setButtonDone(btn)` 후 원형 체크가 그려지고 `.reset(btn)` 또는 `resetAfter` 로 원래 상태가 된다. reduce 는 정적 체크.
+9. `data-lds-blur` 이미지는 로드 전 흐림, 로드 후 `.is-loaded` 로 선명해진다. 이미 로드된 이미지도 즉시 선명 상태다.
+10. 모든 항목에서 콘솔 오류 0건, 320·390·768·1440px 가로 넘침 0, `prefers-reduced-motion: reduce` 에서 움직이는 요소 0개.

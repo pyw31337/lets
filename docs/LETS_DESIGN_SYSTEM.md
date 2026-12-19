@@ -1,9 +1,12 @@
-# 렛츠 패밀리 통합 디자인 시스템 (Let's Design System, LDS v3.5.0)
-> **위계·상호작용 규격은 v5.0.0 `docs/DESIGN_SYSTEM.md` 가 정본이다.** 이 문서는 색·표면·탭 등 v3.5 규칙을 다룬다.
+# 렛츠 패밀리 통합 디자인 시스템 (Let's Design System, LDS v5.9.0 — 표면·브랜드 규칙)
+> **이 문서는 표면(색·화면 구조·표면 규칙)을 다룬다.** 위계·상호작용·공통 SDK·마이크로인터랙션의 정본은 같은 **LDS v5.9.0** `docs/DESIGN_SYSTEM.md` 다.
+> 두 문서는 역할만 나누며 버전 표기는 **LDS v5.9.0** 하나로 통일한다 (v3.5·v3.6·v5.0 같은 옛 버전 표기는 쓰지 않는다).
 >
-> **최종 개정일**: 2026-11-20  
-> **기준 철학**: Disciplined Anti-Box Enterprise Modernism, Swiss High-Contrast Typography, Mobile 320px Zero-Overflow Absolute Law, Continuous Deep Drilldown  
+> **최종 개정일**: 2026-12-20
+> **기준 철학**: Disciplined Anti-Box Enterprise Modernism, Swiss High-Contrast Typography, Mobile 320px Zero-Overflow Absolute Law, Continuous Deep Drilldown
 > **적용 대상**: `Let's Hub`, `NewsBoard`, `Let's People`, `Let's Asset` (`Let's Market` & `Let's Land`), `Let's Metro`, `Let's Law`, `Let's Insu`, `Let's Art`, `Let's Camp`, `CultureFlow` 등 생태계 전 서비스
+>
+> **문서 지도**: 값의 단일 출처 `tokens/lets-design-tokens.json` · `sdk/lds-tokens.css` / 실행 코드 `sdk/lds-base.css`·`sdk/lds-common.css`·`sdk/lds-motion.js`·`css/lds-hierarchy.css` / 공통 적용 현황 `config/lds_common_rules.json` / 마이크로인터랙션 10원칙 `docs/DESIGN_SYSTEM.md §32`
 
 ---
 
@@ -12,14 +15,14 @@
 화려한 형광색이나 제각각인 컬러 팔레트를 전면 금지하고, 신뢰할 수 있는 엔터프라이즈 모노톤 위에 블루 단일 브랜드 컬러와 의미론적 상태 컬러만 정밀하게 사용합니다:
 
 ### 1.1 브랜드 블루 계층 (Unified Brand Blue)
-- **Primary Brand**: `#2563eb` (Blue 600) — 핵심 액션, 포커스 링, 활성 탭 인디케이터
+- **Primary Brand**: `#2563eb` (Blue 600) — 핵심 액션, 포커스 링, 활성 탭 인디케이터. 공용 SDK 토큰 `--lds-accent` 기본값은 `#1d4ed8`(Blue 700)이며 서비스가 같은 블루 계열 안에서 한 값만 고른다.
 - **Deep / Hover**: `#1d4ed8` (Blue 700), `#1e40af` (Blue 800) — 마우스 호버 및 프라이머리 버튼
 - **Surface Tint**: `#eff6ff` (Blue 50) — 선택된 행, 가벼운 배경 틴트
 - **Subtle Border**: `#bfdbfe` (Blue 200) — 브랜드 강조 시 극도로 옅은 경계
 
 ### 1.2 기능적 시맨틱 컬러 한정 사용 (Functional Semantic Colors ONLY)
 - **정상 가동 (Normal)**: `#059669` (Emerald 600), 배경 `#ecfdf5`
-- **주의 / SLA 지연 (Warning)**: `#d97706` (Amber 600), 배경 `#fffbeb`
+- **주의 / SLA 지연 (Warning)**: 점·테두리 `#d97706` (Amber 600), 배경 `#fffbeb`, **글자는 `#b45309` 이상**(흰 배경 대비 4.5:1 — `#d97706` 는 글자에 쓰면 AA 미달, `DESIGN_SYSTEM.md §25.2`)
 - **경고 / 파이프라인 실패 (Critical / Danger)**: `#dc2626` (Red 600), 배경 `#fef2f2`
 - **시맨틱 예외 금지**: 녹색/주황/빨간색은 오직 장치나 데이터의 '물리적/논리적 상태'를 전달할 때만 점(Dot) 또는 1px 테두리로 절제하여 사용합니다. 메뉴 아이템이나 카드를 알록달록한 배경 박스로 도배하는 행위를 엄격히 금지합니다.
 
@@ -35,7 +38,7 @@
 2. **배경색 + 테두리 + 그림자 삼중 사용 금지 (No Simultaneous Bg + Border + Shadow)**:
    - 배경색을 넣은 영역은 테두리를 제거합니다.
    - 테두리를 넣은 영역은 배경을 투명하게 유지합니다.
-   - 그림자(`box-shadow`)는 고정된 카드에 남발하지 않고, 오직 **마우스 롤오버(Hover)**나 **플로팅(Dropdown / Modal)** 인터랙션에만 한정합니다.
+   - 그림자(`box-shadow`)는 고정된 카드에 남발하지 않고, 오직 **마우스 롤오버(Hover)**나 **플로팅(Dropdown / Modal)** 인터랙션에만 한정합니다(단계별 값은 `DESIGN_SYSTEM.md §25.3`).
 3. **AI 전형의 라운드 박스 좌측 굵은 테두리 금지 (No Left Thick Borders)**:
    - 라운드 박스 좌측에 4px~6px 굵은 컬러 선을 넣는 AI 전형의 콜아웃 스타일은 저품질 디자인으로 규정하여 엄격히 금지합니다.
 
@@ -89,7 +92,7 @@
    - 모든 제목, 문단, 테이블 셀, 모노스페이스 해시에 `word-break: break-word`, `overflow-wrap: anywhere`, `box-sizing: border-box`를 전역 적용합니다.
    - SHA-256 해시값(64자) 등 긴 문자열은 반드시 `word-break: break-all`로 강제 개행합니다.
 
-### 4.1 운영 화면 텍스트·아이콘 규칙 (LDS v3.6)
+### 4.1 운영 화면 텍스트·아이콘 규칙 (LDS v5.9.0)
 
 - 일반 텍스트는 전역 `word-break: keep-all`을 사용한다. 폭이 부족하면 단어를 쪼개지 말고 데이터 항목을 세로로 적층한다.
 - 화면의 설명문은 최소화한다. 필요한 근거·계산식·정의는 `i` SVG 아이콘의 툴팁으로 제공한다.

@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / "sdk" / "lets-auth.js").read_text(encoding="utf-8")
@@ -21,7 +22,7 @@ def test_undo_toast_contract():
     assert "addEventListener('focusin'" in JS
     assert "addEventListener('focusout'" in JS
     # 하단 고정, 진행 바와 일시정지 상태 스타일
-    assert ".lauth-toast { position: fixed;" in CSS
+    assert re.search(r"\.lauth-toast\s*\{[^}]*position:\s*fixed", CSS), ".lauth-toast position: fixed"
     assert "bottom: max(24px, env(safe-area-inset-bottom))" in CSS
     assert ".lauth-undo-progress" in CSS
     assert ".lauth-undo-toast.is-paused .lauth-undo-bar" in CSS

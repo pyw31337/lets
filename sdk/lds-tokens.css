@@ -1,14 +1,14 @@
 /* 렛츠 디자인시스템 토큰 — 단일 원본 (lets 저장소 sdk/lds-tokens.css)
-   버전: 1.0.0 (2026-12-12). 서비스는 아래처럼 링크하고, 버전 쿼리로 반영 시점을 통제한다.
-     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+   버전: 5.9.0 (2026-12-20). 서비스는 아래처럼 링크하고, 버전 쿼리로 반영 시점을 통제한다.
+     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
    규칙: font-size·간격·반경·색상은 이 토큰으로만 선언한다.
    서비스가 덮어쓸 수 있는 것은 --lds-accent 계열과 폰트 배리에이션뿐이다.
    다크는 SDK와 같은 스위치(html[data-lets-theme="dark"])로만 바뀐다.
    폰트 파일은 여기서 불러오지 않는다(@import 렌더 차단 금지) — 서비스가
    <link> 또는 자체 호스팅으로 Pretendard Variable을 로드한다. */
 :root {
-  --lds-version: "1.0.0";
+  --lds-version: "5.9.0";
 
   /* 타이포 */
   --lds-font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -97,6 +97,15 @@
   --lds-dur-fast: 120ms;
   --lds-dur: 200ms;
 
+  /* 마이크로인터랙션 10원칙 (§32) — sdk/lds-motion.js·sdk/lds-common.css 와 짝 */
+  --lds-scrim: rgba(0, 0, 0, .5);        /* 모달·시트 뒤 어둡게 (0.45~0.55) */
+  --lds-scrim-blur: 2px;                  /* 선택: backdrop-filter */
+  --lds-ease-spring: cubic-bezier(.2, .9, .25, 1.25);
+  --lds-dur-micro: 180ms;                 /* 흔들기·백드롭 페이드 */
+  --lds-dur-roll: 420ms;                  /* 숫자 굴리기 */
+  --lds-dur-reward: 620ms;                /* 하트 버스트·체크 완료 */
+  --lds-heart: #e0245e;                   /* 하트 버스트 색 */
+
   /* ── 구 이름 별칭 ──────────────────────────────────────────────
      기존 자산(lets-auth.css 화면 토큰, css/lets-design-system.css,
      css/lds-info.css, 서비스별 lds-controls 복사본)이 쓰는 이름을
@@ -152,8 +161,10 @@ html[data-lets-theme="dark"] {
   --lds-header-bg: #1c1c1e;
   --lds-header-ink: #f4f4f5;
   --lds-header-line: #2e2e31;
+  --lds-scrim: rgba(0, 0, 0, .55);
+  --lds-heart: #ff4d7d;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --lds-dur-fast: 0ms; --lds-dur: 0ms; }
+  :root { --lds-dur-fast: 0ms; --lds-dur: 0ms; --lds-dur-micro: 0ms; --lds-dur-roll: 0ms; --lds-dur-reward: 0ms; }
 }

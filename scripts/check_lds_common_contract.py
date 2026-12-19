@@ -26,6 +26,10 @@ def validate(
         errors.append("supplemental_registry must point to data/service_lifecycle.json")
     if contract.get("rules") != "docs/DESIGN_SYSTEM.md#29":
         errors.append("rules must point to docs/DESIGN_SYSTEM.md#29")
+    if contract.get("lds_version") != "v5.9.0":
+        errors.append("lds_version must be v5.9.0")
+    if contract.get("microinteraction_rules") != "docs/DESIGN_SYSTEM.md#32":
+        errors.append("microinteraction_rules must point to docs/DESIGN_SYSTEM.md#32")
 
     excluded = contract.get("excluded_services")
     if not isinstance(excluded, dict) or set(excluded) != EXPECTED_EXCLUSIONS:
@@ -84,9 +88,17 @@ def validate(
     assets = contract.get("shared_sdk_assets")
     if assets != ["sdk/lds-common.css", "js/lets-design-system.js"]:
         errors.append("shared_sdk_assets must list the §29 stylesheet and interaction SDK")
+    micro_assets = contract.get("microinteraction_sdk_assets")
+    if micro_assets != ["sdk/lds-common.css", "sdk/lds-motion.js"]:
+        errors.append("microinteraction_sdk_assets must list the §32 stylesheet and motion SDK")
     auth_source = (ROOT / "sdk/lets-auth.js").read_text(encoding="utf-8")
     if "sdk/lds-common.css" not in auth_source or "lets-design-system.js" not in auth_source:
         errors.append("lets-auth.js must load both shared §29 assets")
+    if "sdk/lds-motion.js" not in auth_source:
+        errors.append("lets-auth.js must load the §32 motion SDK")
+    motion_path = ROOT / "sdk/lds-motion.js"
+    if not motion_path.is_file() or "LDSMotion" not in motion_path.read_text(encoding="utf-8"):
+        errors.append("sdk/lds-motion.js must exist and expose LDSMotion")
     base_source = (ROOT / "sdk/lds-base.css").read_text(encoding="utf-8")
     if 'url("./lds-common.css")' not in base_source:
         errors.append("lds-base.css must import lds-common.css")

@@ -1,6 +1,6 @@
 {
- "version": "5.0.0",
- "name": "Let's Design System Tokens (LDS v4)",
+ "version": "5.9.0",
+ "name": "Let's Design System Tokens (LDS v5.9)",
  "brand": {
   "primary": "#2563eb",
   "hover": "#1d4ed8",
@@ -12,6 +12,7 @@
   "normal": "#059669",
   "normalSurface": "#ecfdf5",
   "warning": "#d97706",
+  "warningText": "#b45309",
   "warningSurface": "#fffbeb",
   "danger": "#dc2626",
   "dangerSurface": "#fef2f2"
@@ -57,6 +58,37 @@
   "minTouchTarget": 44,
   "focusRing": "0 0 0 2px #2563eb",
   "motionDuration": 200
+ },
+ "microinteractions": {
+  "rules": "docs/DESIGN_SYSTEM.md#32",
+  "sdk": "sdk/lds-motion.js",
+  "css": "sdk/lds-common.css",
+  "scrim": "rgba(0, 0, 0, .5)",
+  "scrimBlur": "2px",
+  "heart": "#e0245e",
+  "easeSpring": "cubic-bezier(.2, .9, .25, 1.25)",
+  "durations": {
+   "micro": 180,
+   "roll": 420,
+   "reward": 620,
+   "shake": 360,
+   "blurUp": 420,
+   "flip": 280
+  },
+  "items": [
+   "heart-burst",
+   "expand-in-place",
+   "scrim-dim",
+   "input-shake",
+   "number-roll",
+   "skeleton",
+   "pull-overscroll",
+   "button-loading",
+   "button-done-check",
+   "blur-up-image"
+  ],
+  "reducedMotion": "all motion off; final state preserved",
+  "oneShotMaxMs": 620
  },
  "hierarchy": {
   "spacing": {
@@ -145,6 +177,10 @@
    "max": 5,
    "overflowStrategy": "5번째를 '더보기'로 바꾸고 나머지는 시트에서",
    "height": 56
+  },
+  "motion": {
+   "note": "마이크로인터랙션 토큰은 최상위 microinteractions 를 따른다",
+   "ease": "cubic-bezier(.2, .7, .3, 1)"
   },
   "platform": {
    "rule": "외부 플랫폼·기관·브랜드 이름 옆에는 그 심볼(14~16px)을 함께 둔다",
