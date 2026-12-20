@@ -1347,6 +1347,8 @@ top: -0.15em;   /* 32px → -4.8px, 41px → -6.2px, 48px → -7.2px, 실측 0.4
 python3 tools/lds-text-overflow-audit.py --widths 320,390,768,1440 --follow 6 URL…
 ```
 
+공통 구현: `sdk/lds-base.css` §31 — 모바일(≤719px)에서 버튼·입력·칩·`.lauth-btn`을 `min-height:40px`, 작은 아이콘 버튼(`.lds-i`·`.info-tip-btn`)은 `::after`로 터치 영역만 넓힌다. 모두 `:where()`(특이도 0)라 서비스 CSS가 그대로 덮어쓴다. 서비스가 `height`를 고정해 둔 컨트롤은 서비스 쪽에서 `min-height:40px`를 준다.
+
 각 서비스의 AGENTS.md·CLAUDE.md 에는 "모바일은 320px 기준(LDS §31)" 한 줄을 둔다.
 
 
