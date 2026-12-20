@@ -243,6 +243,9 @@
     prompt: function (m, o) { return dialog('prompt', m, o); }
   };
 
+  /* 돌려받을 값이 없는 window.alert 는 토스트로 대체(시스템 알림창 금지). confirm/prompt 는 동기 값이 필요해 LdsControls 로 직접 바꿔야 한다. */
+  if (!d.documentElement.hasAttribute('data-lds-native-alert')) window.alert = function (m) { toast(m); };
+
   function init() {
     enhance(d);
     new MutationObserver(function (muts) {
