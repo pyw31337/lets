@@ -130,3 +130,13 @@
   letter-spacing: -.02em; word-break: keep-all;
 }
 .lds-num { font-variant-numeric: tabular-nums; }
+
+/* §31 모바일 320px 기준 — 터치 대상 40px (0 특이도: 서비스 CSS가 그대로 덮어쓸 수 있다) */
+@media (max-width: 719px) {
+  :where(button, [role="button"], select, summary,
+         input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"]),
+         .chip, .lds-chip, .lauth-btn):not(.lds-i, .sw, [class*="star"]) { min-height: 40px; }
+  /* 보이는 크기가 작은 아이콘 버튼은 크기를 두고 터치 영역만 넓힌다 */
+  :where(.lds-i, .info-tip-btn, .starb, .cmp-prod__x, .scrap) { position: relative; }
+  :where(.lds-i, .info-tip-btn, .starb, .cmp-prod__x)::after { content: ""; position: absolute; inset: -11px; }
+}
