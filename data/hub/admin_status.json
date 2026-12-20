@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-19T23:34:06+00:00",
+ "generated_at": "2026-12-20T02:25:10+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-19T23:08:06+00:00",
-   "age_hours": 0.4,
+   "generated_at": "2026-12-20T02:16:10+00:00",
+   "age_hours": 0.2,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -78,7 +78,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 298658059
+   "storage_bytes": 305927213
   },
   {
    "id": "asset",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T23:06:59+00:00",
-   "age_hours": 0.5,
+   "generated_at": "2026-12-20T02:06:54+00:00",
+   "age_hours": 0.3,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -118,7 +118,7 @@
     },
     {
      "label": "아파트 단지",
-     "value": 32035,
+     "value": 32036,
      "unit": "곳"
     },
     {
@@ -138,13 +138,13 @@
      "severity": "medium",
      "key": "stale-lawyers",
      "title": "전관 변호사 원장 갱신이 늦어요",
-     "detail": "마지막 커밋 135시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 138시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "medium",
      "key": "stale-ethics",
      "title": "퇴직공직자 취업심사 갱신이 늦어요",
-     "detail": "마지막 커밋 259시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 262시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "low",
@@ -154,7 +154,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-19T20:53:15.827531+00:00",
+    "last_success_at": "2026-12-20T01:16:26.116273+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -163,7 +163,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 194569628
+   "storage_bytes": 195103477
   },
   {
    "id": "law",
@@ -175,7 +175,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T21:16:50+00:00",
-   "age_hours": 2.3,
+   "age_hours": 5.1,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -235,7 +235,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T21:15:23+00:00",
-   "age_hours": 2.3,
+   "age_hours": 5.2,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -289,11 +289,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-19T21:39:58+00:00",
-   "age_hours": 1.9,
-   "level": "attention",
-   "high": 1,
-   "medium": 3,
+   "generated_at": "2026-12-20T00:44:09+00:00",
+   "age_hours": 1.7,
+   "level": "notice",
+   "high": 0,
+   "medium": 4,
    "low": 2,
    "kpis": [],
    "datasets": {
@@ -304,10 +304,10 @@
    },
    "issues": [
     {
-     "severity": "high",
+     "severity": "medium",
      "key": "source-met",
-     "title": "MET 수집 실패",
-     "detail": "요청 실패 22회"
+     "title": "MET 수집 차단(403) — 자동 재시도 대기",
+     "detail": "메트로폴리탄 API 가 GitHub Actions 러너의 요청을 403 으로 막고 있습니다(같은 주소가 한국 IP·이 세션에서는 200). 수집은 묶음별 커서를 남겨 이어지지만, 밀린 대기열(DLQ)은 러너에서 계속 막히므로 맥 노드(한국 IP)에서 재수집해야 비워집니다. 수집기 간격·재시도는 그대로 두었습니다."
     },
     {
      "severity": "medium",
@@ -325,7 +325,7 @@
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1061MB"
+     "detail": "1066MB"
     },
     {
      "severity": "low",
@@ -337,7 +337,7 @@
      "severity": "low",
      "key": "voice-gap",
      "title": "녹음된 음성 도슨트가 적음",
-     "detail": "142점 / 94434점"
+     "detail": "142점 / 94584점"
     }
    ],
    "pipeline": {
@@ -349,7 +349,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 1061226003
+   "storage_bytes": 1066146811
   },
   {
    "id": "news",
@@ -369,8 +369,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T15:41:25+00:00",
-   "age_hours": 7.9,
+   "generated_at": "2026-12-20T01:11:17+00:00",
+   "age_hours": 1.2,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -413,11 +413,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 399시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 408시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-19T15:40:58.660184+00:00",
+    "last_success_at": "2026-12-20T00:37:51.798935+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -426,7 +426,7 @@
      "kamis": "stale"
     }
    },
-   "storage_bytes": 3724235
+   "storage_bytes": 3732768
   },
   {
    "id": "metro",
@@ -437,8 +437,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-19T01:10:01+00:00",
-   "age_hours": 22.4,
+   "generated_at": "2026-12-20T02:07:44+00:00",
+   "age_hours": 0.3,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -476,7 +476,7 @@
      "severity": "high",
      "key": "stale-facilities-live",
      "title": "지하철 편의시설 실시간 상태 갱신이 늦어요",
-     "detail": "마지막 커밋 384시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 409시간 전 (기대 주기 36시간)"
     },
     {
      "severity": "medium",
@@ -486,7 +486,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-18T22:14:54.631477+00:00",
+    "last_success_at": "2026-12-19T21:32:35.693052+00:00",
     "stages": {
      "collect": "success",
      "analyze": "not_started",
@@ -494,7 +494,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 375541381
+   "storage_bytes": 375549656
   },
   {
    "id": "cart",
@@ -506,7 +506,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T21:16:05+00:00",
-   "age_hours": 2.3,
+   "age_hours": 5.2,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -568,7 +568,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T21:23:42+00:00",
-   "age_hours": 2.2,
+   "age_hours": 5.0,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -625,7 +625,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T21:18:49+00:00",
-   "age_hours": 2.3,
+   "age_hours": 5.1,
    "level": "attn",
    "high": 0,
    "medium": 4,
@@ -731,7 +731,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T17:08:01+00:00",
-   "age_hours": 6.4,
+   "age_hours": 9.3,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -822,7 +822,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-19T21:29:48+00:00",
-   "age_hours": 2.1,
+   "age_hours": 4.9,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -929,6 +929,6 @@
   "with_status": 12,
   "without_status": 3,
   "attention": 10,
-  "high": 5
+  "high": 4
  }
 }
