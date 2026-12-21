@@ -432,6 +432,15 @@
 <div class="toast" id="toast"></div>
 
 <script>
+function ldsDT(v, o) { /* LDS §27: 2026.12.16 (수) 17:02:21 · 축약 26.12.16 (수) 17:02:21 */
+  o = o || {}; var d = v instanceof Date ? v : new Date(v); if (isNaN(d)) return '';
+  var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+    .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+  var dow = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' }[p.weekday];
+  var out = (o.short ? p.year.slice(2) : p.year) + '.' + p.month + '.' + p.day + ' (' + dow + ')';
+  return o.time === false ? out : out + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute + ':' + p.second;
+}
+
 (function(){
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
@@ -695,7 +704,7 @@
         if(!iso) throw new Error('no commit');
         const age = (Date.now() - new Date(iso).getTime())/3600000;
         row.age = age.toFixed(1);
-        row.when = new Date(iso).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+        row.when = ldsDT(iso, { short: true });
         if(age <= DATA.health.thresholds.warn_hours){ row.state='ok'; row.label='정상'; okCount++; }
         else if(age <= DATA.health.thresholds.fail_hours){ row.state='warn'; row.label='경고'; }
         else { row.state='bad'; row.label='지연'; fail = true; }
@@ -704,7 +713,7 @@
       }
     }
     renderHealthRows(rows);
-    const t = new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+    const t = ldsDT(new Date());
     $('#healthMeta').textContent = `마지막 확인 ${t} · 기준 ${DATA.health.thresholds.warn_hours}h 경고 / ${DATA.health.thresholds.fail_hours}h 실패`;
     const kp = document.getElementById('kpiHealth');
     if(kp){

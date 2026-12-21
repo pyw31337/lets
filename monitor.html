@@ -250,6 +250,14 @@
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
 <script>
+function ldsDT(v, o) { /* LDS §27: 2026.12.16 (수) 17:02:21 · 축약 26.12.16 (수) 17:02:21 */
+  o = o || {}; var d = v instanceof Date ? v : new Date(v); if (isNaN(d)) return '';
+  var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+    .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+  var dow = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' }[p.weekday];
+  var out = (o.short ? p.year.slice(2) : p.year) + '.' + p.month + '.' + p.day + ' (' + dow + ')';
+  return o.time === false ? out : out + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute + ':' + p.second;
+}
 (function () {
   "use strict";
 
@@ -274,7 +282,7 @@
   var num = function (v) { return v == null ? "—" : Number(v).toLocaleString("ko-KR"); };
   function ago(iso) { var d = new Date(iso); if (!iso || isNaN(d)) return "—"; var m = Math.round((Date.now() - d) / 60000); if (m < 1) return "방금"; if (m < 60) return m + "분 전"; if (m < 2880) return Math.round(m / 60) + "시간 전"; return Math.round(m / 1440) + "일 전"; }
   function ageText(h) { if (h == null || !isFinite(h)) return "—"; if (h < 1) return Math.max(1, Math.round(h * 60)) + "분 전"; if (h < 48) return h.toFixed(1).replace(".0", "") + "시간 전"; return Math.round(h / 24) + "일 전"; }
-  function kst(iso) { var d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); }
+  function kst(iso) { var d = new Date(iso); return isNaN(d) ? "—" : ldsDT(d, { short: true }); }
   function get(url) { return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r; }); }
   var json = function (u) { return get(u).then(function (r) { return r.json(); }); };
   function toast(message, kind) {
@@ -560,7 +568,7 @@
       S.last = Date.now(); S.fails = 0;
       var age = aggAgeMinutes();
       setLive(age != null && age > 65 ? "warn" : "", age != null && age > 65 ? "집계 " + Math.round(age) + "분 지연" : "실시간");
-      $("#stamp").setAttribute("data-tip", "새로고침 " + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + " · 집계 " + (S.hub && S.hub.summary ? ago(S.hub.summary.last_aggregate_at) : "—"));
+      $("#stamp").setAttribute("data-tip", "새로고침 " + ldsDT(new Date()) + " · 집계 " + (S.hub && S.hub.summary ? ago(S.hub.summary.last_aggregate_at) : "—"));
       render(); renderBanner(); checkGateway();
     }).catch(function () { S.fails++; setLive("bad", "데이터를 받지 못했어요"); });
   }
