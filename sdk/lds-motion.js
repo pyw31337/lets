@@ -77,6 +77,10 @@
     if (reduce) return null;
     var cx = opts.x != null ? opts.x : r.left + r.width / 2;
     var cy = opts.y != null ? opts.y : r.top + r.height / 2;
+    /* 화면 가장자리에서 눌러도 하트·입자가 브라우저 밖으로 나가지 않게 중심을 안쪽으로 보정 */
+    var hbHalf = num(opts.size, 96) / 2 + 28, vwid = doc.documentElement.clientWidth || 320, vhei = (doc.defaultView && doc.defaultView.innerHeight) || 600;
+    cx = Math.max(hbHalf, Math.min(vwid - hbHalf, cx));
+    cy = Math.max(hbHalf, Math.min(vhei - hbHalf, cy));
     var box = doc.createElement('div');
     box.className = 'lds-heart-burst';
     box.setAttribute('aria-hidden', 'true');
