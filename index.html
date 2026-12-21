@@ -982,17 +982,26 @@
       return (s.metric ? s.metric + ' · ' : '관측 원장 일별 기록 수 · ') + first.date + ' → ' + last.date
         + (typeof last.delta === 'number' ? ' · 마지막 ' + (last.delta > 0 ? '+' : '') + num(last.delta) : '');
     }
+    function ldsDT(v, o) { /* LDS §27: 2026.12.16 (수) 17:02:21 · 축약 26.12.16 (수) 17:02:21 · {time:false}면 날짜만 */
+      o = o || {}; var d = v instanceof Date ? v : new Date(v); if (isNaN(d)) return '';
+      var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      var dow = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' }[p.weekday];
+      var hh = p.hour === '24' ? '00' : p.hour;
+      var out = (o.short ? p.year.slice(2) : p.year) + '.' + p.month + '.' + p.day + ' (' + dow + ')';
+      return o.time === false ? out : out + ' ' + hh + ':' + p.minute + ':' + p.second;
+    }
     function kst(iso, withTime) {
       if (!iso) return '—';
       var d = new Date(iso); if (isNaN(d)) return '—';
       var opt = { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' };
       if (withTime) { opt.hour = '2-digit'; opt.minute = '2-digit'; opt.hour12 = false; }
-      return d.toLocaleString('ko-KR', opt);
+      return ldsDT(d, { time: !!withTime });
     }
     function kstShort(iso) {
       if (!iso) return '—';
       var d = new Date(iso); if (isNaN(d)) return '—';
-      return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+      return ldsDT(d, { short: true });
     }
     function ago(iso) {
       if (!iso) return '—';
@@ -1110,7 +1119,7 @@
 
     function renderClock() {
       var now = new Date();
-      $('liveClockText').textContent = now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' KST';
+      $('liveClockText').textContent = ldsDT(now) + ' KST';
     }
 
     function attentionList() { return HUB.services.filter(function (x) { return x.attention || x.state === 'blocked' || x.state === 'unknown'; }); }

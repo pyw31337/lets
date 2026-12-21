@@ -239,6 +239,15 @@
   <script src="js/lets-daily-chart.js?v=20261219a" defer></script>
 
   <script>
+function ldsDT(v, o) { /* LDS §27: 2026.12.16 (수) 17:02:21 · 축약 26.12.16 (수) 17:02:21 */
+  o = o || {}; var d = v instanceof Date ? v : new Date(v); if (isNaN(d)) return '';
+  var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+    .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+  var dow = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' }[p.weekday];
+  var out = (o.short ? p.year.slice(2) : p.year) + '.' + p.month + '.' + p.day + ' (' + dow + ')';
+  return o.time === false ? out : out + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute + ':' + p.second;
+}
+
 
   /* (i) 정보 마크: hover/focus-visible 외에 클릭·터치 토글도 지원. 바깥 클릭·Esc로 닫는다. */
   (function () {
@@ -274,9 +283,7 @@
 
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
     const num = (v) => Number.isFinite(v) ? v.toLocaleString('ko-KR') : '—';
-    const localTime = (v) => v ? new Date(v).toLocaleString('ko-KR', {
-      timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit',
-    }) : '—';
+    const localTime = (v) => v ? ldsDT(v, { short: true }) : '—';
     const stages = { collect: '수집', analyze: '분석', quality: '품질', publish: '발행' };
     const stageLabels = { success: '통과', observed: '관측', failed: '실패', failure: '실패',
       degraded: '주의', partial: '부분 완료', skipped: '건너뜀', unknown: '미확인',
