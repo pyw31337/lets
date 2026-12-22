@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-22T01:24:09+00:00",
+ "generated_at": "2026-12-22T07:59:06+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-22T01:02:52+00:00",
-   "age_hours": 0.4,
+   "generated_at": "2026-12-22T07:08:06+00:00",
+   "age_hours": 0.9,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -20,7 +20,7 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 67042,
+     "value": 65508,
      "unit": null
     },
     {
@@ -30,7 +30,7 @@
     },
     {
      "label": "기록 타임라인",
-     "value": 19562,
+     "value": 19598,
      "unit": null
     },
     {
@@ -45,7 +45,7 @@
     },
     {
      "label": "정보 부족 프로필",
-     "value": 3240,
+     "value": 2096,
      "unit": null
     }
    ],
@@ -70,7 +70,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-22T03:01:35.086609+09:00",
+    "last_success_at": "2026-12-22T11:34:08.145278+09:00",
     "stages": {
      "collect": "success",
      "analyze": "observed",
@@ -78,7 +78,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 314447402
+   "storage_bytes": 314617796
   },
   {
    "id": "asset",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-22T01:09:24+00:00",
-   "age_hours": 0.2,
+   "generated_at": "2026-12-22T07:08:33+00:00",
+   "age_hours": 0.8,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -103,12 +103,12 @@
     },
     {
      "label": "상장사 재무",
-     "value": 2594,
+     "value": 2598,
      "unit": "곳"
     },
     {
      "label": "임원·대량보유 보고",
-     "value": 806,
+     "value": 807,
      "unit": "건"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
      "label": "아파트 단지",
-     "value": 32036,
+     "value": 32040,
      "unit": "곳"
     },
     {
@@ -138,7 +138,7 @@
      "severity": "high",
      "key": "stale-ethics",
      "title": "퇴직공직자 취업심사 갱신이 늦어요",
-     "detail": "마지막 커밋 309시간 전 (기대 주기 72시간)"
+     "detail": "마지막 커밋 315시간 전 (기대 주기 72시간)"
     },
     {
      "severity": "low",
@@ -148,7 +148,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-21T19:32:19.741901+00:00",
+    "last_success_at": "2026-12-22T04:09:29.452755+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -157,7 +157,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 195991905
+   "storage_bytes": 197643341
   },
   {
    "id": "law",
@@ -168,8 +168,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-21T15:16:56+00:00",
-   "age_hours": 10.1,
+   "generated_at": "2026-12-22T00:34:47+00:00",
+   "age_hours": 7.4,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -217,7 +217,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 407957804
+   "storage_bytes": 407957815
   },
   {
    "id": "insu",
@@ -229,7 +229,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T00:32:03+00:00",
-   "age_hours": 0.9,
+   "age_hours": 7.5,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -283,10 +283,10 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-21T00:29:20+00:00",
-   "age_hours": 24.9,
-   "level": "notice",
-   "high": 0,
+   "generated_at": "2026-12-22T07:54:09+00:00",
+   "age_hours": 0.1,
+   "level": "attention",
+   "high": 4,
    "medium": 4,
    "low": 2,
    "kpis": [],
@@ -298,6 +298,30 @@
    },
    "issues": [
     {
+     "severity": "high",
+     "key": "vault-home-imac",
+     "title": "집 아이맥 (M1) 외장하드 볼트가 고장",
+     "detail": "볼트를 읽을 수 없어 이 기기 로컬에 임시로 모으고 있습니다. 볼트를 다시 만들고 정상 사본에서 복원하세요."
+    },
+    {
+     "severity": "high",
+     "key": "stalled-docent_ko",
+     "title": "한국어 해설 수치가 5일째 그대로",
+     "detail": "2026-12-17 부터 17,228에서 늘지 않았습니다. 보강 단계가 실제로 돌고 있는지 확인하세요."
+    },
+    {
+     "severity": "high",
+     "key": "stalled-focal",
+     "title": "작품별 초점 수치가 7일째 그대로",
+     "detail": "2026-12-15 부터 53,585에서 늘지 않았습니다. 보강 단계가 실제로 돌고 있는지 확인하세요."
+    },
+    {
+     "severity": "high",
+     "key": "stalled-palettes",
+     "title": "실제 색 추출 수치가 7일째 그대로",
+     "detail": "2026-12-15 부터 3,392에서 늘지 않았습니다. 보강 단계가 실제로 돌고 있는지 확인하세요."
+    },
+    {
      "severity": "medium",
      "key": "source-met",
      "title": "MET 수집 차단(403) — 자동 재시도 대기",
@@ -308,42 +332,18 @@
      "key": "focal-missing",
      "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
      "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다."
-    },
-    {
-     "severity": "medium",
-     "key": "docent-gap",
-     "title": "한국어 해설이 없는 작품",
-     "detail": "해설 보유율 18.2% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
-    },
-    {
-     "severity": "medium",
-     "key": "pages-size",
-     "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1072MB"
-    },
-    {
-     "severity": "low",
-     "key": "rights-unverified",
-     "title": "이용조건을 확인하지 못한 작품",
-     "detail": "7,865점은 공개 카탈로그에서 제외된 상태(화면에 나가지 않음)입니다. 출처(ECO 디지털 갤러리) 원문이 자동 접근을 막아(403) 이용조건을 기계로 확인할 수 없어 사람이 원문에서 확인해야 하고, 확인되면 그때 카탈로그에 넣습니다."
-    },
-    {
-     "severity": "low",
-     "key": "voice-gap",
-     "title": "녹음된 음성 도슨트가 적음",
-     "detail": "142점 / 94586점"
     }
    ],
    "pipeline": {
     "last_success_at": null,
     "stages": {
      "collect": "partial",
-     "analyze": "success",
+     "analyze": "partial",
      "quality": "success",
      "publish": "success"
     }
    },
-   "storage_bytes": 1072134250
+   "storage_bytes": 1085314182
   },
   {
    "id": "news",
@@ -363,8 +363,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-21T20:02:55+00:00",
-   "age_hours": 5.4,
+   "generated_at": "2026-12-22T06:23:51+00:00",
+   "age_hours": 1.6,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -407,11 +407,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 451시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 461시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-21T20:02:09.899524+00:00",
+    "last_success_at": "2026-12-22T06:23:23.988926+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -432,7 +432,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-20T02:33:39+00:00",
-   "age_hours": 46.8,
+   "age_hours": 53.4,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -500,7 +500,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T00:33:18+00:00",
-   "age_hours": 0.8,
+   "age_hours": 7.4,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -555,7 +555,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T00:40:57+00:00",
-   "age_hours": 0.7,
+   "age_hours": 7.3,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -612,7 +612,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T00:36:30+00:00",
-   "age_hours": 0.8,
+   "age_hours": 7.4,
    "level": "attn",
    "high": 0,
    "medium": 4,
@@ -717,8 +717,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-21T21:11:56+00:00",
-   "age_hours": 4.2,
+   "generated_at": "2026-12-22T06:45:37+00:00",
+   "age_hours": 1.2,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -731,17 +731,17 @@
     },
     {
      "label": "최근 앱 내 재생 확인",
-     "value": 15469,
+     "value": 15493,
      "unit": "대"
     },
     {
      "label": "카나리 검사",
-     "value": 57,
+     "value": 66,
      "unit": "대"
     },
     {
      "label": "카나리 실패",
-     "value": 25,
+     "value": 19,
      "unit": "대"
     },
     {
@@ -761,35 +761,35 @@
      "severity": "low",
      "key": "dup-urls",
      "title": "같은 재생주소를 쓰는 카메라",
-     "detail": "10건 — 한 스트림이 여러 이름으로 중복 등록됐을 수 있어요."
+     "detail": "9건 — 한 스트림이 여러 이름으로 중복 등록됐을 수 있어요."
     },
     {
      "severity": "high",
      "key": "bad-url",
      "title": "재생주소가 비었거나 형식이 잘못된 카메라",
-     "detail": "26건 — 재생할 수 없는 목록이에요."
+     "detail": "1067건 — 재생할 수 없는 목록이에요."
     },
     {
      "severity": "low",
      "key": "placeholder-url",
      "title": "주소에 빈 값(null·%25)이 섞인 카메라",
-     "detail": "296건 — 원천 데이터의 인코딩 오류로 보여요."
+     "detail": "298건 — 원천 데이터의 인코딩 오류로 보여요."
     },
     {
      "severity": "high",
      "key": "canary",
      "title": "핵심 카나리 재생이 실패하고 있어요",
-     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 57대 중 실패 25대"
+     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 66대 중 실패 19대"
     },
     {
      "severity": "medium",
      "key": "region-fail",
      "title": "절반 이상 실패한 지역이 있어요",
-     "detail": "dokdo 100%, jeju 75%, daejeon 58%"
+     "detail": "dokdo 100%, daejeon 58%, jeju 58%"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-21T21:11:55.501809+00:00",
+    "last_success_at": "2026-12-22T06:45:37.439797+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -809,7 +809,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T00:49:39+00:00",
-   "age_hours": 0.6,
+   "age_hours": 7.2,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -916,6 +916,6 @@
   "with_status": 12,
   "without_status": 3,
   "attention": 9,
-  "high": 5
+  "high": 9
  }
 }
