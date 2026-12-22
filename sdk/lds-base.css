@@ -1,7 +1,7 @@
 @import url("./lds-common.css");
 
 /* 렛츠 디자인시스템 컴포넌트 기본형 — 단일 원본 (lets 저장소 sdk/lds-base.css)
-   버전: 5.9.0 (2026-12-20). lds-tokens.css를 먼저 링크한 뒤 이 파일을 링크한다.
+   버전: 5.10.0 (2026-12-20). lds-tokens.css를 먼저 링크한 뒤 이 파일을 링크한다.
    lds-common.css(§29 공통 + §32 마이크로인터랙션)를 @import 로 함께 싣는다.
    여기 있는 것은 뼈대 기본형뿐이다. 서비스는 액센트·카드 반경 단계·세리프
    제목만 배리에이션으로 바꾸고, 크기·간격·터치 규칙은 바꾸지 않는다.
@@ -10,7 +10,7 @@
 /* ── 버튼 ─────────────────────────────────────────────────────── */
 .lds-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-sp-2);
-  min-height: var(--lds-hit); padding: 0 var(--lds-sp-5);
+  min-height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5);
   border: 1px solid transparent; border-radius: var(--lds-r-md);
   background: var(--lds-accent); color: var(--lds-accent-ink);
   font: var(--lds-fw-semibold) var(--lds-fs-body)/var(--lds-lh-tight) var(--lds-font-sans);
@@ -131,11 +131,15 @@
 }
 .lds-num { font-variant-numeric: tabular-nums; }
 
-/* §31 모바일 320px 기준 — 터치 대상 40px (0 특이도: 서비스 CSS가 그대로 덮어쓸 수 있다) */
+/* §31·§33 모바일 320px 기준 — 버튼 36px, 입력 40px.
+   전부 :where() 안에 둬 특이도 0이다(서비스 CSS가 그대로 덮어쓴다).
+   원형·아이콘 버튼에는 높이 하한을 걸지 않는다: 폭은 그대로인데 높이만 늘어나
+   원(20×20)이 타원(20×40)으로 찌그러지기 때문이다(2026-12-22, 9개 서비스 실측). */
 @media (max-width: 719px) {
-  :where(button, [role="button"], select, summary,
-         input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"]),
-         .chip, .lds-chip, .lauth-btn):not(.lds-i, .sw, [class*="star"]) { min-height: 40px; }
+  :where(select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"])) { min-height: 40px; }
+  :where(button, [role="button"], summary, .chip, .lds-chip, .lauth-btn):where(:not(
+    .lds-i, .lds-info, .lds-info-icon, .info-mark, .info-tip-btn, .info-icon, .lg-info, .la-info, .lm-info, [data-info],
+    .lds-circle, .sw, [role="switch"], [class*="star"], :has(> svg:only-child), :has(> img:only-child))) { min-height: var(--lds-btn-h, 36px); }
   /* 보이는 크기가 작은 아이콘 버튼은 크기를 두고 터치 영역만 넓힌다 */
   :where(.lds-i, .info-tip-btn, .starb, .cmp-prod__x, .scrap) { position: relative; }
   :where(.lds-i, .info-tip-btn, .starb, .cmp-prod__x)::after { content: ""; position: absolute; inset: -11px; }

@@ -1,6 +1,6 @@
-# 렛츠 패밀리 통합 디자인 시스템 (Let's Design System, LDS v5.9.0 — 표면·브랜드 규칙)
-> **이 문서는 표면(색·화면 구조·표면 규칙)을 다룬다.** 위계·상호작용·공통 SDK·마이크로인터랙션의 정본은 같은 **LDS v5.9.0** `docs/DESIGN_SYSTEM.md` 다.
-> 두 문서는 역할만 나누며 버전 표기는 **LDS v5.9.0** 하나로 통일한다 (v3.5·v3.6·v5.0 같은 옛 버전 표기는 쓰지 않는다).
+# 렛츠 패밀리 통합 디자인 시스템 (Let's Design System, LDS v5.10.0 — 표면·브랜드 규칙)
+> **이 문서는 표면(색·화면 구조·표면 규칙)을 다룬다.** 위계·상호작용·공통 SDK·마이크로인터랙션의 정본은 같은 **LDS v5.10.0** `docs/DESIGN_SYSTEM.md` 다.
+> 두 문서는 역할만 나누며 버전 표기는 **LDS v5.10.0** 하나로 통일한다 (v3.5·v3.6·v5.0 같은 옛 버전 표기는 쓰지 않는다).
 >
 > **최종 개정일**: 2026-12-20
 > **기준 철학**: Disciplined Anti-Box Enterprise Modernism, Swiss High-Contrast Typography, Mobile 320px Zero-Overflow Absolute Law, Continuous Deep Drilldown
@@ -92,7 +92,7 @@
    - 모든 제목, 문단, 테이블 셀, 모노스페이스 해시에 `word-break: break-word`, `overflow-wrap: anywhere`, `box-sizing: border-box`를 전역 적용합니다.
    - SHA-256 해시값(64자) 등 긴 문자열은 반드시 `word-break: break-all`로 강제 개행합니다.
 
-### 4.1 운영 화면 텍스트·아이콘 규칙 (LDS v5.9.0)
+### 4.1 운영 화면 텍스트·아이콘 규칙 (LDS v5.10.0)
 
 - 일반 텍스트는 전역 `word-break: keep-all`을 사용한다. 폭이 부족하면 단어를 쪼개지 말고 데이터 항목을 세로로 적층한다.
 - 화면의 설명문은 최소화한다. 필요한 근거·계산식·정의는 `i` SVG 아이콘의 툴팁으로 제공한다.

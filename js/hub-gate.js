@@ -47,7 +47,7 @@
     + "#lh-gate .card{width:min(420px,100%);background:var(--lds-surface-1,#fff);border-radius:20px;padding:38px 34px 26px;box-shadow:0 30px 70px -40px rgba(15,23,42,.4)}"
     + "#lh-gate .eyebrow{font-size:13px;font-weight:700;color:var(--lds-accent,#1d4ed8)}"
     + "#lh-gate h1{font-size:26px;line-height:1.35;letter-spacing:-.045em;margin:12px 0 22px;font-weight:800}"
-    + "#lh-gate button{width:100%;height:50px;min-height:44px;border-radius:999px;border:0;background:var(--text-primary,#0f172a);color:var(--lds-canvas-1,#fff);font:inherit;font-weight:700;font-size:15px;cursor:pointer}"
+    + "#lh-gate button{width:100%;height:40px;min-height:0;border-radius:999px;border:0;background:var(--text-primary,#0f172a);color:var(--lds-canvas-1,#fff);font:inherit;font-weight:700;font-size:15px;cursor:pointer}"
     + "#lh-gate button:disabled{opacity:.5;cursor:default}"
     + "#lh-gate .g-more{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:6px;border-radius:999px;font-size:13.5px;font-weight:700;color:#1d4ed8;text-decoration:none}"
     + "#lh-gate .g-more:hover{background:#eef3ff}"

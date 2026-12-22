@@ -4,7 +4,7 @@
  * 여러 서비스가 같은 로고·심볼·인물 사진을 각자 저장하지 않고 여기서 가져다 쓴다.
  * 도메인 원장(판례·약관·주문·시세·경력)은 각 서비스에 두고, 재사용 에셋만 풀에 있다.
  *
- *   <script src="https://pyw31337.github.io/lets/js/lets-media.js?v=5.9.0"></script>
+ *   <script src="https://pyw31337.github.io/lets/js/lets-media.js?v=5.10.0"></script>
  *   LetsMedia.brandSymbol('삼성화재')  // → …/assets/shared/brands/insurer-001/symbol.png
  *   LetsMedia.brandLogo('쿠팡')        // → …/assets/shared/brands/coupang/logo.png
  *   LetsMedia.personPhoto('Q76'|'버락 오바마')

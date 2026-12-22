@@ -1,8 +1,8 @@
-# 렛츠 디자인시스템 (LDS v5.9.0 · sdk/)
+# 렛츠 디자인시스템 (LDS v5.10.0 · sdk/)
 
 모든 pyw31337 서비스가 공유하는 뼈대다. 타이포·간격·반경·터치·레이아웃 규칙은 전 서비스 동일하고, 액센트 색·세리프 제목·카드 반경 단계만 서비스 컨셉으로 바꾼다.
 
-정본 문서: `docs/DESIGN_SYSTEM.md`(위계·상호작용·공통 SDK·§32 마이크로인터랙션) · `docs/LETS_DESIGN_SYSTEM.md`(표면) — 둘 다 **LDS v5.9.0**.
+정본 문서: `docs/DESIGN_SYSTEM.md`(위계·상호작용·공통 SDK·§32 마이크로인터랙션) · `docs/LETS_DESIGN_SYSTEM.md`(표면) — 둘 다 **LDS v5.10.0**.
 
 ## 파일
 
@@ -22,8 +22,8 @@
 `<head>`에 토큰 → 기본형 순서로 링크한다. 버전 쿼리가 반영 시점을 통제하므로 쿼리를 빼지 않는다.
 
 ```html
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.10.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.10.0">
 ```
 
 그다음 서비스 CSS에서는 토큰만 쓴다. 서비스 정체성은 액센트 계열만 덮어쓴다.

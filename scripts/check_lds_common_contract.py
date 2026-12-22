@@ -26,8 +26,8 @@ def validate(
         errors.append("supplemental_registry must point to data/service_lifecycle.json")
     if contract.get("rules") != "docs/DESIGN_SYSTEM.md#29":
         errors.append("rules must point to docs/DESIGN_SYSTEM.md#29")
-    if contract.get("lds_version") != "v5.9.0":
-        errors.append("lds_version must be v5.9.0")
+    if contract.get("lds_version") != "v5.10.0":
+        errors.append("lds_version must be v5.10.0")
     if contract.get("microinteraction_rules") != "docs/DESIGN_SYSTEM.md#32":
         errors.append("microinteraction_rules must point to docs/DESIGN_SYSTEM.md#32")
 
