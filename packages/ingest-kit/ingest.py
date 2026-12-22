@@ -15,7 +15,7 @@ from ingest.queue import Queue
 from ingest import worker
 from ingest.adapters import law, insu
 
-VAULT_ROOT = "/Volumes/My Passport for Mac/LETS_DATA_VAULT"
+VAULT_ROOT = "/Volumes/LETS-Developer/LETS_DATA_VAULT"
 BUCKETS = {"law": "letslaw-text", "insu": "letsinsu-text"}
 
 def vault_dir(svc):

@@ -21,10 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEV_DIR = ROOT.parent
 DATA_DIR = ROOT / "data"
 
-# 외장 볼트 위치 — 회사 외장하드(맥미니)와 개인 외장하드(아이맥, LETS-Developer APFS 볼륨)를
-# 모두 찾는다. LETS_VAULT_DIR 환경변수가 있으면 그것을 먼저 쓴다.
+# 외장 볼트 위치 — 집 외장하드 UX550A 안의 LETS-Developer APFS 볼륨. 회사 외장하드는 2026-12 에 반납했다.
+# LETS_VAULT_DIR 환경변수가 있으면 그것을 먼저 쓴다.
 VAULT_CANDIDATES = [
-    Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT"),
     Path("/Volumes/LETS-Developer/LETS_DATA_VAULT"),
     Path("/Volumes/UX550A/LETS_DATA_VAULT"),
 ]
