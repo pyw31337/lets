@@ -79,6 +79,26 @@ html[data-lets-theme="dark"] :where(.site-header) {
   border-color: var(--lds-header-line, #2e2e31);
 }
 
+/* ── §33 모양·밀도 (2026-12-22) ─────────────────────────────────────────
+   원은 원으로 · 안쪽 반경 = 바깥 반경 − 여백 · 버튼은 얇고 넓게 · ⓘ는 글자 오른쪽 */
+/* 33-1 ⓘ는 좁아도 눌리지 않는다. 폭과 높이를 같이 정하고 하한으로 한쪽만 늘리지 않는다. */
+:is(.lds-info, .lds-info-icon, .info-mark, .info-tip-btn, .info-icon, .lg-info, .la-info, .lm-info, .lds-circle) {
+  flex: 0 0 auto; aspect-ratio: 1; min-height: 0; border-radius: 50%; box-sizing: border-box;
+}
+.lds-circle { --lds-circle: 32px; width: var(--lds-circle); height: var(--lds-circle); padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+/* 33-4 글자와 ⓘ를 한 줄에: 비슷한 크기면 가운데, 글자가 크면(--lg) 아래에 맞춘다. */
+.lds-with-info { display: flex; align-items: center; gap: var(--lds-sp-2, 8px); min-width: 0; }
+.lds-with-info > :first-child { min-width: 0; }
+.lds-with-info--lg { align-items: flex-end; }
+.lds-with-info > :is(.lds-info, .lds-info-icon, .info-mark, .info-tip-btn, .info-icon) { top: 0; }
+:is(h1, h2, .lds-sec__title) > :is(.lds-info, .lds-info-icon, .info-tip-btn) { vertical-align: text-bottom; top: -2px; }
+/* 33-2 안쪽 반경 = 바깥 반경 − 여백. 바깥에 --lds-nest-r·--lds-nest-gap 만 정한다. */
+.lds-nest { border-radius: var(--lds-nest-r, 16px); padding: var(--lds-nest-gap, 4px); }
+.lds-nest > * { border-radius: max(calc(var(--lds-nest-r, 16px) - var(--lds-nest-gap, 4px)), 2px); }
+/* 33-3 나란한 버튼은 폭을 나눠 갖는다 — 얇고 넓게. */
+.lds-btn-row { display: flex; gap: var(--lds-sp-2, 8px); min-width: 0; }
+.lds-btn-row > * { flex: 1 1 0; min-width: 0; min-height: var(--lds-btn-h, 40px); padding-block: 0; }
+
 /* ── §32 마이크로인터랙션 10원칙 (2026-12-20 · LDS v5.9.0) ──────────────
    docs/DESIGN_SYSTEM.md §32. 자동 동작은 sdk/lds-motion.js(LDSMotion)가 맡는다.
    lets-auth.js 가 이 파일과 lds-motion.js 를 모든 서비스에 자동으로 싣는다.

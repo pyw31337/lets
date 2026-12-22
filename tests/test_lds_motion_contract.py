@@ -1,9 +1,9 @@
-"""LDS v5.9.0 §32 마이크로인터랙션 10원칙 계약 검수.
+"""LDS v5.10.0 §32 마이크로인터랙션 10원칙 계약 검수.
 
 문서(DESIGN_SYSTEM §32) · 공용 CSS(sdk/lds-common.css) · JS(sdk/lds-motion.js) ·
 자동 로더(sdk/lets-auth.js) · 마이페이지 게스트 가드(sdk/lets-mypage.js) ·
 규칙 JSON(config/lds_common_rules.json) · 토큰(tokens/lets-design-tokens.json) ·
-버전 표기(LDS v5.9.0)가 서로 어긋나지 않는지 센다.
+버전 표기(LDS v5.10.0)가 서로 어긋나지 않는지 센다.
 """
 import json
 import pathlib
@@ -22,7 +22,7 @@ def read(rel):
 class TestLdsMotionContract(unittest.TestCase):
     def test_design_system_v59_and_section32(self):
         doc = read("docs/DESIGN_SYSTEM.md")
-        self.assertIn("LDS v5.9.0 (정본)", doc)
+        self.assertIn("LDS v5.10.0 (정본)", doc)
         self.assertIn("## 32. 마이크로인터랙션 10원칙", doc)
         for item in (
             "하트 터뜨리기",
@@ -43,7 +43,7 @@ class TestLdsMotionContract(unittest.TestCase):
     def test_companion_docs_unify_version(self):
         for rel in ("docs/LETS_DESIGN_SYSTEM.md", "docs/LETS_DESIGN_SYSTEM_ADOPTION.md", "sdk/README.md"):
             text = read(rel)
-            self.assertIn("v5.9.0", text, rel)
+            self.assertIn("v5.10.0", text, rel)
             self.assertIn("§32", text, rel)
         self.assertNotIn("LDS v3.5.0", read("docs/LETS_DESIGN_SYSTEM.md"))
         self.assertNotIn("v5.8.0", read("docs/DESIGN_SYSTEM.md"))
@@ -104,7 +104,7 @@ class TestLdsMotionContract(unittest.TestCase):
 
     def test_common_contract_records_microinteractions(self):
         contract = json.loads(read("config/lds_common_rules.json"))
-        self.assertEqual(contract.get("lds_version"), "v5.9.0")
+        self.assertEqual(contract.get("lds_version"), "v5.10.0")
         self.assertEqual(contract.get("microinteraction_rules"), "docs/DESIGN_SYSTEM.md#32")
         self.assertEqual(
             contract.get("microinteraction_sdk_assets"),
@@ -113,16 +113,16 @@ class TestLdsMotionContract(unittest.TestCase):
 
     def test_tokens_record_microinteractions(self):
         tokens = json.loads(read("tokens/lets-design-tokens.json"))
-        self.assertEqual(tokens.get("version"), "5.9.0")
+        self.assertEqual(tokens.get("version"), "5.10.0")
         micro = tokens.get("microinteractions") or {}
         self.assertEqual(len(micro.get("items") or []), 10)
         self.assertIn("scrim", micro)
         self.assertIn("heart", micro)
 
     def test_pure_tokens_and_css_version(self):
-        self.assertIn('--lds-version: "5.9.0"', read("sdk/lds-tokens.css"))
-        self.assertIn('--lds-version: "5.9.0"', read("css/lets-design-system.css"))
-        self.assertIn('--lds-ds-version: "5.9.0"', read("css/lds-hierarchy.css"))
+        self.assertIn('--lds-version: "5.10.0"', read("sdk/lds-tokens.css"))
+        self.assertIn('--lds-version: "5.10.0"', read("css/lets-design-system.css"))
+        self.assertIn('--lds-ds-version: "5.10.0"', read("css/lds-hierarchy.css"))
 
     def test_mypage_asset_guest_does_not_call_me_api(self):
         js = read("sdk/lets-mypage.js")

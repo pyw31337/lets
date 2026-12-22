@@ -15,7 +15,7 @@ select.lds-sel-native {
 /* ── 선택 버튼(닫힌 상태) ───────────────────────────────────────────────── */
 .lds-pick {
   display: inline-flex; align-items: center; justify-content: space-between; gap: var(--lds-sp-2, 8px);
-  min-height: var(--lds-hit, 44px); max-width: 100%; padding: 0 var(--lds-sp-3, 12px) 0 var(--lds-sp-4, 16px);
+  min-height: var(--lds-btn-h, 40px); max-width: 100%; padding: 0 var(--lds-sp-3, 12px) 0 var(--lds-sp-4, 16px);
   border: 1px solid var(--lds-line-strong, #cbd5e1); border-radius: var(--lds-r-md, 10px);
   background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a);
   font: var(--lds-fw-semibold, 600) var(--lds-fs-body, 15px)/1.3 var(--lds-font-sans, inherit);
@@ -31,7 +31,7 @@ select.lds-sel-native {
 .lds-pick__chev { flex: none; width: 16px; height: 16px; color: var(--lds-muted, #64748b); transition: transform .15s ease; }
 .lds-pick[aria-expanded="true"] .lds-pick__chev { transform: rotate(180deg); }
 /* 보기 전환 버튼 — 아이콘 하나만 */
-.lds-pick--icon { width: var(--lds-hit, 44px); min-width: var(--lds-hit, 44px); padding: 0; justify-content: center; border-radius: var(--lds-r-md, 10px); }
+.lds-pick--icon { width: var(--lds-btn-h, 40px); min-width: var(--lds-btn-h, 40px); height: var(--lds-btn-h, 40px); padding: 0; justify-content: center; border-radius: var(--lds-r-md, 10px); }
 .lds-pick--icon .lds-pick__ic { display: inline-flex; width: 22px; height: 22px; }
 .lds-pick--icon .lds-pick__ic svg { width: 22px; height: 22px; display: block; fill: currentColor; }
 .lds-collapsed > :not(.lds-pick) { display: none !important; }
@@ -96,7 +96,7 @@ html.lds-sheet-open, html.lds-sheet-open body { overflow: hidden; }
 .lds-dlg__i { width: 100%; box-sizing: border-box; margin-top: var(--lds-sp-4, 16px); min-height: var(--lds-hit, 44px); padding: 0 var(--lds-sp-4, 16px); border: 1px solid var(--lds-line-strong, #cbd5e1); border-radius: var(--lds-r-md, 10px); background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a); font: var(--lds-fw-regular, 400) 16px/1.3 var(--lds-font-sans, inherit); }
 .lds-dlg__i:focus { outline: 2px solid var(--lds-focus, #2563eb); outline-offset: 1px; }
 .lds-dlg__f { display: flex; gap: var(--lds-sp-2, 8px); justify-content: flex-end; padding: var(--lds-sp-2, 8px) var(--lds-sp-6, 24px) var(--lds-sp-6, 24px); }
-.lds-dlg__btn { flex: 1 1 0; min-height: var(--lds-hit, 44px); padding: 0 var(--lds-sp-4, 16px); border: 1px solid var(--lds-line-strong, #cbd5e1); border-radius: var(--lds-r-md, 10px); background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a); font: var(--lds-fw-bold, 700) var(--lds-fs-body, 15px)/1 var(--lds-font-sans, inherit); cursor: pointer; }
+.lds-dlg__btn { flex: 1 1 0; min-height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-4, 16px); border: 1px solid var(--lds-line-strong, #cbd5e1); border-radius: var(--lds-r-md, 10px); background: var(--lds-surface, #fff); color: var(--lds-ink, #0f172a); font: var(--lds-fw-bold, 700) var(--lds-fs-body, 15px)/1 var(--lds-font-sans, inherit); cursor: pointer; }
 .lds-dlg__btn:focus-visible { outline: 2px solid var(--lds-focus, #2563eb); outline-offset: 2px; }
 .lds-dlg__btn--ok { border-color: var(--lds-accent, #2563eb); background: var(--lds-accent, #2563eb); color: var(--lds-accent-ink, #fff); }
 .lds-dlg__btn--danger { border-color: var(--lds-danger, #dc2626); background: var(--lds-danger, #dc2626); color: #fff; }

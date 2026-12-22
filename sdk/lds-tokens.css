@@ -1,14 +1,14 @@
 /* 렛츠 디자인시스템 토큰 — 단일 원본 (lets 저장소 sdk/lds-tokens.css)
-   버전: 5.9.0 (2026-12-20). 서비스는 아래처럼 링크하고, 버전 쿼리로 반영 시점을 통제한다.
-     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
-     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+   버전: 5.10.0 (2026-12-20). 서비스는 아래처럼 링크하고, 버전 쿼리로 반영 시점을 통제한다.
+     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.10.0">
+     <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.10.0">
    규칙: font-size·간격·반경·색상은 이 토큰으로만 선언한다.
    서비스가 덮어쓸 수 있는 것은 --lds-accent 계열과 폰트 배리에이션뿐이다.
    다크는 SDK와 같은 스위치(html[data-lets-theme="dark"])로만 바뀐다.
    폰트 파일은 여기서 불러오지 않는다(@import 렌더 차단 금지) — 서비스가
    <link> 또는 자체 호스팅으로 Pretendard Variable을 로드한다. */
 :root {
-  --lds-version: "5.9.0";
+  --lds-version: "5.10.0";
 
   /* 타이포 */
   --lds-font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -87,7 +87,8 @@
   --lds-header-line: #e2e8f0;
 
   /* 터치·입력 */
-  --lds-hit: 44px;
+  --lds-hit: 44px;          /* 누를 수 있는 영역(::after 확장 포함) */
+  --lds-btn-h: 40px;        /* 버튼의 보이는 높이 — PC 40, 모바일 36 (§33-3) */
   --lds-input-fs: 16px;
 
   /* 그림자·모션 */
@@ -168,3 +169,6 @@ html[data-lets-theme="dark"] {
 @media (prefers-reduced-motion: reduce) {
   :root { --lds-dur-fast: 0ms; --lds-dur: 0ms; --lds-dur-micro: 0ms; --lds-dur-roll: 0ms; --lds-dur-reward: 0ms; }
 }
+
+/* §33-3 모바일 버튼 높이 — 얇고 넓게 */
+@media (max-width: 719px) { :root { --lds-btn-h: 36px; } }
