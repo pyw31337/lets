@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T02:35:55.468251+00:00",
+  "generated_at": "2026-12-23T09:13:01.356928+00:00",
   "criteria": {
     "critical": "같은 워크플로 연속 3회 실패 + 6시간 이상 미복구 (schedule/push/수동 실행만)",
     "warning": "연속 2회 실패",
     "noise": "단발 실패·PR 실행·취소는 알리지 않음"
   },
   "totals": {
-    "runs_tracked": 10817,
-    "added_this_run": 409,
-    "failed_24h": 34,
-    "success_24h": 1405,
+    "runs_tracked": 11503,
+    "added_this_run": 686,
+    "failed_24h": 35,
+    "success_24h": 1502,
     "critical": 2,
-    "warning": 0
+    "warning": 1
   },
   "unreadable_repos": {},
   "incidents": [
@@ -22,7 +22,7 @@
       "workflow": "LDS smoke — 라이브 핵심 동작",
       "severity": "critical",
       "streak": 5,
-      "span_hours": 49.7,
+      "span_hours": 56.3,
       "distinct_commits": 3,
       "first_failed_at": "2026-12-21T00:54:25Z",
       "last_failed_at": "2026-12-23T01:59:51Z",
@@ -37,7 +37,7 @@
       "workflow": ".github/workflows/portrait-archive.yml",
       "severity": "critical",
       "streak": 4,
-      "span_hours": 23.9,
+      "span_hours": 30.5,
       "distinct_commits": 3,
       "first_failed_at": "2026-12-22T02:44:27Z",
       "last_failed_at": "2026-12-22T02:53:49Z",
@@ -47,12 +47,27 @@
       "latest_run_id": "50958138228"
     },
     {
+      "repo": "cart",
+      "service": "렛츠카트",
+      "workflow": "alerts",
+      "severity": "warning",
+      "streak": 2,
+      "span_hours": 32.3,
+      "distinct_commits": 2,
+      "first_failed_at": "2026-12-22T00:55:31Z",
+      "last_failed_at": "2026-12-23T06:39:12Z",
+      "last_success_at": null,
+      "latest_url": "https://github.com/pyw31337/cart/actions/runs/51267862665",
+      "incident_id": "cart:alerts:cart:50939709181:1",
+      "latest_run_id": "51267862665"
+    },
+    {
       "repo": "metro",
       "service": "렛츠메트로",
       "workflow": "Deploy to Firebase Hosting",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 6042.0,
+      "span_hours": 6048.6,
       "distinct_commits": 1,
       "first_failed_at": "2026-04-15T08:38:20Z",
       "last_failed_at": "2026-11-29T09:36:00Z",
@@ -67,7 +82,7 @@
       "workflow": ".github/workflows/collect.yml",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 279.9,
+      "span_hours": 286.6,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-11T10:39:00Z",
       "last_failed_at": "2026-12-11T10:39:00Z",
@@ -82,7 +97,7 @@
       "workflow": "people",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 77.1,
+      "span_hours": 83.7,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-19T21:28:58Z",
       "last_failed_at": "2026-12-19T22:47:13Z",
@@ -97,7 +112,7 @@
       "workflow": ".github/workflows/r2-prune.yml",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 218.8,
+      "span_hours": 225.4,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-13T23:49:03Z",
       "last_failed_at": "2026-12-13T23:49:03Z",
@@ -112,7 +127,7 @@
       "workflow": "Probe polls (research)",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 163.7,
+      "span_hours": 170.3,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-16T06:52:21Z",
       "last_failed_at": "2026-12-16T06:54:14Z",
@@ -127,7 +142,7 @@
       "workflow": "Collect catalog (scheduled)",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 16.1,
+      "span_hours": 22.7,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-22T10:29:17Z",
       "last_failed_at": "2026-12-22T11:17:55Z",
@@ -137,27 +152,12 @@
       "latest_run_id": "51034357491"
     },
     {
-      "repo": "cart",
-      "service": "렛츠카트",
-      "workflow": "alerts",
-      "severity": "noise",
-      "streak": 1,
-      "span_hours": 25.7,
-      "distinct_commits": 1,
-      "first_failed_at": "2026-12-22T00:55:31Z",
-      "last_failed_at": "2026-12-22T00:55:54Z",
-      "last_success_at": null,
-      "latest_url": "https://github.com/pyw31337/cart/actions/runs/50939709181",
-      "incident_id": "cart:alerts:cart:50939709181:1",
-      "latest_run_id": "50939709181"
-    },
-    {
       "repo": "people",
       "service": "렛츠피플",
       "workflow": "Person news history (death coverage · hot timeline)",
       "severity": "noise",
       "streak": 1,
-      "span_hours": 3.0,
+      "span_hours": 9.6,
       "distinct_commits": 1,
       "first_failed_at": "2026-12-22T23:34:48Z",
       "last_failed_at": "2026-12-22T23:44:09Z",
@@ -169,10 +169,10 @@
   ],
   "alerts_sent": [],
   "self_heal": {
-    "reruns": 0,
+    "reruns": 1,
     "escalated": 0,
     "closed": 0,
-    "healed": 2
+    "healed": 0
   },
   "open_escalations": 2
 }
