@@ -1,7 +1,7 @@
 # 렛츠뮤직 창작자 업로드 — 설계 (초안 2026-12-23)
 
 자기 음악을 알리고 싶은 사람이 곡을 직접 올리고, 듣는 사람은 **렛츠뮤직 플레이어에서 바로** 듣는다.
-외부 플레이어를 끼워 넣지 않는다. 이 문서는 설계이며 아직 구현된 것은 없다.
+외부 플레이어를 끼워 넣지 않는다. 1단계 서버 코드는 [`workers/lets-music-api`](../workers/lets-music-api/README.md)에 있고, 아직 배포하지 않았다.
 
 ## 1. 결정 요약
 
@@ -84,48 +84,18 @@ CC는 한번 공개하면 이미 받아 간 사람의 이용을 되돌릴 수 �
 
 ## 5. 데이터 (D1 `lets-music`)
 
-```sql
-CREATE TABLE creators (
-  user_id TEXT PRIMARY KEY,              -- lets-account 사용자 id. 이메일은 복사하지 않는다
-  slug TEXT NOT NULL UNIQUE,
-  name TEXT NOT NULL,
-  bio TEXT NOT NULL DEFAULT '',
-  links_json TEXT NOT NULL DEFAULT '[]',
-  upload_blocked INTEGER NOT NULL DEFAULT 0,
-  created_at TEXT NOT NULL
-);
-CREATE TABLE tracks (
-  id TEXT PRIMARY KEY,                   -- cr-…
-  user_id TEXT NOT NULL REFERENCES creators(user_id),
-  status TEXT NOT NULL CHECK (status IN ('uploading','pending','public','rejected','withdrawn','blocked')),
-  title TEXT NOT NULL,
-  meta_json TEXT NOT NULL,               -- 장르·무드·소개·길이
-  origin TEXT NOT NULL CHECK (origin IN ('human','ai_assisted','ai')),
-  ai_tool TEXT NOT NULL DEFAULT '',
-  ai_plan TEXT NOT NULL DEFAULT '',
-  license TEXT NOT NULL,
-  audio_sha TEXT NOT NULL,
-  audio_bytes INTEGER NOT NULL,
-  cover_sha TEXT NOT NULL DEFAULT '',
-  review_note TEXT NOT NULL DEFAULT '',
-  created_at TEXT NOT NULL,
-  published_at TEXT
-);
-CREATE INDEX idx_tracks_user ON tracks(user_id, created_at DESC);
-CREATE INDEX idx_tracks_status ON tracks(status, published_at DESC);
-CREATE INDEX idx_tracks_sha ON tracks(audio_sha);
-CREATE TABLE consents (
-  track_id TEXT NOT NULL, version TEXT NOT NULL, text_sha TEXT NOT NULL, agreed_at TEXT NOT NULL,
-  PRIMARY KEY (track_id, version)
-);
-CREATE TABLE reports (
-  id TEXT PRIMARY KEY, track_id TEXT NOT NULL, reporter_json TEXT NOT NULL, reason TEXT NOT NULL,
-  status TEXT NOT NULL, created_at TEXT NOT NULL, closed_at TEXT
-);
-CREATE TABLE invites (
-  code_hash TEXT PRIMARY KEY, uses_left INTEGER NOT NULL, expires_at TEXT NOT NULL
-);
-```
+정본은 [`workers/lets-music-api/schema.sql`](../workers/lets-music-api/schema.sql)이다.
+
+| 표 | 내용 |
+|---|---|
+| `creators` | 창작자 소개. 이메일은 복사하지 않는다 |
+| `tracks` | 곡 정보, 상태, 파일 해시. `rev`는 바뀔 때마다 오른다 |
+| `consents` | 동의한 문구 버전·해시·항목·시각 |
+| `reviews` | 승인·반려·차단 이력 |
+| `invites` | 초대 코드(해시만 보관) |
+| `attempts` | 하루 업로드 횟수. 곡을 지워도 줄지 않는다 |
+
+신고 표(`reports`)는 3단계에서 더한다.
 
 ## 6. API (`lets-music-api`)
 
@@ -134,12 +104,14 @@ CREATE TABLE invites (
 | `POST /creators` | 로그인 + 초대 코드 | 창작자 등록 |
 | `POST /tracks` | 창작자 | 곡 정보와 동의 저장, `uploading` |
 | `PUT /tracks/:id/audio` · `/cover` | 본인 | 파일 전송 → 오디오가 끝나면 `pending` |
-| `PATCH` · `DELETE /tracks/:id` | 본인 | 수정, 내리기, 삭제. 파일을 바꾸면 다시 검토 |
+| `PATCH` · `DELETE /tracks/:id` | 본인 | 수정, 내리기, 삭제. 공개된 곡은 정보나 파일을 바꾸면 다시 검토 |
 | `GET /tracks` · `/creators/:slug` | 누구나 | 공개곡만 |
 | `GET /audio/:id` | 누구나(공개곡) | Range 재생 |
 | `POST /reports` | 누구나 | 권리 신고 |
 | `/admin/*` | Cloudflare Access | 검토, 승인, 반려, 신고 처리. Worker가 Access 토큰 서명을 직접 검증 |
 
+- **승인:** 운영자가 들은 판(`rev`)과 지금 판이 같을 때만 공개된다. 검토 중에 파일을 바꿔치기할 수 없다.
+- **차단한 파일:** 같은 파일은 누구도 다시 올릴 수 없다. 곡을 지워도 파일 해시는 남긴다.
 - **한도:** 한 사람당 대기 3곡, 하루 3곡, 전체 30곡. 버킷 전체 10GB(약 1,700곡)에서 새 업로드를 멈춘다.
 - **CORS:** `https://pyw31337.github.io`만 허용한다. 계정 서버처럼 `*.pages.dev` 전체를 열지 않는다.
 - **글과 링크:** 저장한 글은 항상 이스케이프하고, 링크는 `https`만 받는다.
@@ -162,7 +134,7 @@ CREATE TABLE invites (
 
 | 단계 | 내용 | 완료 기준 |
 |---|---|---|
-| 1. 서버 | Worker, D1, R2, 업로드·재생·내리기 | 승인 전 곡은 남이 재생할 수 없고, 내린 뒤 다음 요청이 410 |
+| 1. 서버 (코드 완료, 배포 전) | Worker, D1, R2, 업로드·재생·내리기·승인 | 승인 전 곡은 남이 재생할 수 없고, 내린 뒤 다음 요청이 410 |
 | 2. 올리기 화면 | 업로드, 내가 올린 음악 | 320px에서 휴대폰으로 끝까지 올릴 수 있음 |
 | 3. 검토·신고 | 검토함, 신고 창구, 동의 기록 | 신고 → 재생 중단 → 양쪽 알림이 한 번에 됨 |
 | 4. 듣기 | 카탈로그 합치기, 창작자 페이지, 선반 | 창작자 곡이 액자·재생목록·좋아요에서 동작 |

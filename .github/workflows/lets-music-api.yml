@@ -1,0 +1,26 @@
+name: lets-music-api 테스트
+
+on:
+  pull_request:
+    paths: ['workers/lets-music-api/**', '.github/workflows/lets-music-api.yml']
+  push:
+    branches: [main]
+    paths: ['workers/lets-music-api/**', '.github/workflows/lets-music-api.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workers/lets-music-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
