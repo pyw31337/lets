@@ -294,6 +294,18 @@ async function route(req, env, url, ctx) {
     return myStats(env, u, url);
   }
 
+  /* 렛츠뮤직 곡 신고 — 접수·내린 곡 목록은 공개, 관리는 허브 관리자만 */
+  if (p === '/music/reports' && m === 'POST') return musicReport(env, req, await body(req));
+  if (p === '/music/blocks' && m === 'GET') return musicBlocks(env);
+  if (p === '/music/reports' && m === 'GET') {
+    await requireOwner(env, req);
+    return musicReportList(env);
+  }
+  if (p === '/music/blocks' && m === 'PATCH') {
+    await requireOwner(env, req);
+    return musicDecide(env, await body(req));
+  }
+
   /* 다른 서비스·자동화가 알림을 넣는 내부 엔드포인트 */
   if (p === '/notify' && m === 'POST') return internalNotify(env, req);
 
@@ -1008,6 +1020,103 @@ async function pushUnsubscribe(env, u, url, b) {
   if (endpoint) await env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id=? AND endpoint=?').bind(u.id, endpoint).run();
   else await env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id=?').bind(u.id).run();
   return json({ ok: true });
+}
+
+/* ---------------------------------------------------------------- 렛츠뮤직 곡 신고
+   신고가 들어오면 곡을 먼저 내리고(hidden) 관리자가 나중에 판단한다.
+   장난 신고 대비: 한 사람이 하루에 내릴 수 있는 곡과 하루 전체 자동 내림 수에 한도가 있고,
+   넘으면 곡은 그대로 두고 '확인 필요'(pending)로만 쌓는다. 관리자가 다시 공개한 곡은 자동으로 다시 내리지 않는다. */
+const OWNER_ID = 'u_lGhM8EzC4sMfOL';   // js/hub-gate.js 와 같은 관리자 계정(구글 로그인 전용)
+const REPORT_HIDES = { owner: true, rights: true, content: true, info: false };
+const REPORTS_PER_IP = 20;       // 한 사람 하루 접수
+const HIDES_PER_IP = 5;          // 한 사람 하루 자동 내림
+const HIDES_PER_DAY = 50;        // 전체 하루 자동 내림
+const TRACK_ID = /^[\w.:~()'!,+@-]{3,200}$/;
+const BLOCKS_TTL = 30 * 1000;
+let blocksMemo = null;           // D1 읽기 한도 보호 — 인스턴스마다 30초 동안 다시 읽지 않는다
+
+async function requireOwner(env, req) {
+  const u = await requireUser(env, req);
+  if (u.id !== OWNER_ID) error(403, 'not_owner', '관리자만 볼 수 있습니다.');
+  return u;
+}
+function reportText(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, max); }
+function trackId(v) {
+  const id = String(v || '');
+  if (!TRACK_ID.test(id)) error(400, 'bad_track', '곡 정보를 확인할 수 없습니다.');
+  return id;
+}
+
+/* 신고자 연락처는 180일 뒤 지운다 — 새 신고가 오거나 관리 화면을 열 때마다 확인한다 */
+const purgeContacts = (env) => env.DB.prepare("UPDATE music_reports SET contact='' WHERE created_at<? AND contact<>''").bind(new Date(Date.now() - 180 * 864e5).toISOString());
+
+async function musicReport(env, req, b) {
+  const id = trackId(b.track);
+  const reason = String(b.reason || '');
+  if (!Object.prototype.hasOwnProperty.call(REPORT_HIDES, reason)) error(400, 'bad_reason', '신고 이유를 골라 주세요.');
+  const contact = reportText(b.contact, 120);
+  if (reason === 'owner' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) error(400, 'need_contact', '권리자 신고는 답변 받을 이메일이 필요합니다.');
+  if (b.website) return json({ ok: true, hidden: false });   // 사람에게 안 보이는 칸을 채운 자동 프로그램
+
+  const t = now(), day = t.slice(0, 10), since = day + 'T00:00:00.000Z';
+  const ip = req.headers.get('CF-Connecting-IP') || '';
+  const ipHash = (await sha256hex(`${day}|${ip}|${env.AUTH_SECRET || ''}`)).slice(0, 24);
+  const today = await env.DB.prepare('SELECT COUNT(*) AS hides, SUM(ip_hash=?1) AS my_hides FROM music_reports WHERE created_at>=?2 AND hid=1').bind(ipHash, since).first();
+  const mine = await env.DB.prepare('SELECT COUNT(*) AS n, SUM(track_id=?1) AS same FROM music_reports WHERE created_at>=?2 AND ip_hash=?3').bind(id, since, ipHash).first();
+  if (mine.n >= REPORTS_PER_IP) error(429, 'too_many', '오늘 접수할 수 있는 신고 수를 넘었습니다. 내일 다시 신고해 주세요.');
+
+  const cur = await env.DB.prepare('SELECT status,reviewed FROM music_blocks WHERE track_id=?').bind(id).first();
+  const down = !!cur && (cur.status === 'hidden' || cur.status === 'removed');
+  if (mine.same) return json({ ok: true, hidden: down, already: true });
+
+  const hide = !down && REPORT_HIDES[reason] && !(cur && cur.reviewed)
+    && (today.hides || 0) < HIDES_PER_DAY && (today.my_hides || 0) < HIDES_PER_IP;
+  const status = down ? cur.status : hide ? 'hidden' : 'pending';
+  const title = reportText(b.title, 200), artist = reportText(b.artist, 200);
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO music_reports (id,track_id,reason,detail,contact,ip_hash,hid,created_at) VALUES (?,?,?,?,?,?,?,?)')
+      .bind(uid('r_'), id, reason, reportText(b.detail, 1000), contact, ipHash, hide ? 1 : 0, t),
+    env.DB.prepare('INSERT INTO music_blocks (track_id,status,title,artist,created_at,updated_at) VALUES (?,?,?,?,?,?) ON CONFLICT(track_id) DO UPDATE SET status=excluded.status,updated_at=excluded.updated_at')
+      .bind(id, status, title, artist, t, t),
+    purgeContacts(env),
+    env.DB.prepare('INSERT INTO notifications (id,user_id,app,kind,title,body,target_url,created_at) SELECT ?,id,?,?,?,?,?,? FROM users WHERE id=?')
+      .bind(uid('n_'), 'music', 'report', hide ? '신고로 곡을 내렸습니다' : '곡 신고가 들어왔습니다',
+        [title, artist].filter(Boolean).join(' · ') || id, 'https://pyw31337.github.io/lets/music-reports.html', t, OWNER_ID),
+  ]);
+  blocksMemo = null;
+  return json({ ok: true, hidden: hide || down }, 201);
+}
+
+/** 사이트에서 빼야 할 곡 id. removed 는 수집 때 카탈로그에서도 지운다. */
+async function musicBlocks(env) {
+  if (!blocksMemo || Date.now() - blocksMemo.at > BLOCKS_TTL) {
+    const r = await env.DB.prepare("SELECT track_id,status FROM music_blocks WHERE status IN ('hidden','removed')").all();
+    const pick = (s) => (r.results || []).filter((x) => x.status === s).map((x) => x.track_id);
+    blocksMemo = { at: Date.now(), body: { hidden: pick('hidden'), removed: pick('removed') } };
+  }
+  return json(blocksMemo.body);
+}
+
+async function musicReportList(env) {
+  await purgeContacts(env).run();
+  const items = (await env.DB.prepare("SELECT track_id,status,title,artist,note,created_at,updated_at FROM music_blocks ORDER BY (status='pending') DESC,(status='hidden') DESC,updated_at DESC LIMIT 500").all()).results || [];
+  const reps = (await env.DB.prepare('SELECT track_id,reason,detail,contact,created_at FROM music_reports ORDER BY created_at DESC LIMIT 2000').all()).results || [];
+  const by = {};
+  for (const { track_id: k, ...r } of reps) (by[k] = by[k] || []).push(r);
+  return json({ items: items.map((x) => ({ ...x, reports: by[x.track_id] || [] })) });
+}
+
+async function musicDecide(env, b) {
+  const status = String(b.status || '');
+  if (!['hidden', 'kept', 'removed'].includes(status)) error(400, 'bad_status', '처리 방법을 골라 주세요.');
+  const list = (Array.isArray(b.tracks) ? b.tracks : []).slice(0, 100);
+  if (!list.length) error(400, 'no_tracks', '곡을 골라 주세요.');
+  const t = now(), note = reportText(b.note, 300);
+  await env.DB.batch(list.map((x) => env.DB.prepare(
+    'INSERT INTO music_blocks (track_id,status,reviewed,title,artist,note,created_at,updated_at) VALUES (?,?,1,?,?,?,?,?) ON CONFLICT(track_id) DO UPDATE SET status=excluded.status,reviewed=1,note=excluded.note,updated_at=excluded.updated_at')
+    .bind(trackId(x.id), status, reportText(x.title, 200), reportText(x.artist, 200), note, t, t)));
+  blocksMemo = null;
+  return json({ ok: true, count: list.length });
 }
 
 /** 내부 알림 발송 — 다른 자동화(워크플로·스케줄러)가 X-Lets-Key 로 호출한다.
