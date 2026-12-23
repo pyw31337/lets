@@ -5,7 +5,8 @@
  *   서비스는 데이터 속성만 붙이거나 window.LDSMotion.* 를 직접 부른다.
  *
  * API
- *   LDSMotion.heartBurst(anchor, {target, size, color})       32-1 하트 터뜨리기 (auto: [data-lds-heart], [data-lds-burst])
+ *   LDSMotion.heartBurst(anchor, {target, size, color, shape}) 32-1 하트·별 터뜨리기 (auto: [data-lds-heart], [data-lds-burst])
+ *     모양은 버튼 아이콘과 같게: 별 버튼은 data-lds-burst-shape="star" (직접 호출도 이 속성을 읽는다)
  *   LDSMotion.expandInPlace(source, updateFn, {target})       32-2 그 자리에서 펼치기 (FLIP · View Transition 대체)
  *   LDSMotion.flip = expandInPlace                             별칭
  *   LDSMotion.scrim(on, el?)                                  32-3 뒤를 어둡게 (자동: LdsControls 시트·다이얼로그의 .lds-bd)
@@ -62,8 +63,9 @@
 
   /* ────────────────────────────────────────────────────────────── 32-1 하트 터뜨리기 */
   var HEART_D = 'M12 20.6s-7.4-4.5-9.6-9.7C1 7.6 3.5 4.4 7 4.4c2 0 3.6 1.1 5 2.8 1.4-1.7 3-2.8 5-2.8 3.5 0 6 3.2 4.6 6.5-2.2 5.2-9.6 9.7-9.6 9.7z';
-  function heartSvg() {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + HEART_D + '"/></svg>';
+  var STAR_D = 'M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.7l-6.1 3.4 1.3-6.9L2.1 9.4l6.9-.9z';
+  function burstSvg(shape) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + (shape === 'star' ? STAR_D : HEART_D) + '"/></svg>';
   }
   function heartBurst(anchor, opts) {
     opts = opts || {};
@@ -81,8 +83,10 @@
     var hbHalf = num(opts.size, 96) / 2 + 28, vwid = doc.documentElement.clientWidth || 320, vhei = (doc.defaultView && doc.defaultView.innerHeight) || 600;
     cx = Math.max(hbHalf, Math.min(vwid - hbHalf, cx));
     cy = Math.max(hbHalf, Math.min(vhei - hbHalf, cy));
+    /* 터지는 모양은 버튼 아이콘과 같아야 한다 — 별 버튼에서 하트가 나오지 않게 */
+    var shape = (opts.shape || (anchor.getAttribute && anchor.getAttribute('data-lds-burst-shape'))) === 'star' ? 'star' : 'heart';
     var box = doc.createElement('div');
-    box.className = 'lds-heart-burst';
+    box.className = 'lds-heart-burst' + (shape === 'star' ? ' lds-heart-burst--star' : '');
     box.setAttribute('aria-hidden', 'true');
     if (opts.size) box.style.setProperty('--lds-hb-size', num(opts.size, 96) + 'px');
     if (opts.color) box.style.color = opts.color;
@@ -90,7 +94,7 @@
     box.style.top = cy + 'px';
     var main = doc.createElement('div');
     main.className = 'lds-heart-burst__main';
-    main.innerHTML = heartSvg();
+    main.innerHTML = burstSvg(shape);
     box.appendChild(main);
     for (var i = 0; i < 6; i++) {
       var p = doc.createElement('span');
@@ -102,7 +106,7 @@
       p.style.setProperty('--lds-hb-x', (Math.cos(angle) * dist).toFixed(1) + 'px');
       p.style.setProperty('--lds-hb-y', (Math.sin(angle) * dist - 16).toFixed(1) + 'px');
       p.style.setProperty('--lds-hb-r', (((i % 3) - 1) * 22) + 'deg');
-      p.innerHTML = heartSvg();
+      p.innerHTML = burstSvg(shape);
       box.appendChild(p);
     }
     (doc.body || doc.documentElement).appendChild(box);

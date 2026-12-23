@@ -1423,7 +1423,7 @@ LDSMotion.setButtonLoading(btn, true);
 
 | # | 원칙 | 공용 클래스 · 함수 | 자동 훅(데이터 속성) | 주로 쓰는 자리 |
 |---|---|---|---|---|
-| 01 | 하트 터뜨리기 | `.lds-heart-burst` · `LDSMotion.heartBurst(el, opts)` | `[data-lds-heart]` · `data-lds-burst="선택자"` | 좋아요(♥) 버튼, 카드·사진 |
+| 01 | 하트 터뜨리기 | `.lds-heart-burst`(+`--star`) · `LDSMotion.heartBurst(el, opts)` | `[data-lds-heart]` · `data-lds-burst="선택자"` · `data-lds-burst-shape="star"` | 좋아요(♥)·즐겨찾기(★) 버튼, 카드·사진 |
 | 02 | 그 자리에서 펼치기 | `LDSMotion.expandInPlace(src, fn, {target})` · `LDSMotion.flip` | (호출) | 카드→상세, 모달·드로어 열림 |
 | 03 | 뒤를 어둡게 | `.lds-scrim` · `.lds-bd` · `--lds-scrim` · `LDSMotion.scrim(on)` | LdsControls 시트·다이얼로그 자동 | 모달·바텀시트·다이얼로그 |
 | 04 | 흔들어 알리기 | `@keyframes lds-shake` · `.lds-shake` · `LDSMotion.shake(el)` | `invalid` 이벤트 자동 | 폼·입력 검증 실패 |
@@ -1446,6 +1446,7 @@ LDSMotion.setButtonLoading(btn, true);
 ```
 
 * 자동: 클릭한 요소가 `[data-lds-heart]` 이면 `heartBurst` 가 실행된다. 값이 `true`·빈 값이면 **버튼 위에서**, `#photo-1` 같은 선택자면 **그 요소(카드·사진) 중심에서** 터진다. `data-lds-burst="선택자"`·`data-lds-burst-size` 도 쓸 수 있다.
+* **터지는 모양은 버튼 아이콘과 같아야 한다(절대 규칙).** 하트 버튼은 하트, 별 버튼은 별이 터진다. 별 버튼에는 `data-lds-burst-shape="star"` 를 붙인다. 자동 실행과 직접 호출 모두 이 속성을 읽고, 색은 `--lds-star`(노랑)를 쓴다. 직접 호출만 할 때는 `{ shape: 'star' }` 도 된다.
 * 이미 켜진 좋아요(`aria-pressed="true"`)를 **끄는 클릭**에서는 터뜨리지 않는다. 끌 때도 터뜨리려면 `data-lds-burst-always`.
 * 직접 호출: `LDSMotion.heartBurst(anchor, { target: '#photo', size: 110, color: 'var(--lds-heart)' })`.
 * `.lds-heart-burst` 는 `pointer-events: none`, 760ms 뒤 스스로 제거된다. `prefers-reduced-motion: reduce` 에서는 만들지 않는다.
