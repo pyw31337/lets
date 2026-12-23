@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-23T08:46:55+00:00",
+ "generated_at": "2026-12-23T16:38:34+00:00",
  "services": [
   {
    "id": "people",
@@ -11,7 +11,7 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-23T08:02:20+00:00",
+   "generated_at": "2026-12-23T15:57:11+00:00",
    "age_hours": 0.7,
    "level": "attn",
    "high": 0,
@@ -20,17 +20,17 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 65378,
+     "value": 65388,
      "unit": null
     },
     {
      "label": "사진이 있는 프로필",
-     "value": 9598,
+     "value": 9600,
      "unit": null
     },
     {
      "label": "기록 타임라인",
-     "value": 20393,
+     "value": 20652,
      "unit": null
     },
     {
@@ -70,7 +70,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-23T09:35:25.703965+09:00",
+    "last_success_at": "2026-12-24T00:55:23.702559+09:00",
     "stages": {
      "collect": "success",
      "analyze": "observed",
@@ -78,7 +78,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 324669321
+   "storage_bytes": 327872612
   },
   {
    "id": "asset",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T08:09:19+00:00",
-   "age_hours": 0.6,
+   "generated_at": "2026-12-23T13:53:03+00:00",
+   "age_hours": 2.8,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -103,7 +103,7 @@
     },
     {
      "label": "상장사 재무",
-     "value": 2598,
+     "value": 2599,
      "unit": "곳"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
      "label": "아파트 단지",
-     "value": 33834,
+     "value": 33938,
      "unit": "곳"
     },
     {
@@ -142,7 +142,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-23T07:43:33.493738+00:00",
+    "last_success_at": "2026-12-23T13:50:52.313571+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -151,7 +151,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 248941983
+   "storage_bytes": 265612064
   },
   {
    "id": "law",
@@ -162,8 +162,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T05:59:26+00:00",
-   "age_hours": 2.8,
+   "generated_at": "2026-12-23T13:46:45+00:00",
+   "age_hours": 2.9,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -211,7 +211,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 470424031
+   "storage_bytes": 470440253
   },
   {
    "id": "insu",
@@ -222,8 +222,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T05:58:24+00:00",
-   "age_hours": 2.8,
+   "generated_at": "2026-12-23T13:44:57+00:00",
+   "age_hours": 2.9,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -231,7 +231,7 @@
    "kpis": [
     {
      "label": "보험 문서",
-     "value": 9041,
+     "value": 9354,
      "unit": "건"
     },
     {
@@ -266,7 +266,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 337507888
+   "storage_bytes": 344929616
   },
   {
    "id": "art",
@@ -277,11 +277,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-23T08:32:43+00:00",
-   "age_hours": 0.2,
-   "level": "attention",
-   "high": 1,
-   "medium": 3,
+   "generated_at": "2026-12-23T15:48:25+00:00",
+   "age_hours": 0.8,
+   "level": "notice",
+   "high": 0,
+   "medium": 4,
    "low": 2,
    "kpis": [],
    "datasets": {
@@ -292,10 +292,10 @@
    },
    "issues": [
     {
-     "severity": "high",
+     "severity": "medium",
      "key": "source-met",
-     "title": "MET 수집 실패",
-     "detail": "요청 실패 17회"
+     "title": "MET 수집 차단(403) — 자동 재시도 대기",
+     "detail": "메트로폴리탄 API 가 GitHub Actions 러너의 요청을 403 으로 막고 있습니다(같은 주소가 한국 IP·이 세션에서는 200). 수집은 묶음별 커서를 남겨 이어지지만, 밀린 대기열(DLQ)은 러너에서 계속 막히므로 맥 노드(한국 IP)에서 재수집해야 비워집니다. 수집기 간격·재시도는 그대로 두었습니다."
     },
     {
      "severity": "medium",
@@ -313,7 +313,7 @@
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1102MB"
+     "detail": "1105MB"
     },
     {
      "severity": "low",
@@ -325,7 +325,7 @@
      "severity": "low",
      "key": "voice-gap",
      "title": "녹음된 음성 도슨트가 적음",
-     "detail": "149점 / 94888점"
+     "detail": "148점 / 94888점"
     }
    ],
    "pipeline": {
@@ -337,7 +337,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 1102432416
+   "storage_bytes": 1105120880
   },
   {
    "id": "news",
@@ -357,8 +357,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T06:55:53+00:00",
-   "age_hours": 1.9,
+   "generated_at": "2026-12-23T14:41:35+00:00",
+   "age_hours": 2.0,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -366,7 +366,7 @@
    "kpis": [
     {
      "label": "가격 기록",
-     "value": 969,
+     "value": 970,
      "unit": "건"
     },
     {
@@ -386,7 +386,7 @@
     },
     {
      "label": "오늘 늘어난 기록",
-     "value": 11,
+     "value": 12,
      "unit": "건"
     }
    ],
@@ -401,11 +401,11 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 486시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 494시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-23T06:55:25.930009+00:00",
+    "last_success_at": "2026-12-23T14:41:06.987107+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -414,7 +414,7 @@
      "kamis": "stale"
     }
    },
-   "storage_bytes": 3752530
+   "storage_bytes": 3753028
   },
   {
    "id": "metro",
@@ -426,7 +426,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-20T02:33:39+00:00",
-   "age_hours": 78.2,
+   "age_hours": 86.1,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -493,8 +493,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T05:58:27+00:00",
-   "age_hours": 2.8,
+   "generated_at": "2026-12-23T13:45:22+00:00",
+   "age_hours": 2.9,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -537,7 +537,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 110142580
+   "storage_bytes": 117087904
   },
   {
    "id": "pick",
@@ -548,7 +548,7 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T06:06:29+00:00",
+   "generated_at": "2026-12-23T13:54:11+00:00",
    "age_hours": 2.7,
    "level": "attn",
    "high": 0,
@@ -582,7 +582,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 486시간 전"
+     "detail": "마지막 관측 493시간 전"
     }
    ],
    "pipeline": {
@@ -594,7 +594,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 12972485
+   "storage_bytes": 12972618
   },
   {
    "id": "culture",
@@ -606,7 +606,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T23:07:18+00:00",
-   "age_hours": 9.7,
+   "age_hours": 17.5,
    "level": "attn",
    "high": 0,
    "medium": 4,
@@ -712,7 +712,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-23T06:03:09+00:00",
-   "age_hours": 2.7,
+   "age_hours": 10.6,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -803,7 +803,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T23:20:15+00:00",
-   "age_hours": 9.4,
+   "age_hours": 17.3,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -910,6 +910,6 @@
   "with_status": 12,
   "without_status": 3,
   "attention": 8,
-  "high": 5
+  "high": 4
  }
 }
