@@ -37,7 +37,7 @@ docs/DESIGN_SYSTEM.md §32 정본. CSS는 `sdk/lds-common.css` 의 `§32` 블록
 
 | # | 원칙 | 클래스 · API | 자동 훅 |
 |---|---|---|---|
-| 01 | 하트 터뜨리기 | `.lds-heart-burst` · `LDSMotion.heartBurst(el, {target, size})` | `[data-lds-heart]` · `data-lds-burst="선택자"` |
+| 01 | 하트 터뜨리기 | `.lds-heart-burst` · `LDSMotion.heartBurst(el, {target, size, shape})` | `[data-lds-heart]` · `data-lds-burst="선택자"` · 별 버튼은 `data-lds-burst-shape="star"` |
 | 02 | 그 자리에서 펼치기 | `LDSMotion.expandInPlace(src, updateFn, {target})` · `LDSMotion.flip` | — (호출) |
 | 03 | 뒤를 어둡게 | `.lds-scrim` · `.lds-bd` · `--lds-scrim` · `LDSMotion.scrim(on)` | LdsControls 시트·다이얼로그의 `.lds-bd` |
 | 04 | 흔들어 알리기 | `.lds-shake` · `LDSMotion.shake(el, {invalid})` | `invalid` 이벤트 자동 |

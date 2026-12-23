@@ -94,6 +94,14 @@ class TestLdsMotionContract(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", js)
         self.assertIn("invalid", js)
 
+    def test_burst_shape_matches_button_icon(self):
+        js = read("sdk/lds-motion.js")
+        self.assertIn("data-lds-burst-shape", js)
+        self.assertIn("STAR_D", js)
+        self.assertIn(".lds-heart-burst--star", read("sdk/lds-common.css"))
+        self.assertIn("--lds-star:", read("sdk/lds-tokens.css"))
+        self.assertIn("터지는 모양은 버튼 아이콘과 같아야 한다", read("docs/DESIGN_SYSTEM.md"))
+
     def test_auth_loader_autoloads_motion_sdk_with_new_version(self):
         auth = read("sdk/lets-auth.js")
         self.assertIn("sdk/lds-common.css", auth)
