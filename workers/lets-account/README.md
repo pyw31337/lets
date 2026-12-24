@@ -50,3 +50,17 @@ npx wrangler secret put AUTH_SECRET
 - 데이터베이스 `lets-account` · id `e173e760-1e0a-4b94-8e76-f267e164e94b`
 - 바인딩 이름 `DB` (Pages 프로젝트 deployment_configs.production.d1_databases)
 - 스키마 적용: `schema.sql`을 D1 HTTP API(`/accounts/{acc}/d1/database/{db}/query`)로 실행
+
+## 렛츠뮤직 곡 신고 (2026-12-23)
+
+| 주소 | 누가 | 하는 일 |
+|---|---|---|
+| `POST /music/reports` | 누구나 | 곡 신고. 권리·부적절 신고는 곡을 바로 내린다 |
+| `GET /music/blocks` | 누구나 | 사이트에서 뺄 곡 id(`hidden`·`removed`) |
+| `GET /music/reports` | 허브 관리자 계정 | 신고 목록 |
+| `PATCH /music/blocks` | 허브 관리자 계정 | 다시 공개(`kept`)·내림(`hidden`)·완전히 내림(`removed`), 한 번에 100곡까지 |
+
+- 장난 신고 대비: 한 사람 하루 접수 20건·자동 내림 5곡, 전체 하루 자동 내림 50곡. 넘으면 곡은 그대로 두고 `pending`으로 쌓인다. 관리자가 다시 공개한 곡은 자동으로 다시 내리지 않는다.
+- 관리 화면은 렛츠허브 `music-reports.html` 하나다. 관리자 허브(`lets-admin`)의 `/music/`은 그 화면으로 보낸다.
+- 처음 배포할 때는 `migrations/2026-12-23-music-reports.sql`을 D1에 먼저 실행한다(새 표만 만든다). 새 환경변수는 없다.
+- 시험: `node --test test/music-reports.test.mjs` (Node 22 이상)

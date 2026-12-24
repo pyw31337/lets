@@ -1,0 +1,24 @@
+name: Account Server Tests
+
+on:
+  pull_request:
+    paths: ['workers/lets-account/**', '.github/workflows/account-tests.yml']
+  push:
+    branches: [main]
+    paths: ['workers/lets-account/**', '.github/workflows/account-tests.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 배포본이 원본과 같은지 확인
+        run: cmp workers/lets-account/src/index.js workers/lets-account/pages/_worker.js
+      - name: 곡 신고 시험
+        run: node --test workers/lets-account/test/music-reports.test.mjs

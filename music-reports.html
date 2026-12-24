@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script src="js/hub-gate.js?v=20261219a"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>음악 신고 관리 · 렛츠허브</title>
+<meta name="description" content="렛츠뮤직에 들어온 곡 신고를 확인하고, 내려간 곡을 다시 공개하거나 완전히 내립니다.">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* Let's 허브 — 음악 신고 관리 (pulse.html과 같은 LDS 색·타이포) */
+  :root {
+    --ink:#0b1220; --ink-2:#2c374a; --body:#414c5e; --muted:#5c6879; --faint:#647082;
+    --line:#e9edf3; --line-2:#d9e0ea; --line-3:#c6d0dd;
+    --blue:#1d4ed8; --blue-ink:#163ea8; --blue-soft:#eef3ff;
+    --green:#0a7a54; --green-soft:#e7f6ef; --amber:#b45309; --amber-soft:#fff6e8;
+    --red:#c02626; --red-soft:#fdeeee; --gray-soft:#f4f6f9;
+    --pad:34px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { max-width:100%; overflow-x:hidden; }
+  body {
+    font-family:"Pretendard Variable",-apple-system,BlinkMacSystemFont,sans-serif;
+    background:#fff; color:var(--body); font-size:13.5px; line-height:1.55;
+    padding:26px var(--pad) 70px; max-width:1320px; margin:0 auto;
+    -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+  }
+  a { color:inherit; }
+  button { font:inherit; color:inherit; }
+  .mono { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  .muted { color:var(--muted); }
+  .faint { color:var(--faint); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  h1 { font-size:24px; font-weight:800; color:var(--ink); letter-spacing:-.035em; line-height:1.2; }
+  h2 { font-size:18px; font-weight:800; color:var(--ink); letter-spacing:-.025em; }
+  .page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--line-2); }
+  .page-head .sub { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .page-head .links { display:flex; gap:6px; flex-wrap:wrap; }
+  .page-head .links a, .page-head .links button { font-size:12px; font-weight:600; color:var(--ink-2); text-decoration:none; border:1px solid var(--line-2); border-radius:8px; padding:8px 12px; min-height:36px; display:inline-flex; align-items:center; background:#fff; cursor:pointer; }
+  .page-head .links a:hover, .page-head .links button:hover { border-color:var(--ink-2); color:var(--ink); }
+  .page-head .links button.primary { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .stamp { font-size:12px; color:var(--faint); margin-top:10px; }
+
+
+  .tabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:22px 0 0; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:none; border:1px solid var(--line-2); background:#fff; border-radius:999px; padding:0 14px; height:40px; font-size:13px; font-weight:700; color:var(--ink-2); cursor:pointer; white-space:nowrap; }
+  .tab[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 24px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .item h2 { font-size:16px; overflow-wrap:anywhere; }
+  .by { color:var(--muted); overflow-wrap:anywhere; }
+  .state { font-size:13px; font-weight:800; margin-bottom:3px; color:var(--muted); }
+  .state.pending { color:var(--amber); } .state.hidden { color:var(--red); } .state.kept { color:var(--green); }
+  .rep { margin-top:10px; padding-left:12px; border-left:2px solid var(--line-2); overflow-wrap:anywhere; }
+  .rep b { color:var(--ink); } .rep time { color:var(--faint); font-size:12px; display:block; }
+  .rep a, .by a { color:var(--blue); font-weight:600; }
+  audio { width:min(100%,420px); height:40px; margin-top:12px; display:block; }
+  .acts { display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap; }
+  .b { height:40px; padding:0 16px; border:1px solid var(--line-3); border-radius:8px; background:#fff; color:var(--ink-2); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .b.ink { background:var(--ink); border-color:var(--ink); color:#fff; } .b.red { color:var(--red); border-color:var(--red); }
+  .b:disabled { opacity:.5; cursor:default; }
+  .empty { padding:48px 0; color:var(--muted); }
+  .find { margin-top:36px; padding-top:20px; border-top:1px solid var(--line-2); }
+  .find form { display:flex; gap:8px; margin-top:12px; max-width:560px; }
+  .find input { flex:1; min-width:0; height:40px; border:1px solid var(--line-3); border-radius:8px; padding:0 12px; font:inherit; font-size:16px; }
+  dialog { width:min(420px,calc(100vw - 28px)); margin:auto; border:0; border-radius:14px; padding:22px; color:var(--body); }
+  dialog::backdrop { background:rgba(11,18,32,.45); }
+  dialog p { margin:8px 0 18px; } dialog .acts { justify-content:flex-end; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  @media (max-width:640px) { :root { --pad:16px; } body { padding-top:18px; } .item { grid-template-columns:minmax(0,1fr); } .item .acts .b { flex:1 1 auto; } .page-head .links a, .page-head .links button { min-height:36px; } }
+</style>
+</head>
+<body>
+  <div class="page-head">
+    <div>
+      <h1>음악 신고 관리</h1>
+      <div class="sub">신고가 들어온 렛츠뮤직 곡을 확인하고 다시 공개하거나 완전히 내립니다.</div>
+    </div>
+    <div class="links">
+      <a href="index.html">← 허브</a>
+      <a href="https://pyw31337.github.io/music/" target="_blank" rel="noopener">렛츠뮤직</a>
+      <button type="button" class="primary" id="btnReload">새로고침</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="상태로 거르기"></div>
+  <div id="list" aria-live="polite"><p class="empty">불러오는 중…</p></div>
+  <section class="find">
+    <h2>신고 없이 직접 내리기</h2>
+    <form id="findForm"><input id="q" type="search" aria-label="곡, 아티스트, 앨범 검색" placeholder="곡, 아티스트, 앨범"><button class="b ink">검색</button></form>
+    <div id="found"></div>
+  </section>
+  <dialog id="ask" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP"></p><div class="acts"><button type="button" class="b" id="askNo">취소</button><button type="button" class="b red" id="askOk"></button></div></dialog>
+<script>
+(function () {
+  "use strict";
+  var API = "https://lets-account.pages.dev", MUSIC = "https://pyw31337.github.io/music/";
+  var REASON = { owner: "권리자 신고", rights: "무단 게시 의심", content: "부적절한 내용", info: "정보 오류·재생 불가" };
+  var STATE = { pending: "확인 필요 · 공개 중", hidden: "신고로 내려감", kept: "다시 공개함", removed: "완전히 내림" };
+  var TABS = [["open", "처리할 곡"], ["kept", "다시 공개함"], ["removed", "완전히 내림"]];
+  var items = [], tab = "open", cat = null, catRun = null, found = [];
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  function when(v) {
+    var d = new Date(Date.parse(v) + 9 * 36e5), p = function (n) { return String(n).padStart(2, "0"); };
+    return isNaN(d) ? "" : d.getUTCFullYear() + "." + p(d.getUTCMonth() + 1) + "." + p(d.getUTCDate()) + " (" + "일월화수목금토"[d.getUTCDay()] + ") " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
+  }
+  function call(path, method, body) {
+    var tok = null; try { tok = JSON.parse(localStorage.getItem("lets.auth.token.v1")); } catch (e) { /* 없음 */ }
+    return fetch(API + path, { method: method || "GET", cache: "no-store", headers: { Authorization: "Bearer " + tok, "content-type": "application/json" }, body: body && JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok) return j;
+        throw new Error(r.status === 404 ? "신고 서버가 아직 배포되지 않았습니다." : (j.error && j.error.message) || "서버 오류 " + r.status);
+      }); });
+  }
+  /* 곡 제목은 신고자가 보낸 값이 아니라 실제 카탈로그에서 찾는다 */
+  function catalog() {
+    return catRun || (catRun = fetch(MUSIC + "data/playable_catalog.json.gz").then(function (r) {
+      if (!r.ok) throw new Error("곡 목록을 받지 못했습니다.");
+      return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();
+    }).then(function (d) { cat = new Map(d.tracks.map(function (t) { return [t.id, t]; })); }).catch(function (e) { catRun = null; throw e; }));
+  }
+  var isOpen = function (x) { return x.status === "pending" || x.status === "hidden"; };
+  var inTab = function (x, k) { return k === "open" ? isOpen(x) : x.status === k; };
+  function btn(id, status, label, cls) { return '<button type="button" class="b ' + cls + '" data-id="' + esc(id) + '" data-to="' + status + '">' + label + "</button>"; }
+  function row(x) {
+    var t = cat && cat.get(x.track_id);
+    var name = t ? t.titleKo || t.title : x.title || x.track_id, by = t ? [t.artist, t.album].filter(Boolean).join(" · ") : x.artist;
+    return '<article class="item"><div><p class="state ' + x.status + '">' + STATE[x.status] + '</p><h2>' + esc(name) + '</h2><p class="by">' + esc(by)
+      + (t ? " · " + esc(t.lic) + ' · <a href="' + esc(/^https:/.test(t.page) ? t.page : "#") + '" target="_blank" rel="noopener">출처 보기</a>' : cat ? " · 지금 곡 목록에 없는 곡" : "") + "</p>"
+      + x.reports.map(function (r) { return '<div class="rep"><b>' + esc(REASON[r.reason] || r.reason) + "</b>" + (r.detail ? "<p>" + esc(r.detail) + "</p>" : "") + (r.contact ? '<p>답변 받을 곳 ' + esc(r.contact) + "</p>" : "") + "<time>" + when(r.created_at) + "</time></div>"; }).join("")
+      + (t && t.stream ? '<audio controls preload="none" src="' + esc(t.stream) + '"></audio>' : "") + '</div><div class="acts">'
+      + (x.status === "kept" ? "" : btn(x.track_id, "kept", x.status === "pending" ? "그대로 공개" : "다시 공개", "ink"))
+      + (x.status === "removed" ? "" : btn(x.track_id, "removed", "완전히 내리기", "red")) + "</div></article>";
+  }
+  function draw() {
+    $("#tabs").innerHTML = TABS.map(function (t) { return '<button type="button" class="tab" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + " " + items.filter(function (x) { return inTab(x, t[0]); }).length + "</button>"; }).join("");
+    var l = items.filter(function (x) { return inTab(x, tab); });
+    $("#list").innerHTML = l.length ? l.map(row).join("") : '<p class="empty">' + (tab === "open" ? "처리할 신고가 없습니다." : "아직 없습니다.") + "</p>";
+  }
+  function load() {
+    return call("/music/reports").then(function (j) {
+      items = j.items; draw();
+      if (items.length && !cat) catalog().then(draw, function () { /* 제목은 신고 내용으로 보여 준다 */ });
+    }).catch(function (e) { $("#tabs").innerHTML = ""; $("#list").innerHTML = '<p class="empty" role="alert">' + esc(e.message) + "</p>"; });
+  }
+  function ask(title, text, ok, run) {
+    $("#askT").textContent = title; $("#askP").textContent = text; $("#askOk").textContent = ok;
+    $("#askOk").onclick = function () { $("#ask").close(); run(); }; $("#ask").showModal();
+  }
+  function decide(ids, status, b) {
+    if (b) b.disabled = true;
+    var tracks = ids.map(function (id) { var t = (cat && cat.get(id)) || {}; return { id: id, title: t.titleKo || t.title, artist: t.artist }; }), run = Promise.resolve();
+    for (var i = 0; i < tracks.length; i += 100) (function (part) { run = run.then(function () { return call("/music/blocks", "PATCH", { status: status, tracks: part }); }); })(tracks.slice(i, i + 100));
+    return run.then(load).catch(function (e) { if (b) b.disabled = false; ask("처리하지 못했습니다", e.message, "다시 시도", function () { decide(ids, status, b); }); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.tab) { tab = b.dataset.tab; draw(); }
+    else if (b.dataset.to === "kept") decide([b.dataset.id], "kept", b);
+    else if (b.dataset.to === "removed") ask("완전히 내릴까요?", "다음 수집 때 곡 목록에서도 지웁니다. 그 뒤에는 다시 공개해도 곡이 자동으로 돌아오지 않을 수 있습니다.", "완전히 내리기", function () { decide([b.dataset.id], "removed", b); });
+    else if (b.dataset.album) {
+      var g = found[+b.dataset.album];
+      ask(g.ids.length + "곡을 완전히 내릴까요?", g.name + "에 실린 곡을 모두 내리고, 다음 수집 때 곡 목록에서도 지웁니다.", "완전히 내리기", function () { decide(g.ids, "removed", b).then(find); });
+    }
+  });
+  function find() {
+    var q = $("#q").value.trim().toLowerCase(); if (!q) return;
+    $("#found").innerHTML = '<p class="empty">찾는 중…</p>';
+    return catalog().then(function () {
+      var by = new Map(), down = new Set(items.filter(function (x) { return x.status === "removed"; }).map(function (x) { return x.track_id; }));
+      cat.forEach(function (t) {
+        if (down.has(t.id) || [t.title, t.titleKo, t.artist, t.album].join(" ").toLowerCase().indexOf(q) < 0) return;
+        var k = t.album ? t.page : t.id, g = by.get(k) || { name: t.album || t.titleKo || t.title, artist: t.artist, lic: t.lic, page: t.page, ids: [] };
+        g.ids.push(t.id); by.set(k, g);
+      });
+      found = Array.from(by.values());
+      $("#found").innerHTML = found.slice(0, 30).map(function (g, i) { return '<article class="item"><div><h2>' + esc(g.name) + '</h2><p class="by">' + esc(g.artist) + " · " + g.ids.length + "곡 · " + esc(g.lic) + ' · <a href="' + esc(/^https:/.test(g.page) ? g.page : "#") + '" target="_blank" rel="noopener">출처 보기</a></p></div><div class="acts"><button type="button" class="b red" data-album="' + i + '">' + (g.ids.length > 1 ? "모두 내리기" : "내리기") + "</button></div></article>"; }).join("")
+        + (found.length > 30 ? '<p class="empty">' + found.length + "건 가운데 30건만 보입니다. 검색어를 더 자세히 적어 주세요.</p>" : "") || '<p class="empty">찾는 곡이 없습니다.</p>';
+    }).catch(function (e) { $("#found").innerHTML = '<p class="empty" role="alert">' + esc(e.message) + "</p>"; });
+  }
+  $("#findForm").addEventListener("submit", function (e) { e.preventDefault(); find(); });
+  $("#askNo").onclick = function () { $("#ask").close(); };
+  $("#btnReload").onclick = load;
+  load();
+})();
+</script>
+</body>
+</html>
