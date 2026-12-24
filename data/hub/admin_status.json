@@ -1,6 +1,6 @@
 {
  "schema": "lets_hub_admin_status_v1",
- "generated_at": "2026-12-23T21:37:37+00:00",
+ "generated_at": "2026-12-24T01:56:42+00:00",
  "services": [
   {
    "id": "people",
@@ -11,8 +11,8 @@
    "ok": true,
    "error": null,
    "schema": "people_admin_status_v1",
-   "generated_at": "2026-12-23T19:41:29+00:00",
-   "age_hours": 1.9,
+   "generated_at": "2026-12-24T00:30:16+00:00",
+   "age_hours": 1.4,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -20,7 +20,7 @@
    "kpis": [
     {
      "label": "공개 프로필",
-     "value": 65388,
+     "value": 65391,
      "unit": null
     },
     {
@@ -70,7 +70,7 @@
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-24T00:55:23.702559+09:00",
+    "last_success_at": "2026-12-24T09:18:53.054690+09:00",
     "stages": {
      "collect": "success",
      "analyze": "observed",
@@ -78,7 +78,7 @@
      "publish": "artifact_built"
     }
    },
-   "storage_bytes": 327979856
+   "storage_bytes": 328696034
   },
   {
    "id": "asset",
@@ -89,7 +89,7 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T20:48:27+00:00",
+   "generated_at": "2026-12-24T01:11:11+00:00",
    "age_hours": 0.8,
    "level": "ok",
    "high": 0,
@@ -151,7 +151,7 @@
      "macro": "success"
     }
    },
-   "storage_bytes": 266314972
+   "storage_bytes": 267358754
   },
   {
    "id": "law",
@@ -162,8 +162,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T13:46:45+00:00",
-   "age_hours": 7.8,
+   "generated_at": "2026-12-23T22:55:47+00:00",
+   "age_hours": 3.0,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -211,7 +211,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 470440253
+   "storage_bytes": 470440264
   },
   {
    "id": "insu",
@@ -222,8 +222,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T13:44:57+00:00",
-   "age_hours": 7.9,
+   "generated_at": "2026-12-23T22:55:07+00:00",
+   "age_hours": 3.0,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -231,7 +231,7 @@
    "kpis": [
     {
      "label": "보험 문서",
-     "value": 9354,
+     "value": 9481,
      "unit": "건"
     },
     {
@@ -258,7 +258,7 @@
    },
    "issues": [],
    "pipeline": {
-    "last_success_at": "2026-12-22T22:44:45.415915+00:00",
+    "last_success_at": "2026-12-23T22:32:08.736754+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -266,7 +266,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 344929616
+   "storage_bytes": 345641247
   },
   {
    "id": "art",
@@ -277,11 +277,11 @@
    "ok": true,
    "error": null,
    "schema": "lets_art_admin_status_v1",
-   "generated_at": "2026-12-23T17:47:28+00:00",
-   "age_hours": 3.8,
-   "level": "notice",
-   "high": 0,
-   "medium": 4,
+   "generated_at": "2026-12-24T01:47:14+00:00",
+   "age_hours": 0.2,
+   "level": "attention",
+   "high": 1,
+   "medium": 3,
    "low": 2,
    "kpis": [],
    "datasets": {
@@ -292,10 +292,10 @@
    },
    "issues": [
     {
-     "severity": "medium",
+     "severity": "high",
      "key": "source-met",
-     "title": "MET 수집 차단(403) — 자동 재시도 대기",
-     "detail": "메트로폴리탄 API 가 GitHub Actions 러너의 요청을 403 으로 막고 있습니다(같은 주소가 한국 IP·이 세션에서는 200). 수집은 묶음별 커서를 남겨 이어지지만, 밀린 대기열(DLQ)은 러너에서 계속 막히므로 맥 노드(한국 IP)에서 재수집해야 비워집니다. 수집기 간격·재시도는 그대로 두었습니다."
+     "title": "MET 수집 실패",
+     "detail": "요청 실패 3회"
     },
     {
      "severity": "medium",
@@ -307,13 +307,13 @@
      "severity": "medium",
      "key": "docent-gap",
      "title": "한국어 해설이 없는 작품",
-     "detail": "해설 보유율 18.2% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
+     "detail": "해설 보유율 18.1% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다."
     },
     {
      "severity": "medium",
      "key": "pages-size",
      "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-     "detail": "1106MB"
+     "detail": "1110MB"
     },
     {
      "severity": "low",
@@ -325,7 +325,7 @@
      "severity": "low",
      "key": "voice-gap",
      "title": "녹음된 음성 도슨트가 적음",
-     "detail": "149점 / 94888점"
+     "detail": "154점 / 95039점"
     }
    ],
    "pipeline": {
@@ -337,7 +337,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 1105745103
+   "storage_bytes": 1110232259
   },
   {
    "id": "news",
@@ -357,8 +357,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T17:42:54+00:00",
-   "age_hours": 3.9,
+   "generated_at": "2026-12-24T00:01:01+00:00",
+   "age_hours": 1.9,
    "level": "attn",
    "high": 1,
    "medium": 0,
@@ -401,7 +401,7 @@
      "severity": "high",
      "key": "stale-kamis",
      "title": "KAMIS 소매가 기준표 갱신이 늦어요",
-     "detail": "마지막 커밋 497시간 전 (기대 주기 36시간)"
+     "detail": "마지막 커밋 503시간 전 (기대 주기 36시간)"
     }
    ],
    "pipeline": {
@@ -426,7 +426,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-20T02:33:39+00:00",
-   "age_hours": 91.1,
+   "age_hours": 95.4,
    "level": "attn",
    "high": 1,
    "medium": 1,
@@ -493,8 +493,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T13:45:22+00:00",
-   "age_hours": 7.9,
+   "generated_at": "2026-12-23T22:54:51+00:00",
+   "age_hours": 3.0,
    "level": "ok",
    "high": 0,
    "medium": 0,
@@ -537,7 +537,7 @@
      "publish": "success"
     }
    },
-   "storage_bytes": 117087904
+   "storage_bytes": 122288322
   },
   {
    "id": "pick",
@@ -548,8 +548,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T13:54:11+00:00",
-   "age_hours": 7.7,
+   "generated_at": "2026-12-23T23:01:47+00:00",
+   "age_hours": 2.9,
    "level": "attn",
    "high": 0,
    "medium": 1,
@@ -582,7 +582,7 @@
      "severity": "medium",
      "key": "obs-stale",
      "title": "관측 원장이 36시간 넘게 갱신되지 않았어요",
-     "detail": "마지막 관측 493시간 전"
+     "detail": "마지막 관측 502시간 전"
     }
    ],
    "pipeline": {
@@ -606,7 +606,7 @@
    "error": null,
    "schema": "lets_service_admin_status_v1",
    "generated_at": "2026-12-22T23:07:18+00:00",
-   "age_hours": 22.5,
+   "age_hours": 26.8,
    "level": "attn",
    "high": 0,
    "medium": 4,
@@ -711,8 +711,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-23T06:03:09+00:00",
-   "age_hours": 15.6,
+   "generated_at": "2026-12-23T19:00:42+00:00",
+   "age_hours": 6.9,
    "level": "attn",
    "high": 2,
    "medium": 1,
@@ -720,22 +720,22 @@
    "kpis": [
     {
      "label": "카탈로그 카메라",
-     "value": 20981,
+     "value": 20985,
      "unit": "대"
     },
     {
      "label": "최근 앱 내 재생 확인",
-     "value": 15361,
+     "value": 14785,
      "unit": "대"
     },
     {
      "label": "카나리 검사",
-     "value": 65,
+     "value": 66,
      "unit": "대"
     },
     {
      "label": "카나리 실패",
-     "value": 25,
+     "value": 27,
      "unit": "대"
     },
     {
@@ -761,29 +761,29 @@
      "severity": "high",
      "key": "bad-url",
      "title": "재생주소가 비었거나 형식이 잘못된 카메라",
-     "detail": "1031건 — 재생할 수 없는 목록이에요."
+     "detail": "1036건 — 재생할 수 없는 목록이에요."
     },
     {
      "severity": "low",
      "key": "placeholder-url",
      "title": "주소에 빈 값(null·%25)이 섞인 카메라",
-     "detail": "1371건 — 원천 데이터의 인코딩 오류로 보여요."
+     "detail": "1398건 — 원천 데이터의 인코딩 오류로 보여요."
     },
     {
      "severity": "high",
      "key": "canary",
      "title": "핵심 카나리 재생이 실패하고 있어요",
-     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 65대 중 실패 25대"
+     "detail": "카나리 상태 SERVICE_IMPACT(danger) · 검사 66대 중 실패 27대"
     },
     {
      "severity": "medium",
      "key": "region-fail",
      "title": "절반 이상 실패한 지역이 있어요",
-     "detail": "daejeon 100%, dokdo 100%, jindo 60%, jeju 50%"
+     "detail": "daejeon 100%, dokdo 100%, jeju 83%"
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-23T06:03:08.493477+00:00",
+    "last_success_at": "2026-12-23T19:00:42.471639+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -802,8 +802,8 @@
    "ok": true,
    "error": null,
    "schema": "lets_service_admin_status_v1",
-   "generated_at": "2026-12-22T23:20:15+00:00",
-   "age_hours": 22.3,
+   "generated_at": "2026-12-23T23:16:11+00:00",
+   "age_hours": 2.7,
    "level": "attn",
    "high": 0,
    "medium": 2,
@@ -811,17 +811,17 @@
    "kpis": [
     {
      "label": "달력 일정",
-     "value": 7115,
+     "value": 6967,
      "unit": "건"
     },
     {
      "label": "앞으로 열리는 일정",
-     "value": 3694,
+     "value": 3704,
      "unit": "건"
     },
     {
      "label": "7일 내 종료",
-     "value": 1008,
+     "value": 1339,
      "unit": "건"
     },
     {
@@ -831,7 +831,7 @@
     },
     {
      "label": "종료 지난 일정",
-     "value": 3406,
+     "value": 3242,
      "unit": "건"
     },
     {
@@ -851,25 +851,25 @@
      "severity": "low",
      "key": "expired-culture-performances.json",
      "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "3391건 / 앞으로 열리는 3087건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "3229건 / 앞으로 열리는 3100건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "low",
      "key": "expired-culture-festivals.json",
      "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "12건 / 앞으로 열리는 37건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "9건 / 앞으로 열리는 41건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "low",
      "key": "expired-culture-movies.json",
      "title": "영화: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-     "detail": "3건 / 앞으로 열리는 66건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
+     "detail": "4건 / 앞으로 열리는 65건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다."
     },
     {
      "severity": "medium",
      "key": "coords-culture-movies.json",
      "title": "영화: 좌표 없는 항목이 30%를 넘어요",
-     "detail": "52/72"
+     "detail": "53/73"
     },
     {
      "severity": "medium",
@@ -881,11 +881,11 @@
      "severity": "low",
      "key": "owner-gap",
      "title": "원본(컬처플로우) 전체 건수와 달력에 싣는 건수가 달라요",
-     "detail": "원본 7831건 → 달력 7115건(차이 716) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다."
+     "detail": "원본 8048건 → 달력 6967건(차이 1081) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다."
     }
    ],
    "pipeline": {
-    "last_success_at": "2026-12-22T23:20:14.868036+00:00",
+    "last_success_at": "2026-12-23T23:16:10.991190+00:00",
     "stages": {
      "collect": "success",
      "analyze": "success",
@@ -910,6 +910,6 @@
   "with_status": 12,
   "without_status": 3,
   "attention": 8,
-  "high": 4
+  "high": 5
  }
 }
