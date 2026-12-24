@@ -102,7 +102,7 @@
     ];
     var ORIGIN = "https://pyw31337.github.io/";
     gate.innerHTML = '<header class="g-head">'
-      + '<a class="g-brand" href="' + ORIGIN + 'lets/"><img src="' + ORIGIN + 'lets/favicon-64.png" alt="" width="22" height="22" decoding="async"><span>렛츠허브</span></a>'
+      + '<a class="g-brand" href="' + ORIGIN + 'lets/"><img src="' + ORIGIN + 'lets/favicon-64.png" alt="" width="22" height="22" decoding="async"><span>Let\'s Hub</span></a>'
       + '<nav class="g-nav" aria-label="공개 메뉴"><a href="' + ORIGIN + 'lets/machines.html">기기 작업</a><a href="' + ORIGIN + 'lets/me.html">마이페이지</a></nav>'
       + '</header>'
       + '<div class="g-main"><section class="card" aria-labelledby="lhTitle"><p class="eyebrow">Let\'s 마스터 허브</p>'
