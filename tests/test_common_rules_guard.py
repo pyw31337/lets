@@ -6,7 +6,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHECKER = ROOT / "sdk" / "check-design.mjs"
 HEAD = ('<link rel="stylesheet" href="lds-tokens.css">' '<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js"></script>')
-          '<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js"></script>'
 
 
 def page(body, title="서비스"):
