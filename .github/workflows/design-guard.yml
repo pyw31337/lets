@@ -19,9 +19,9 @@ on:
       - 'sdk/lds-base.css'
       - 'sdk/lds-common.css'
       - 'sdk/lets-auth.js'
-      - 'scripts/check_lds_common_contract.py'
+      - 'scripts/check_*.py'
       - 'tests/test_design_guard.py'
-      - 'tests/test_lds_common_contract.py'
+      - 'tests/test_*.py'
 
 permissions:
   contents: read
@@ -41,3 +41,9 @@ jobs:
         run: python -m unittest tests.test_lets_common tests.test_lds_common_contract tests.test_design_guard -v
       - name: 디자인 가드 검사 (enforced)
         run: node sdk/check-design.mjs . --self --strict
+      - name: 공통 규칙 가드 매니페스트 일치 검사
+        run: python3 scripts/check_guard_manifest.py
+      - name: 공통 규칙 가드 테스트
+        run: python3 -m unittest tests.test_common_rules_guard -v
+
+

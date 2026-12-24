@@ -18,7 +18,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join, relative, resolve, sep } from 'node:path';
 
 const root = process.argv.slice(2).find((arg) => !arg.startsWith('--')) ?? '.';
-const strict = !process.argv.includes('--warn');
+const strict = !process.argv.includes('--warn'); const strictCommon = process.argv.includes('--strict-common'); const RULE_SEVERITY = { 'hub-link': 'block', 'letsview-login': 'block', 'exclude-config': 'block', 'min-font': 'legacy', 'container': 'legacy', 'token-link': 'legacy', 'undefined-var': 'legacy', 'common-sdk-missing': 'warn', 'native-dialog': 'warn', 'native-date-input': 'warn', 'native-control': 'warn', 'hscroll': 'warn', 'capsule-box': 'warn', 'mypage-order': 'warn', 'chart-tooltip': 'warn', 'undo-toast': 'warn' }; const severityOf = (rule) => RULE_SEVERITY[rule] ?? 'legacy'; const isBlocking = (issue) => { const sev = severityOf(issue.rule); if (sev === 'block') return true; if (sev === 'warn') return strictCommon; return strict; };
 const self = process.argv.includes('--self');
 const rootName = basename(resolve(root));
 const SKIP = new Set(['node_modules', '.git', '.github', 'dist', 'build', '.next', 'data', 'assets/data']);
@@ -224,7 +224,7 @@ function check(file) {
   }
 }
 
-walk(root);
+walk(root); checkCommonRules();
 if (self) {
   // lets 자체 검사에서는 링크 문구가 아니라 토큰 파일 실재를 본다.
   const tokenFiles = [join(root, 'sdk', 'lds-tokens.css')];
@@ -247,10 +247,85 @@ for (const i of issues) (byRule[i.rule] ??= []).push(i);
 for (const [rule, list] of Object.entries(byRule)) {
   console.log(`\n[${rule}] ${list.length}건`);
   for (const i of list.slice(0, 20))
-    console.log(`  ${strict ? '::error' : '::warning'} file=${i.file}::${i.msg}`);
+    console.log(`  ${isBlocking(i) ? '::error' : '::warning'} file=${i.file}::[${severityOf(i.rule)}] ${i.msg}`);
   if (list.length > 20) console.log(`  ... 외 ${list.length - 20}건`);
 }
 if (exclusions.length)
   console.log(`\n제외 선언 ${exclusions.length}건 적용: ${exclusions.join(', ')}`);
 console.log(`\n총 ${issues.length}건 (${strict ? 'strict' : 'warning'} 모드)`);
-process.exit(strict && issues.length ? 1 : 0);
+const blocking = issues.filter(isBlocking); console.log(`차단 ${blocking.length}건 · 경고 ${issues.length - blocking.length}건 (block 규칙은 --warn에서도 차단, warn 규칙은 --strict-common에서 차단)`); process.exit(blocking.length ? 1 : 0);
+// §29·§30 공통 규칙 전파 검사 (2026-12-24). 함수 선언은 호이스팅되어 위 walk 직후 호출된다.
+// 신규 규칙은 warn으로 시작해 기존 위반을 CI 로그에 드러내고, 0건이 된 서비스는
+// --strict-common으로 승격한다. 하드 규칙(허브 링크·렛츠뷰 로그인)은 block이다.
+// 예외: 같은 줄/앞줄에 `design-guard: allow <rule>: 사유` 주석 (1건당 1건).
+function checkCommonRules() {
+  const files = [];
+  const collect = (dir) => {
+    let entries;
+    try { entries = readdirSync(dir); } catch { return; }
+    for (const name of entries) {
+      if (SKIP.has(name)) continue;
+      const full = join(dir, name);
+      const rel = relative(root, full).split(sep).join('/');
+      if (SKIP.has(rel) || isExcluded(rel)) continue;
+      let st;
+      try { st = statSync(full); } catch { continue; }
+      if (st.isDirectory()) collect(full);
+      else if (EXTS.has(extname(name))) files.push({ full, rel });
+    }
+  };
+  collect(root);
+  const allowed = (src, rule, index) => {
+    const line = src.slice(0, index).split('\n').length - 1;
+    const lines = src.split('\n');
+    const re = new RegExp('design-guard:\\s*allow\\s+' + rule + ':\\s*\\S');
+    return re.test(lines[line] || '') || re.test(lines[line - 1] || '');
+  };
+  const scan = (rel, src, rule, re, msg) => {
+    for (const m of src.matchAll(re)) {
+      if (!allowed(src, rule, m.index)) add(rel, rule, `${msg}: ${m[0].slice(0, 80)}`);
+    }
+  };
+  for (const { full, rel } of files) {
+    let s;
+    try { s = readFileSync(full, 'utf8'); } catch { continue; }
+    const ext = extname(rel);
+    const top = rel.split('/')[0];
+    const shared = SHARED_DIRS.has(top);
+    // 렛츠뷰(cctv)는 로그인 없이 쓰는 도구형 서비스 — 계정 바/로그인 노출 금지 (block)
+    const isLetsview = rootName === 'cctv' || /data-lets-app=["']cctv["']/.test(s) || /<title>[^<]*렛츠뷰/.test(s);
+    if (isLetsview && ext === '.html') {
+      if (/lets-auth\.js/.test(s) && !/data-lets-noaccount/.test(s))
+        add(rel, 'letsview-login', '렛츠뷰는 로그인 금지: lets-auth.js를 쓰면 data-lets-noaccount 필수');
+      scan(rel, s, 'letsview-login', /data-lets-login|class=["'][^"']*login-btn/g, '렛츠뷰 로그인 UI 금지');
+    }
+    if (shared) continue; // 공통 SDK 자체 구현은 서비스 화면 규칙 대상이 아니다
+    // 진입 HTML마다 공통 SDK 전파 확인 (저장소에 토큰 링크 1개로 통과하던 빈틈)
+    if (ext === '.html' && /<\/html>|<body[\s>]/.test(s)) {
+      const hasCommon = /lets-auth\.js|lds-base\.css|lds-common\.css/.test(s);
+      if (!hasCommon)
+        add(rel, 'common-sdk-missing', '진입 HTML에 공통 SDK(lets-auth.js/lds-base.css/lds-common.css) 없음 — §29 규칙 미전파');
+    }
+    if (ext !== '.css') {
+      scan(rel, s, 'native-dialog', /(?<![\w$.])(?:alert|confirm|prompt)\s*\(/g, '시스템 다이얼로그 금지(§30) LdsControls 사용');
+      scan(rel, s, 'native-date-input', /<input[^>]+type=["'](?:date|datetime-local|time|month|week)["']/g, '네이티브 날짜/시간 입력 금지(§30) LdsDate 사용');
+      scan(rel, s, 'native-control', /data-lds-native/g, '네이티브 컨트롤 예외(data-lds-native) 사용 — 커스텀 컨트롤(§29-7) 원칙 위반');
+      if (/chart|graph/i.test(s) && /tooltip/i.test(s) && !/LdsChartTooltip|lds-chart-tooltip/.test(s))
+        add(rel, 'chart-tooltip', '차트 툴팁은 공통 LdsChartTooltip/lds-chart-tooltip 사용(§29-6)');
+      if (/class=["'][^"']*\btoast\b/.test(s) && !/undoToast|LdsUndoToast/.test(s))
+        add(rel, 'undo-toast', '토스트는 공통 undoToast/LdsUndoToast 사용(§29-5)');
+    }
+    if (ext === '.css' || s.includes('<style')) {
+      scan(rel, s, 'hscroll', /overflow-x\s*:\s*(?:auto|scroll)/g, '가로 스크롤 금지(§29-1) §26 끌기 줄만 허용');
+      for (const m of s.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        const sel = m[1]; const body = m[2];
+        if (/(?:toast|banner|card|panel|modal|sheet)/i.test(sel) && /border-radius\s*:\s*(?:[5-9]\d|\d{3,})px/.test(body) && !allowed(s, 'capsule-box', m.index))
+          add(rel, 'capsule-box', `여러 줄 박스는 둥근 박스(§29-8) 캡슐 반경 금지: ${sel.trim().slice(0, 60)}`);
+        if (/lauth-slot|data-lets-mypage|mypage/i.test(sel) && /(?:margin-left\s*:\s*0|order\s*:\s*-?\d{1,2}\b)/.test(body) && !allowed(s, 'mypage-order', m.index))
+          add(rel, 'mypage-order', `마이페이지는 머리말 우측 끝(§29-4) margin-left:auto·order:999 덮어쓰기 금지: ${sel.trim().slice(0, 60)}`);
+        if (/(?:select|checkbox|radio)/i.test(sel) && /appearance\s*:\s*auto/.test(body) && !allowed(s, 'native-control', m.index))
+          add(rel, 'native-control', `커스텀 컨트롤(§29-7) appearance:auto 금지: ${sel.trim().slice(0, 60)}`);
+      }
+    }
+  }
+}
