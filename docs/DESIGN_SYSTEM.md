@@ -592,11 +592,12 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 | 간격 | 워드마크와 **8px** |
 | 정렬 | 오브제 왼쪽 끝 = 본문 왼쪽 끝(수직 레일 §13.1). `.brand` 는 `inline-flex; align-items:center` |
 | 금지 | 검정/회색 사각형·원형 판 배경, 이모지 대체, 글자만 있는 로고 |
+| 서비스명 | **영어로 쓴다**(`Let's Insu`). 한글 서비스명은 머리글 로고에 쓰지 않는다. 좁아도 한 줄(`white-space: nowrap`) |
 
 ```html
-<a class="brand" href="./" aria-label="렛츠인슈 홈">
+<a class="brand" href="./" aria-label="Let's Insu 홈">
   <img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">
-  <span class="brand__word">렛츠인슈</span>
+  <span class="brand__word">Let's Insu</span>
 </a>
 ```
 
@@ -607,6 +608,27 @@ Math.abs(logo.getBoundingClientRect().left - title.getBoundingClientRect().left)
 
 * 이미지에는 장식이므로 `alt=""`(이름은 링크의 `aria-label`·워드마크가 담당)를 준다.
 * 파비콘 오브제는 색이 있는 3D 오브제다. 흑백으로 바꾸지 않는다 — 서비스의 유일한 색 표식이다.
+
+### 16.1 머리글 왼쪽 서비스명은 영어 (2026-12-24 사용자 지시 · 전 서비스 공통)
+
+> "모든 서비스 전부 상단헤더 좌측에 서비스명은 영어로 표기해줘." — 박영우
+
+| 서비스 | 표기 | 서비스 | 표기 |
+|---|---|---|---|
+| 허브 | Let's Hub | 캘린더 | Let's Calendar |
+| 뉴스 | Let's News | 뷰(cctv) | Let's View |
+| 피플 | Let's People | 캠핑 | Let's Camp |
+| 인슈 | Let's Insu | 미트 | Let's Meat |
+| 로 | Let's Law | 픽 | Let's Pick |
+| 에셋 | Let's Asset | 헤어 | Let's Hair |
+| 뮤직 | Let's Music | 카트 | Let's Cart |
+| 아트 | Let's Art | 메트로 | Let's Metro |
+| 컬처 | Culture Flow | 라임리 | Limery |
+
+* 적용 범위는 **머리글 왼쪽 로고 글자와 그 `aria-label`** 이다(404·하위 화면·공용 마이페이지 포함).
+  문서 제목·메타·본문·바닥글은 검색과 읽기를 위해 한글 이름을 그대로 쓴다.
+* `Let's` 와 뒤 낱말 사이는 띄운다. `Lets`·`LET'S`·`Let’s`(굽은 따옴표)로 섞어 쓰지 않는다.
+* 영어 이름은 한글보다 20~30px 길다. **320px에서 버튼과 겹치거나 두 줄이 되지 않는지** 반드시 확인한다.
 
 ---
 

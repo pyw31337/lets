@@ -31,6 +31,11 @@
   const root = document.documentElement;
   const APP = root.getAttribute('data-lets-app') || A.app || 'lets';
   const NAME = (A.apps && A.apps[APP]) || APP;
+  /* 머리말 왼쪽 서비스명은 영어로 쓴다(LDS §16, 2026-12-24 사용자 지시) */
+  const NAME_EN = ({ lets: "Let's Hub", news: "Let's News", people: "Let's People", insu: "Let's Insu", law: "Let's Law",
+    asset: "Let's Asset", music: "Let's Music", art: "Let's Art", calendar: "Let's Calendar", cctv: "Let's View",
+    culture: 'Culture Flow', camp: "Let's Camp", meat: "Let's Meat", pick: "Let's Pick", hair: "Let's Hair",
+    all: 'Portfolio', cart: "Let's Cart", metro: "Let's Metro" })[APP] || NAME;
   /* 서비스 루트 — me.html 이 놓인 자리에서 만든다(서비스마다 주소가 달라도 그대로 동작) */
   const BASE = (function () {
     const b = root.getAttribute('data-lets-base');
@@ -121,7 +126,7 @@
   /* ---------------------------------------------------------------- 조각 */
   function topBar() {
     return `<header class="mp-top"><div class="mp-topin">
-      <a class="mp-back" href="${esc(BASE)}">${svg('back')}${esc(NAME)}</a>
+      <a class="mp-back" href="${esc(BASE)}">${svg('back')}${esc(NAME_EN)}</a>
       <span class="mp-topname">마이페이지</span>
     </div></header>`;
   }
