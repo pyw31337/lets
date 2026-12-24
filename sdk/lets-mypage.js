@@ -258,9 +258,10 @@
         if (!box) return;
         const names = { google: '구글', naver: '네이버', kakao: '카카오' };
         let linked = [];
-        try { linked = (await A.me()).providers || []; } catch (e) { box.textContent = '확인하지 못했습니다'; return; }
-        box.innerHTML = Object.keys(names).map((p) => linked.includes(p)
-          ? `<span class="mp-lnk on">${names[p]} 연결됨</span>`
+        let canLink = false;
+        try { const me = await A.me(); linked = me.providers || []; canLink = 'provider_emails' in me; } catch (e) { box.textContent = '확인하지 못했습니다'; return; }
+        box.innerHTML = Object.keys(names).map((p) => linked.includes(p) || !canLink      /* 연결 기능이 없는 옛 서버에서는 버튼 대신 상태만 */
+          ? `<span class="mp-lnk ${linked.includes(p) ? 'on' : ''}">${names[p]}${linked.includes(p) ? ' 연결됨' : ' 미연결'}</span>`
           : `<button type="button" class="act mp-lnk" data-mp-link="${p}">${names[p]} 연결하기</button>`).join(' ');
         box.querySelectorAll('[data-mp-link]').forEach((b) => b.addEventListener('click', async () => {
           try { await A.linkProvider(b.dataset.mpLink); } catch (e) { A.toast(e.message || '연결하지 못했습니다'); }
