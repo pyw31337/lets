@@ -210,6 +210,7 @@
       <div class="mp-arow"><span class="lb">이름</span><span class="vl" data-name>${esc(u.name || '—')}</span>
         <button type="button" class="act" data-rename>바꾸기</button></div>
       <div class="mp-arow"><span class="lb">이메일</span><span class="vl">${esc(u.email || '—')}</span></div>
+      <div class="mp-arow"><span class="lb">간편 로그인</span><span class="vl" data-mp-links>확인 중…</span></div>
       <div class="mp-arow"><span class="lb">로그인 기기</span><span class="vl">이 기기에서 로그인되어 있습니다</span>
         <button type="button" class="act" data-revoke>다른 기기 로그아웃</button></div>
       <div class="mp-arow"><span class="lb">로그아웃</span><span class="vl">이 기기에서만 나갑니다</span>
@@ -248,7 +249,24 @@
     });
     const rn = host.querySelector('[data-rename]');
     if (rn) rn.addEventListener('click', () => renameInline());
+    paintLinks();
   }
+
+      /* 연결된 간편 로그인(구글·네이버·카카오). 연결 안 된 것은 눌러서 지금 로그인한 계정에 붙인다. */
+      async function paintLinks() {
+        const box = host.querySelector('[data-mp-links]');
+        if (!box) return;
+        const names = { google: '구글', naver: '네이버', kakao: '카카오' };
+        let linked = [];
+        let canLink = false;
+        try { const me = await A.me(); linked = me.providers || []; canLink = 'provider_emails' in me; } catch (e) { box.textContent = '확인하지 못했습니다'; return; }
+        box.innerHTML = Object.keys(names).map((p) => linked.includes(p) || !canLink      /* 연결 기능이 없는 옛 서버에서는 버튼 대신 상태만 */
+          ? `<span class="mp-lnk ${linked.includes(p) ? 'on' : ''}">${names[p]}${linked.includes(p) ? ' 연결됨' : ' 미연결'}</span>`
+          : `<button type="button" class="act mp-lnk" data-mp-link="${p}">${names[p]} 연결하기</button>`).join(' ');
+        box.querySelectorAll('[data-mp-link]').forEach((b) => b.addEventListener('click', async () => {
+          try { await A.linkProvider(b.dataset.mpLink); } catch (e) { A.toast(e.message || '연결하지 못했습니다'); }
+        }));
+      }
 
       function bindSettings() {
       host.querySelectorAll('[data-mp-seg]').forEach((seg) => {

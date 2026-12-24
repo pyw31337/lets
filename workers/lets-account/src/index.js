@@ -82,13 +82,20 @@ async function route(req, env, url, ctx) {
   mm = p.match(/^\/auth\/(google|naver|kakao)\/callback$/);
   if (mm && m === 'GET') return oauthCallback(env, mm[1], url, req);
 
+  /* 로그인한 계정에 간편 로그인(구글·네이버·카카오) 연결: 토큰을 헤더로 받아 서명된 state 에 담아 돌려 준다. */
+  mm = p.match(/^\/auth\/link\/(google|naver|kakao)$/);
+  if (mm && m === 'POST') {
+    const u = await requireUser(env, req);
+    return oauthStart(env, mm[1], url, u.id);
+  }
+
   /* 이메일 계정 */
   if (p === '/auth/signup' && m === 'POST') return signup(env, await body(req), req);
   if (p === '/auth/login' && m === 'POST') return login(env, await body(req), req);
   if (p === '/auth/logout' && m === 'POST') return logout(env, req);
   if (p === '/auth/me' && m === 'GET') {
     const u = await requireUser(env, req);
-    return json({ user: publicUser(u), settings: await getSettings(env, u.id), providers: await linkedProviders(env, u.id), apps: APPS });
+    return json({ user: publicUser(u), settings: await getSettings(env, u.id), providers: await linkedProviders(env, u.id), provider_emails: await linkedProviderEmails(env, u.id), apps: APPS });
   }
   if (p === '/auth/me' && m === 'PATCH') {
     const u = await requireUser(env, req);
@@ -1373,6 +1380,13 @@ async function linkedProviders(env, userId) {
   const r = await env.DB.prepare('SELECT provider FROM oauth_accounts WHERE user_id=?').bind(userId).all();
   return (r.results || []).map((x) => x.provider);
 }
+/* 연결된 간편 로그인의 이메일(본인에게만 보인다). 비공개 API 같은 다른 서비스가 ‘구글로 확인된 이메일’을 볼 때 쓴다. */
+async function linkedProviderEmails(env, userId) {
+  const r = await env.DB.prepare('SELECT provider, email FROM oauth_accounts WHERE user_id=?').bind(userId).all();
+  const out = {};
+  for (const x of (r.results || [])) if (x.email) out[x.provider] = x.email;
+  return out;
+}
 function baseUrl(env, url) { return (env.PUBLIC_BASE || url.origin).replace(/\/$/, ''); }
 async function hmac(secret, data) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -1400,16 +1414,19 @@ function safeRedirect(v) {
   if (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return u.href;
   return home;
 }
-async function oauthStart(env, name, url) {
+async function oauthStart(env, name, url, linkUserId) {
   const c = PROVIDERS[name];
   if (!(env[c.idEnv] && env[c.secretEnv])) {
     return json({ error: { code: 'provider_disabled', message: `${name} 로그인이 아직 설정되지 않았습니다.` } }, 409);
   }
   const redirect = safeRedirect(url.searchParams.get('redirect'));
-  const state = await makeState(env, { p: name, r: redirect, n: b64url(crate(8)), t: Date.now() });
+  const payload = { p: name, r: redirect, n: b64url(crate(8)), t: Date.now() };
+  if (linkUserId) payload.l = linkUserId;
+  const state = await makeState(env, payload);
   const cb = `${baseUrl(env, url)}/auth/${name}/callback`;
   const q = new URLSearchParams({ client_id: env[c.idEnv], redirect_uri: cb, response_type: 'code', state });
   if (c.scope) q.set('scope', c.scope);
+  if (linkUserId) return json({ url: c.auth + '?' + q.toString() });
   return Response.redirect(c.auth + '?' + q.toString(), 302);
 }
 async function oauthCallback(env, name, url, req) {
@@ -1431,6 +1448,19 @@ async function oauthCallback(env, name, url, req) {
   const uj = await ur.json().catch(() => ({}));
   const prof = profileOf(name, uj);
   if (!prof.id) return oauthDone(safeRedirect(st.r), { error: 'profile' });
+
+  /* 연결 모드: 이미 로그인한 계정에 붙인다. 새 계정·새 세션을 만들지 않고, 다른 계정에 이미 붙은 소셜 계정은 가져오지 않는다. */
+  if (st.l) {
+    if (!(Date.now() - Number(st.t || 0) < 10 * 60 * 1000)) return oauthDone(safeRedirect(st.r), { error: 'expired' });
+    if (name === 'google' && !prof.verified) return oauthDone(safeRedirect(st.r), { error: 'unverified' });
+    const owner = await env.DB.prepare('SELECT user_id FROM oauth_accounts WHERE provider=? AND provider_uid=?').bind(name, prof.id).first();
+    if (owner && owner.user_id !== st.l) return oauthDone(safeRedirect(st.r), { error: 'taken' });
+    const exists = await env.DB.prepare('SELECT id FROM users WHERE id=?').bind(st.l).first();
+    if (!exists) return oauthDone(safeRedirect(st.r), { error: 'state' });
+    await env.DB.prepare('INSERT INTO oauth_accounts (provider,provider_uid,user_id,email,linked_at) VALUES (?,?,?,?,?) ON CONFLICT(provider,provider_uid) DO UPDATE SET email=excluded.email')
+      .bind(name, prof.id, st.l, prof.email || '', now()).run();
+    return oauthDone(safeRedirect(st.r), { linked: name });
+  }
 
   let link = await env.DB.prepare('SELECT user_id FROM oauth_accounts WHERE provider=? AND provider_uid=?').bind(name, prof.id).first();
   let userId = link && link.user_id;

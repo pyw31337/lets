@@ -252,7 +252,11 @@
     const err = q.get('error');
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
     if (token) { setSession(token); store.set('lets.auth.justLoggedIn', 1); }
-    if (err) setTimeout(() => toast(err === 'cancelled' ? '로그인을 취소했습니다' : '간편 로그인에 실패했습니다'), 400);
+    const linked = q.get('linked');
+    const names = { google: '구글', naver: '네이버', kakao: '카카오' };
+    const errText = { cancelled: '로그인을 취소했습니다', taken: '이미 다른 렛츠 계정에 연결된 계정입니다', unverified: '이메일이 확인되지 않은 계정은 연결할 수 없습니다', expired: '시간이 지나 연결이 취소되었습니다. 다시 시도해 주세요' };
+    if (linked) setTimeout(() => { toast((names[linked] || '간편 로그인') + ' 계정을 연결했습니다'); A.providers = null; A.emit('auth', A.user); }, 400);
+    if (err) setTimeout(() => toast(errText[err] || '간편 로그인에 실패했습니다'), 400);
   })();
 
   A.init = async function () {
@@ -307,6 +311,13 @@
   A.deleteAccount = async function (password) {
     await api('/auth/me', { method: 'DELETE', body: { password } });
     clearSession();
+  };
+  A.me = () => api('/auth/me');
+  /* 로그인한 계정에 구글·네이버·카카오를 연결한다. 서버가 돌려준 제공자 로그인 주소로 이동한다. */
+  A.linkProvider = async function (provider) {
+    const j = await api('/auth/link/' + provider + '?redirect=' + encodeURIComponent(location.origin + location.pathname), { method: 'POST', body: {} });
+    if (!j || !j.url) throw new Error('연결을 시작하지 못했습니다');
+    location.href = j.url;
   };
   A.providersInfo = async function () {
     if (A.providers) return A.providers;
@@ -1860,7 +1871,13 @@ A.undoToastMs = UNDO_TOAST_MS;
       if (!box) return;
       const linked = me.providers || [];
       const names = { google: '구글', naver: '네이버', kakao: '카카오' };
-      box.innerHTML = Object.keys(names).map((p) => `<span class="lauth-chip static ${linked.includes(p) ? 'on' : ''}">${names[p]}${linked.includes(p) ? ' 연결됨' : ' 미연결'}</span>`).join('');
+      const canLink = 'provider_emails' in me;      /* 연결 기능이 없는 옛 서버에서는 버튼 대신 상태만 */
+      box.innerHTML = Object.keys(names).map((p) => linked.includes(p) || !canLink
+        ? `<span class="lauth-chip static ${linked.includes(p) ? 'on' : ''}">${names[p]}${linked.includes(p) ? ' 연결됨' : ' 미연결'}</span>`
+        : `<button type="button" class="lauth-chip" data-link="${p}">${names[p]} 연결하기</button>`).join('');
+      box.querySelectorAll('[data-link]').forEach((b) => b.addEventListener('click', async () => {
+        try { await A.linkProvider(b.dataset.link); } catch (ex) { toast(ex.message || '연결하지 못했습니다'); }
+      }));
     }).catch(() => {});
     A.sessions().then((items) => {
       const box = body.querySelector('[data-sessions]');
