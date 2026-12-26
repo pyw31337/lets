@@ -1,110 +1,33 @@
 {
   "schema": "lets_observability_validation_v1",
-  "generated_at": "2026-12-26T01:47:04.569725+00:00",
+  "generated_at": "2026-12-26T08:38:07.950847+00:00",
   "services": [
     {
       "service_id": "news",
       "url": "https://raw.githubusercontent.com/pyw31337/news/data/observability/latest.json",
-      "status": "degraded",
-      "observed_at": "2026-12-26T01:27:30+00:00",
-      "run_id": "51875787535",
-      "counts": {
-        "issues": 10,
-        "sources": 211,
-        "entities": 36,
-        "global_issues": 12,
-        "quality_issues": 10
-      },
-      "collect": "degraded",
-      "quality": "success"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "service_id": "art",
       "url": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-26T01:22:52.442820+00:00",
-      "run_id": "art-20261226T012252Z",
-      "counts": {
-        "records": 95326,
-        "increment": 150,
-        "by_source": {
-          "curated": 32,
-          "wd": 28738,
-          "cma": 4878,
-          "aic": 2611,
-          "met": 15087,
-          "nga": 5432,
-          "eu": 6930,
-          "si": 6930,
-          "emu": 24372,
-          "cm": 316
-        },
-        "images_on_r2": 87836,
-        "with_voice_audio": 177,
-        "with_wikipedia": 949,
-        "with_videos": 10327,
-        "museums": 197,
-        "museums_50plus": 155,
-        "photos": 49465,
-        "by_genre": {
-          "modern": 11103,
-          "painting": 41261,
-          "sculpture": 1687,
-          "print": 5255,
-          "object": 30860,
-          "photo_art": 5160,
-          "photo": 48144,
-          "contemporary": 1321
-        },
-        "themes": 87,
-        "topics": 119
-      },
-      "collect": "success",
-      "quality": "success"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "service_id": "asset",
       "url": "https://raw.githubusercontent.com/pyw31337/asset/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-25T20:24:46.918595+00:00",
-      "run_id": "asset-20261225T202446Z",
-      "counts": {
-        "records": 45738,
-        "increment": 0,
-        "datasets": 11,
-        "disclosures": 500,
-        "listed_companies": 2599,
-        "insider_reports": 871,
-        "rich_people": 300,
-        "apartment_complexes": 34122,
-        "apartment_coords": 7667,
-        "rent_regions": 252,
-        "jeonse_over_100": 67,
-        "lawyers": 1004,
-        "ethics_review": 5496,
-        "stories": 273,
-        "market_cap_krw": 4561665800000000,
-        "insider_net_krw": 6977533282950,
-        "world_bank_rows": 66,
-        "quality_issues": 3,
-        "by_dataset": {
-          "disclosures": 500,
-          "fundamentals": 2599,
-          "insider": 871,
-          "rich": 300,
-          "prime-land": 300,
-          "rent": 252,
-          "apt-info": 34122,
-          "market": null,
-          "trades": null,
-          "lawyers": 1004,
-          "ethics": 5496,
-          "stories": 273,
-          "krx": 21
-        }
-      },
-      "collect": "success",
-      "quality": "attention"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "service_id": "law",
@@ -155,17 +78,17 @@
       "service_id": "cctv",
       "url": "https://raw.githubusercontent.com/pyw31337/cctv/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-25T18:44:03.969641+00:00",
-      "run_id": "cctv-20261225T184403Z",
+      "observed_at": "2026-12-26T05:56:18.784517+00:00",
+      "run_id": "cctv-20261226T055618Z",
       "counts": {
         "records": 21064,
-        "active": 19640,
+        "active": 19643,
         "with_coords": 21064,
         "duplicate_ids": 0,
         "recently_verified_in_app": 14639,
         "verified_retention_rate": 0.695,
         "canary_checked": 66,
-        "canary_failed": 34,
+        "canary_failed": 36,
         "quality_issues": 6
       },
       "collect": "success",
@@ -175,8 +98,8 @@
       "service_id": "meat",
       "url": "https://raw.githubusercontent.com/pyw31337/meat/main/data/observability/latest.json",
       "status": "observed",
-      "observed_at": "2026-12-25T17:29:22.376453+00:00",
-      "run_id": "meat-20261225T172922Z",
+      "observed_at": "2026-12-26T05:30:46.827042+00:00",
+      "run_id": "meat-20261226T053046Z",
       "counts": {
         "records": 1001,
         "unique_records": 1001,
@@ -184,7 +107,7 @@
         "megamart_vs_kamis": 11,
         "kamis_benchmark_rows": 68,
         "kamis_latest_date": "2026-12-02",
-        "kamis_age_days": 24.1,
+        "kamis_age_days": 24.6,
         "increment": 10,
         "increment_date": "2026-12-26"
       },
@@ -194,72 +117,38 @@
     {
       "service_id": "camp",
       "url": "https://raw.githubusercontent.com/pyw31337/camp/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-26T00:34:48.312823+00:00",
-      "run_id": "camp-20261226T003448Z",
-      "counts": {
-        "records": 7840,
-        "facts": 316197,
-        "increment": null,
-        "video_camps": 2882,
-        "video_playable": 23752,
-        "review_camps": 3030,
-        "youtube_facts_videos": 15658,
-        "youtube_transcripts": 1919,
-        "youtube_facts_camps": 753
-      },
-      "collect": "success",
-      "quality": "degraded"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "service_id": "culture",
       "url": "https://raw.githubusercontent.com/pyw31337/culture/main/public/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-24T22:55:21.241113+00:00",
-      "run_id": "culture-20261224T225521Z",
-      "counts": {
-        "records": 8093,
-        "increment": 45,
-        "decline": 0,
-        "previous_records": 8048,
-        "undated": 3742,
-        "ending_within_7d": 1554,
-        "duplicate_title_venue": 233,
-        "quality_warnings": 347,
-        "analysis_issues": 6
-      },
-      "collect": "success",
-      "quality": "degraded"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "service_id": "pick",
       "url": "https://raw.githubusercontent.com/pyw31337/pick/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-03T00:37:37.997978+00:00",
-      "run_id": "pick-20261203T003737Z",
-      "counts": {
-        "records": 32,
-        "verified_unit_tests": 14,
-        "platform_profiles": 18,
-        "extension_version": "1.5.0"
-      },
-      "collect": "success",
-      "quality": "success"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "service_id": "hair",
       "url": "https://raw.githubusercontent.com/pyw31337/hair/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-03T01:02:10.214903+00:00",
-      "run_id": "hair-20261203T010210Z",
-      "counts": {
-        "records": 540,
-        "external_fetched": 540,
-        "unique_salons": 540,
-        "active_regions": 12
-      },
-      "collect": "success",
-      "quality": "success"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "service_id": "cart",
@@ -347,23 +236,14 @@
     {
       "service_id": "music",
       "url": "https://raw.githubusercontent.com/pyw31337/music/main/data/observability/latest.json",
-      "status": "observed",
-      "observed_at": "2026-12-25T11:19:30Z",
-      "run_id": "music-20261225T111930Z-1522042bfb",
-      "counts": {
-        "records": 98464,
-        "increment": 3156,
-        "recordings": 23974,
-        "compressed_bytes": 2237552,
-        "playable_tracks": 98464,
-        "playable_catalog_bytes": 8340008,
-        "legacy_records": 24289
-      },
-      "collect": "success",
-      "quality": "degraded"
+      "status": "unreachable",
+      "observed_at": null,
+      "run_id": null,
+      "counts": {},
+      "error": "HTTP Error 503: Backend.max_conn reached"
     }
   ],
-  "observed": 16,
+  "observed": 9,
   "not_configured": 0,
-  "degraded": 1
+  "degraded": 8
 }

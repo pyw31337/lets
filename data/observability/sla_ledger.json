@@ -1,7 +1,7 @@
 {
   "schema": "lets_sla_ledger_v1",
   "wave": 0,
-  "generated_at": "2026-12-26T01:48:17.331309+00:00",
+  "generated_at": "2026-12-26T08:39:24.237073+00:00",
   "alerts": {
     "enabled": true,
     "mode": "live",
@@ -9,42 +9,44 @@
   },
   "alerts_enabled": true,
   "dry_run": false,
-  "source_pulse_generated_at": "2026-12-26T10:48:13.924842+09:00",
+  "source_pulse_generated_at": "2026-12-26T17:39:20.902702+09:00",
   "ledger_watch": {
-    "status": "ok",
-    "reasons": [],
-    "previous_generated_at": "2026-12-25T21:38:21.419241+00:00",
-    "previous_age_hours": 4.166,
-    "source_generated_at": "2026-12-26T10:48:13.924842+09:00",
+    "status": "warn",
+    "reasons": [
+      "ledger_age_warn"
+    ],
+    "previous_generated_at": "2026-12-26T01:48:17.331309+00:00",
+    "previous_age_hours": 6.852,
+    "source_generated_at": "2026-12-26T17:39:20.902702+09:00",
     "source_age_hours": 0.001,
     "source_unchanged": false,
     "warn_age_hours": 6,
     "critical_age_hours": 24,
     "alert": {
       "from": "ok",
-      "to": "ok",
-      "changed": false,
-      "escalated": false,
+      "to": "warn",
+      "changed": true,
+      "escalated": true,
       "recovered": false,
       "alerts_enabled": true,
       "dry_run": false,
-      "would_notify": false,
-      "should_alert": false,
-      "action": "none"
+      "would_notify": true,
+      "should_alert": true,
+      "action": "notify"
     }
   },
   "summary": {
-    "ok": 20,
+    "ok": 16,
     "suppressed": 0,
     "unknown": 0,
-    "warn": 1,
+    "warn": 5,
     "critical": 0,
     "total": 21,
-    "would_notify": 1,
-    "should_alert": 1,
+    "would_notify": 4,
+    "should_alert": 5,
     "sources_total": 0,
     "sources_stale": 0,
-    "ledger_status": "ok"
+    "ledger_status": "warn"
   },
   "entries": [
     {
@@ -82,8 +84,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.542840+00:00",
-          "latency_ms": 211,
+          "checked_at": "2026-12-26T08:39:25.258755+00:00",
+          "latency_ms": 1021,
           "error": null
         },
         "live": {
@@ -93,8 +95,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.837617+00:00",
-          "latency_ms": 295,
+          "checked_at": "2026-12-26T08:39:25.518721+00:00",
+          "latency_ms": 260,
           "error": null
         }
       },
@@ -124,19 +126,21 @@
     {
       "id": "news",
       "name": "뉴스보드",
-      "status": "ok",
-      "underlying_status": "ok",
-      "reasons": [],
+      "status": "warn",
+      "underlying_status": "warn",
+      "reasons": [
+        "probe_failed:raw"
+      ],
       "ages_hours": {
-        "data": 0.346,
-        "run": 0.061,
-        "publish": 0.338,
+        "data": 0.035,
+        "run": 0.035,
+        "publish": null,
         "probe": -0.0
       },
       "age_states": {
         "data": "ok",
         "run": "ok",
-        "publish": "ok",
+        "publish": "unknown",
         "probe": "ok"
       },
       "warn_age_hours": 6.0,
@@ -152,13 +156,13 @@
         "raw": {
           "url": "https://raw.githubusercontent.com/pyw31337/news/data/observability/latest.json",
           "skipped": false,
-          "ok": true,
-          "status": 200,
+          "ok": false,
+          "status": 503,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.417828+00:00",
-          "latency_ms": 85,
-          "error": null
+          "checked_at": "2026-12-26T08:39:24.280237+00:00",
+          "latency_ms": 42,
+          "error": "http_503"
         },
         "live": {
           "url": "https://pyw31337.github.io/news/",
@@ -167,8 +171,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.599863+00:00",
-          "latency_ms": 182,
+          "checked_at": "2026-12-26T08:39:24.622771+00:00",
+          "latency_ms": 342,
           "error": null
         }
       },
@@ -184,15 +188,15 @@
       "source_status": null,
       "alert": {
         "from": "ok",
-        "to": "ok",
-        "changed": false,
-        "escalated": false,
+        "to": "warn",
+        "changed": true,
+        "escalated": true,
         "recovered": false,
         "alerts_enabled": true,
         "dry_run": false,
-        "would_notify": false,
-        "should_alert": false,
-        "action": "none"
+        "would_notify": true,
+        "should_alert": true,
+        "action": "notify"
       }
     },
     {
@@ -202,8 +206,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 26.882,
-        "run": 2.872,
+        "data": 9.724,
+        "run": 9.724,
         "publish": null,
         "probe": -0.0
       },
@@ -230,8 +234,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.420164+00:00",
-          "latency_ms": 87,
+          "checked_at": "2026-12-26T08:39:24.523373+00:00",
+          "latency_ms": 285,
           "error": null
         },
         "live": {
@@ -241,8 +245,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.598631+00:00",
-          "latency_ms": 178,
+          "checked_at": "2026-12-26T08:39:24.680471+00:00",
+          "latency_ms": 157,
           "error": null
         }
       },
@@ -276,8 +280,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 2.813,
-        "run": 2.813,
+        "data": 2.667,
+        "run": 2.667,
         "publish": null,
         "probe": -0.0
       },
@@ -304,8 +308,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.416727+00:00",
-          "latency_ms": 84,
+          "checked_at": "2026-12-26T08:39:24.405773+00:00",
+          "latency_ms": 167,
           "error": null
         },
         "live": {
@@ -315,8 +319,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.549092+00:00",
-          "latency_ms": 132,
+          "checked_at": "2026-12-26T08:39:24.522709+00:00",
+          "latency_ms": 117,
           "error": null
         }
       },
@@ -350,8 +354,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 552.769,
-        "run": 41.417,
+        "data": 559.621,
+        "run": 48.269,
         "publish": null,
         "probe": -0.0
       },
@@ -378,8 +382,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.421649+00:00",
-          "latency_ms": 88,
+          "checked_at": "2026-12-26T08:39:24.411402+00:00",
+          "latency_ms": 173,
           "error": null
         },
         "live": {
@@ -389,8 +393,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.631825+00:00",
-          "latency_ms": 210,
+          "checked_at": "2026-12-26T08:39:24.560865+00:00",
+          "latency_ms": 149,
           "error": null
         }
       },
@@ -424,8 +428,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 8.315,
-        "run": 2.751,
+        "data": 3.144,
+        "run": 3.116,
         "publish": null,
         "probe": -0.0
       },
@@ -452,8 +456,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.413067+00:00",
-          "latency_ms": 80,
+          "checked_at": "2026-12-26T08:39:24.278139+00:00",
+          "latency_ms": 39,
           "error": null
         },
         "live": {
@@ -463,8 +467,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.581168+00:00",
-          "latency_ms": 168,
+          "checked_at": "2026-12-26T08:39:24.606814+00:00",
+          "latency_ms": 329,
           "error": null
         }
       },
@@ -494,12 +498,14 @@
     {
       "id": "cart",
       "name": "렛츠카트",
-      "status": "ok",
-      "underlying_status": "ok",
-      "reasons": [],
+      "status": "warn",
+      "underlying_status": "warn",
+      "reasons": [
+        "probe_failed:raw"
+      ],
       "ages_hours": {
-        "data": 2.634,
-        "run": 2.62,
+        "data": 1.966,
+        "run": 1.966,
         "publish": null,
         "probe": -0.0
       },
@@ -522,13 +528,13 @@
         "raw": {
           "url": "https://raw.githubusercontent.com/pyw31337/cart/main/data/observability/latest.json",
           "skipped": false,
-          "ok": true,
-          "status": 200,
+          "ok": false,
+          "status": 503,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.412148+00:00",
-          "latency_ms": 78,
-          "error": null
+          "checked_at": "2026-12-26T08:39:24.285234+00:00",
+          "latency_ms": 46,
+          "error": "http_503"
         },
         "live": {
           "url": "https://pyw31337.github.io/cart/",
@@ -537,8 +543,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.613196+00:00",
-          "latency_ms": 201,
+          "checked_at": "2026-12-26T08:39:24.498070+00:00",
+          "latency_ms": 212,
           "error": null
         }
       },
@@ -554,15 +560,15 @@
       "source_status": null,
       "alert": {
         "from": "ok",
-        "to": "ok",
-        "changed": false,
-        "escalated": false,
+        "to": "warn",
+        "changed": true,
+        "escalated": true,
         "recovered": false,
         "alerts_enabled": true,
         "dry_run": false,
-        "would_notify": false,
-        "should_alert": false,
-        "action": "none"
+        "would_notify": true,
+        "should_alert": true,
+        "action": "notify"
       }
     },
     {
@@ -572,8 +578,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 1.225,
-        "run": 0.141,
+        "data": 1.844,
+        "run": 1.844,
         "publish": null,
         "probe": -0.0
       },
@@ -600,8 +606,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.414634+00:00",
-          "latency_ms": 81,
+          "checked_at": "2026-12-26T08:39:24.451345+00:00",
+          "latency_ms": 209,
           "error": null
         },
         "live": {
@@ -611,8 +617,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.656176+00:00",
-          "latency_ms": 241,
+          "checked_at": "2026-12-26T08:39:24.924482+00:00",
+          "latency_ms": 473,
           "error": null
         }
       },
@@ -645,16 +651,16 @@
       "status": "warn",
       "underlying_status": "warn",
       "reasons": [
-        "data_age_warn"
+        "probe_failed:raw"
       ],
       "ages_hours": {
-        "data": 7.07,
-        "run": 0.113,
+        "data": 2.718,
+        "run": 0.761,
         "publish": null,
         "probe": -0.0
       },
       "age_states": {
-        "data": "warn",
+        "data": "ok",
         "run": "ok",
         "publish": "unknown",
         "probe": "ok"
@@ -672,13 +678,13 @@
         "raw": {
           "url": "https://raw.githubusercontent.com/pyw31337/cctv/main/data/observability/latest.json",
           "skipped": false,
-          "ok": true,
-          "status": 200,
+          "ok": false,
+          "status": 503,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.614653+00:00",
-          "latency_ms": 65,
-          "error": null
+          "checked_at": "2026-12-26T08:39:24.534483+00:00",
+          "latency_ms": 36,
+          "error": "http_503"
         },
         "live": {
           "url": "https://pyw31337.github.io/cctv/",
@@ -687,8 +693,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.854589+00:00",
-          "latency_ms": 240,
+          "checked_at": "2026-12-26T08:39:25.007592+00:00",
+          "latency_ms": 473,
           "error": null
         }
       },
@@ -703,16 +709,16 @@
       },
       "source_status": null,
       "alert": {
-        "from": "ok",
+        "from": "warn",
         "to": "warn",
-        "changed": true,
-        "escalated": true,
+        "changed": false,
+        "escalated": false,
         "recovered": false,
         "alerts_enabled": true,
         "dry_run": false,
-        "would_notify": true,
-        "should_alert": true,
-        "action": "notify"
+        "would_notify": false,
+        "should_alert": false,
+        "action": "none"
       }
     },
     {
@@ -722,8 +728,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 2.702,
-        "run": 2.7,
+        "data": 9.554,
+        "run": 9.552,
         "publish": null,
         "probe": -0.0
       },
@@ -750,8 +756,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.646716+00:00",
-          "latency_ms": 65,
+          "checked_at": "2026-12-26T08:39:24.536377+00:00",
+          "latency_ms": 14,
           "error": null
         },
         "live": {
@@ -761,8 +767,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.776038+00:00",
-          "latency_ms": 129,
+          "checked_at": "2026-12-26T08:39:24.659707+00:00",
+          "latency_ms": 123,
           "error": null
         }
       },
@@ -796,8 +802,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 2.733,
-        "run": 2.145,
+        "data": 9.585,
+        "run": 1.133,
         "publish": null,
         "probe": -0.0
       },
@@ -824,8 +830,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.667110+00:00",
-          "latency_ms": 68,
+          "checked_at": "2026-12-26T08:39:24.599885+00:00",
+          "latency_ms": 39,
           "error": null
         },
         "live": {
@@ -835,8 +841,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.870446+00:00",
-          "latency_ms": 203,
+          "checked_at": "2026-12-26T08:39:24.773872+00:00",
+          "latency_ms": 174,
           "error": null
         }
       },
@@ -870,8 +876,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 1.777,
-        "run": 1.707,
+        "data": 0.119,
+        "run": 0.119,
         "publish": null,
         "probe": -0.0
       },
@@ -898,8 +904,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.666366+00:00",
-          "latency_ms": 66,
+          "checked_at": "2026-12-26T08:39:24.727085+00:00",
+          "latency_ms": 120,
           "error": null
         },
         "live": {
@@ -909,8 +915,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.796435+00:00",
-          "latency_ms": 130,
+          "checked_at": "2026-12-26T08:39:24.840866+00:00",
+          "latency_ms": 114,
           "error": null
         }
       },
@@ -944,8 +950,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 3.355,
-        "run": 0.503,
+        "data": 10.207,
+        "run": 2.807,
         "publish": null,
         "probe": -0.0
       },
@@ -972,8 +978,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.685147+00:00",
-          "latency_ms": 72,
+          "checked_at": "2026-12-26T08:39:24.787943+00:00",
+          "latency_ms": 165,
           "error": null
         },
         "live": {
@@ -983,8 +989,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.890153+00:00",
-          "latency_ms": 205,
+          "checked_at": "2026-12-26T08:39:24.992196+00:00",
+          "latency_ms": 204,
           "error": null
         }
       },
@@ -1014,12 +1020,14 @@
     {
       "id": "people",
       "name": "렛츠피플",
-      "status": "ok",
-      "underlying_status": "ok",
-      "reasons": [],
+      "status": "warn",
+      "underlying_status": "warn",
+      "reasons": [
+        "probe_failed:raw"
+      ],
       "ages_hours": {
-        "data": 1.777,
-        "run": 0.049,
+        "data": 8.629,
+        "run": 2.001,
         "publish": null,
         "probe": -0.0
       },
@@ -1042,13 +1050,13 @@
         "raw": {
           "url": "https://raw.githubusercontent.com/pyw31337/people/main/data/observability/latest.json",
           "skipped": false,
-          "ok": true,
-          "status": 200,
+          "ok": false,
+          "status": 503,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.701451+00:00",
-          "latency_ms": 70,
-          "error": null
+          "checked_at": "2026-12-26T08:39:24.695888+00:00",
+          "latency_ms": 36,
+          "error": "http_503"
         },
         "live": {
           "url": "https://pyw31337.github.io/people/",
@@ -1057,8 +1065,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.869663+00:00",
-          "latency_ms": 168,
+          "checked_at": "2026-12-26T08:39:24.814647+00:00",
+          "latency_ms": 118,
           "error": null
         }
       },
@@ -1074,15 +1082,15 @@
       "source_status": null,
       "alert": {
         "from": "ok",
-        "to": "ok",
-        "changed": false,
-        "escalated": false,
+        "to": "warn",
+        "changed": true,
+        "escalated": true,
         "recovered": false,
         "alerts_enabled": true,
         "dry_run": false,
-        "would_notify": false,
-        "should_alert": false,
-        "action": "none"
+        "would_notify": true,
+        "should_alert": true,
+        "action": "notify"
       }
     },
     {
@@ -1092,8 +1100,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 5.392,
-        "run": 0.055,
+        "data": 0.161,
+        "run": 0.128,
         "publish": null,
         "probe": -0.0
       },
@@ -1120,8 +1128,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.719857+00:00",
-          "latency_ms": 64,
+          "checked_at": "2026-12-26T08:39:24.712503+00:00",
+          "latency_ms": 32,
           "error": null
         },
         "live": {
@@ -1131,8 +1139,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.842350+00:00",
-          "latency_ms": 122,
+          "checked_at": "2026-12-26T08:39:25.004599+00:00",
+          "latency_ms": 292,
           "error": null
         }
       },
@@ -1162,12 +1170,14 @@
     {
       "id": "art",
       "name": "렛츠아트",
-      "status": "ok",
-      "underlying_status": "ok",
-      "reasons": [],
+      "status": "warn",
+      "underlying_status": "warn",
+      "reasons": [
+        "probe_failed:raw"
+      ],
       "ages_hours": {
-        "data": 0.424,
-        "run": 0.308,
+        "data": 2.08,
+        "run": 2.08,
         "publish": null,
         "probe": -0.0
       },
@@ -1190,13 +1200,13 @@
         "raw": {
           "url": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json",
           "skipped": false,
-          "ok": true,
-          "status": 200,
+          "ok": false,
+          "status": 503,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.843859+00:00",
-          "latency_ms": 68,
-          "error": null
+          "checked_at": "2026-12-26T08:39:24.804382+00:00",
+          "latency_ms": 30,
+          "error": "http_503"
         },
         "live": {
           "url": "https://pyw31337.github.io/art/",
@@ -1205,8 +1215,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:18.081613+00:00",
-          "latency_ms": 238,
+          "checked_at": "2026-12-26T08:39:25.059491+00:00",
+          "latency_ms": 255,
           "error": null
         }
       },
@@ -1222,15 +1232,15 @@
       "source_status": null,
       "alert": {
         "from": "ok",
-        "to": "ok",
-        "changed": false,
-        "escalated": false,
+        "to": "warn",
+        "changed": true,
+        "escalated": true,
         "recovered": false,
         "alerts_enabled": true,
         "dry_run": false,
-        "would_notify": false,
-        "should_alert": false,
-        "action": "none"
+        "would_notify": true,
+        "should_alert": true,
+        "action": "notify"
       }
     },
     {
@@ -1240,8 +1250,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 14.48,
-        "run": 36.31,
+        "data": 43.161,
+        "run": 43.161,
         "publish": null,
         "probe": -0.0
       },
@@ -1268,8 +1278,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.867437+00:00",
-          "latency_ms": 71,
+          "checked_at": "2026-12-26T08:39:24.994204+00:00",
+          "latency_ms": 180,
           "error": null
         },
         "live": {
@@ -1279,8 +1289,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:18.159806+00:00",
-          "latency_ms": 292,
+          "checked_at": "2026-12-26T08:39:25.164790+00:00",
+          "latency_ms": 171,
           "error": null
         }
       },
@@ -1314,8 +1324,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 11.466,
-        "run": 11.466,
+        "data": 18.318,
+        "run": 18.318,
         "publish": null,
         "probe": -0.0
       },
@@ -1342,8 +1352,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.904355+00:00",
-          "latency_ms": 67,
+          "checked_at": "2026-12-26T08:39:24.873359+00:00",
+          "latency_ms": 32,
           "error": null
         },
         "live": {
@@ -1353,7 +1363,7 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-26T01:48:17.904372+00:00",
+          "checked_at": "2026-12-26T08:39:24.873371+00:00",
           "error": "not_configured"
         }
       },
@@ -1387,8 +1397,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 46.846,
-        "run": 46.846,
+        "data": 53.698,
+        "run": 53.698,
         "publish": null,
         "probe": -0.0
       },
@@ -1415,7 +1425,7 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-26T01:48:17.842396+00:00",
+          "checked_at": "2026-12-26T08:39:24.873390+00:00",
           "error": "not_configured"
         },
         "live": {
@@ -1425,8 +1435,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:18.180836+00:00",
-          "latency_ms": 338,
+          "checked_at": "2026-12-26T08:39:25.110736+00:00",
+          "latency_ms": 237,
           "error": null
         }
       },
@@ -1460,8 +1470,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 143.289,
-        "run": 143.289,
+        "data": 150.141,
+        "run": 150.141,
         "publish": null,
         "probe": -0.0
       },
@@ -1488,7 +1498,7 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-26T01:48:17.854641+00:00",
+          "checked_at": "2026-12-26T08:39:24.924512+00:00",
           "error": "not_configured"
         },
         "live": {
@@ -1498,8 +1508,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:17.994112+00:00",
-          "latency_ms": 139,
+          "checked_at": "2026-12-26T08:39:25.116033+00:00",
+          "latency_ms": 191,
           "error": null
         }
       },
@@ -1533,8 +1543,8 @@
       "underlying_status": "ok",
       "reasons": [],
       "ages_hours": {
-        "data": 2.676,
-        "run": 2.676,
+        "data": 9.528,
+        "run": 9.528,
         "publish": null,
         "probe": -0.0
       },
@@ -1561,7 +1571,7 @@
           "status": null,
           "rate_limited": false,
           "attempts": 0,
-          "checked_at": "2026-12-26T01:48:17.869716+00:00",
+          "checked_at": "2026-12-26T08:39:24.992226+00:00",
           "error": "not_configured"
         },
         "live": {
@@ -1571,8 +1581,8 @@
           "status": 200,
           "rate_limited": false,
           "attempts": 1,
-          "checked_at": "2026-12-26T01:48:18.282176+00:00",
-          "latency_ms": 412,
+          "checked_at": "2026-12-26T08:39:25.566410+00:00",
+          "latency_ms": 574,
           "error": null
         }
       },
